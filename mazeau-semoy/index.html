@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SARL Mazeau – chauffagiste à Semoy</title>
+<meta name="description" content="SARL Mazeau, chauffagiste et installateur gaz à Semoy (45400), aux portes d'Orléans depuis 1997 : chaudière gaz ou fioul, radiateurs et chaudières électriques, plomberie et installation gaz.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#101820;
+  --ardoise:#1c2836;
+  --ardoise-2:#243245;
+  --laiton:#c8a25a;
+  --laiton-clair:#e6cf9a;
+  --ivoire:#f2ede3;
+  --gris:#8d97a5;
+  --gris-clair:#b3bcc8;
+  --filet:rgba(200,162,90,.35);
+  --filet-doux:rgba(200,162,90,.18);
+  --titre:'Marcellus','Cormorant Garamond','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  --texte:'Nunito Sans','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--nuit);color:var(--ivoire);font-family:var(--texte);font-size:17px;line-height:1.7;font-weight:400;overflow-x:hidden;
+  background-image:radial-gradient(ellipse at 20% -10%,rgba(200,162,90,.08),transparent 55%),radial-gradient(ellipse at 100% 60%,rgba(28,40,54,.9),transparent 60%)}
+svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--titre);font-weight:400;line-height:1.15;margin:0 0 .5em;color:var(--ivoire)}
+h2{font-size:clamp(2rem,4.2vw,3.2rem)}
+h3{font-size:1.35rem}
+p{margin:0 0 1em}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+.caps{font-family:var(--texte);font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;font-weight:700;color:var(--laiton)}
+.filet-orne{display:flex;align-items:center;gap:14px;color:var(--laiton)}
+.filet-orne::before,.filet-orne::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--laiton),transparent)}
+.losange{width:8px;height:8px;border:1px solid var(--laiton);transform:rotate(45deg);flex:none}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.7em;padding:1em 1.8em;font-family:var(--texte);font-weight:700;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--laiton);transition:background .35s,color .35s,box-shadow .35s,transform .35s;position:relative;cursor:pointer}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-plein{background:linear-gradient(180deg,var(--laiton-clair),var(--laiton));color:var(--nuit);box-shadow:0 0 0 rgba(200,162,90,0)}
+.btn-plein:hover{box-shadow:0 10px 40px -10px rgba(230,207,154,.55);transform:translateY(-2px)}
+.btn-trait{background:transparent;color:var(--laiton-clair)}
+.btn-trait:hover{background:rgba(200,162,90,.1);color:var(--ivoire);transform:translateY(-2px)}
+.btn::after{content:"";position:absolute;inset:4px;border:1px solid rgba(16,24,32,.25);pointer-events:none}
+.btn-trait::after{border-color:var(--filet-doux)}
+
+/* Cadres à coins */
+.coins{position:relative}
+.coins::before,.coins::after{content:"";position:absolute;width:22px;height:22px;border:1px solid var(--laiton);pointer-events:none;transition:width .4s,height .4s}
+.coins::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.coins::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.coins:hover::before,.coins:hover::after{width:44px;height:44px}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.scroll{background:rgba(16,24,32,.94);backdrop-filter:blur(10px);border-bottom-color:var(--filet-doux)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:78px}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.monogramme{width:46px;height:46px;flex:none}
+.logo-txt{font-family:var(--titre);font-size:1.35rem;line-height:1;letter-spacing:.06em}
+.logo-txt small{display:block;font-family:var(--texte);font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;color:var(--laiton);margin-top:6px;font-weight:700}
+.menu{display:flex;list-style:none;margin:0;padding:0;gap:4px}
+.menu a{display:block;padding:.6em 1em;text-decoration:none;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--gris-clair);position:relative;transition:color .3s}
+.menu a::after{content:"";position:absolute;left:1em;right:1em;bottom:.35em;height:1px;background:var(--laiton);transform:scaleX(0);transition:transform .35s}
+.menu a:hover{color:var(--laiton-clair)}
+.menu a:hover::after{transform:scaleX(1)}
+.nav-tel{font-family:var(--titre);font-size:1.1rem;color:var(--laiton-clair);text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.nav-tel svg{width:18px;height:18px}
+.burger{display:none;width:48px;height:48px;background:transparent;border:1px solid var(--laiton);cursor:pointer;position:relative;padding:0}
+.burger span{position:absolute;left:13px;right:13px;height:1px;background:var(--laiton-clair);transition:transform .35s,opacity .35s}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:23px}.burger span:nth-child(3){top:29px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* Hero écran coupé inversé */
+.hero{position:relative;min-height:100vh;padding:120px 0 80px;display:flex;align-items:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 28% 58%,rgba(230,160,70,.16),transparent 38%),
+  linear-gradient(180deg,rgba(28,40,54,.0),rgba(28,40,54,.55));pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;position:relative}
+.arche{position:relative;width:100%;max-width:500px;justify-self:center;aspect-ratio:5/6}
+.arche-svg{width:100%;height:100%}
+.lueur{animation:lueur 4s ease-in-out infinite}
+.flamme{transform-origin:200px 320px;transform-box:view-box;animation:flamme 1.6s ease-in-out infinite}
+.flamme-2{transform-origin:200px 320px;transform-box:view-box;animation:flamme 1.2s ease-in-out infinite reverse}
+.trait{stroke-dasharray:1400;stroke-dashoffset:1400;animation:dessin 3.2s ease forwards}
+.chaleur path{animation:chaleur 3.5s ease-in-out infinite;opacity:0}
+.chaleur path:nth-child(2){animation-delay:1.1s}.chaleur path:nth-child(3){animation-delay:2.2s}
+@keyframes lueur{0%,100%{opacity:.55}50%{opacity:.95}}
+@keyframes flamme{0%,100%{transform:scale(1,1) skewX(0)}25%{transform:scale(.94,1.08) skewX(2deg)}50%{transform:scale(1.04,.94) skewX(-2deg)}75%{transform:scale(.97,1.05) skewX(1deg)}}
+@keyframes dessin{to{stroke-dashoffset:0}}
+@keyframes chaleur{0%{opacity:0;transform:translateY(10px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-30px)}}
+.hero-txt .caps{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.hero-txt .caps::before{content:"";width:46px;height:1px;background:var(--laiton)}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.8rem);line-height:1.05;margin-bottom:.35em}
+.hero h1 em{font-style:normal;color:var(--laiton-clair);display:block}
+.hero h1 .sarl{display:block;font-size:.36em;letter-spacing:.26em;color:var(--gris-clair);margin-bottom:.6em}
+.accroche{font-size:1.15rem;color:var(--gris-clair);max-width:31em;font-weight:300}
+.hero-btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:34px}
+.hero-sign{margin-top:44px;display:flex;gap:26px;flex-wrap:wrap;color:var(--gris);font-size:.88rem}
+.hero-sign span{display:flex;align-items:center;gap:10px}
+.hero-sign svg{width:18px;height:18px;color:var(--laiton)}
+.defile{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:1px;height:56px;background:linear-gradient(var(--laiton),transparent);animation:defile 2.4s ease-in-out infinite}
+@keyframes defile{0%,100%{opacity:.3;transform:translateX(-50%) scaleY(.6);transform-origin:top}50%{opacity:1;transform:translateX(-50%) scaleY(1)}}
+
+/* Bandeau confiance */
+.confiance{border-top:1px solid var(--filet);border-bottom:1px solid var(--filet);background:var(--ardoise)}
+.confiance ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.confiance li{padding:26px 18px;text-align:center;border-left:1px solid var(--filet-doux)}
+.confiance li:first-child{border-left:0}
+.confiance strong{display:block;font-family:var(--titre);font-weight:400;font-size:1.3rem;color:var(--laiton-clair);margin-bottom:2px}
+.confiance span{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gris-clair)}
+
+/* Sections */
+.sec{padding:120px 0;position:relative}
+.sec-tete{max-width:760px;margin:0 auto 64px;text-align:center}
+.sec-tete .caps{display:block;margin-bottom:18px}
+.sec-tete p{color:var(--gris-clair);font-size:1.06rem}
+.chiffre{font-family:var(--titre);color:var(--laiton);font-size:1rem;letter-spacing:.2em}
+
+/* Services */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--filet-doux);border-left:1px solid var(--filet-doux)}
+.service{padding:44px 36px;border-right:1px solid var(--filet-doux);border-bottom:1px solid var(--filet-doux);position:relative;transition:background .5s}
+.service::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,rgba(200,162,90,.12),transparent 70%);opacity:0;transition:opacity .5s}
+.service:hover{background:rgba(28,40,54,.6)}
+.service:hover::before{opacity:1}
+.service-tete{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:26px;position:relative}
+.service .ico{width:64px;height:64px;color:var(--laiton-clair);transition:transform .5s}
+.service:hover .ico{transform:translateY(-4px)}
+.service h3{position:relative}
+.service p{color:var(--gris-clair);margin:0;font-size:.98rem;position:relative}
+
+/* Pourquoi */
+.pourquoi{background:var(--ardoise)}
+.pourquoi-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.pourquoi-intro{position:sticky;top:120px}
+.pourquoi-intro p{color:var(--gris-clair)}
+.atouts{display:grid;gap:22px}
+.atout{display:grid;grid-template-columns:auto 1fr;gap:26px;padding:30px 32px;border:1px solid var(--filet-doux);background:rgba(16,24,32,.5);transition:border-color .4s,transform .4s}
+.atout:hover{border-color:var(--laiton);transform:translateX(6px)}
+.atout .romain{font-family:var(--titre);font-size:2.2rem;color:var(--laiton);line-height:1;min-width:56px}
+.atout p{margin:0;color:var(--gris-clair)}
+
+/* Étapes */
+.etapes-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.etape{padding:0 26px;text-align:center;position:relative}
+.etape+.etape::before{content:"";position:absolute;left:0;top:40px;height:1px;width:100%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--filet),transparent)}
+.medaille{width:80px;height:80px;margin:0 auto 24px;border:1px solid var(--laiton);border-radius:50%;display:grid;place-items:center;font-family:var(--titre);font-size:1.6rem;color:var(--laiton-clair);background:var(--nuit);position:relative;z-index:1;transition:box-shadow .5s}
+.medaille::after{content:"";position:absolute;inset:6px;border:1px solid var(--filet-doux);border-radius:50%}
+.etape:hover .medaille{box-shadow:0 0 36px -6px rgba(200,162,90,.6)}
+.etape p{color:var(--gris-clair);font-size:.97rem}
+
+/* À propos */
+.apropos-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:center}
+.apropos-txt p{color:var(--gris-clair);font-size:1.06rem}
+.apropos-txt p:first-of-type::first-letter{font-family:var(--titre);float:left;font-size:4.2em;line-height:.85;padding:.06em .12em 0 0;color:var(--laiton)}
+.sceau{padding:50px 40px;text-align:center;background:linear-gradient(180deg,var(--ardoise),var(--nuit));border:1px solid var(--filet)}
+.sceau svg{width:180px;margin:0 auto 20px}
+.sceau .annee{font-family:var(--titre);font-size:4rem;color:var(--laiton-clair);line-height:1}
+.sceau .caps{display:block;margin-top:10px}
+.sceau dl{margin:30px 0 0;text-align:left;display:grid;gap:14px;border-top:1px solid var(--filet-doux);padding-top:24px}
+.sceau dt{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--laiton);font-weight:700}
+.sceau dd{margin:0;color:var(--ivoire)}
+
+/* Galerie */
+.galerie{background:var(--ardoise)}
+.galerie-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.reali{background:var(--nuit);border:1px solid var(--filet-doux);transition:transform .5s,border-color .5s}
+.reali:hover{transform:translateY(-6px);border-color:var(--laiton)}
+.reali-vis{aspect-ratio:4/3;display:grid;place-items:center;border-bottom:1px solid var(--filet-doux);background:radial-gradient(circle at 50% 55%,rgba(200,162,90,.14),transparent 65%),var(--nuit);overflow:hidden}
+.reali-vis svg{width:70%;transition:transform .6s}
+.reali:hover .reali-vis svg{transform:scale(1.05)}
+.reali-corps{padding:24px 26px 28px}
+.reali-corps .caps{font-size:.68rem}
+.reali-corps h3{margin-top:8px}
+.reali-corps p{color:var(--gris-clair);font-size:.95rem;margin-bottom:16px}
+.sur-devis{display:flex;align-items:center;gap:10px;font-family:var(--titre);color:var(--laiton-clair);font-size:1rem}
+.sur-devis::before{content:"";width:24px;height:1px;background:var(--laiton)}
+
+/* Avis */
+.avis-boite{max-width:760px;margin:0 auto;text-align:center;padding:56px 40px;border:1px solid var(--filet)}
+.avis-boite p{color:var(--gris-clair);max-width:520px;margin:0 auto}
+
+/* FAQ */
+.faq-liste{max-width:880px;margin:0 auto;border-top:1px solid var(--filet-doux)}
+.q{border-bottom:1px solid var(--filet-doux)}
+.q button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:52px 1fr 28px;gap:16px;align-items:center;padding:26px 6px;cursor:pointer;font-family:var(--titre);font-size:1.22rem;color:var(--ivoire);transition:color .3s}
+.q button:hover{color:var(--laiton-clair)}
+.q button:focus-visible{outline:1px solid var(--laiton);outline-offset:4px}
+.q .n{font-size:.95rem;color:var(--laiton);letter-spacing:.12em}
+.q .croix{width:28px;height:28px;position:relative}
+.q .croix::before,.q .croix::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:1px;background:var(--laiton);transform:translate(-50%,-50%);transition:transform .4s}
+.q .croix::after{transform:translate(-50%,-50%) rotate(90deg)}
+.q.ouvert .croix::after{transform:translate(-50%,-50%) rotate(0)}
+.rep{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.q.ouvert .rep{grid-template-rows:1fr}
+.rep>div{overflow:hidden}
+.rep p{margin:0;padding:0 50px 28px 74px;color:var(--gris-clair)}
+
+/* Contact */
+.contact{background:var(--ardoise)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:40px}
+.panneau{padding:44px 40px;background:var(--nuit);border:1px solid var(--filet-doux)}
+.horaires{list-style:none;margin:0 0 14px;padding:0}
+.horaires li{display:flex;justify-content:space-between;gap:16px;padding:12px 14px;border-bottom:1px solid rgba(141,151,165,.15)}
+.horaires li span:last-child{color:var(--gris-clair);text-align:right}
+.horaires li.auj{background:rgba(200,162,90,.1);border:1px solid var(--laiton);color:var(--laiton-clair)}
+.horaires li.auj span:last-child{color:var(--laiton-clair)}
+.horaires li.auj span:first-child::after{content:"  — aujourd'hui";font-size:.78rem;letter-spacing:.06em}
+.mention{font-size:.86rem;color:var(--gris);font-style:italic}
+.adresse{display:grid;grid-template-columns:auto 1fr;gap:18px;margin:30px 0 26px;padding-top:26px;border-top:1px solid var(--filet-doux)}
+.adresse svg{width:34px;height:34px;color:var(--laiton)}
+.adresse address{font-style:normal}
+.liens-contact{display:flex;flex-wrap:wrap;gap:14px}
+form{display:grid;gap:20px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label{display:block;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--laiton);font-weight:700;margin-bottom:8px}
+input,select,textarea{width:100%;font:inherit;color:var(--ivoire);background:rgba(28,40,54,.6);border:0;border-bottom:1px solid var(--gris);padding:.7em .2em;transition:border-color .3s,background .3s;border-radius:0}
+select option{background:var(--ardoise)}
+textarea{min-height:120px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#7d8795}
+input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--laiton-clair);background:rgba(28,40,54,1)}
+.msg-form{display:none;border:1px solid var(--laiton);padding:14px 18px;color:var(--laiton-clair);background:rgba(200,162,90,.08)}
+.msg-form.vu{display:block;animation:apparait .6s ease}
+@keyframes apparait{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Footer */
+footer{padding:90px 0 0;border-top:1px solid var(--filet)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px}
+footer h4{font-size:.74rem;font-family:var(--texte);letter-spacing:.3em;text-transform:uppercase;color:var(--laiton);font-weight:700;margin-bottom:20px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:var(--gris-clair)}
+footer a{text-decoration:none;transition:color .3s}
+footer a:hover{color:var(--laiton-clair)}
+footer p{color:var(--gris-clair)}
+.foot-bas{margin-top:60px;padding:24px 0;border-top:1px solid var(--filet-doux);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.85rem;color:var(--gris)}
+.demo{text-align:center;padding:16px 16px 22px;font-size:.82rem;color:var(--gris);letter-spacing:.04em}
+
+.appel-flottant{display:none;position:fixed;right:16px;bottom:16px;z-index:60;width:60px;height:60px;border-radius:50%;background:linear-gradient(180deg,var(--laiton-clair),var(--laiton));color:var(--nuit);place-items:center;box-shadow:0 10px 30px -6px rgba(200,162,90,.6)}
+.appel-flottant::after{content:"";position:absolute;inset:-6px;border:1px solid var(--laiton);border-radius:50%;animation:onde 2.4s infinite}
+.appel-flottant svg{width:24px;height:24px}
+@keyframes onde{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.35);opacity:0}}
+
+.rev{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}
+.rev.visible{opacity:1;transform:none}
+
+@media (max-width:1060px){
+  .menu{display:none}.burger{display:block}.nav-tel{display:none}
+  .menu.ouvert{display:flex;flex-direction:column;position:absolute;top:78px;left:0;right:0;background:rgba(16,24,32,.98);border-bottom:1px solid var(--filet);padding:12px 16px 22px}
+  .menu.ouvert a{padding:1em .4em;font-size:.85rem;border-bottom:1px solid var(--filet-doux)}
+  .nav.menu-ouvert{background:rgba(16,24,32,.98)}
+  .services-grid,.galerie-grid{grid-template-columns:repeat(2,1fr)}
+  .etapes-liste{grid-template-columns:repeat(2,1fr);row-gap:50px}
+  .etape+.etape::before{display:none}
+}
+@media (max-width:900px){
+  .hero{min-height:auto;padding:110px 0 70px}
+  .hero-grid,.pourquoi-grid,.apropos-grid,.contact-grid{grid-template-columns:1fr;gap:50px}
+  .arche{max-width:380px}
+  .pourquoi-intro{position:static}
+  .confiance ul{grid-template-columns:repeat(2,1fr)}
+  .confiance li:nth-child(3){border-left:0}
+  .confiance li:nth-child(n+3){border-top:1px solid var(--filet-doux)}
+  .foot-grid{grid-template-columns:1fr 1fr}.foot-grid>div:first-child{grid-column:1/-1}
+  .defile{display:none}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .sec{padding:84px 0}
+  .services-grid,.galerie-grid,.etapes-liste,.duo,.foot-grid{grid-template-columns:1fr}
+  .service{padding:34px 24px}
+  .atout{grid-template-columns:1fr;gap:10px;padding:26px 22px}
+  .panneau{padding:30px 20px}
+  .hero-btns .btn{flex:1 1 100%}
+  .arche{max-width:290px}
+  .hero-grid{gap:36px}
+  .q button{grid-template-columns:38px 1fr 24px;font-size:1.08rem;gap:10px}
+  .rep p{padding:0 10px 24px 48px}
+  .appel-flottant{display:grid}
+  .avis-boite{padding:42px 22px}
+  .logo-txt{font-size:1.15rem}
+  .logo-txt small{letter-spacing:.24em}
+  .confiance li{padding:20px 10px}
+  .confiance strong{font-size:1.1rem}
+  .confiance span{font-size:.68rem;letter-spacing:.12em}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .rev{opacity:1;transform:none}
+  .trait{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#accueil" class="logo" aria-label="SARL Mazeau – accueil">
+      <svg class="monogramme" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 2 44 23 23 44 2 23Z" fill="none" stroke="#c8a25a"/><path d="M23 7 39 23 23 39 7 23Z" fill="none" stroke="#c8a25a" stroke-opacity=".4"/><text x="23" y="29" text-anchor="middle" font-family="Marcellus,Georgia,serif" font-size="17" fill="#e6cf9a">M</text></svg>
+      <span class="logo-txt">Mazeau<small>Chauffage · Gaz · Semoy</small></span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Savoir-faire</a></li>
+      <li><a href="#pourquoi">La maison</a></li>
+      <li><a href="#etapes">Méthode</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#faq">Questions</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:+33238867593" class="nav-tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>02 38 86 75 93</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <div class="wrap hero-grid">
+    <!-- Arche illustrée à gauche -->
+    <div class="arche" aria-hidden="true">
+      <svg class="arche-svg" viewBox="0 0 400 480">
+        <defs>
+          <radialGradient id="gLueur" cx="50%" cy="62%" r="50%">
+            <stop offset="0" stop-color="#e8a24a" stop-opacity=".55"/>
+            <stop offset=".5" stop-color="#c8a25a" stop-opacity=".12"/>
+            <stop offset="1" stop-color="#c8a25a" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="gArche" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1c2836"/><stop offset="1" stop-color="#101820"/>
+          </linearGradient>
+          <linearGradient id="gFlamme" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#c8a25a"/><stop offset=".5" stop-color="#f0b45c"/><stop offset="1" stop-color="#fff1cf"/>
+          </linearGradient>
+          <filter id="flou" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+          <clipPath id="clipArche"><path d="M30 470V200a170 170 0 0 1 340 0v270z"/></clipPath>
+        </defs>
+        <!-- fond de l'arche -->
+        <path d="M30 470V200a170 170 0 0 1 340 0v270z" fill="url(#gArche)"/>
+        <g clip-path="url(#clipArche)">
+          <rect class="lueur" x="0" y="80" width="400" height="400" fill="url(#gLueur)"/>
+          <!-- appareillage de pierre discret -->
+          <g stroke="#c8a25a" stroke-opacity=".07" fill="none">
+            <path d="M30 260h340M30 330h340M30 400h340M120 200v60M260 260v70M160 330v70M300 400v70M80 400v70"/>
+          </g>
+          <!-- sol -->
+          <path d="M30 440h340" stroke="#c8a25a" stroke-opacity=".4"/>
+        </g>
+        <!-- double liseré laiton -->
+        <path d="M30 470V200a170 170 0 0 1 340 0v270" fill="none" stroke="#c8a25a" stroke-width="2"/>
+        <path d="M44 470V200a156 156 0 0 1 312 0v270" fill="none" stroke="#c8a25a" stroke-opacity=".45" stroke-width="1"/>
+        <!-- clé de voûte -->
+        <path d="M188 22h24l-4 26h-16z" fill="#101820" stroke="#c8a25a" stroke-width="1.5"/>
+        <circle cx="200" cy="34" r="3" fill="#e6cf9a"/>
+        <!-- étoiles / reflets -->
+        <g fill="#e6cf9a"><circle cx="110" cy="130" r="1.4"/><circle cx="292" cy="118" r="1.2"/><circle cx="250" cy="76" r="1"/><circle cx="150" cy="86" r="1"/></g>
+
+        <!-- Chaudière murale au trait lumineux -->
+        <g fill="none" stroke="#e6cf9a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect class="trait" x="130" y="150" width="140" height="190" rx="10"/>
+          <rect class="trait" x="148" y="170" width="104" height="34" rx="4" stroke-opacity=".8"/>
+          <path class="trait" d="M160 187h22M196 182v10M210 182v10M224 182v10M238 182v10" stroke-opacity=".7"/>
+          <path class="trait" d="M148 220h104" stroke-opacity=".35"/>
+          <!-- hublot de flamme -->
+          <circle class="trait" cx="200" cy="290" r="36" stroke-opacity=".9"/>
+          <circle cx="200" cy="290" r="28" stroke="#c8a25a" stroke-opacity=".35"/>
+          <!-- tuyaux sous chaudière -->
+          <path class="trait" d="M155 340v40q0 10 10 10h0M180 340v60M200 340v70M220 340v60M245 340v40q0 10-10 10" stroke-opacity=".75"/>
+          <!-- vannes -->
+          <path d="M174 372h12M194 380h12M214 372h12" stroke="#c8a25a"/>
+        </g>
+        <!-- Flamme animée -->
+        <g filter="url(#flou)" opacity=".7"><path class="flamme" d="M200 254c14 16 22 28 22 42a22 22 0 0 1-44 0c0-14 8-26 22-42z" fill="#e8a24a"/></g>
+        <path class="flamme" d="M200 258c12 14 19 25 19 37a19 19 0 0 1-38 0c0-12 7-23 19-37z" fill="url(#gFlamme)"/>
+        <path class="flamme-2" d="M200 278c6 7 9 12 9 18a9 9 0 0 1-18 0c0-6 3-11 9-18z" fill="#fff6e0"/>
+
+        <!-- Radiateur en fonte au trait -->
+        <g fill="none" stroke="#e6cf9a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".9">
+          <path class="trait" d="M70 380v54M70 380q0-8 8-8t8 8v54M86 380q0-8 8-8t8 8v54M102 380q0-8 8-8t8 8v54M118 380q0-8 8-8t8 8v54M134 380v54"/>
+          <path class="trait" d="M66 390h72M66 424h72" stroke-opacity=".6"/>
+          <path d="M74 434v8M130 434v8"/>
+        </g>
+        <!-- radiateur droit -->
+        <g fill="none" stroke="#e6cf9a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".9">
+          <path class="trait" d="M266 380v54M266 380q0-8 8-8t8 8v54M282 380q0-8 8-8t8 8v54M298 380q0-8 8-8t8 8v54M314 380q0-8 8-8t8 8v54M330 380v54"/>
+          <path class="trait" d="M262 390h72M262 424h72" stroke-opacity=".6"/>
+          <path d="M270 434v8M326 434v8"/>
+        </g>
+        <!-- ondes de chaleur -->
+        <g class="chaleur" fill="none" stroke="#e6cf9a" stroke-width="1.3" stroke-linecap="round">
+          <path d="M86 364c-4-6 4-10 0-16"/>
+          <path d="M110 362c-4-6 4-10 0-16"/>
+          <path d="M298 364c-4-6 4-10 0-16"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero-txt">
+      <p class="caps">Semoy · depuis 1997</p>
+      <h1><span class="sarl">SARL MAZEAU</span>La chaleur d'une maison <em>de confiance.</em></h1>
+      <p class="accroche">Depuis 1997, la SARL Mazeau installe chaudières gaz et fioul, radiateurs et réseaux de gaz dans les maisons de Semoy, d'Orléans et du nord du Loiret. Un savoir-faire posé, un travail propre, un interlocuteur que l'on connaît.</p>
+      <div class="hero-btns">
+        <a href="tel:+33238867593" class="btn btn-plein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Appeler</a>
+        <a href="#contact" class="btn btn-trait">Demander un devis</a>
+      </div>
+      <div class="hero-sign">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>166 rue de la Rocquemolle, Semoy</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg>Installation d'eau &amp; de gaz</span>
+      </div>
+    </div>
+  </div>
+  <span class="defile" aria-hidden="true"></span>
+</section>
+
+<div class="confiance">
+  <ul class="wrap">
+    <li><strong>Depuis 1997</strong><span>Société active</span></li>
+    <li><strong>Semoy (45400)</strong><span>Aux portes d'Orléans</span></li>
+    <li><strong>Eau &amp; gaz</strong><span>Activité d'installation</span></li>
+    <li><strong>Gaz · Fioul · Électrique</strong><span>Chaudières &amp; radiateurs</span></li>
+  </ul>
+</div>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-tete rev">
+      <span class="caps">Savoir-faire</span>
+      <h2>Le chauffage et le gaz, traités avec soin</h2>
+      <p>Des prestations recentrées sur l'essentiel : produire la chaleur, la distribuer, et faire circuler l'eau et le gaz en toute sécurité.</p>
+    </div>
+    <div class="services-grid">
+      <article class="service rev">
+        <div class="service-tete">
+          <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="6" width="32" height="44" rx="3"/><rect x="21" y="11" width="22" height="9" rx="1"/><circle cx="32" cy="34" r="8"/><path d="M32 29c2.5 2.5 3.5 4 3.5 5.5a3.5 3.5 0 0 1-7 0c0-1.5 1-3 3.5-5.5z"/><path d="M22 50v8M32 50v8M42 50v8"/></svg>
+          <span class="chiffre">I</span>
+        </div>
+        <h3>Chaudière gaz</h3>
+        <p>Installation et remplacement de chaudières murales ou au sol fonctionnant au gaz, raccordement et mise en service.</p>
+      </article>
+      <article class="service rev">
+        <div class="service-tete">
+          <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="10" width="40" height="46" rx="3"/><rect x="18" y="16" width="28" height="12" rx="1"/><path d="M22 22h8"/><rect x="18" y="34" width="28" height="16" rx="1"/><path d="M24 44l4-4 4 4 4-4 4 4"/></svg>
+          <span class="chiffre">II</span>
+        </div>
+        <h3>Chaudière fioul</h3>
+        <p>Pose, remplacement et suivi des chaudières fioul encore nombreuses dans les maisons du Loiret, raccordées à votre réseau.</p>
+      </article>
+      <article class="service rev">
+        <div class="service-tete">
+          <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18v32M10 18q0-4 4-4t4 4v32M18 18q0-4 4-4t4 4v32M26 18q0-4 4-4t4 4v32M34 18q0-4 4-4t4 4v32M42 18q0-4 4-4t4 4v32M50 18v32"/><path d="M8 24h46M8 44h46"/><path d="M14 50v6M46 50v6"/></svg>
+          <span class="chiffre">III</span>
+        </div>
+        <h3>Radiateurs</h3>
+        <p>Pose de radiateurs, y compris électriques, pour chauffer chaque pièce de manière homogène et adaptée à son usage.</p>
+      </article>
+      <article class="service rev">
+        <div class="service-tete">
+          <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="6" width="32" height="46" rx="3"/><path d="M34 16l-6 12h8l-6 12"/><path d="M24 52v6M40 52v6"/></svg>
+          <span class="chiffre">IV</span>
+        </div>
+        <h3>Chaudière électrique</h3>
+        <p>Une alternative compacte lorsque le gaz n'est pas disponible, installée et raccordée à vos radiateurs existants.</p>
+      </article>
+      <article class="service rev">
+        <div class="service-tete">
+          <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h22v12h14q8 0 8 8v14"/><path d="M6 28h16v12h20v14"/><rect x="24" y="14" width="8" height="24" rx="1"/><path d="M50 54h-8M46 58v-4"/><path d="M46 8c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z"/></svg>
+          <span class="chiffre">V</span>
+        </div>
+        <h3>Installation gaz</h3>
+        <p>Création ou modification de réseaux de gaz intérieurs, cœur de l'activité d'installation déclarée de l'entreprise.</p>
+      </article>
+      <article class="service rev">
+        <div class="service-tete">
+          <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10h16v10H14z"/><path d="M22 20v10h20q8 0 8 8v4"/><path d="M50 46c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z"/><path d="M6 15h8M30 15h8"/></svg>
+          <span class="chiffre">VI</span>
+        </div>
+        <h3>Plomberie</h3>
+        <p>Travaux d'installation d'eau : alimentation, raccordements et circuits sanitaires réalisés avec la même rigueur.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI -->
+<section class="sec pourquoi" id="pourquoi">
+  <div class="wrap pourquoi-grid">
+    <div class="pourquoi-intro rev">
+      <span class="caps">La maison Mazeau</span>
+      <h2 style="margin-top:18px">Ce qui fait la différence, année après année</h2>
+      <p>Une entreprise du Loiret qui a traversé les saisons depuis la fin des années 1990, et qui reste joignable directement, sans standard ni plateforme.</p>
+      <div class="filet-orne" style="margin-top:30px;max-width:260px"><span class="losange"></span></div>
+    </div>
+    <div class="atouts">
+      <div class="atout rev"><span class="romain">I</span><div><h3>Une présence depuis 1997</h3><p>La société est active depuis 1997 selon le registre INSEE : une stabilité appréciable pour le suivi de vos équipements.</p></div></div>
+      <div class="atout rev"><span class="romain">II</span><div><h3>L'eau et le gaz, ensemble</h3><p>Chaudière, réseau de gaz et plomberie relèvent du même métier d'installateur : un seul intervenant pour l'ensemble.</p></div></div>
+      <div class="atout rev"><span class="romain">III</span><div><h3>Ancré à Semoy</h3><p>Installée rue de la Rocquemolle, l'entreprise intervient à Semoy et dans l'agglomération orléanaise.</p></div></div>
+      <div class="atout rev"><span class="romain">IV</span><div><h3>Un contact direct</h3><p>Un numéro, une adresse e-mail, un interlocuteur : vos questions trouvent une réponse claire.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉTAPES -->
+<section class="sec" id="etapes">
+  <div class="wrap">
+    <div class="sec-tete rev">
+      <span class="caps">Méthode</span>
+      <h2>Comment se déroule votre projet</h2>
+    </div>
+    <ol class="etapes-liste">
+      <li class="etape rev"><div class="medaille">I</div><h3>Premier échange</h3><p>Par téléphone au 02 38 86 75 93 ou par e-mail, vous exposez votre besoin.</p></li>
+      <li class="etape rev"><div class="medaille">II</div><h3>Visite sur place</h3><p>Examen de l'installation existante, des contraintes du logement et de vos attentes.</p></li>
+      <li class="etape rev"><div class="medaille">III</div><h3>Devis écrit</h3><p>Une proposition détaillée et lisible, que vous étudiez à votre rythme.</p></li>
+      <li class="etape rev"><div class="medaille">IV</div><h3>Réalisation</h3><p>Travaux soignés, mise en service et conseils d'utilisation avant notre départ.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section class="sec" id="apropos" style="padding-top:40px">
+  <div class="wrap apropos-grid">
+    <div class="apropos-txt rev">
+      <span class="caps">À propos</span>
+      <h2 style="margin-top:18px">Une entreprise de Semoy, au service des foyers orléanais</h2>
+      <p>La SARL Mazeau est installée au 166 rue de la Rocquemolle, à Semoy, sur la rive nord d'Orléans. Active depuis 1997, elle exerce le métier d'installateur d'eau et de gaz, tel qu'il est déclaré au registre INSEE.</p>
+      <p>Son activité de chauffage couvre les chaudières à gaz ou au fioul, ainsi que les radiateurs et chaudières électriques, complétée par la plomberie et l'installation gaz. Pour un remplacement, une modernisation ou un conseil, un simple appel suffit pour en parler.</p>
+      <div class="liens-contact" style="margin-top:28px">
+        <a href="tel:+33238867593" class="btn btn-trait">02 38 86 75 93</a>
+      </div>
+    </div>
+    <div class="sceau coins rev">
+      <svg viewBox="0 0 180 180" aria-hidden="true">
+        <circle cx="90" cy="90" r="86" fill="none" stroke="#c8a25a"/>
+        <circle cx="90" cy="90" r="76" fill="none" stroke="#c8a25a" stroke-opacity=".4" stroke-dasharray="2 5"/>
+        <defs><path id="cercleTxt" d="M90 90m-62 0a62 62 0 1 1 124 0a62 62 0 1 1-124 0"/></defs>
+        <text font-family="Nunito Sans,sans-serif" font-size="10.5" letter-spacing="4.2" fill="#e6cf9a"><textPath href="#cercleTxt">SARL MAZEAU · SEMOY · LOIRET · EAU &amp; GAZ ·</textPath></text>
+        <path d="M90 62c12 14 18 24 18 34a18 18 0 0 1-36 0c0-10 6-20 18-34z" fill="none" stroke="#e6cf9a" stroke-width="1.5"/>
+        <path d="M90 82c5 6 8 10 8 14a8 8 0 0 1-16 0c0-4 3-8 8-14z" fill="#c8a25a" fill-opacity=".5"/>
+      </svg>
+      <div class="annee">1997</div>
+      <span class="caps">Société active depuis</span>
+      <dl>
+        <div><dt>Adresse</dt><dd>166 rue de la Rocquemolle, 45400 Semoy</dd></div>
+        <div><dt>Activité</dt><dd>Travaux d'installation d'eau et de gaz</dd></div>
+        <div><dt>Forme</dt><dd>SARL</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- RÉALISATIONS -->
+<section class="sec galerie" id="realisations">
+  <div class="wrap">
+    <div class="sec-tete rev">
+      <span class="caps">Réalisations types</span>
+      <h2>Les installations que nous réalisons</h2>
+      <p>Une évocation des équipements posés au quotidien. Chaque chantier fait l'objet d'une étude personnalisée : tarifs sur devis.</p>
+    </div>
+    <div class="galerie-grid">
+      <article class="reali rev">
+        <div class="reali-vis"><svg viewBox="0 0 200 150" fill="none" stroke="#e6cf9a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="62" y="14" width="76" height="100" rx="5"/><rect x="72" y="24" width="56" height="18" rx="2" stroke-opacity=".7"/><path d="M80 33h14M106 30v6M114 30v6" stroke-opacity=".7"/>
+          <circle cx="100" cy="78" r="18"/><path d="M100 66c6 7 9 11 9 15a9 9 0 0 1-18 0c0-4 3-8 9-15z" fill="#c8a25a" fill-opacity=".35"/>
+          <path d="M76 114v22M90 114v26M110 114v26M124 114v22"/></svg></div>
+        <div class="reali-corps"><span class="caps">I · Chauffage</span><h3>Chaudière murale gaz</h3><p>Remplacement d'un ancien modèle, raccordement aux circuits existants et réglages.</p><span class="sur-devis">Sur devis</span></div>
+      </article>
+      <article class="reali rev">
+        <div class="reali-vis"><svg viewBox="0 0 200 150" fill="none" stroke="#e6cf9a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="56" y="18" width="88" height="118" rx="4"/><rect x="66" y="28" width="68" height="26" rx="2" stroke-opacity=".7"/><circle cx="80" cy="41" r="5"/><path d="M92 41h32" stroke-opacity=".6"/>
+          <rect x="66" y="64" width="68" height="60" rx="2" stroke-opacity=".7"/><path d="M80 100l8-8 8 8 8-8 8 8 8-8" stroke="#c8a25a"/><path d="M144 40h30v-24M144 60h20"/></svg></div>
+        <div class="reali-corps"><span class="caps">II · Chauffage</span><h3>Chaudière fioul au sol</h3><p>Installation en chaufferie ou en cellier, avec raccordement au conduit et à la cuve.</p><span class="sur-devis">Sur devis</span></div>
+      </article>
+      <article class="reali rev">
+        <div class="reali-vis"><svg viewBox="0 0 200 150" fill="none" stroke="#e6cf9a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M30 46v66M30 46q0-8 8-8t8 8v66M46 46q0-8 8-8t8 8v66M62 46q0-8 8-8t8 8v66M78 46q0-8 8-8t8 8v66M94 46q0-8 8-8t8 8v66M110 46q0-8 8-8t8 8v66M126 46q0-8 8-8t8 8v66M142 46q0-8 8-8t8 8v66M158 46v66"/>
+          <path d="M26 58h136M26 100h136" stroke-opacity=".6"/><path d="M36 112v12M152 112v12"/><path d="M164 70h14v40" stroke="#c8a25a"/>
+          <path d="M60 28c-3-5 3-8 0-13M100 28c-3-5 3-8 0-13M140 28c-3-5 3-8 0-13" stroke="#c8a25a" stroke-opacity=".7"/></svg></div>
+        <div class="reali-corps"><span class="caps">III · Émission</span><h3>Radiateur en fonte</h3><p>Raccordement de radiateurs à eau chaude sur le circuit de la chaudière.</p><span class="sur-devis">Sur devis</span></div>
+      </article>
+      <article class="reali rev">
+        <div class="reali-vis"><svg viewBox="0 0 200 150" fill="none" stroke="#e6cf9a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="30" y="40" width="140" height="64" rx="6"/><path d="M42 52h116M42 62h116M42 72h116M42 82h116M42 92h116" stroke-opacity=".45"/>
+          <rect x="146" y="46" width="16" height="10" rx="2"/><circle cx="154" cy="51" r="1.5" fill="#c8a25a"/><path d="M50 104v10M150 104v10"/>
+          <path d="M100 18l-6 10h8l-6 10" stroke="#c8a25a"/></svg></div>
+        <div class="reali-corps"><span class="caps">IV · Électrique</span><h3>Radiateur électrique</h3><p>Pose et raccordement d'émetteurs électriques adaptés à chaque pièce.</p><span class="sur-devis">Sur devis</span></div>
+      </article>
+      <article class="reali rev">
+        <div class="reali-vis"><svg viewBox="0 0 200 150" fill="none" stroke="#e6cf9a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="30" y="20" width="44" height="56" rx="3"/><circle cx="52" cy="40" r="10"/><path d="M52 40l6-4" stroke="#c8a25a"/><path d="M38 64h28" stroke-opacity=".6"/>
+          <path d="M52 76v20h60q14 0 14 14v20"/><path d="M118 96h30v34"/><rect x="104" y="88" width="10" height="16" rx="1" stroke="#c8a25a"/>
+          <path d="M140 130h18M126 130h-8"/><path d="M160 40c5 6 7 9 7 12a7 7 0 0 1-14 0c0-3 2-6 7-12z" stroke="#c8a25a"/></svg></div>
+        <div class="reali-corps"><span class="caps">V · Gaz</span><h3>Réseau gaz intérieur</h3><p>Tracé, pose de canalisations et organes de coupure jusqu'aux appareils.</p><span class="sur-devis">Sur devis</span></div>
+      </article>
+      <article class="reali rev">
+        <div class="reali-vis"><svg viewBox="0 0 200 150" fill="none" stroke="#e6cf9a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M40 30h50v14H40z"/><path d="M65 44v30h50q12 0 12 12v10"/><path d="M127 96c0 0-10 14-10 22a10 10 0 0 0 20 0c0-8-10-22-10-22z" stroke="#c8a25a"/>
+          <path d="M30 37h10M90 37h10"/><path d="M40 130h120" stroke-opacity=".4"/><path d="M60 110h30v20M150 60v70" stroke-opacity=".7"/></svg></div>
+        <div class="reali-corps"><span class="caps">VI · Eau</span><h3>Plomberie &amp; raccordements</h3><p>Alimentation en eau et raccordements sanitaires, posés dans les règles.</p><span class="sur-devis">Sur devis</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section class="sec" id="avis" style="padding:100px 0">
+  <div class="wrap">
+    <div class="avis-boite coins rev">
+      <span class="caps">Témoignages</span>
+      <h2 style="font-size:clamp(1.7rem,3.4vw,2.4rem);margin-top:16px">Vos avis clients apparaîtront ici</h2>
+      <div class="filet-orne" style="max-width:220px;margin:18px auto 22px"><span class="losange"></span></div>
+      <p>Vous avez confié vos travaux à la SARL Mazeau ? Votre retour aidera d'autres foyers de Semoy et de l'agglomération orléanaise.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-tete rev">
+      <span class="caps">Questions</span>
+      <h2>Les questions que l'on nous pose</h2>
+    </div>
+    <div class="faq-liste">
+      <div class="q rev"><button aria-expanded="false"><span class="n">I.</span><span>Faut-il remplacer ma chaudière ou peut-on la réparer&nbsp;?</span><span class="croix" aria-hidden="true"></span></button><div class="rep"><div><p>Tout dépend de l'âge de l'appareil, de son état et de la disponibilité des pièces. Un diagnostic sur place permet de vous orienter honnêtement entre réparation et remplacement.</p></div></div></div>
+      <div class="q rev"><button aria-expanded="false"><span class="n">II.</span><span>L'entretien annuel de la chaudière est-il obligatoire&nbsp;?</span><span class="croix" aria-hidden="true"></span></button><div class="rep"><div><p>Oui, pour les chaudières gaz et fioul, un entretien annuel est imposé par la réglementation. Il contribue aussi à la sécurité et à la longévité de l'installation.</p></div></div></div>
+      <div class="q rev"><button aria-expanded="false"><span class="n">III.</span><span>Gaz, fioul ou électrique : comment choisir&nbsp;?</span><span class="croix" aria-hidden="true"></span></button><div class="rep"><div><p>Le choix dépend du raccordement possible au gaz, de la configuration du logement et de vos usages. Nous en discutons lors de la visite afin de vous proposer une solution cohérente.</p></div></div></div>
+      <div class="q rev"><button aria-expanded="false"><span class="n">IV.</span><span>Intervenez-vous sur les installations de gaz existantes&nbsp;?</span><span class="croix" aria-hidden="true"></span></button><div class="rep"><div><p>L'installation d'eau et de gaz est au cœur de notre activité. Modification, extension ou remise en conformité : contactez-nous pour décrire votre situation.</p></div></div></div>
+      <div class="q rev"><button aria-expanded="false"><span class="n">V.</span><span>Le devis est-il payant&nbsp;?</span><span class="croix" aria-hidden="true"></span></button><div class="rep"><div><p>Les modalités du devis vous sont précisées lors du premier échange téléphonique, avant toute visite.</p></div></div></div>
+      <div class="q rev"><button aria-expanded="false"><span class="n">VI.</span><span>Dans quel secteur intervenez-vous&nbsp;?</span><span class="croix" aria-hidden="true"></span></button><div class="rep"><div><p>Basée à Semoy, l'entreprise intervient dans la commune et ses environs, au nord-est d'Orléans. N'hésitez pas à appeler pour vérifier votre commune.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="sec-tete rev">
+      <span class="caps">Contact</span>
+      <h2>Parlons de votre installation</h2>
+      <p>Une question, un remplacement de chaudière, un projet de plomberie ou de gaz : écrivez-nous ou appelez directement.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="panneau coins rev">
+        <h3>Horaires</h3>
+        <ul class="horaires" id="horaires">
+          <li data-j="1"><span>Lundi</span><span>Sur rendez-vous</span></li>
+          <li data-j="2"><span>Mardi</span><span>Sur rendez-vous</span></li>
+          <li data-j="3"><span>Mercredi</span><span>Sur rendez-vous</span></li>
+          <li data-j="4"><span>Jeudi</span><span>Sur rendez-vous</span></li>
+          <li data-j="5"><span>Vendredi</span><span>Sur rendez-vous</span></li>
+          <li data-j="6"><span>Samedi</span><span>Fermé / sur demande</span></li>
+          <li data-j="0"><span>Dimanche</span><span>Fermé / sur demande</span></li>
+        </ul>
+        <p class="mention">Du lundi au vendredi – sur rendez-vous. Horaires indicatifs, à confirmer.</p>
+        <div class="adresse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <address><strong>SARL Mazeau</strong><br>166 rue de la Rocquemolle<br>45400 Semoy<br><a href="tel:+33238867593">02 38 86 75 93</a><br><a href="mailto:fabricemazeau@yahoo.fr">fabricemazeau@yahoo.fr</a></address>
+        </div>
+        <div class="liens-contact">
+          <a class="btn btn-plein" href="https://www.google.com/maps/search/?api=1&amp;query=166%20rue%20de%20la%20Rocquemolle%2045400%20Semoy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg>Itinéraire</a>
+          <a class="btn btn-trait" href="mailto:fabricemazeau@yahoo.fr">E-mail</a>
+        </div>
+      </div>
+      <div class="panneau rev">
+        <h3>Demande de devis</h3>
+        <form id="form" novalidate>
+          <div class="duo">
+            <div><label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Votre nom"></div>
+            <div><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 …"></div>
+          </div>
+          <div><label for="mail">E-mail</label><input id="mail" type="email" autocomplete="email" placeholder="vous@exemple.fr"></div>
+          <div><label for="objet">Objet</label>
+            <select id="objet"><option>Chaudière gaz</option><option>Chaudière fioul</option><option>Radiateurs / chaudière électrique</option><option>Installation gaz</option><option>Plomberie</option><option>Autre</option></select></div>
+          <div><label for="msg">Votre projet</label><textarea id="msg" placeholder="Commune, type de logement, équipement actuel…"></textarea></div>
+          <button type="submit" class="btn btn-plein" style="justify-self:start">Envoyer la demande</button>
+          <p class="msg-form" id="msg-form" role="status">Maquette de démonstration – ce formulaire n'envoie rien pour l'instant</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <a href="#accueil" class="logo" style="margin-bottom:20px"><svg class="monogramme" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 2 44 23 23 44 2 23Z" fill="none" stroke="#c8a25a"/><path d="M23 7 39 23 23 39 7 23Z" fill="none" stroke="#c8a25a" stroke-opacity=".4"/><text x="23" y="29" text-anchor="middle" font-family="Marcellus,Georgia,serif" font-size="17" fill="#e6cf9a">M</text></svg><span class="logo-txt">Mazeau<small>Chauffage · Gaz · Semoy</small></span></a>
+      <p>SARL Mazeau, installateur d'eau et de gaz à Semoy depuis 1997 : chaudières gaz ou fioul, radiateurs et chaudières électriques, plomberie et installation gaz.</p>
+    </div>
+    <div>
+      <h4>Coordonnées</h4>
+      <ul>
+        <li>166 rue de la Rocquemolle<br>45400 Semoy</li>
+        <li><a href="tel:+33238867593">02 38 86 75 93</a></li>
+        <li><a href="mailto:fabricemazeau@yahoo.fr">fabricemazeau@yahoo.fr</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Horaires</h4>
+      <ul>
+        <li>Lun – Ven : sur rendez-vous</li>
+        <li>Sam – Dim : fermé / sur demande</li>
+        <li style="font-size:.85rem;color:var(--gris)">Horaires indicatifs, à confirmer</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bas">
+    <span>© SARL Mazeau – Semoy, Loiret</span>
+    <span><a href="#services">Savoir-faire</a> · <a href="#faq">Questions</a> · <a href="#contact">Contact</a></span>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a href="tel:+33238867593" class="appel-flottant" aria-label="Appeler la SARL Mazeau au 02 38 86 75 93"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),b=document.getElementById('burger'),m=document.getElementById('menu');
+  function sc(){nav.classList.toggle('scroll',window.scrollY>30);}
+  sc();window.addEventListener('scroll',sc,{passive:true});
+  b.addEventListener('click',function(){
+    var o=m.classList.toggle('ouvert');
+    nav.classList.toggle('menu-ouvert',o);
+    b.setAttribute('aria-expanded',o);
+    b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');
+  });
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('ouvert');nav.classList.remove('menu-ouvert');b.setAttribute('aria-expanded','false');});});
+
+  var li=document.querySelector('#horaires li[data-j="'+new Date().getDay()+'"]');
+  if(li) li.classList.add('auj');
+
+  document.querySelectorAll('.q button').forEach(function(btn){
+    btn.addEventListener('click',function(){var o=btn.parentElement.classList.toggle('ouvert');btn.setAttribute('aria-expanded',o);});
+  });
+
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();var x=document.getElementById('msg-form');x.classList.remove('vu');void x.offsetWidth;x.classList.add('vu');
+  });
+
+  var els=document.querySelectorAll('.rev');
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el,i){el.style.transitionDelay=((i%3)*120)+'ms';io.observe(el);});
+  } else els.forEach(function(el){el.classList.add('visible');});
+})();
+</script>
+</body>
+</html>
