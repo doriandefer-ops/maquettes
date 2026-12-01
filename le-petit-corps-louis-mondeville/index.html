@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Petit-Corps Louis – Chauffagiste à Mondeville</title>
+<meta name="description" content="Le Petit-Corps Louis SARL, chauffagiste à Mondeville (14120) : chaudières gaz et fioul, pompes à chaleur, climatisation, chauffe-eau thermodynamique et panneaux photovoltaïques. QUALIBAT Chaudière gaz/fioul, QUALIBAT PAC, QualiPV Elec.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --acier:#1c2a36;
+  --acier-2:#24384a;
+  --acier-3:#2e4456;
+  --acier-clair:#4e6475;
+  --rouille:#b5532a;
+  --rouille-fonce:#8f3f1e;
+  --jaune:#f2c230;
+  --beton:#ecebe6;
+  --beton-2:#dddbd3;
+  --blanc:#ffffff;
+  --encre:#16212b;
+  --texte:#2a3a47;
+  --nuit:#0e161d;
+  --titre:"Bebas Neue","Oswald","Impact","Arial Narrow Bold","Arial Narrow",sans-serif;
+  --corps:"Source Sans 3","Source Sans Pro","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --hazard:repeating-linear-gradient(-45deg,var(--jaune) 0 14px,var(--acier) 14px 28px);
+  --rad:4px;
+  --max:1200px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:var(--corps);font-size:1.0625rem;line-height:1.6;color:var(--texte);background:var(--beton);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--titre);font-weight:400;letter-spacing:.02em;line-height:1;color:var(--encre);margin:0}
+p{margin:0 0 1em}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.6em;font-family:var(--titre);font-size:1.45rem;letter-spacing:.06em;text-decoration:none;padding:.62em 1.25em .5em;border:3px solid transparent;border-radius:var(--rad);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease;line-height:1}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-rouille{background:var(--rouille);color:var(--blanc);box-shadow:0 5px 0 var(--rouille-fonce)}
+.btn-rouille:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--rouille-fonce)}
+.btn-rouille:active{transform:translateY(3px);box-shadow:0 2px 0 var(--rouille-fonce)}
+.btn-jaune{background:var(--jaune);color:var(--acier);box-shadow:0 5px 0 #b38c12}
+.btn-jaune:hover{transform:translateY(-2px);box-shadow:0 7px 0 #b38c12}
+.btn-contour{border-color:var(--beton);color:var(--beton);background:transparent}
+.btn-contour:hover{background:var(--beton);color:var(--acier)}
+.btn-acier{background:var(--acier);color:var(--blanc);box-shadow:0 5px 0 var(--nuit)}
+.btn-acier:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--nuit)}
+
+/* ---------- Navigation ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(20,31,40,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:4px solid transparent;border-image:var(--hazard) 4}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--blanc)}
+.logo-plaque{position:relative;width:46px;height:46px;background:linear-gradient(145deg,#5d7586,#3a4f60);border:2px solid var(--nuit);border-radius:3px;display:grid;place-items:center;font-family:var(--titre);font-size:1.45rem;color:var(--jaune);letter-spacing:.02em;padding-top:3px}
+.logo-plaque::before{content:"";position:absolute;inset:4px;background:radial-gradient(circle at 0 0,#c9d2d8 0 2px,#2a3a47 2.5px,transparent 3px) 0 0/100% 100% no-repeat,radial-gradient(circle at 100% 0,#c9d2d8 0 2px,#2a3a47 2.5px,transparent 3px),radial-gradient(circle at 0 100%,#c9d2d8 0 2px,#2a3a47 2.5px,transparent 3px),radial-gradient(circle at 100% 100%,#c9d2d8 0 2px,#2a3a47 2.5px,transparent 3px)}
+.logo-txt{font-family:var(--titre);font-size:1.5rem;letter-spacing:.05em;line-height:.95}
+.logo-txt small{display:block;font-family:var(--corps);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#c3ced6;font-weight:600}
+.menu{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.menu a{display:block;text-decoration:none;color:#e5ebef;font-weight:600;font-size:.98rem;padding:8px 12px;border-radius:3px;transition:color .15s,background .15s}
+.menu a:hover{color:var(--acier);background:var(--jaune)}
+.menu .menu-tel a{background:var(--rouille);color:var(--blanc);font-family:var(--titre);font-size:1.25rem;letter-spacing:.06em;padding:9px 14px 6px;margin-left:8px}
+.menu .menu-tel a:hover{background:var(--jaune);color:var(--acier)}
+.burger{display:none;width:46px;height:46px;border:2px solid #4e6475;background:transparent;border-radius:3px;cursor:pointer;position:relative}
+.burger span{position:absolute;left:10px;right:10px;height:3px;background:var(--jaune);transition:transform .25s,opacity .2s}
+.burger span:nth-child(1){top:13px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:27px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:960px){
+  .burger{display:block}
+  .menu{position:fixed;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--acier);padding:8px 16px 20px;border-bottom:4px solid var(--rouille);transform:translateY(-120%);visibility:hidden;transition:transform .3s ease,visibility .3s}
+  .menu.open{transform:none;visibility:visible}
+  .menu a{padding:14px 8px;border-bottom:1px solid #2e4456;font-size:1.1rem}
+  .menu .menu-tel a{margin:14px 0 0;text-align:center;font-size:1.5rem}
+}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:
+  radial-gradient(ellipse 60% 70% at 78% 18%,rgba(181,83,42,.38),transparent 70%),
+  linear-gradient(180deg,#1c2a36 0%,#1f3040 60%,#1c2a36 100%);
+  color:var(--beton);padding-top:68px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.hero-scene{position:relative;width:100%;max-width:1600px;margin:0 auto;padding-top:20px}
+.hero-scene svg{width:100%;height:auto}
+.giant{font-family:var(--titre)}
+.hero-bas{position:relative;padding:34px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:.82rem;color:var(--jaune);margin-bottom:14px}
+.kicker::before{content:"";width:34px;height:10px;background:repeating-linear-gradient(-45deg,var(--jaune) 0 4px,transparent 4px 8px)}
+.hero h1.accroche{font-size:clamp(2.4rem,5.2vw,4.3rem);color:var(--blanc);line-height:.95;margin-bottom:16px}
+.hero h1.accroche em{font-style:normal;color:var(--jaune)}
+.hero p.lead{color:#d4dde3;font-size:1.13rem;max-width:36em;margin:0}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:16px;justify-content:flex-end}
+.plaques{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.plaque{position:relative;padding:18px 22px 16px 22px;background:
+  linear-gradient(115deg,rgba(255,255,255,.18) 0%,transparent 35%,rgba(255,255,255,.07) 60%,transparent 80%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 5px),
+  linear-gradient(180deg,#5b7182,#3f5465);
+  border:2px solid var(--nuit);border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 0 rgba(0,0,0,.35);transition:transform .2s}
+.plaque:hover{transform:translateY(-3px) rotate(-.4deg)}
+.boulon{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e6ecef,#8a9aa5 45%,#34444f 100%);box-shadow:0 1px 1px rgba(0,0,0,.6)}
+.boulon::after{content:"";position:absolute;left:2px;right:2px;top:5px;height:2px;background:#2a3640;transform:rotate(35deg)}
+.boulon.tl{top:7px;left:7px}.boulon.tr{top:7px;right:7px}.boulon.bl{bottom:7px;left:7px}.boulon.br{bottom:7px;right:7px}
+.plaque .organisme{font-family:var(--titre);font-size:1.05rem;letter-spacing:.2em;color:var(--jaune);display:block;padding-left:8px}
+.plaque .domaine{font-family:var(--titre);font-size:1.75rem;color:var(--blanc);letter-spacing:.04em;line-height:1;display:block;padding-left:8px}
+.plaque .picto{position:absolute;right:24px;top:50%;transform:translateY(-50%);width:38px;height:38px;color:#c9d4db;opacity:.85}
+
+/* ---------- Bandeau confiance ---------- */
+.confiance{background:var(--acier);color:var(--blanc);position:relative}
+.confiance::before,.confiance::after{content:"";display:block;height:10px;background:var(--hazard)}
+.confiance ul{list-style:none;margin:0 auto;padding:18px 24px;max-width:var(--max);display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 28px}
+.confiance li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1rem}
+.confiance li svg{width:26px;height:26px;color:var(--jaune);flex:none}
+
+/* ---------- Sections génériques ---------- */
+section{position:relative}
+.sec{padding:96px 0}
+.sec-head{display:flex;align-items:flex-end;gap:22px;margin-bottom:48px;flex-wrap:wrap}
+.pochoir{font-family:var(--titre);font-size:clamp(4rem,9vw,7rem);line-height:.8;color:transparent;-webkit-text-stroke:2px var(--rouille);position:relative}
+.sec-head .t{flex:1;min-width:260px}
+.etiquette{display:inline-block;font-weight:700;text-transform:uppercase;letter-spacing:.18em;font-size:.8rem;color:var(--rouille);margin-bottom:8px}
+.sec-head h2{font-size:clamp(2.4rem,5vw,3.8rem)}
+.sec-head p{margin:10px 0 0;max-width:40em}
+.sombre{background:var(--acier);color:#d4dde3}
+.sombre h2,.sombre h3{color:var(--blanc)}
+.sombre .etiquette{color:var(--jaune)}
+.sombre .pochoir{-webkit-text-stroke-color:var(--jaune)}
+.blanc{background:var(--blanc)}
+.rivets-top{position:absolute;left:0;right:0;top:0;height:16px;background:radial-gradient(circle,#9aa8b2 0 3px,#3a4a56 3.5px,transparent 4.5px) 0 50%/40px 16px repeat-x,linear-gradient(#cfd5d9,#aab4ba)}
+.sombre .rivets-top{background:radial-gradient(circle,#7d8f9c 0 3px,#0e161d 3.5px,transparent 4.5px) 0 50%/40px 16px repeat-x,linear-gradient(#33495b,#2a3d4d)}
+
+/* ---------- Services ---------- */
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.carte{position:relative;background:var(--blanc);border:2px solid var(--acier);border-radius:var(--rad);padding:26px 22px 22px;transition:transform .2s ease,box-shadow .2s ease;box-shadow:6px 6px 0 var(--acier-clair)}
+.carte:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--rouille)}
+.carte .num{position:absolute;top:14px;right:16px;font-family:var(--titre);font-size:1.15rem;letter-spacing:.1em;color:var(--acier-clair)}
+.carte .ico{width:64px;height:64px;border-radius:3px;background:var(--acier);color:var(--jaune);display:grid;place-items:center;margin-bottom:18px;transition:background .2s,color .2s}
+.carte:hover .ico{background:var(--rouille);color:var(--blanc)}
+.carte .ico svg{width:40px;height:40px}
+.carte h3{font-size:1.75rem;margin-bottom:8px}
+.carte p{margin:0;font-size:.98rem}
+
+/* ---------- Atouts ---------- */
+.atouts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid #3a5062}
+.atout{padding:34px 26px;border-right:2px solid #3a5062;position:relative;transition:background .2s}
+.atout:last-child{border-right:0}
+.atout:hover{background:#22344a}
+.atout svg{width:46px;height:46px;color:var(--jaune);margin-bottom:18px}
+.atout h3{font-size:1.85rem;margin-bottom:10px}
+.atout p{margin:0;font-size:1rem;color:#cfd9e0}
+
+/* ---------- Étapes ---------- */
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:e;position:relative}
+.etape{position:relative;background:var(--beton);border-top:8px solid var(--acier);padding:24px 22px 26px;border-radius:0 0 var(--rad) var(--rad)}
+.etape .n{font-family:var(--titre);font-size:5.2rem;line-height:.8;color:var(--rouille);display:inline-block;margin-bottom:14px;position:relative;padding-top:4px}
+.etape .n::after{content:"";position:absolute;left:-4px;right:-4px;top:46%;height:5px;background:var(--beton)}
+.etape .n::before{content:"";position:absolute;left:48%;top:0;bottom:0;width:4px;background:var(--beton)}
+.etape h3{font-size:1.7rem;margin-bottom:8px}
+.etape p{margin:0;font-size:1rem}
+.etape:not(:last-child)::after{content:"";position:absolute;top:44px;right:-22px;width:22px;height:10px;background:var(--hazard)}
+
+/* ---------- À propos ---------- */
+.apropos{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.apropos-txt p{font-size:1.1rem}
+.fiche{background:var(--acier);color:var(--blanc);border-radius:var(--rad);overflow:hidden;box-shadow:10px 10px 0 var(--rouille)}
+.fiche-head{background:var(--hazard);height:14px}
+.fiche dl{margin:0;padding:10px 28px 22px}
+.fiche dt{font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;color:var(--jaune);margin-top:16px}
+.fiche dd{margin:2px 0 0;font-size:1.08rem;color:#e6ecf0}
+.fiche dd a{color:var(--blanc);text-decoration-color:var(--rouille);text-underline-offset:3px;word-break:break-word}
+.fiche dd a:hover{color:var(--jaune)}
+
+/* ---------- Réalisations ---------- */
+.galerie{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.galerie figure{margin:0;background:var(--blanc);border:2px solid var(--acier);border-radius:var(--rad);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.galerie figure:hover{transform:translateY(-4px);box-shadow:0 12px 0 -4px var(--acier-clair)}
+.galerie svg{width:100%;height:auto;background:var(--acier)}
+.galerie figcaption{padding:14px 16px 16px;font-size:.95rem;color:var(--texte)}
+.galerie figcaption strong{display:block;font-family:var(--titre);font-weight:400;font-size:1.4rem;letter-spacing:.03em;color:var(--encre);line-height:1.05;margin-bottom:4px}
+.mention{font-size:.9rem;color:#4b5c69;margin-top:18px}
+.tarifs{margin-top:44px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:var(--acier);color:#d4dde3;border-radius:var(--rad);padding:28px 32px;position:relative;overflow:hidden}
+.tarifs::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--hazard)}
+.tarifs .gros{font-family:var(--titre);font-size:clamp(2.6rem,5vw,3.6rem);color:var(--jaune);line-height:.9;padding-left:14px}
+.tarifs p{margin:0}
+
+/* ---------- Avis ---------- */
+.avis-box{display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center;background:var(--blanc);border:2px solid var(--acier);border-radius:var(--rad);padding:36px;box-shadow:10px 10px 0 var(--jaune)}
+.avis-box svg{width:84px;height:84px;color:var(--rouille)}
+.avis-box h2{font-size:clamp(2.2rem,4.5vw,3.2rem);margin-bottom:8px}
+.avis-box p{margin:0;max-width:38em}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:900px}
+.faq details{border:2px solid var(--acier);border-radius:var(--rad);background:var(--blanc);margin-bottom:12px;transition:box-shadow .2s}
+.faq details[open]{box-shadow:6px 6px 0 var(--rouille)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 22px;font-weight:700;font-size:1.1rem;color:var(--encre)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--rouille)}
+.faq summary .plus{flex:none;width:32px;height:32px;border-radius:3px;background:var(--acier);position:relative;transition:transform .25s,background .2s}
+.faq summary .plus::before,.faq summary .plus::after{content:"";position:absolute;left:8px;right:8px;top:14.5px;height:3px;background:var(--jaune)}
+.faq summary .plus::after{transform:rotate(90deg);transition:transform .25s}
+.faq details[open] .plus{background:var(--rouille)}
+.faq details[open] .plus::after{transform:rotate(0)}
+.faq .rep{padding:0 22px 20px;color:var(--texte)}
+.faq .rep p{margin:0}
+
+/* ---------- Horaires / zone ---------- */
+.zone-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.panneau{background:var(--acier-2);border:2px solid #3a5062;border-radius:var(--rad);padding:32px;position:relative}
+.panneau h3{font-size:2rem;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.panneau h3 svg{width:30px;height:30px;color:var(--jaune)}
+.panneau .rdv{font-family:var(--titre);font-size:clamp(1.8rem,3.4vw,2.5rem);color:var(--jaune);line-height:1;margin:6px 0 14px;letter-spacing:.03em}
+.panneau p{color:#d4dde3}
+.panneau .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.carte-zone{margin-top:6px;border-radius:3px;overflow:hidden;border:2px solid #3a5062}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;align-items:start}
+.coord{list-style:none;padding:0;margin:24px 0 0}
+.coord li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:2px dashed #c9c7bd}
+.coord svg{width:28px;height:28px;color:var(--rouille);flex:none;margin-top:2px}
+.coord strong{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;color:#4b5c69}
+.coord a{font-weight:700;color:var(--encre);text-decoration-color:var(--rouille);text-underline-offset:3px;word-break:break-word}
+.coord a:hover{color:var(--rouille)}
+form.devis{background:var(--blanc);border:2px solid var(--acier);border-radius:var(--rad);padding:30px;box-shadow:10px 10px 0 var(--acier-clair);position:relative}
+form.devis::before{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:10px;background:var(--hazard);border-radius:var(--rad) var(--rad) 0 0}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;margin-top:8px}
+.champ{display:flex;flex-direction:column;gap:6px}
+.champ.full{grid-column:1/-1}
+.champ label{font-weight:700;font-size:.92rem;color:var(--encre)}
+.champ input,.champ select,.champ textarea{font:inherit;font-size:1rem;padding:12px 14px;border:2px solid #9aa6af;border-radius:3px;background:#f7f7f4;color:var(--encre);transition:border-color .15s,background .15s;width:100%}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-color:var(--rouille);background:var(--blanc)}
+.champ textarea{min-height:120px;resize:vertical}
+.form-bas{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px}
+.form-bas small{color:#4b5c69;font-size:.88rem}
+.form-msg{display:none;margin-top:18px;padding:14px 18px;background:var(--jaune);color:var(--acier);font-weight:700;border-radius:3px;border-left:8px solid var(--acier)}
+.form-msg.show{display:block}
+
+/* ---------- Footer ---------- */
+footer{background:var(--nuit);color:#c3ced6;padding:64px 0 0;position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--hazard)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:44px}
+footer h4{font-size:1.5rem;color:var(--blanc);margin-bottom:12px;letter-spacing:.05em}
+footer p,footer li{font-size:.98rem}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{padding:4px 0}
+footer a{color:#e6ecf0;text-decoration-color:var(--rouille);text-underline-offset:3px;word-break:break-word}
+footer a:hover{color:var(--jaune)}
+.foot-nom{font-family:var(--titre);font-size:2.6rem;color:var(--blanc);line-height:.9;margin-bottom:12px}
+.foot-nom span{color:var(--jaune)}
+.foot-labels{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.foot-labels span{font-size:.8rem;font-weight:700;letter-spacing:.06em;border:1px solid #4e6475;padding:4px 10px;border-radius:2px;color:#dfe6ea}
+.foot-bas{border-top:1px solid #24323d;padding:18px 0;font-size:.88rem;color:#9fb0bc;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.demo{background:#0a1015;color:#aab7c1;text-align:center;font-size:.85rem;padding:12px 16px 14px}
+
+/* ---------- Appel flottant ---------- */
+.fab{display:none;position:fixed;right:16px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--rouille);color:var(--blanc);place-items:center;box-shadow:0 6px 0 var(--rouille-fonce),0 10px 24px rgba(0,0,0,.35);border:3px solid var(--jaune)}
+.fab svg{width:28px;height:28px}
+@media (max-width:760px){.fab{display:grid}}
+
+/* ---------- Apparition ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation:none!important;transition:none!important}
+}
+@keyframes swing{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes fan{to{transform:rotate(360deg)}}
+@keyframes fume{0%{opacity:0;transform:translateY(0) scale(.8)}30%{opacity:.5}100%{opacity:0;transform:translateY(-60px) scale(1.6)}}
+.charge{transform-origin:1046px 92px;animation:swing 6s ease-in-out infinite}
+.helice{transform-box:fill-box;transform-origin:center;animation:fan 2.4s linear infinite}
+.fumee circle{transform-box:fill-box;transform-origin:center;animation:fume 6s ease-out infinite}
+.fumee circle:nth-child(2){animation-delay:2s}.fumee circle:nth-child(3){animation-delay:4s}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1060px){
+  .services-grid,.galerie{grid-template-columns:repeat(2,1fr)}
+  .atouts{grid-template-columns:repeat(2,1fr)}
+  .atout:nth-child(2){border-right:0}
+  .atout:nth-child(-n+2){border-bottom:2px solid #3a5062}
+  .etapes{grid-template-columns:repeat(2,1fr)}
+  .etape:nth-child(2)::after{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  .hero-ctas{justify-content:flex-start}
+}
+@media (max-width:860px){
+  .apropos,.zone-grid,.contact-grid{grid-template-columns:1fr;gap:36px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-grid > :first-child{grid-column:1/-1}
+  .plaques{grid-template-columns:1fr;gap:12px}
+  .tarifs,.avis-box{grid-template-columns:1fr;gap:18px}
+}
+@media (max-width:600px){
+  .sec{padding:72px 0}
+  .services-grid,.galerie,.etapes,.atouts{grid-template-columns:1fr}
+  .atout{border-right:0;border-bottom:2px solid #3a5062}
+  .atout:last-child{border-bottom:0}
+  .etape::after{display:none}
+  .champs{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-bas{padding:22px 0 44px}
+  .hero-ctas .btn{flex:1 1 100%;justify-content:center}
+  .confiance ul{flex-direction:column;padding:16px}
+  .avis-box,.panneau,form.devis{padding:24px 20px}
+  .tarifs{padding:24px 20px 24px 34px}
+  .sec-head{gap:12px;margin-bottom:32px}
+  .pochoir{font-size:4.2rem}
+  .logo-txt{font-size:1.3rem}
+  .logo-txt small{font-size:.66rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#accueil" aria-label="Le Petit-Corps Louis – accueil">
+      <span class="logo-plaque" aria-hidden="true">PC</span>
+      <span class="logo-txt">Le Petit-Corps Louis<small>Chauffagiste · Mondeville</small></span>
+    </a>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Prestations</a></li>
+      <li><a href="#methode">Méthode</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#zone">Zone</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="menu-tel"><a href="tel:+33231848576">02 31 84 85 76</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="accueil">
+  <div class="hero-scene">
+    <svg viewBox="0 0 1440 470" role="img" aria-labelledby="hero-svg-t">
+      <title id="hero-svg-t">Le mot PETIT-CORPS en lettres géantes, devant lequel se dressent une maison équipée de panneaux photovoltaïques, une chaudière, un chauffe-eau thermodynamique, une pompe à chaleur et une grue du port de Caen.</title>
+      <defs>
+        <pattern id="haz" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="11" height="22" fill="#f2c230"/><rect x="11" width="11" height="22" fill="#1c2a36"/>
+        </pattern>
+        <linearGradient id="lettre" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f4f3ee"/><stop offset="1" stop-color="#cfcdc4"/>
+        </linearGradient>
+        <pattern id="tole" width="6" height="6" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="none"/><path d="M0 6 L6 0" stroke="#1c2a36" stroke-opacity=".07" stroke-width="1.4"/>
+        </pattern>
+      </defs>
+
+      <!-- Arrière-plan : port de Caen & hauts-fourneaux -->
+      <g fill="#2b3f50">
+        <!-- grue portuaire gauche -->
+        <rect x="96" y="250" width="12" height="190"/><rect x="200" y="250" width="12" height="190"/>
+        <rect x="86" y="244" width="136" height="14"/>
+        <rect x="118" y="198" width="96" height="50"/>
+        <path d="M150 198 L168 120 L186 198 Z"/>
+        <path d="M206 214 L430 84 L436 94 L214 226 Z"/>
+        <path d="M168 120 L432 88" stroke="#2b3f50" stroke-width="3"/>
+        <!-- hauts-fourneaux -->
+        <path d="M520 440 V170 L540 150 H600 L620 170 V440 Z"/>
+        <rect x="532" y="110" width="76" height="44"/>
+        <path d="M548 110 V70 H592 V110 Z"/>
+        <path d="M600 120 C660 100 690 120 700 160" stroke="#2b3f50" stroke-width="12" fill="none"/>
+        <rect x="690" y="40" width="22" height="400"/>
+        <rect x="730" y="84" width="16" height="356"/>
+        <path d="M640 440 V240 A30 30 0 0 1 700 240 V440 Z"/>
+        <path d="M760 440 V230 A26 26 0 0 1 812 230 V440 Z"/>
+        <!-- navire -->
+        <path d="M820 440 L840 392 H1080 L1062 440 Z"/>
+        <rect x="1000" y="352" width="54" height="40"/>
+        <!-- portique droit -->
+        <rect x="1150" y="200" width="12" height="240"/><rect x="1250" y="200" width="12" height="240"/>
+        <rect x="1120" y="190" width="200" height="16"/>
+      </g>
+      <g class="fumee" fill="#4e6475">
+        <circle cx="701" cy="34" r="10"/><circle cx="701" cy="34" r="12"/><circle cx="738" cy="78" r="8"/>
+      </g>
+
+      <!-- TEXTE GÉANT -->
+      <text class="giant" x="20" y="424" textLength="1400" lengthAdjust="spacingAndGlyphs" font-size="300" fill="url(#lettre)" aria-hidden="true">PETIT-CORPS</text>
+      <text class="giant" x="20" y="424" textLength="1400" lengthAdjust="spacingAndGlyphs" font-size="300" fill="url(#tole)" aria-hidden="true">PETIT-CORPS</text>
+
+      <!-- Sol et bande de sécurité -->
+      <rect x="0" y="440" width="1440" height="30" fill="#121c25"/>
+      <rect x="0" y="434" width="1440" height="9" fill="url(#haz)"/>
+
+      <!-- Maison + panneaux PV -->
+      <g transform="translate(30 436) scale(.8) translate(-30 -436)">
+      <g stroke="#0e161d" stroke-width="4" stroke-linejoin="round">
+        <rect x="52" y="330" width="256" height="106" fill="#3a5062"/>
+        <polygon points="30,338 180,236 330,338" fill="#b5532a"/>
+        <rect x="236" y="250" width="26" height="44" fill="#8f3f1e"/>
+        <rect x="82" y="356" width="56" height="44" fill="#f2c230"/>
+        <path d="M110 356 V400 M82 378 H138" stroke-width="3"/>
+        <rect x="226" y="364" width="44" height="72" fill="#1c2a36"/>
+        <circle cx="260" cy="402" r="3" fill="#f2c230" stroke="none"/>
+      </g>
+      <g transform="translate(60 323) rotate(-34.2)">
+        <g stroke="#f2c230" stroke-width="2.5" fill="#1c2a36">
+          <rect x="6" y="4" width="40" height="30"/><rect x="50" y="4" width="40" height="30"/><rect x="94" y="4" width="40" height="30"/>
+        </g>
+        <path d="M19 4 V34 M32 4 V34 M63 4 V34 M76 4 V34 M107 4 V34 M120 4 V34 M6 19 H134" stroke="#4e6475" stroke-width="1.5"/>
+      </g>
+      </g>
+      <!-- soleil discret -->
+      <g stroke="#f2c230" stroke-width="4" stroke-linecap="round" fill="none">
+        <circle cx="330" cy="140" r="16" fill="#f2c230"/>
+        <path d="M330 110 V100 M330 170 V180 M300 140 H290 M360 140 H370 M309 119 L302 112 M351 119 L358 112 M309 161 L302 168 M351 161 L358 168"/>
+      </g>
+
+      <!-- Chaudière -->
+      <g stroke="#0e161d" stroke-width="4" stroke-linejoin="round">
+        <path d="M588 412 V436 M604 412 V436 M640 412 V436 M656 412 V436" stroke="#b5532a" stroke-width="7"/>
+        <rect x="564" y="258" width="112" height="156" rx="6" fill="#ffffff"/>
+        <rect x="564" y="258" width="112" height="24" rx="4" fill="#b5532a"/>
+        <rect x="582" y="296" width="76" height="30" rx="2" fill="#1c2a36"/>
+        <path d="M620 344 C606 360 604 374 620 388 C636 374 634 360 620 344 Z" fill="#f2c230"/>
+        <path d="M620 362 C613 370 613 378 620 384 C627 378 627 370 620 362 Z" fill="#b5532a" stroke-width="2"/>
+        <circle cx="580" cy="400" r="4" fill="#4e6475" stroke-width="2"/><circle cx="660" cy="400" r="4" fill="#4e6475" stroke-width="2"/>
+      </g>
+      <text x="620" y="320" text-anchor="middle" class="giant" font-size="24" fill="#f2c230">60°</text>
+
+      <!-- Liaison frigorifique -->
+      <path d="M676 424 H930" stroke="#0e161d" stroke-width="10" fill="none"/>
+      <path d="M676 424 H930" stroke="#b5532a" stroke-width="5" fill="none"/>
+
+      <!-- Chauffe-eau thermodynamique -->
+      <g stroke="#0e161d" stroke-width="4" stroke-linejoin="round">
+        <rect x="744" y="300" width="74" height="136" rx="14" fill="#ecebe6"/>
+        <rect x="738" y="268" width="86" height="40" rx="8" fill="#4e6475"/>
+        <path d="M752 280 H810 M752 288 H810 M752 296 H810" stroke="#1c2a36" stroke-width="2.5"/>
+        <rect x="770" y="330" width="22" height="58" rx="3" fill="#ffffff" stroke-width="3"/>
+        <rect x="774" y="356" width="14" height="28" fill="#b5532a" stroke="none"/>
+      </g>
+
+      <!-- Pompe à chaleur -->
+      <g stroke="#0e161d" stroke-width="4" stroke-linejoin="round">
+        <rect x="944" y="428" width="16" height="10" fill="#1c2a36"/><rect x="1100" y="428" width="16" height="10" fill="#1c2a36"/>
+        <rect x="930" y="340" width="200" height="90" rx="4" fill="#4e6475"/>
+        <circle cx="988" cy="385" r="36" fill="#1c2a36"/>
+        <g class="helice" fill="#ecebe6" stroke="none">
+          <path d="M988 385 C980 365 990 356 1000 358 C1002 370 996 380 988 385 Z"/>
+          <path d="M988 385 C1008 377 1017 387 1015 397 C1003 399 993 393 988 385 Z"/>
+          <path d="M988 385 C996 405 986 414 976 412 C974 400 980 390 988 385 Z"/>
+          <path d="M988 385 C968 393 959 383 961 373 C973 371 983 377 988 385 Z"/>
+        </g>
+        <circle cx="988" cy="385" r="6" fill="#f2c230" stroke-width="2"/>
+        <path d="M956 385 H1020 M988 353 V417" stroke="#4e6475" stroke-width="1.5" opacity=".7"/>
+        <path d="M1040 356 H1116 M1040 368 H1116 M1040 380 H1116 M1040 392 H1116 M1040 404 H1116 M1040 416 H1116" stroke="#1c2a36" stroke-width="3"/>
+      </g>
+
+      <!-- Grue jaune -->
+      <g stroke="#0e161d" stroke-width="3" stroke-linejoin="round" fill="none">
+        <path d="M1348 22 L900 72 M1348 22 L1430 72" stroke="#f2c230" stroke-width="3"/>
+        <path d="M1336 72 L1348 22 L1360 72" stroke="#0e161d" stroke-width="7"/>
+        <path d="M1336 72 L1348 22 L1360 72" stroke="#f2c230" stroke-width="4"/>
+        <!-- flèche -->
+        <rect x="888" y="70" width="474" height="24" fill="#1c2a36" fill-opacity=".001" stroke="#0e161d" stroke-width="7"/>
+        <rect x="888" y="70" width="474" height="24" stroke="#f2c230" stroke-width="4"/>
+        <path d="M888 94 L918 70 L948 94 L978 70 L1008 94 L1038 70 L1068 94 L1098 70 L1128 94 L1158 70 L1188 94 L1218 70 L1248 94 L1278 70 L1308 94 L1338 70" stroke="#f2c230" stroke-width="3"/>
+        <!-- contre-flèche -->
+        <rect x="1362" y="72" width="70" height="18" stroke="#f2c230" stroke-width="4"/>
+        <rect x="1398" y="90" width="34" height="34" fill="#4e6475" stroke="#0e161d" stroke-width="3"/>
+        <!-- mât -->
+        <rect x="1330" y="94" width="36" height="342" stroke="#0e161d" stroke-width="7"/>
+        <rect x="1330" y="94" width="36" height="342" stroke="#f2c230" stroke-width="4"/>
+        <path d="M1330 436 L1366 407 L1330 378 L1366 349 L1330 320 L1366 291 L1330 262 L1366 233 L1330 204 L1366 175 L1330 146 L1366 117 L1330 94" stroke="#f2c230" stroke-width="3"/>
+        <!-- cabine -->
+        <rect x="1300" y="94" width="30" height="28" fill="#f2c230" stroke="#0e161d" stroke-width="3"/>
+        <rect x="1305" y="99" width="16" height="12" fill="#1c2a36" stroke="none"/>
+        <rect x="1322" y="426" width="52" height="12" fill="#4e6475" stroke="#0e161d"/>
+      </g>
+      <!-- chariot + charge suspendue : un panneau PV -->
+      <rect x="1032" y="92" width="28" height="12" fill="#1c2a36" stroke="#f2c230" stroke-width="2"/>
+      <g class="charge">
+        <path d="M1046 104 V158" stroke="#ecebe6" stroke-width="2"/>
+        <path d="M1046 158 C1040 158 1040 168 1046 168 C1052 168 1052 162 1048 162" stroke="#f2c230" stroke-width="3" fill="none"/>
+        <path d="M1046 166 L1000 186 M1046 166 L1092 186" stroke="#ecebe6" stroke-width="1.5"/>
+        <rect x="996" y="186" width="100" height="22" fill="#1c2a36" stroke="#f2c230" stroke-width="2.5"/>
+        <path d="M1021 186 V208 M1046 186 V208 M1071 186 V208 M996 197 H1096" stroke="#4e6475" stroke-width="1.5"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-bas">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="kicker">Chauffagiste · Mondeville 14120</span>
+          <h1 class="accroche"><span class="sr-only">Le Petit-Corps Louis SARL, chauffagiste à Mondeville – </span>Du fioul au soleil,<br><em>on fait tourner votre chaufferie.</em></h1>
+          <p class="lead">Chaudières gaz et fioul, pompes à chaleur, climatisation, chauffe-eau thermodynamique et panneaux photovoltaïques : Le Petit-Corps Louis installe et entretient vos équipements à Mondeville et dans l'agglomération caennaise.</p>
+        </div>
+        <div class="hero-ctas">
+          <a class="btn btn-rouille" href="tel:+33231848576"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Appeler</a>
+          <a class="btn btn-contour" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Demander un devis</a>
+        </div>
+      </div>
+
+      <div class="plaques" aria-label="Qualifications">
+        <div class="plaque"><i class="boulon tl"></i><i class="boulon tr"></i><i class="boulon bl"></i><i class="boulon br"></i>
+          <span class="organisme">QUALIBAT</span><span class="domaine">Chaudière gaz / fioul</span>
+          <svg class="picto" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4" width="24" height="32" rx="2"/><path d="M20 15c-4 5-4 9 0 12 4-3 4-7 0-12z"/></svg>
+        </div>
+        <div class="plaque"><i class="boulon tl"></i><i class="boulon tr"></i><i class="boulon bl"></i><i class="boulon br"></i>
+          <span class="organisme">QUALIBAT</span><span class="domaine">Pompe à chaleur</span>
+          <svg class="picto" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="8" width="34" height="24" rx="2"/><circle cx="15" cy="20" r="8"/><path d="M15 12v16M7 20h16M27 14h6M27 19h6M27 24h6"/></svg>
+        </div>
+        <div class="plaque"><i class="boulon tl"></i><i class="boulon tr"></i><i class="boulon bl"></i><i class="boulon br"></i>
+          <span class="organisme">QUALIPV</span><span class="domaine">Elec</span>
+          <svg class="picto" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 30 10 12h26l-6 18z"/><path d="M7 21h26M17 12l-4 18M27 12l-4 18"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BANDEAU CONFIANCE ============ -->
+<section class="confiance" aria-label="Repères">
+  <ul>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>QUALIBAT Chaudière gaz/fioul</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>QUALIBAT PAC</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>QualiPV Elec</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>Mondeville et agglomération caennaise</li>
+  </ul>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="pochoir" aria-hidden="true">01</span>
+      <div class="t">
+        <span class="etiquette">Prestations</span>
+        <h2>Toute la chaîne de la chaleur</h2>
+        <p>De la chaudière au toit solaire, une seule entreprise pour produire, distribuer et entretenir l'énergie de la maison.</p>
+      </div>
+    </div>
+    <div class="services-grid">
+      <article class="carte reveal"><span class="num">A1</span>
+        <div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="4" width="22" height="28" rx="2"/><path d="M9 10h22"/><path d="M20 16c-4 5-4 9 0 12 4-3 4-7 0-12z"/><path d="M14 32v4M26 32v4"/></svg></div>
+        <h3>Chaudière gaz</h3><p>Installation et remplacement de chaudières gaz, avec un réglage adapté à votre logement.</p></article>
+      <article class="carte reveal"><span class="num">A2</span>
+        <div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="10" width="20" height="26" rx="2"/><path d="M26 18h4a3 3 0 0 1 3 3v15"/><path d="M16 4v6M12 4h8"/><path d="M16 18c-3 4-3 7 0 10 3-3 3-6 0-10z"/></svg></div>
+        <h3>Chaudière fioul</h3><p>Pose, remplacement et mise en service de chaudières fioul, ou étude d'une alternative.</p></article>
+      <article class="carte reveal"><span class="num">A3</span>
+        <div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="34" height="24" rx="2"/><circle cx="15" cy="20" r="7.5"/><path d="M15 12.5c3 3 3 12 0 15M7.5 20c3-3 12-3 15 0"/><path d="M27 14h6M27 19h6M27 24h6"/></svg></div>
+        <h3>Pompe à chaleur</h3><p>Pompes à chaleur pour chauffer la maison à partir des calories de l'air extérieur.</p></article>
+      <article class="carte reveal"><span class="num">A4</span>
+        <div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="32" height="13" rx="2"/><path d="M8 16h24"/><path d="M12 25v8M20 25v10M28 25v8"/><path d="m10 31 2 2 2-2M18 33l2 2 2-2M26 31l2 2 2-2"/></svg></div>
+        <h3>Climatisation</h3><p>Climatiseurs pour garder des pièces fraîches l'été, posés avec soin et proprement.</p></article>
+      <article class="carte reveal"><span class="num">B1</span>
+        <div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="10" width="18" height="27" rx="6"/><rect x="9" y="3" width="22" height="8" rx="2"/><path d="M13 7h14"/><path d="M20 19c-3 4-3 7 0 9 3-2 3-5 0-9z"/></svg></div>
+        <h3>Chauffe-eau thermo&shy;dynamique</h3><p>L'eau chaude sanitaire produite par une petite pompe à chaleur intégrée au ballon.</p></article>
+      <article class="carte reveal"><span class="num">B2</span>
+        <div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 32 10 14h26l-6 18z"/><path d="M7 23h26M17 14l-4 18M27 14l-4 18"/><circle cx="10" cy="6" r="3"/><path d="M10 0.5v1.5M15.5 6H14M4.5 6H6"/></svg></div>
+        <h3>Photovoltaïque</h3><p>Panneaux solaires photovoltaïques en toiture, raccordement électrique compris.</p></article>
+      <article class="carte reveal"><span class="num">B3</span>
+        <div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="28" height="30" rx="2"/><path d="M14 3v6M26 3v6M6 14h28"/><path d="m13 24 5 5 9-9"/></svg></div>
+        <h3>Entretien</h3><p>Visites d'entretien de vos équipements de chauffage pour qu'ils durent et restent sûrs.</p></article>
+      <article class="carte reveal"><span class="num">B4</span>
+        <div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6a8 8 0 0 0-8 10L5 27a3.5 3.5 0 0 0 5 5l11-11a8 8 0 0 0 10-8l-5 5-5-1-1-5z"/></svg></div>
+        <h3>Dépannage</h3><p>Panne, fuite ou perte de chauffe : appelez, on cherche la cause et on vous explique.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POURQUOI NOUS ============ -->
+<section class="sec sombre" id="atouts">
+  <div class="rivets-top" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="pochoir" aria-hidden="true">02</span>
+      <div class="t">
+        <span class="etiquette">Pourquoi nous choisir</span>
+        <h2>Du solide, pas du discours</h2>
+      </div>
+    </div>
+    <div class="atouts reveal">
+      <div class="atout">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="6"/><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5 32 32M8 32l3.5-3.5M28.5 11.5 32 8"/></svg>
+        <h3>Un seul interlocuteur</h3><p>Chaudière, pompe à chaleur, eau chaude, climatisation, solaire : les équipements sont pensés ensemble, pas empilés.</p>
+      </div>
+      <div class="atout">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 3 6 8v10c0 9 6 15 14 19 8-4 14-10 14-19V8z"/><path d="m13 20 5 5 9-9"/></svg>
+        <h3>Des qualifications réelles</h3><p>QUALIBAT Chaudière gaz/fioul, QUALIBAT PAC et QualiPV Elec : trois domaines, trois qualifications.</p>
+      </div>
+      <div class="atout">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 34V16L20 6l14 10v18z"/><path d="M15 34V23h10v11"/><path d="M14 16h12"/></svg>
+        <h3>Une solution pour votre maison</h3><p>Isolation, surface, usage : on part de votre logement avant de proposer un appareil.</p>
+      </div>
+      <div class="atout">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 37s12-10.5 12-20a12 12 0 0 0-24 0c0 9.5 12 20 12 20z"/><circle cx="20" cy="17" r="4.5"/></svg>
+        <h3>Basé à Mondeville</h3><p>Une entreprise du coin, qui connaît les maisons de l'agglomération caennaise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ÉTAPES ============ -->
+<section class="sec blanc" id="methode">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="pochoir" aria-hidden="true">03</span>
+      <div class="t">
+        <span class="etiquette">Comment ça se passe</span>
+        <h2>Quatre étapes, aucune surprise</h2>
+      </div>
+    </div>
+    <ol class="etapes" style="list-style:none;margin:0;padding:0">
+      <li class="etape reveal"><span class="n" data-n="01">01</span><h3>Premier contact</h3><p>Un appel ou un message : vous décrivez votre installation actuelle et votre projet.</p></li>
+      <li class="etape reveal"><span class="n" data-n="02">02</span><h3>Visite technique</h3><p>On vient voir sur place : chaufferie, emplacement possible, toiture, réseau électrique.</p></li>
+      <li class="etape reveal"><span class="n" data-n="03">03</span><h3>Devis détaillé</h3><p>Un devis clair, poste par poste, avec le matériel proposé et ce qu'il implique.</p></li>
+      <li class="etape reveal"><span class="n" data-n="04">04</span><h3>Pose &amp; mise en service</h3><p>Installation, réglages, explications d'usage, puis entretien quand vous le souhaitez.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ À PROPOS ============ -->
+<section class="sec" id="apropos">
+  <div class="wrap apropos">
+    <div class="apropos-txt reveal">
+      <span class="etiquette">À propos</span>
+      <h2 style="font-size:clamp(2.4rem,5vw,3.8rem);margin-bottom:20px">Le Petit-Corps Louis, chauffagiste à Mondeville</h2>
+      <p>Le Petit-Corps Louis SARL est une entreprise de chauffage installée à Mondeville, dans le Calvados, qui intervient dans toute l'agglomération caennaise.</p>
+      <p>Son métier couvre les chaudières gaz et fioul, les pompes à chaleur et la climatisation, les chauffe-eau thermodynamiques et les panneaux photovoltaïques.</p>
+      <p>Elle est titulaire des qualifications QUALIBAT Chaudière gaz/fioul, QUALIBAT PAC et QualiPV Elec. Pour un projet ou une question, le plus simple reste de décrocher le téléphone.</p>
+    </div>
+    <div class="fiche reveal">
+      <div class="fiche-head"></div>
+      <dl>
+        <dt>Raison sociale</dt><dd>Le Petit-Corps Louis SARL</dd>
+        <dt>Métier</dt><dd>Chauffagiste – chauffage, PAC, climatisation, photovoltaïque</dd>
+        <dt>Secteur</dt><dd>Mondeville (14120) et agglomération caennaise</dd>
+        <dt>Qualifications</dt><dd>QUALIBAT Chaudière gaz/fioul · QUALIBAT PAC · QualiPV Elec</dd>
+        <dt>Téléphone</dt><dd><a href="tel:+33231848576">02 31 84 85 76</a></dd>
+        <dt>E-mail</dt><dd><a href="mailto:louislepetitcorps@wanadoo.fr">louislepetitcorps@wanadoo.fr</a></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RÉALISATIONS ============ -->
+<section class="sec blanc" id="realisations">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="pochoir" aria-hidden="true">04</span>
+      <div class="t">
+        <span class="etiquette">Types d'interventions</span>
+        <h2>Ce qu'on monte, en images</h2>
+        <p>Des illustrations des chantiers que l'entreprise réalise couramment.</p>
+      </div>
+    </div>
+    <div class="galerie">
+      <figure class="reveal">
+        <svg viewBox="0 0 320 210" aria-hidden="true">
+          <rect width="320" height="210" fill="#1c2a36"/>
+          <path d="M0 0h320v160H0z" fill="#24384a"/>
+          <path d="M0 40h320M0 80h320M0 120h320" stroke="#2b3f50" stroke-width="2"/>
+          <rect x="0" y="160" width="320" height="50" fill="#121c25"/>
+          <rect x="0" y="156" width="320" height="6" fill="#b5532a"/>
+          <g stroke="#0e161d" stroke-width="3">
+            <rect x="120" y="36" width="80" height="104" rx="5" fill="#ffffff"/>
+            <rect x="120" y="36" width="80" height="16" rx="3" fill="#b5532a"/>
+            <rect x="134" y="62" width="52" height="20" fill="#1c2a36"/>
+            <path d="M160 92c-8 10-8 18 0 24 8-6 8-14 0-24z" fill="#f2c230"/>
+          </g>
+          <path d="M136 140v20M150 140v20M170 140v20M184 140v20" stroke="#b5532a" stroke-width="5"/>
+          <path d="M160 36V10" stroke="#4e6475" stroke-width="10"/>
+          <text x="160" y="77" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="16" fill="#f2c230">GAZ</text>
+          <path d="M236 70l18-10M236 90h22M236 110l18 10" stroke="#f2c230" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <figcaption><strong>Exemple : chaudière murale gaz</strong>Remplacement d'une ancienne chaudière par un modèle récent.</figcaption>
+      </figure>
+      <figure class="reveal">
+        <svg viewBox="0 0 320 210" aria-hidden="true">
+          <rect width="320" height="210" fill="#1c2a36"/>
+          <rect x="0" y="0" width="150" height="170" fill="#33495b"/>
+          <path d="M0 30h150M0 60h150M0 90h150M0 120h150M0 150h150" stroke="#2b3f50" stroke-width="2"/>
+          <rect x="0" y="170" width="320" height="40" fill="#4e6475"/>
+          <path d="M0 170h320" stroke="#0e161d" stroke-width="3"/>
+          <g stroke="#0e161d" stroke-width="3">
+            <rect x="160" y="96" width="140" height="70" rx="3" fill="#ecebe6"/>
+            <circle cx="202" cy="131" r="27" fill="#1c2a36"/>
+            <path d="M202 131c-6-14 2-20 9-19 1 9-3 15-9 19zM202 131c14-6 20 2 19 9-9 1-15-3-19-9zM202 131c6 14-2 20-9 19-1-9 3-15 9-19zM202 131c-14 6-20-2-19-9 9-1 15 3 19 9z" fill="#ecebe6" stroke="none"/>
+            <path d="M244 108h46M244 118h46M244 128h46M244 138h46M244 148h46" stroke="#4e6475" stroke-width="2.5"/>
+            <rect x="168" y="166" width="14" height="6" fill="#1c2a36"/><rect x="278" y="166" width="14" height="6" fill="#1c2a36"/>
+          </g>
+          <path d="M150 140h10" stroke="#b5532a" stroke-width="6"/>
+          <path d="M120 140h30M120 150h30" stroke="#ecebe6" stroke-width="3"/>
+          <g fill="#f2c230"><circle cx="270" cy="40" r="14"/></g>
+        </svg>
+        <figcaption><strong>Exemple : pompe à chaleur air/eau</strong>Pose d'une unité extérieure raccordée au chauffage existant.</figcaption>
+      </figure>
+      <figure class="reveal">
+        <svg viewBox="0 0 320 210" aria-hidden="true">
+          <rect width="320" height="210" fill="#1c2a36"/>
+          <circle cx="262" cy="42" r="18" fill="#f2c230"/>
+          <path d="M262 12v-6M262 78v-6M232 42h-6M298 42h-6" stroke="#f2c230" stroke-width="3" stroke-linecap="round"/>
+          <rect x="40" y="132" width="240" height="78" fill="#4e6475" stroke="#0e161d" stroke-width="3"/>
+          <polygon points="20,138 160,58 300,138" fill="#b5532a" stroke="#0e161d" stroke-width="3" stroke-linejoin="round"/>
+          <g transform="translate(46 128) rotate(-29.7)" stroke="#f2c230" stroke-width="2" fill="#1c2a36">
+            <rect x="6" y="6" width="34" height="26"/><rect x="44" y="6" width="34" height="26"/><rect x="82" y="6" width="34" height="26"/>
+            <path d="M23 6v26M61 6v26M99 6v26M6 19h110" stroke="#4e6475" stroke-width="1.2"/>
+          </g>
+          <rect x="72" y="156" width="40" height="32" fill="#f2c230" stroke="#0e161d" stroke-width="3"/>
+          <rect x="200" y="160" width="34" height="50" fill="#1c2a36" stroke="#0e161d" stroke-width="3"/>
+        </svg>
+        <figcaption><strong>Exemple : photovoltaïque en toiture</strong>Panneaux posés sur un pan de toit bien orienté.</figcaption>
+      </figure>
+      <figure class="reveal">
+        <svg viewBox="0 0 320 210" aria-hidden="true">
+          <rect width="320" height="210" fill="#1c2a36"/>
+          <rect x="0" y="0" width="320" height="170" fill="#24384a"/>
+          <path d="M40 0v170M100 0v170M160 0v170M220 0v170M280 0v170" stroke="#2b3f50" stroke-width="2"/>
+          <rect x="0" y="170" width="320" height="40" fill="#121c25"/>
+          <rect x="0" y="166" width="320" height="6" fill="#b5532a"/>
+          <g stroke="#0e161d" stroke-width="3">
+            <rect x="122" y="56" width="76" height="112" rx="16" fill="#ecebe6"/>
+            <rect x="116" y="26" width="88" height="38" rx="8" fill="#4e6475"/>
+            <path d="M128 38h64M128 46h64M128 54h64" stroke="#1c2a36" stroke-width="2"/>
+            <rect x="150" y="88" width="20" height="54" rx="3" fill="#ffffff"/>
+            <rect x="154" y="110" width="12" height="28" fill="#b5532a" stroke="none"/>
+          </g>
+          <path d="M198 150h40v20M122 150H86v20" stroke="#b5532a" stroke-width="5" fill="none"/>
+          <path d="M160 26V8" stroke="#4e6475" stroke-width="8"/>
+        </svg>
+        <figcaption><strong>Exemple : chauffe-eau thermodynamique</strong>Remplacement d'un cumulus électrique dans un cellier ou un garage.</figcaption>
+      </figure>
+    </div>
+    <p class="mention">Illustrations indicatives de types d'interventions – il ne s'agit pas de photos de chantiers clients.</p>
+
+    <div class="tarifs reveal">
+      <span class="gros">Tarifs<br>sur devis</span>
+      <p>Chaque logement est différent : puissance, emplacement, raccordements, état de l'existant. Le prix se calcule après avoir vu votre installation, et le devis détaille chaque poste.</p>
+      <a class="btn btn-jaune" href="#contact">Demander un devis</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AVIS ============ -->
+<section class="sec" id="avis">
+  <div class="wrap">
+    <div class="avis-box reveal">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h48v32H28L16 54V44H8z"/><path d="m32 20 3 6.5 7 .8-5.2 4.7 1.5 6.9L32 35.4l-6.3 3.5 1.5-6.9-5.2-4.7 7-.8z" fill="#f2c230" stroke="#b5532a"/></svg>
+      <div>
+        <span class="etiquette">Avis clients</span>
+        <h2>Vos avis comptent</h2>
+        <p>Vous avez fait appel au Petit-Corps Louis pour votre chauffage, une pompe à chaleur ou des panneaux solaires ? Votre retour aide vos voisins de l'agglomération caennaise à choisir leur artisan. Partagez-le en quelques mots.</p>
+      </div>
+      <a class="btn btn-acier" href="mailto:louislepetitcorps@wanadoo.fr?subject=Mon%20avis%20sur%20votre%20intervention">Donner mon avis</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec blanc" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="pochoir" aria-hidden="true">05</span>
+      <div class="t">
+        <span class="etiquette">Questions fréquentes</span>
+        <h2>Les questions qu'on nous pose</h2>
+      </div>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Faut-il faire entretenir sa chaudière chaque année ?<span class="plus" aria-hidden="true"></span></summary>
+        <div class="rep"><p>Oui, pour la plupart des chaudières domestiques (gaz, fioul), un entretien annuel par un professionnel est obligatoire. Il permet de vérifier la sécurité, le bon fonctionnement et la combustion de l'appareil, et donne lieu à une attestation d'entretien.</p></div></details>
+      <details><summary>Peut-on remplacer une chaudière fioul par une pompe à chaleur ?<span class="plus" aria-hidden="true"></span></summary>
+        <div class="rep"><p>C'est souvent possible, mais tout dépend de la maison : isolation, type d'émetteurs (radiateurs, plancher chauffant), place disponible à l'extérieur. Une visite technique permet de dire si la pompe à chaleur est adaptée ou si une autre solution est plus pertinente.</p></div></details>
+      <details><summary>Une pompe à chaleur doit-elle aussi être entretenue ?<span class="plus" aria-hidden="true"></span></summary>
+        <div class="rep"><p>Oui. Une pompe à chaleur air/eau est soumise à un entretien périodique réglementaire, et un suivi régulier aide à conserver ses performances. Nous vous indiquons la fréquence adaptée à votre appareil.</p></div></details>
+      <details><summary>Comment fonctionne un chauffe-eau thermodynamique ?<span class="plus" aria-hidden="true"></span></summary>
+        <div class="rep"><p>C'est un ballon d'eau chaude équipé d'une petite pompe à chaleur : elle récupère les calories de l'air ambiant ou extérieur pour chauffer l'eau, avec une résistance électrique en appoint. Il demande un emplacement adapté, comme un garage ou un cellier.</p></div></details>
+      <details><summary>Les panneaux photovoltaïques sont-ils intéressants en Normandie ?<span class="plus" aria-hidden="true"></span></summary>
+        <div class="rep"><p>L'intérêt dépend surtout de l'orientation et de l'inclinaison du toit, des ombres portées et de votre consommation. Après étude de votre toiture, nous vous expliquons ce que vous pouvez raisonnablement attendre d'une installation.</p></div></details>
+      <details><summary>Comment obtenir un devis ?<span class="plus" aria-hidden="true"></span></summary>
+        <div class="rep"><p>Appelez le 02 31 84 85 76 ou remplissez le formulaire ci-dessous en décrivant votre projet. Un rendez-vous est ensuite fixé pour voir l'installation et établir un devis détaillé.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HORAIRES & ZONE ============ -->
+<section class="sec sombre" id="zone">
+  <div class="rivets-top" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="pochoir" aria-hidden="true">06</span>
+      <div class="t">
+        <span class="etiquette">Horaires &amp; secteur</span>
+        <h2>Où et quand nous joindre</h2>
+      </div>
+    </div>
+    <div class="zone-grid">
+      <div class="panneau reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horaires</h3>
+        <p class="rdv">Sur rendez-vous – appelez pour convenir d'un créneau</p>
+        <p>Le plus simple est de téléphoner : on cale ensemble une visite ou une intervention selon vos disponibilités.</p>
+        <div class="btns"><a class="btn btn-rouille" href="tel:+33231848576">02 31 84 85 76</a></div>
+      </div>
+      <div class="panneau reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>Secteur d'intervention</h3>
+        <p class="rdv">Mondeville et agglomération caennaise</p>
+        <p>Entreprise basée à Mondeville (14120), à l'est de Caen.</p>
+        <div class="btns"><a class="btn btn-jaune" href="https://www.google.com/maps/search/?api=1&amp;query=Le%20Petit-Corps%20Louis%2C%2014120%20Mondeville" target="_blank" rel="noopener">Itinéraire</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="etiquette">Contact</span>
+      <h2 style="font-size:clamp(2.4rem,5vw,3.8rem)">Parlons de votre chaufferie</h2>
+      <p style="margin-top:14px">Un projet de remplacement, une pompe à chaleur, des panneaux solaires ou une simple question : décrivez-nous la situation.</p>
+      <ul class="coord">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><div><strong>Téléphone</strong><a href="tel:+33231848576">02 31 84 85 76</a></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><strong>E-mail</strong><a href="mailto:louislepetitcorps@wanadoo.fr">louislepetitcorps@wanadoo.fr</a></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><div><strong>Secteur</strong>Mondeville et agglomération caennaise</div></li>
+      </ul>
+    </div>
+    <form class="devis reveal" id="form-devis" novalidate>
+      <h3 style="font-size:2rem;margin:6px 0 4px">Demande de devis</h3>
+      <div class="champs">
+        <div class="champ"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="name" required></div>
+        <div class="champ"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel"></div>
+        <div class="champ"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email"></div>
+        <div class="champ"><label for="f-ville">Commune</label><input id="f-ville" name="ville" placeholder="Mondeville, Caen, Colombelles…"></div>
+        <div class="champ full"><label for="f-projet">Votre projet</label>
+          <select id="f-projet" name="projet">
+            <option>Chaudière gaz</option><option>Chaudière fioul</option><option>Pompe à chaleur</option><option>Climatisation</option><option>Chauffe-eau thermodynamique</option><option>Panneaux photovoltaïques</option><option>Entretien</option><option>Dépannage</option><option>Autre</option>
+          </select></div>
+        <div class="champ full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Type d'installation actuelle, surface du logement, ce que vous souhaitez…"></textarea></div>
+      </div>
+      <div class="form-bas">
+        <button class="btn btn-rouille" type="submit">Envoyer la demande</button>
+        <small>Ou écrivez directement à louislepetitcorps@wanadoo.fr</small>
+      </div>
+      <p class="form-msg" id="form-msg" role="status">Maquette de démonstration – le formulaire sera actif sur le site final.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-nom">Le Petit-Corps <span>Louis</span></div>
+      <p>SARL – chauffagiste à Mondeville (14120). Chaudières gaz et fioul, pompes à chaleur, climatisation, chauffe-eau thermodynamique, photovoltaïque.</p>
+      <div class="foot-labels"><span>QUALIBAT Chaudière gaz/fioul</span><span>QUALIBAT PAC</span><span>QualiPV Elec</span></div>
+    </div>
+    <div>
+      <h4>Coordonnées</h4>
+      <ul>
+        <li><a href="tel:+33231848576">02 31 84 85 76</a></li>
+        <li><a href="mailto:louislepetitcorps@wanadoo.fr">louislepetitcorps@wanadoo.fr</a></li>
+        <li>Mondeville et agglomération caennaise</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Horaires</h4>
+      <p>Sur rendez-vous – appelez pour convenir d'un créneau.</p>
+      <ul>
+        <li><a href="#services">Prestations</a></li>
+        <li><a href="#faq">Questions fréquentes</a></li>
+        <li><a href="#contact">Demander un devis</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bas"><span>© Le Petit-Corps Louis SARL</span><span>Mondeville · Calvados</span></div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="fab" href="tel:+33231848576" aria-label="Appeler le 02 31 84 85 76"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></a>
+
+<script>
+(function(){
+  // Menu burger
+  var burger=document.querySelector('.burger'),menu=document.getElementById('menu');
+  function fermer(){menu.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Ouvrir le menu');}
+  burger.addEventListener('click',function(){
+    var ouvert=menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded',ouvert?'true':'false');
+    burger.setAttribute('aria-label',ouvert?'Fermer le menu':'Ouvrir le menu');
+  });
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',fermer);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fermer();});
+
+  // Apparition au défilement
+  var els=document.querySelectorAll('.reveal');
+  var reduit=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduit||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in');});}
+  else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el);});
+  }
+
+  // FAQ : un seul panneau ouvert à la fois
+  var det=document.querySelectorAll('.faq details');
+  det.forEach(function(d){d.addEventListener('toggle',function(){if(d.open){det.forEach(function(o){if(o!==d)o.open=false;});}});});
+
+  // Formulaire (maquette)
+  var form=document.getElementById('form-devis'),msg=document.getElementById('form-msg');
+  form.addEventListener('submit',function(e){e.preventDefault();msg.classList.add('show');msg.scrollIntoView({behavior:reduit?'auto':'smooth',block:'nearest'});});
+})();
+</script>
+</body>
+</html>

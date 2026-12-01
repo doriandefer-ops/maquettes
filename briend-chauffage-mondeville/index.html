@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briend Chauffage – Pompe à chaleur et climatisation à Mondeville</title>
+<meta name="description" content="Briend Chauffage, installateur de pompes à chaleur air-eau et air-air et de climatisation réversible à Mondeville (14120), Caen et alentours. Installation, entretien, devis sur demande.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mint:#a8ecd4;
+  --sky:#b9dcff;
+  --peach:#ffcfb3;
+  --lavender:#d6c8ff;
+  --cream:#fffbf5;
+  --ink:#1f2340;
+  --ink-soft:#454a6b;
+  --accent:#ff6f61;
+  --accent-dark:#e85a4c;
+  --white:#ffffff;
+  --mint-deep:#5fcfa8;
+  --sky-deep:#7fb8f5;
+  --peach-deep:#ffa982;
+  --lav-deep:#a996f5;
+  --radius-xl:40px;
+  --radius-lg:28px;
+  --radius-md:20px;
+  --shadow:0 14px 40px -18px rgba(31,35,64,.35);
+  --shadow-sm:0 6px 18px -10px rgba(31,35,64,.35);
+  --bounce:cubic-bezier(.34,1.56,.64,1);
+  --font-title:"Bricolage Grotesque","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --font-text:"Manrope","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  /* ambiance (change avec la saison) */
+  --amb-a:var(--sky);
+  --amb-b:var(--lavender);
+}
+body[data-season="summer"]{ --amb-a:var(--peach); --amb-b:var(--mint); }
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:var(--font-text);color:var(--ink);background:var(--cream);line-height:1.6;font-size:17px;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-title);line-height:1.08;margin:0;letter-spacing:-.02em}
+p{margin:0}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- boutons pilule ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;font-family:var(--font-text);font-weight:800;font-size:1rem;text-decoration:none;border:0;cursor:pointer;padding:.95em 1.6em;border-radius:999px;transition:transform .35s var(--bounce),box-shadow .3s,background .3s;line-height:1.1;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:hover{transform:translateY(-3px) scale(1.04)}
+.btn:active{transform:translateY(1px) scale(.97)}
+.btn-accent{background:var(--accent);color:var(--ink);box-shadow:0 8px 0 -2px var(--accent-dark),var(--shadow-sm)}
+.btn-accent:hover{box-shadow:0 11px 0 -2px var(--accent-dark),var(--shadow)}
+.btn-ghost{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--ink),0 8px 0 -2px var(--ink)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 2.5px var(--ink),0 11px 0 -2px var(--ink)}
+.btn:focus-visible,.nav-links a:focus-visible,.switch:focus-visible,.faq-q:focus-visible,.burger:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
+
+/* ---------- navigation ---------- */
+.nav{position:fixed;top:12px;left:0;right:0;z-index:50;pointer-events:none}
+.nav-inner{pointer-events:auto;width:min(1160px,100% - 24px);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,251,245,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;padding:8px 8px 8px 18px;box-shadow:var(--shadow-sm),inset 0 0 0 2px rgba(31,35,64,.08)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-title);font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+.logo-mark{width:38px;height:38px;flex:none}
+.logo small{display:block;font-family:var(--font-text);font-weight:600;font-size:.72rem;color:var(--ink-soft);letter-spacing:0;margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.nav-links a{display:block;text-decoration:none;font-weight:700;font-size:.93rem;padding:.6em .95em;border-radius:999px;transition:background .25s,transform .35s var(--bounce)}
+.nav-links a:hover{background:var(--mint);transform:translateY(-2px)}
+.nav-cta{padding:.75em 1.2em;font-size:.93rem}
+.burger{display:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);cursor:pointer;position:relative}
+.burger span{position:absolute;left:14px;right:14px;height:2.5px;background:var(--cream);border-radius:2px;transition:transform .35s var(--bounce),opacity .2s}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:23px}.burger span:nth-child(3){top:29px}
+.nav.open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav.open .burger span:nth-child(2){opacity:0}
+.nav.open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:112px 0 64px;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(60% 55% at 12% 20%,color-mix(in srgb,var(--amb-a) 75%,transparent),transparent 70%),
+  radial-gradient(55% 50% at 90% 80%,color-mix(in srgb,var(--amb-b) 75%,transparent),transparent 70%),
+  var(--cream);transition:background 1s}
+.hero-dots{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(31,35,64,.09) 1.6px,transparent 1.8px);background-size:26px 26px;-webkit-mask-image:radial-gradient(70% 60% at 50% 50%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 50%,#000,transparent)}
+.deco-blob{position:absolute;z-index:-1;opacity:.75;transition:fill 1s}
+.deco-blob.one{width:300px;left:-110px;bottom:4%}
+.deco-blob.two{width:240px;right:-80px;top:14%}
+.deco-blob path{transition:fill 1s}
+.hero-inner{display:flex;flex-direction:column;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--white);border-radius:999px;padding:.45em 1em;font-weight:700;font-size:.88rem;box-shadow:var(--shadow-sm)}
+.eyebrow i{width:9px;height:9px;border-radius:50%;background:var(--mint-deep);box-shadow:0 0 0 4px var(--mint)}
+.hero h1{font-size:clamp(2.5rem,6.4vw,5rem);font-weight:800;margin-top:16px;max-width:16ch;text-wrap:balance}
+.hero h1 .warm,.hero h1 .cold{display:inline-block;position:relative;z-index:0}
+.hero h1 .warm::after,.hero h1 .cold::after{content:"";position:absolute;left:-.08em;right:-.08em;bottom:.08em;height:.32em;border-radius:999px;z-index:-1;transition:transform .6s var(--bounce)}
+.hero h1 .warm::after{background:var(--peach)}
+.hero h1 .cold::after{background:var(--sky)}
+body[data-season="winter"] .hero h1 .warm::after{transform:scaleX(1.06) translateY(-1px)}
+body[data-season="summer"] .hero h1 .cold::after{transform:scaleX(1.06) translateY(-1px)}
+
+.stage{position:relative;width:min(380px,78vw,40vh);min-width:240px;aspect-ratio:1;margin:14px auto 6px}
+.stage>svg.art{width:100%;height:100%;overflow:visible}
+.floaty{position:absolute;width:24%;transition:opacity .7s,transform .7s var(--bounce)}
+.floaty svg{width:100%;height:auto;animation:float 5s ease-in-out infinite}
+.floaty.sun{left:-12%;top:2%}
+.floaty.flake{right:-12%;top:6%}
+.floaty.flake svg{animation-delay:-2.5s}
+.floaty.flake svg .spin{transform-origin:50% 50%;transform-box:fill-box;animation:spin 14s linear infinite}
+.floaty.sun svg .rays{transform-origin:50% 50%;transform-box:fill-box;animation:spin 18s linear infinite}
+body[data-season="winter"] .floaty.sun{opacity:.45;transform:scale(.8)}
+body[data-season="winter"] .floaty.flake{transform:scale(1.12)}
+body[data-season="summer"] .floaty.flake{opacity:.45;transform:scale(.8)}
+body[data-season="summer"] .floaty.sun{transform:scale(1.12)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(5deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* mascotte */
+.mascot{transform-origin:200px 310px;animation:hop 3.2s var(--bounce) infinite}
+@keyframes hop{0%,70%,100%{transform:translateY(0) scale(1,1)}78%{transform:translateY(2px) scale(1.04,.95)}86%{transform:translateY(-12px) scale(.97,1.03)}93%{transform:translateY(0) scale(1.02,.98)}}
+.fan{transform-origin:200px 252px;animation:spin 2.4s linear infinite}
+body[data-season="summer"] .fan{animation-duration:1.2s}
+.acc{transition:opacity .45s,transform .6s var(--bounce)}
+.acc-winter{transform-origin:200px 120px}
+.acc-summer{transform-origin:200px 172px}
+body[data-season="summer"] .acc-winter{opacity:0;transform:translateY(-40px) rotate(-18deg) scale(.6)}
+body[data-season="winter"] .acc-summer{opacity:0;transform:translateY(-26px) scale(.5)}
+.breath{transition:opacity .5s}
+body[data-season="summer"] .breath-w{opacity:0}
+body[data-season="winter"] .breath-s{opacity:0}
+.blink{transform-origin:center;transform-box:fill-box;animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+
+.hero-lead{max-width:560px;font-size:clamp(1.02rem,1.6vw,1.17rem);color:var(--ink-soft);font-weight:500;margin-top:6px}
+.hero-lead strong{color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:20px}
+
+/* interrupteur saison */
+.switch-wrap{display:flex;align-items:center;gap:12px;margin-top:18px;font-weight:800;font-size:.95rem}
+.switch-wrap .lbl{transition:opacity .3s,transform .4s var(--bounce);cursor:pointer;user-select:none}
+body[data-season="winter"] .switch-wrap .lbl-s,body[data-season="summer"] .switch-wrap .lbl-w{color:var(--ink-soft);font-weight:600}
+body[data-season="winter"] .switch-wrap .lbl-w,body[data-season="summer"] .switch-wrap .lbl-s{transform:scale(1.08)}
+.switch{position:relative;width:92px;height:46px;border-radius:999px;border:0;cursor:pointer;padding:0;background:linear-gradient(90deg,var(--sky),var(--lavender));box-shadow:inset 0 0 0 2.5px var(--ink),0 5px 0 -1px var(--ink);transition:background .5s}
+body[data-season="summer"] .switch{background:linear-gradient(90deg,var(--mint),var(--peach))}
+.switch .knob{position:absolute;top:5px;left:5px;width:36px;height:36px;border-radius:50%;background:var(--white);box-shadow:inset 0 0 0 2.5px var(--ink);display:grid;place-items:center;transition:transform .55s var(--bounce)}
+body[data-season="summer"] .switch .knob{transform:translateX(46px) rotate(180deg)}
+.switch .knob svg{width:22px;height:22px;position:absolute;transition:opacity .3s}
+body[data-season="summer"] .knob .k-w,body[data-season="winter"] .knob .k-s{opacity:0}
+.switch-hint{font-size:.8rem;color:var(--ink-soft);font-weight:600;margin-top:8px}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.section{padding:clamp(72px,10vw,120px) 0}
+.kicker{display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;background:var(--white);padding:.45em 1em;border-radius:999px;box-shadow:inset 0 0 0 2px var(--ink)}
+.sec-head{max-width:680px;margin-bottom:44px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:800;margin-top:16px}
+.sec-head p{margin-top:14px;color:var(--ink-soft);font-size:1.08rem}
+
+/* bandeau confiance */
+.trust{padding:0;margin-top:-34px;position:relative;z-index:3}
+.trust-list{list-style:none;margin:0;padding:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:var(--ink);color:var(--cream);border-radius:var(--radius-xl);box-shadow:var(--shadow)}
+.trust-list li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--radius-lg);transition:background .3s,transform .4s var(--bounce)}
+.trust-list li:hover{background:rgba(255,255,255,.08);transform:translateY(-3px)}
+.trust-list .ti{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;flex:none}
+.trust-list .ti svg{width:26px;height:26px}
+.trust-list b{display:block;font-family:var(--font-title);font-size:1.02rem;line-height:1.2}
+.trust-list span{font-size:.86rem;color:#d9dbec}
+.trust-list a{text-decoration:none}
+
+/* services */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--white);border-radius:var(--radius-lg);padding:28px 26px 30px;box-shadow:inset 0 0 0 2px rgba(31,35,64,.08);transition:transform .45s var(--bounce),box-shadow .3s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;width:160px;height:160px;border-radius:46% 54% 60% 40%/50% 40% 60% 50%;right:-60px;top:-60px;background:var(--c,var(--mint));opacity:.45;transition:transform .6s var(--bounce)}
+.card:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:inset 0 0 0 2px var(--ink),0 10px 0 -2px var(--ink)}
+.card:hover::before{transform:scale(1.3) rotate(30deg)}
+.card .ic{width:64px;height:64px;border-radius:22px;background:var(--c,var(--mint));display:grid;place-items:center;position:relative;transition:transform .5s var(--bounce)}
+.card:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.card .ic svg{width:36px;height:36px}
+.card h3{font-size:1.32rem;margin-top:20px;position:relative}
+.card p{margin-top:8px;color:var(--ink-soft);position:relative}
+
+/* pourquoi */
+.why{background:var(--ink);color:var(--cream);border-radius:var(--radius-xl);padding:clamp(40px,6vw,72px);position:relative;overflow:hidden}
+.why .sec-head p{color:#cfd2e6}
+.why .kicker{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px var(--cream)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.why-item{background:rgba(255,255,255,.06);border-radius:var(--radius-lg);padding:24px;transition:transform .45s var(--bounce),background .3s}
+.why-item:hover{transform:translateY(-6px);background:rgba(255,255,255,.1)}
+.why-item .dot{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--c);margin-bottom:16px}
+.why-item .dot svg{width:28px;height:28px}
+.why-item h3{font-size:1.18rem}
+.why-item p{margin-top:8px;color:#cfd2e6;font-size:.96rem}
+.why-blob{position:absolute;width:420px;right:-140px;bottom:-180px;opacity:.16}
+
+/* étapes */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s;list-style:none;margin:0;padding:0;position:relative}
+.steps::before{content:"";position:absolute;top:38px;left:8%;right:8%;border-top:3px dashed rgba(31,35,64,.2);z-index:0}
+.step{position:relative;text-align:center;padding:0 8px}
+.step .num{width:76px;height:76px;margin:0 auto 18px;display:grid;place-items:center;font-family:var(--font-title);font-weight:800;font-size:2rem;background:var(--c);border-radius:42% 58% 55% 45%/52% 45% 55% 48%;box-shadow:inset 0 0 0 2.5px var(--ink),0 6px 0 -1px var(--ink);position:relative;z-index:1;transition:transform .5s var(--bounce),border-radius .6s}
+.step:hover .num{transform:translateY(-6px) rotate(8deg);border-radius:50%}
+.step h3{font-size:1.2rem}
+.step p{margin-top:8px;color:var(--ink-soft);font-size:.97rem}
+
+/* à propos */
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.about-art{background:var(--lavender);border-radius:48% 52% 44% 56%/52% 46% 54% 48%;padding:9%;aspect-ratio:1;display:grid;place-items:center;animation:morph 12s ease-in-out infinite}
+@keyframes morph{0%,100%{border-radius:48% 52% 44% 56%/52% 46% 54% 48%}33%{border-radius:58% 42% 52% 48%/44% 56% 44% 56%}66%{border-radius:42% 58% 60% 40%/56% 48% 52% 44%}}
+.about-text p{margin-top:16px;font-size:1.06rem;color:var(--ink-soft)}
+.about-text p strong{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{background:var(--c,var(--mint));padding:.5em 1em;border-radius:999px;font-weight:700;font-size:.9rem;transition:transform .4s var(--bounce)}
+.chip:hover{transform:translateY(-3px) rotate(-2deg)}
+
+/* galerie */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.shot{margin:0;background:var(--white);border-radius:var(--radius-lg);padding:12px;box-shadow:inset 0 0 0 2px rgba(31,35,64,.08);transition:transform .45s var(--bounce),box-shadow .3s}
+.shot:hover{transform:translateY(-6px) rotate(.5deg);box-shadow:inset 0 0 0 2px var(--ink),0 10px 0 -2px var(--ink)}
+.shot svg{width:100%;height:auto;border-radius:20px}
+.shot figcaption{padding:14px 8px 6px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.shot figcaption b{font-family:var(--font-title);font-size:1.08rem}
+.shot figcaption span{font-size:.85rem;color:var(--ink-soft);font-weight:600}
+.price{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--mint);border-radius:var(--radius-xl);padding:26px 30px}
+.price h3{font-size:1.5rem}
+.price p{color:var(--ink);margin-top:4px;max-width:560px}
+
+/* avis */
+.reviews{background:linear-gradient(135deg,var(--peach),var(--lavender));border-radius:var(--radius-xl);padding:clamp(36px,6vw,64px);display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,56px);align-items:center}
+.reviews .bubble{width:clamp(120px,18vw,180px)}
+.reviews h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800}
+.reviews p{margin-top:12px;font-size:1.06rem;max-width:560px}
+.reviews .btn{margin-top:22px}
+
+/* faq */
+.faq{max-width:820px;margin-inline:auto;display:grid;gap:12px}
+.faq-item{background:var(--white);border-radius:var(--radius-md);box-shadow:inset 0 0 0 2px rgba(31,35,64,.08);transition:box-shadow .3s}
+.faq-item.open{box-shadow:inset 0 0 0 2px var(--ink),0 6px 0 -1px var(--ink)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:none;border:0;padding:20px 22px;font-family:var(--font-title);font-weight:700;font-size:1.12rem;color:var(--ink);cursor:pointer;border-radius:var(--radius-md)}
+.faq-q .pm{width:36px;height:36px;border-radius:50%;background:var(--sky);flex:none;position:relative;transition:transform .5s var(--bounce),background .3s}
+.faq-q .pm::before,.faq-q .pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;background:var(--ink);border-radius:2px;transform:translate(-50%,-50%)}
+.faq-q .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq-item.open .pm{transform:rotate(135deg);background:var(--peach)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden}
+.faq-a p{padding:0 22px 22px;color:var(--ink-soft)}
+
+/* horaires + contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:start}
+.panel{background:var(--white);border-radius:var(--radius-xl);padding:clamp(26px,4vw,40px);box-shadow:inset 0 0 0 2px rgba(31,35,64,.08)}
+.panel h3{font-size:1.4rem}
+.info-row{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:2px dashed rgba(31,35,64,.1)}
+.info-row:last-of-type{border-bottom:0}
+.info-row .ii{width:46px;height:46px;border-radius:16px;background:var(--c);display:grid;place-items:center;flex:none}
+.info-row .ii svg{width:24px;height:24px}
+.info-row b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft)}
+.info-row a,.info-row span{font-weight:700;font-size:1.05rem;text-decoration:none;word-break:break-word}
+.info-row a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.today{margin-top:6px;display:inline-flex;align-items:center;gap:8px;background:var(--mint);border-radius:999px;padding:.35em .9em;font-size:.88rem;font-weight:700}
+.today i{width:8px;height:8px;border-radius:50%;background:var(--ink);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.6);opacity:.5}}
+.panel .btn{margin-top:18px}
+form{display:grid;gap:14px;margin-top:20px}
+.field{display:grid;gap:6px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-weight:700;font-size:.9rem}
+input,select,textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--cream);border:2px solid rgba(31,35,64,.18);border-radius:18px;padding:.85em 1em;width:100%;transition:border-color .25s,box-shadow .25s}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 4px var(--sky)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills input{position:absolute;opacity:0;width:1px;height:1px}
+.pills label{background:var(--cream);border:2px solid rgba(31,35,64,.18);border-radius:999px;padding:.5em 1em;cursor:pointer;font-weight:700;font-size:.88rem;transition:all .3s var(--bounce)}
+.pills input:checked+label{background:var(--lavender);border-color:var(--ink);transform:scale(1.04)}
+.pills input:focus-visible+label{outline:3px dashed var(--ink);outline-offset:3px}
+.form-note{font-size:.84rem;color:var(--ink-soft)}
+.form-msg{display:none;background:var(--mint);border-radius:18px;padding:14px 18px;font-weight:700}
+.form-msg.show{display:block;animation:pop .6s var(--bounce)}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+
+/* footer */
+footer{background:var(--ink);color:var(--cream);margin-top:clamp(72px,10vw,110px);border-radius:var(--radius-xl) var(--radius-xl) 0 0;padding:64px 0 0;position:relative;overflow:hidden}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer h4{font-family:var(--font-title);font-size:1.05rem;margin:0 0 14px;color:var(--mint)}
+footer p,footer li{color:#d9dbec;font-size:.95rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--white);text-decoration:underline}
+footer .logo{color:var(--cream)}
+footer .logo small{color:#cfd2e6}
+.foot-bottom{margin-top:48px;border-top:1px solid rgba(255,255,255,.12);padding:18px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.85rem;color:#cfd2e6}
+.demo{background:#14172c;color:#cfd2e6;text-align:center;font-size:.8rem;padding:12px 16px}
+
+/* bouton flottant mobile */
+.fab{display:none;position:fixed;right:16px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--accent);color:var(--ink);place-items:center;box-shadow:0 6px 0 -1px var(--accent-dark),var(--shadow);animation:wiggle 4s var(--bounce) infinite}
+.fab svg{width:28px;height:28px}
+.fab.hide{opacity:0;pointer-events:none;transform:scale(.6)}
+.fab{transition:opacity .3s,transform .4s var(--bounce)}
+@keyframes wiggle{0%,85%,100%{transform:rotate(0)}88%{transform:rotate(-12deg) scale(1.08)}92%{transform:rotate(10deg) scale(1.08)}96%{transform:rotate(-4deg)}}
+
+/* apparition */
+.reveal{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .7s ease,transform .8s var(--bounce)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+/* responsive */
+@media (max-width:1060px){
+  .nav-links a{padding:.6em .7em;font-size:.88rem}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .trust-list{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .burger{display:block}
+  .nav-cta{display:none}
+  .nav-links{position:absolute;top:calc(100% + 10px);left:12px;right:12px;flex-direction:column;align-items:stretch;gap:4px;background:var(--cream);border-radius:var(--radius-lg);padding:12px;box-shadow:var(--shadow),inset 0 0 0 2px var(--ink);opacity:0;visibility:hidden;transform:translateY(-12px) scale(.96);transform-origin:top center;transition:opacity .25s,transform .45s var(--bounce),visibility .25s}
+  .nav.open .nav-links{opacity:1;visibility:visible;transform:none}
+  .nav-links a{padding:.9em 1em;font-size:1.02rem}
+  .nav-links .m-call{display:block}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr);row-gap:40px}
+  .steps::before{display:none}
+  .about,.contact-grid{grid-template-columns:1fr}
+  .about-art{max-width:420px;margin-inline:auto;width:100%}
+  .fab{display:grid}
+}
+@media (min-width:901px){.nav-links .m-call{display:none}}
+@media (max-width:620px){
+  body{font-size:16px}
+  .logo small{display:none}
+  .cards,.gallery,.why-grid,.trust-list{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .reviews{grid-template-columns:1fr;text-align:center}
+  .reviews .bubble{margin-inline:auto}
+  .reviews p{margin-inline:auto}
+  .foot-grid{grid-template-columns:1fr}
+  .hero{padding-top:100px}
+  .eb-long{display:none}
+  .hero-cta{flex-direction:column;align-items:stretch;width:100%;max-width:340px}
+  .floaty{width:22%}
+  .floaty.sun{left:-6%}
+  .floaty.flake{right:-6%}
+  .price{padding:24px}
+  .price .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body data-season="winter">
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo" aria-label="Briend Chauffage, retour en haut">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 3c9 0 17 6 17 16s-7 18-17 18S3 29 3 19 11 3 20 3z" fill="#b9dcff"/>
+        <path d="M20 3C11 3 3 9 3 19s7 18 17 18V3z" fill="#ffcfb3"/>
+        <rect x="10" y="12" width="20" height="17" rx="5" fill="#fff" stroke="#1f2340" stroke-width="2.2"/>
+        <circle cx="16" cy="18" r="1.4" fill="#1f2340"/><circle cx="24" cy="18" r="1.4" fill="#1f2340"/>
+        <path d="M16.5 22.5q3.5 3 7 0" fill="none" stroke="#1f2340" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>Briend Chauffage<small>PAC &amp; clim · Mondeville</small></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pourquoi">Pourquoi nous</a></li>
+      <li><a href="#etapes">Étapes</a></li>
+      <li><a href="#exemples">Exemples</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="m-call"><a href="tel:+33660134018">📞 06 60 13 40 18</a></li>
+    </ul>
+    <a class="btn btn-accent nav-cta" href="tel:+33660134018">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+      Appeler
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg"></div>
+  <div class="hero-dots"></div>
+  <svg class="deco-blob one" viewBox="0 0 200 200" aria-hidden="true"><path fill="var(--amb-b)">
+    <animate attributeName="d" dur="11s" repeatCount="indefinite" values="M100,18 C150,18 182,52 182,100 C182,150 150,182 100,182 C50,182 18,150 18,100 C18,52 50,18 100,18 Z;M108,14 C160,24 186,62 176,108 C168,156 138,190 92,180 C44,170 14,140 22,94 C30,48 60,6 108,14 Z;M100,18 C150,18 182,52 182,100 C182,150 150,182 100,182 C50,182 18,150 18,100 C18,52 50,18 100,18 Z"/>
+  </path></svg>
+  <svg class="deco-blob two" viewBox="0 0 200 200" aria-hidden="true"><path fill="var(--amb-a)">
+    <animate attributeName="d" dur="9s" repeatCount="indefinite" values="M96,20 C148,12 184,56 178,104 C172,152 140,184 96,178 C50,172 16,142 22,96 C28,52 52,26 96,20 Z;M104,16 C152,22 180,60 182,100 C184,148 148,186 102,184 C56,182 20,150 18,102 C16,58 58,10 104,16 Z;M96,20 C148,12 184,56 178,104 C172,152 140,184 96,178 C50,172 16,142 22,96 C28,52 52,26 96,20 Z"/>
+  </path></svg>
+
+  <div class="wrap hero-inner">
+    <span class="eyebrow"><i></i><span class="eb-long">Pompe à chaleur &amp; climatisation · </span>Mondeville (14120)</span>
+    <h1 id="hero-title"><span class="warm">Chaud</span> l'hiver, <span class="cold">frais</span> l'été</h1>
+
+    <div class="stage">
+      <div class="floaty sun" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <g class="rays" fill="#ffa982">
+            <rect x="46" y="2" width="8" height="18" rx="4"/><rect x="46" y="80" width="8" height="18" rx="4"/>
+            <rect x="2" y="46" width="18" height="8" rx="4"/><rect x="80" y="46" width="18" height="8" rx="4"/>
+            <rect x="46" y="2" width="8" height="18" rx="4" transform="rotate(45 50 50)"/><rect x="46" y="80" width="8" height="18" rx="4" transform="rotate(45 50 50)"/>
+            <rect x="2" y="46" width="18" height="8" rx="4" transform="rotate(45 50 50)"/><rect x="80" y="46" width="18" height="8" rx="4" transform="rotate(45 50 50)"/>
+          </g>
+          <circle cx="50" cy="50" r="24" fill="#ffd36b" stroke="#1f2340" stroke-width="3.5"/>
+          <circle cx="42" cy="47" r="2.6" fill="#1f2340"/><circle cx="58" cy="47" r="2.6" fill="#1f2340"/>
+          <path d="M42 56q8 7 16 0" fill="none" stroke="#1f2340" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="37" cy="55" r="3" fill="#ff8f80" opacity=".7"/><circle cx="63" cy="55" r="3" fill="#ff8f80" opacity=".7"/>
+        </svg>
+      </div>
+      <div class="floaty flake" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <g class="spin" stroke="#1f2340" stroke-width="4.5" stroke-linecap="round" fill="none">
+            <circle cx="50" cy="50" r="44" fill="#ffffff" stroke="none" opacity=".85"/>
+            <path d="M50 14v72M19 32l62 36M19 68l62-36"/>
+            <path d="M42 20l8 8 8-8M42 80l8-8 8 8M20 42l11 3-3 11M80 58l-11-3 3-11M20 58l11-3-3-11M80 42l-11 3 3 11" stroke="#7fb8f5" stroke-width="4"/>
+          </g>
+        </svg>
+      </div>
+
+      <svg class="art" viewBox="0 0 400 400" role="img" aria-label="Mascotte : une petite pompe à chaleur souriante, avec un bonnet en hiver et des lunettes de soleil en été">
+        <defs>
+          <clipPath id="blobClip">
+            <path d="M200,30 C300,30 370,100 370,200 C370,300 300,370 200,370 C100,370 30,300 30,200 C30,100 100,30 200,30 Z">
+              <animate attributeName="d" dur="10s" repeatCount="indefinite" values="
+                M200,30 C300,30 370,100 370,200 C370,300 300,370 200,370 C100,370 30,300 30,200 C30,100 100,30 200,30 Z;
+                M210,25 C320,40 380,110 360,210 C345,310 290,375 190,365 C90,355 25,290 40,190 C55,95 110,15 210,25 Z;
+                M195,40 C305,20 385,95 372,195 C360,305 305,360 205,375 C95,390 20,305 32,205 C42,100 90,55 195,40 Z;
+                M200,30 C300,30 370,100 370,200 C370,300 300,370 200,370 C100,370 30,300 30,200 C30,100 100,30 200,30 Z"/>
+            </path>
+          </clipPath>
+          <pattern id="dotsW" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#ffffff" opacity=".45"/></pattern>
+        </defs>
+        <!-- ombre du blob -->
+        <g transform="translate(8,12)"><rect width="400" height="400" fill="#1f2340" opacity=".08" clip-path="url(#blobClip)"/></g>
+        <g clip-path="url(#blobClip)">
+          <rect x="0" y="0" width="400" height="400" fill="#b9dcff"/>
+          <path d="M0,0 H205 C185,80 225,140 200,200 C175,260 215,320 195,400 H0 Z" fill="#ffcfb3"/>
+          <rect x="0" y="0" width="400" height="400" fill="url(#dotsW)"/>
+          <!-- vagues de chaleur à gauche -->
+          <g fill="none" stroke="#ffa982" stroke-width="6" stroke-linecap="round" opacity=".9">
+            <path d="M70 150q12-14 0-28t0-28"/><path d="M98 165q12-14 0-28t0-28"/>
+          </g>
+          <!-- souffle frais à droite -->
+          <g fill="none" stroke="#7fb8f5" stroke-width="6" stroke-linecap="round" opacity=".95">
+            <path d="M300 120h40q12 0 12-12t-12-10"/><path d="M296 145h58"/><path d="M300 170h34q12 0 12 12t-12 10"/>
+          </g>
+        </g>
+
+        <!-- sol -->
+        <ellipse cx="200" cy="322" rx="98" ry="12" fill="#1f2340" opacity=".14"/>
+
+        <g class="mascot">
+          <!-- pieds -->
+          <rect x="138" y="296" width="34" height="20" rx="8" fill="#1f2340"/>
+          <rect x="228" y="296" width="34" height="20" rx="8" fill="#1f2340"/>
+          <!-- tuyaux -->
+          <path d="M282 260 q30 0 30 30" fill="none" stroke="#1f2340" stroke-width="10" stroke-linecap="round"/>
+          <path d="M282 260 q30 0 30 30" fill="none" stroke="#ffcfb3" stroke-width="4" stroke-linecap="round"/>
+          <!-- corps -->
+          <rect x="116" y="118" width="168" height="186" rx="40" fill="#ffffff" stroke="#1f2340" stroke-width="6"/>
+          <rect x="128" y="128" width="144" height="18" rx="9" fill="#d6c8ff" opacity=".6"/>
+          <!-- visage -->
+          <g class="face">
+            <ellipse class="blink" cx="174" cy="176" rx="8" ry="10" fill="#1f2340"/>
+            <ellipse class="blink" cx="226" cy="176" rx="8" ry="10" fill="#1f2340"/>
+            <circle cx="177" cy="172" r="2.6" fill="#fff"/><circle cx="229" cy="172" r="2.6" fill="#fff"/>
+            <ellipse cx="156" cy="198" rx="10" ry="6" fill="#ff8f80" opacity=".55"/>
+            <ellipse cx="244" cy="198" rx="10" ry="6" fill="#ff8f80" opacity=".55"/>
+            <path d="M184 196 q16 16 32 0" fill="#ff6f61" stroke="#1f2340" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <!-- grille ventilateur -->
+          <circle cx="200" cy="252" r="38" fill="#b9dcff" stroke="#1f2340" stroke-width="5"/>
+          <g class="fan" fill="#ffffff" stroke="#1f2340" stroke-width="3">
+            <path d="M200 252 C192 236 196 222 208 220 C214 232 210 244 200 252Z"/>
+            <path d="M200 252 C192 236 196 222 208 220 C214 232 210 244 200 252Z" transform="rotate(120 200 252)"/>
+            <path d="M200 252 C192 236 196 222 208 220 C214 232 210 244 200 252Z" transform="rotate(240 200 252)"/>
+          </g>
+          <circle cx="200" cy="252" r="6" fill="#1f2340"/>
+          <g stroke="#1f2340" stroke-width="2" opacity=".35"><path d="M166 252h68M200 218v68"/></g>
+          <!-- petit voyant -->
+          <circle cx="262" cy="282" r="5" fill="#5fcfa8" stroke="#1f2340" stroke-width="2.5"/>
+
+          <!-- ACCESSOIRE HIVER : bonnet -->
+          <g class="acc acc-winter">
+            <path d="M126 132 C122 70 278 70 274 132 Z" fill="#ff6f61" stroke="#1f2340" stroke-width="5.5" stroke-linejoin="round"/>
+            <path d="M160 92 C170 84 186 80 196 80" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+            <rect x="112" y="118" width="176" height="30" rx="15" fill="#a8ecd4" stroke="#1f2340" stroke-width="5.5"/>
+            <g fill="#1f2340" opacity=".25"><rect x="132" y="126" width="6" height="14" rx="3"/><rect x="152" y="126" width="6" height="14" rx="3"/><rect x="172" y="126" width="6" height="14" rx="3"/><rect x="192" y="126" width="6" height="14" rx="3"/><rect x="212" y="126" width="6" height="14" rx="3"/><rect x="232" y="126" width="6" height="14" rx="3"/><rect x="252" y="126" width="6" height="14" rx="3"/></g>
+            <circle cx="200" cy="72" r="17" fill="#ffffff" stroke="#1f2340" stroke-width="5.5"/>
+            <circle cx="194" cy="67" r="4" fill="#d6c8ff"/>
+          </g>
+          <!-- ACCESSOIRE ÉTÉ : lunettes de soleil -->
+          <g class="acc acc-summer">
+            <path d="M146 160 h48 v10 q0 18 -24 18 q-24 0 -24 -18z" fill="#1f2340"/>
+            <path d="M206 160 h48 v10 q0 18 -24 18 q-24 0 -24 -18z" fill="#1f2340"/>
+            <path d="M192 164 q8 -6 16 0" fill="none" stroke="#1f2340" stroke-width="5" stroke-linecap="round"/>
+            <path d="M146 162 l-26 -8 M254 162 l26 -8" stroke="#1f2340" stroke-width="5" stroke-linecap="round"/>
+            <path d="M156 167 l10 0 M216 167 l10 0" stroke="#b9dcff" stroke-width="4" stroke-linecap="round"/>
+            <path d="M160 178 l14 -10 M220 178 l14 -10" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+          </g>
+        </g>
+        <!-- souffle / buée -->
+        <g class="breath breath-w" fill="#ffffff" stroke="#1f2340" stroke-width="3"><circle cx="328" cy="250" r="10"/><circle cx="348" cy="232" r="7"/><circle cx="362" cy="216" r="4.5"/></g>
+        <g class="breath breath-s" fill="#ff6f61"><path d="M78 250 l6 -14 6 14 -6 6z"/><circle cx="58" cy="228" r="4"/></g>
+      </svg>
+    </div>
+
+    <p class="hero-lead">Installée à <strong>Mondeville</strong>, l'équipe Briend Chauffage pose et entretient vos <strong>pompes à chaleur air-eau, air-air</strong> et votre <strong>climatisation réversible</strong>, de Caen à ses alentours. Une seule machine, deux saisons au top.</p>
+    <div class="hero-cta">
+      <a class="btn btn-accent" href="tel:+33660134018">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+        Appeler le 06 60 13 40 18
+      </a>
+      <a class="btn btn-ghost" href="#contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg>
+        Demander un devis
+      </a>
+    </div>
+
+    <div class="switch-wrap">
+      <span class="lbl lbl-w" data-set="winter">❄ Hiver</span>
+      <button class="switch" id="seasonSwitch" role="switch" aria-checked="false" aria-label="Basculer l'ambiance entre hiver et été">
+        <span class="knob">
+          <svg class="k-w" viewBox="0 0 24 24" fill="none" stroke="#1f2340" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg>
+          <svg class="k-s" viewBox="0 0 24 24" fill="none" stroke="#1f2340" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="#ffd36b"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        </span>
+      </button>
+      <span class="lbl lbl-s" data-set="summer">☀ Été</span>
+    </div>
+    <p class="switch-hint">Essayez l'interrupteur : la mascotte change de tenue.</p>
+  </div>
+</section>
+
+<!-- ================= CONFIANCE ================= -->
+<section class="trust" aria-label="En bref">
+  <div class="wrap">
+    <ul class="trust-list reveal">
+      <li><span class="ti" style="background:var(--peach)"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2340" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>Basé à Mondeville</b><span>Calvados, 14120</span></div></li>
+      <li><span class="ti" style="background:var(--mint)"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2340" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3 12h18"/></svg></span><div><b>Caen et alentours</b><span>Zone d'intervention</span></div></li>
+      <li><span class="ti" style="background:var(--sky)"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2340" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><circle cx="9.5" cy="12" r="3.5"/><path d="M16 9h2M16 12h2M16 15h2"/></svg></span><div><b>PAC &amp; climatisation</b><span>Air-eau, air-air, réversible</span></div></li>
+      <li><span class="ti" style="background:var(--lavender)"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2340" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><a href="tel:+33660134018"><b>06 60 13 40 18</b></a><span>Devis sur demande</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Nos prestations</span>
+      <h2>Du chauffage au rafraîchissement, on s'occupe de tout le cycle.</h2>
+      <p>Choix de la machine, pose, mise en service puis entretien : un même interlocuteur suit votre équipement d'une saison à l'autre.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal d1" style="--c:var(--peach)">
+        <div class="ic"><svg viewBox="0 0 40 40" fill="none" stroke="#1f2340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19 20 7l14 12"/><path d="M10 16v17h20V16"/><path d="M17 33v-8h6v8"/><path d="M24 4q2 2 0 4t0 4M29 6q2 2 0 4t0 4" stroke="#e85a4c"/></svg></div>
+        <h3>Pompe à chaleur air-eau</h3>
+        <p>Elle capte les calories de l'air extérieur pour alimenter radiateurs ou plancher chauffant, et souvent l'eau chaude.</p>
+      </article>
+      <article class="card reveal d2" style="--c:var(--sky)">
+        <div class="ic"><svg viewBox="0 0 40 40" fill="none" stroke="#1f2340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="30" height="11" rx="4"/><path d="M9 15h22"/><path d="M12 24q-2 4 0 8M20 24q-2 4 0 8M28 24q-2 4 0 8"/></svg></div>
+        <h3>Pompe à chaleur air-air</h3>
+        <p>Des unités murales diffusent un air chaud en hiver et rafraîchi en été, pièce par pièce, avec une télécommande.</p>
+      </article>
+      <article class="card reveal d3" style="--c:var(--mint)">
+        <div class="ic"><svg viewBox="0 0 40 40" fill="none" stroke="#1f2340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="20" r="6"/><path d="M13 9v2M13 29v2M4 20h2M20 20h2M6.5 13.5l1.5 1.5M18 25l1.5 1.5M6.5 26.5 8 25M18 15l1.5-1.5" stroke="#e85a4c"/><path d="M30 8v24M24 14l12 12M24 26l12-12" stroke="#1f2340"/></svg></div>
+        <h3>Climatisation réversible</h3>
+        <p>Le confort d'été sans renoncer au chauffage d'appoint : un seul appareil qui inverse son cycle selon la saison.</p>
+      </article>
+      <article class="card reveal d1" style="--c:var(--lavender)">
+        <div class="ic"><svg viewBox="0 0 40 40" fill="none" stroke="#1f2340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 6a7 7 0 0 0-8 9L6 27a3 3 0 0 0 4 4l12-12a7 7 0 0 0 9-8l-4 4-4-1-1-4z"/></svg></div>
+        <h3>Entretien de pompe à chaleur</h3>
+        <p>Contrôle du circuit, nettoyage de l'unité extérieure, vérification des réglages : pour une machine qui dure.</p>
+      </article>
+      <article class="card reveal d2" style="--c:var(--peach)">
+        <div class="ic"><svg viewBox="0 0 40 40" fill="none" stroke="#1f2340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="30" height="11" rx="4"/><path d="M9 15h22"/><path d="M14 26l4 4 8-8" stroke="#1f2340"/></svg></div>
+        <h3>Entretien de climatisation</h3>
+        <p>Filtres, échangeurs et évacuation des condensats nettoyés : l'air soufflé reste sain et l'appareil efficace.</p>
+      </article>
+      <article class="card reveal d3" style="--c:var(--sky)">
+        <div class="ic"><svg viewBox="0 0 40 40" fill="none" stroke="#1f2340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h24a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H18l-7 6v-6H8a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z"/><path d="M12 15h16M12 21h10"/></svg></div>
+        <h3>Conseil &amp; étude</h3>
+        <p>Air-eau ou air-air ? Quelle puissance pour votre logement ? On en parle avant tout devis, simplement.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POURQUOI ================= -->
+<section id="pourquoi">
+  <div class="wrap">
+    <div class="why reveal">
+      <svg class="why-blob" viewBox="0 0 200 200" aria-hidden="true"><path fill="#a8ecd4"><animate attributeName="d" dur="12s" repeatCount="indefinite" values="M100,18 C150,18 182,52 182,100 C182,150 150,182 100,182 C50,182 18,150 18,100 C18,52 50,18 100,18 Z;M108,14 C160,24 186,62 176,108 C168,156 138,190 92,180 C44,170 14,140 22,94 C30,48 60,6 108,14 Z;M100,18 C150,18 182,52 182,100 C182,150 150,182 100,182 C50,182 18,150 18,100 C18,52 50,18 100,18 Z"/></path></svg>
+      <div class="sec-head">
+        <span class="kicker">Pourquoi nous choisir</span>
+        <h2>Un spécialiste du confort, toute l'année.</h2>
+        <p>Pas de catalogue à rallonge : Briend Chauffage se concentre sur la pompe à chaleur et la climatisation.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-item" style="--c:var(--peach)"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2340" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h3>Tout près de chez vous</h3><p>Depuis Mondeville, on rayonne sur Caen et les communes alentour : des déplacements courts, des rendez-vous faciles à caler.</p></div>
+        <div class="why-item" style="--c:var(--sky)"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2340" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg></div><h3>Chaud et froid, même métier</h3><p>Chauffer l'hiver, rafraîchir l'été : les deux usages sont pensés ensemble dès le choix de l'équipement.</p></div>
+        <div class="why-item" style="--c:var(--mint)"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2340" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 15h4"/></svg></div><h3>Adapté à votre logement</h3><p>Surface, isolation, émetteurs existants : la solution proposée part de votre maison, pas d'un modèle standard.</p></div>
+        <div class="why-item" style="--c:var(--lavender)"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2340" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><h3>Un contact direct</h3><p>Un numéro, une adresse e-mail : vous savez qui appeler pour l'installation comme pour l'entretien.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉTAPES ================= -->
+<section class="section" id="etapes">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="kicker">Comment ça se passe</span>
+      <h2>Quatre étapes, zéro prise de tête.</h2>
+    </div>
+    <ol class="steps">
+      <li class="step reveal d1" style="--c:var(--peach)"><div class="num">1</div><h3>Vous nous appelez</h3><p>Un coup de fil ou un message : vous décrivez votre logement et votre projet.</p></li>
+      <li class="step reveal d2" style="--c:var(--sky)"><div class="num">2</div><h3>Visite sur place</h3><p>On regarde l'emplacement des unités, l'existant et vos besoins réels.</p></li>
+      <li class="step reveal d3" style="--c:var(--mint)"><div class="num">3</div><h3>Devis clair</h3><p>Une proposition détaillée, à étudier tranquillement avant de vous décider.</p></li>
+      <li class="step reveal d4" style="--c:var(--lavender)"><div class="num">4</div><h3>Pose &amp; mise en service</h3><p>Installation, réglages et prise en main expliquée. L'entretien suit ensuite.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= À PROPOS ================= -->
+<section class="section" id="apropos" style="padding-top:0">
+  <div class="wrap about">
+    <div class="about-art reveal" aria-hidden="true">
+      <svg viewBox="0 0 300 260">
+        <!-- carte simplifiée : Caen + Mondeville -->
+        <path d="M30 150 C60 90 120 60 170 70 C230 80 280 120 270 170 C260 220 190 240 130 230 C70 220 10 200 30 150Z" fill="#fffbf5" stroke="#1f2340" stroke-width="4"/>
+        <path d="M40 120 C90 140 130 120 160 135 S240 150 280 140" fill="none" stroke="#7fb8f5" stroke-width="7" stroke-linecap="round"/>
+        <g fill="none" stroke="#1f2340" stroke-width="2" stroke-dasharray="4 7" opacity=".35"><circle cx="175" cy="160" r="50"/><circle cx="175" cy="160" r="85"/></g>
+        <circle cx="120" cy="170" r="8" fill="#1f2340"/>
+        <text x="66" y="200" font-family="Manrope, sans-serif" font-weight="800" font-size="16" fill="#1f2340">Caen</text>
+        <path d="M175 168 c-14-16-20-24-20-34a20 20 0 0 1 40 0c0 10-6 18-20 34z" fill="#ff6f61" stroke="#1f2340" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="175" cy="134" r="7" fill="#fffbf5" stroke="#1f2340" stroke-width="3"/>
+        <rect x="140" y="182" width="112" height="28" rx="14" fill="#1f2340"/>
+        <text x="196" y="201" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="14" fill="#fffbf5">Mondeville</text>
+      </svg>
+    </div>
+    <div class="about-text reveal d2">
+      <span class="kicker">À propos</span>
+      <h2 style="font-size:clamp(2rem,4.4vw,3.2rem);font-weight:800;margin-top:16px">Briend Chauffage, le confort thermique côté Caen-Est.</h2>
+      <p><strong>Briend Chauffage</strong> est installateur de pompes à chaleur et de climatisation, basé à <strong>Mondeville (14120)</strong>.</p>
+      <p>Pompes à chaleur air-eau pour le chauffage central, air-air pour chauffer et rafraîchir pièce par pièce, climatisation réversible : l'activité tourne autour de ces équipements, de leur pose à leur entretien.</p>
+      <p>Les interventions se font à Mondeville, à Caen et dans les alentours. Pour en parler, le plus simple reste d'appeler le <a href="tel:+33660134018"><strong>06 60 13 40 18</strong></a>.</p>
+      <div class="chips">
+        <span class="chip" style="--c:var(--peach)">PAC air-eau</span>
+        <span class="chip" style="--c:var(--sky)">PAC air-air</span>
+        <span class="chip" style="--c:var(--mint)">Clim réversible</span>
+        <span class="chip" style="--c:var(--lavender)">Entretien</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXEMPLES ================= -->
+<section class="section" id="exemples" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Types d'interventions</span>
+      <h2>À quoi peut ressembler votre projet.</h2>
+      <p>Illustrations d'exemples de chantiers courants — de quoi vous projeter avant la visite.</p>
+    </div>
+    <div class="gallery">
+      <figure class="shot reveal d1">
+        <svg viewBox="0 0 320 200" aria-hidden="true">
+          <rect width="320" height="200" fill="#b9dcff"/>
+          <circle cx="270" cy="40" r="18" fill="#fffbf5" opacity=".8"/>
+          <rect y="160" width="320" height="40" fill="#a8ecd4"/>
+          <path d="M60 165V95l60-45 60 45v70z" fill="#fffbf5" stroke="#1f2340" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M48 100l72-56 72 56" fill="none" stroke="#ff6f61" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="105" y="122" width="30" height="43" rx="6" fill="#d6c8ff" stroke="#1f2340" stroke-width="3.5"/>
+          <rect x="74" y="102" width="24" height="22" rx="5" fill="#b9dcff" stroke="#1f2340" stroke-width="3.5"/>
+          <rect x="142" y="102" width="24" height="22" rx="5" fill="#b9dcff" stroke="#1f2340" stroke-width="3.5"/>
+          <path d="M180 140h16v8" fill="none" stroke="#1f2340" stroke-width="4" stroke-linecap="round"/>
+          <rect x="196" y="122" width="72" height="44" rx="10" fill="#fff" stroke="#1f2340" stroke-width="4"/>
+          <circle cx="220" cy="144" r="14" fill="#b9dcff" stroke="#1f2340" stroke-width="3"/>
+          <path d="M220 144l-6-8M220 144l9-3M220 144l-2 9" stroke="#1f2340" stroke-width="3" stroke-linecap="round"/>
+          <path d="M244 134h16M244 142h16M244 150h16" stroke="#1f2340" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+          <path d="M206 166v8M258 166v8" stroke="#1f2340" stroke-width="4" stroke-linecap="round"/>
+          <g fill="none" stroke="#ffa982" stroke-width="4" stroke-linecap="round"><path d="M282 110q8-8 0-16t0-16"/><path d="M296 116q8-8 0-16t0-16"/></g>
+        </svg>
+        <figcaption><b>Exemple : pompe à chaleur air-eau</b><span>Unité extérieure posée le long de la maison</span></figcaption>
+      </figure>
+      <figure class="shot reveal d2">
+        <svg viewBox="0 0 320 200" aria-hidden="true">
+          <rect width="320" height="200" fill="#ffcfb3"/>
+          <rect y="158" width="320" height="42" fill="#fffbf5" opacity=".7"/>
+          <rect x="88" y="28" width="144" height="40" rx="14" fill="#fff" stroke="#1f2340" stroke-width="4"/>
+          <path d="M102 56h116" stroke="#1f2340" stroke-width="3" stroke-linecap="round" opacity=".4"/>
+          <circle cx="214" cy="42" r="4" fill="#5fcfa8"/>
+          <g fill="none" stroke="#7fb8f5" stroke-width="5" stroke-linecap="round"><path d="M110 80q-6 14 0 28"/><path d="M160 80q-6 14 0 28"/><path d="M210 80q-6 14 0 28"/></g>
+          <rect x="70" y="128" width="130" height="34" rx="14" fill="#d6c8ff" stroke="#1f2340" stroke-width="4"/>
+          <rect x="84" y="112" width="102" height="26" rx="12" fill="#d6c8ff" stroke="#1f2340" stroke-width="4"/>
+          <path d="M80 162v10M190 162v10" stroke="#1f2340" stroke-width="4" stroke-linecap="round"/>
+          <rect x="238" y="132" width="34" height="30" rx="8" fill="#ff6f61" stroke="#1f2340" stroke-width="4"/>
+          <path d="M255 132c-14-14-14-34 0-46c14 12 14 32 0 46z" fill="#a8ecd4" stroke="#1f2340" stroke-width="4"/>
+          <path d="M255 132v-34" stroke="#1f2340" stroke-width="3"/>
+          <rect x="24" y="36" width="40" height="52" rx="8" fill="#fffbf5" stroke="#1f2340" stroke-width="4"/>
+          <path d="M44 36v52M24 62h40" stroke="#1f2340" stroke-width="3"/>
+        </svg>
+        <figcaption><b>Exemple : climatisation réversible murale</b><span>Split dans une pièce de vie</span></figcaption>
+      </figure>
+      <figure class="shot reveal d1">
+        <svg viewBox="0 0 320 200" aria-hidden="true">
+          <rect width="320" height="200" fill="#a8ecd4"/>
+          <rect y="160" width="320" height="40" fill="#5fcfa8" opacity=".5"/>
+          <rect x="64" y="70" width="120" height="86" rx="16" fill="#fff" stroke="#1f2340" stroke-width="4"/>
+          <circle cx="104" cy="113" r="26" fill="#b9dcff" stroke="#1f2340" stroke-width="3.5"/>
+          <path d="M104 113l-10-13M104 113l15-4M104 113l-4 16" stroke="#1f2340" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="142" y="84" width="30" height="58" rx="6" fill="#ffcfb3" stroke="#1f2340" stroke-width="3.5" transform="rotate(14 157 113)"/>
+          <path d="M76 156v8M172 156v8" stroke="#1f2340" stroke-width="4" stroke-linecap="round"/>
+          <path d="M214 60a14 14 0 0 0-16 18l-26 26a6 6 0 0 0 8 8l26-26a14 14 0 0 0 18-16l-8 8-8-2-2-8z" fill="#d6c8ff" stroke="#1f2340" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="226" y="96" width="68" height="84" rx="10" fill="#fffbf5" stroke="#1f2340" stroke-width="4"/>
+          <rect x="248" y="90" width="24" height="12" rx="5" fill="#ff6f61" stroke="#1f2340" stroke-width="3"/>
+          <g stroke="#1f2340" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M238 120l5 5 8-9M238 142l5 5 8-9M238 164l5 5 8-9"/><path d="M258 122h24M258 144h24M258 166h16" opacity=".5"/></g>
+        </svg>
+        <figcaption><b>Exemple : entretien d'unité extérieure</b><span>Nettoyage et contrôle des réglages</span></figcaption>
+      </figure>
+      <figure class="shot reveal d2">
+        <svg viewBox="0 0 320 200" aria-hidden="true">
+          <rect width="320" height="200" fill="#d6c8ff"/>
+          <path d="M40 180V80l100-56 100 56v100z" fill="#fffbf5" stroke="#1f2340" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M40 128h200M140 80v100" stroke="#1f2340" stroke-width="3.5"/>
+          <rect x="58" y="90" width="64" height="16" rx="7" fill="#fff" stroke="#1f2340" stroke-width="3"/>
+          <rect x="158" y="90" width="64" height="16" rx="7" fill="#fff" stroke="#1f2340" stroke-width="3"/>
+          <rect x="58" y="138" width="64" height="16" rx="7" fill="#fff" stroke="#1f2340" stroke-width="3"/>
+          <g fill="none" stroke="#7fb8f5" stroke-width="3.5" stroke-linecap="round"><path d="M74 112q-3 6 0 12M90 112q-3 6 0 12M106 112q-3 6 0 12"/><path d="M174 112q-3 6 0 12M190 112q-3 6 0 12M206 112q-3 6 0 12"/></g>
+          <g fill="none" stroke="#ffa982" stroke-width="3.5" stroke-linecap="round"><path d="M74 160q-3 6 0 12M90 160q-3 6 0 12M106 160q-3 6 0 12"/></g>
+          <path d="M240 170h18M222 98h36v72M122 146h36" fill="none" stroke="#ff6f61" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 7"/>
+          <rect x="252" y="140" width="56" height="40" rx="10" fill="#fff" stroke="#1f2340" stroke-width="4"/>
+          <circle cx="272" cy="160" r="12" fill="#b9dcff" stroke="#1f2340" stroke-width="3"/>
+          <path d="M292 152h8M292 160h8M292 168h8" stroke="#1f2340" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+        </svg>
+        <figcaption><b>Exemple : PAC air-air multi-split</b><span>Une unité extérieure, plusieurs pièces</span></figcaption>
+      </figure>
+    </div>
+    <div class="price reveal">
+      <div>
+        <h3>Tarifs : sur devis</h3>
+        <p>Chaque logement est différent : le prix dépend de l'équipement choisi, de la configuration et des travaux nécessaires. Le devis se prépare après échange et visite.</p>
+      </div>
+      <a class="btn btn-accent" href="#contact">Demander mon devis</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AVIS ================= -->
+<section id="avis">
+  <div class="wrap">
+    <div class="reviews reveal">
+      <svg class="bubble" viewBox="0 0 160 150" aria-hidden="true">
+        <path d="M80 10c40 0 70 24 70 56s-30 56-70 56c-8 0-16-1-23-3l-30 22 6-30C18 101 10 85 10 66 10 34 40 10 80 10z" fill="#fffbf5" stroke="#1f2340" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M80 44l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#ff6f61" stroke="#1f2340" stroke-width="4" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <span class="kicker">Vos avis comptent</span>
+        <h2 style="margin-top:14px">Votre retour aide vos voisins à bien choisir.</h2>
+        <p>Vous avez fait installer ou entretenir une pompe à chaleur ou une climatisation par Briend Chauffage ? Racontez votre expérience : quelques mots suffisent et ils comptent vraiment pour une entreprise locale.</p>
+        <a class="btn btn-ghost" href="mailto:briend-chauffage@outlook.fr?subject=Mon%20avis%20sur%20Briend%20Chauffage">Partager mon avis</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="kicker">Questions fréquentes</span>
+      <h2>Les questions qu'on nous pose souvent.</h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Air-eau ou air-air : quelle différence&nbsp;?<span class="pm" aria-hidden="true"></span></button>
+        <div class="faq-a"><div><p>La PAC air-eau chauffe l'eau de votre circuit (radiateurs, plancher chauffant) et peut produire l'eau chaude sanitaire. La PAC air-air souffle directement de l'air chaud ou frais via des unités intérieures. Le bon choix dépend surtout de vos émetteurs actuels et de vos envies de rafraîchissement l'été.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Une pompe à chaleur fonctionne-t-elle quand il gèle&nbsp;?<span class="pm" aria-hidden="true"></span></button>
+        <div class="faq-a"><div><p>Oui, les pompes à chaleur continuent de chauffer par temps froid, mais leur rendement baisse quand la température extérieure chute. C'est pourquoi le dimensionnement et le choix du modèle se font en tenant compte de votre logement et du climat local.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Une climatisation réversible peut-elle chauffer&nbsp;?<span class="pm" aria-hidden="true"></span></button>
+        <div class="faq-a"><div><p>Oui : « réversible » signifie que l'appareil inverse son cycle pour produire du chaud en hiver et du frais en été. C'est en pratique une pompe à chaleur air-air.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">À quelle fréquence faut-il entretenir sa PAC ou sa clim&nbsp;?<span class="pm" aria-hidden="true"></span></button>
+        <div class="faq-a"><div><p>Un entretien régulier est recommandé pour garder un bon rendement et prolonger la durée de vie de l'appareil ; certaines installations sont aussi soumises à des contrôles réglementaires. Le plus simple est d'en parler lors de l'installation pour convenir d'un rythme adapté.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Combien coûte une installation&nbsp;?<span class="pm" aria-hidden="true"></span></button>
+        <div class="faq-a"><div><p>Le prix varie selon le type de pompe à chaleur, la puissance nécessaire, le nombre de pièces et la configuration des lieux. C'est pour cela que chaque projet fait l'objet d'un devis personnalisé, après échange.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Intervenez-vous dans ma commune&nbsp;?<span class="pm" aria-hidden="true"></span></button>
+        <div class="faq-a"><div><p>Briend Chauffage est basé à Mondeville et intervient à Caen et dans les alentours. Un doute sur votre commune ? Un appel au 06 60 13 40 18 permet de le vérifier rapidement.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section" id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Contact &amp; devis</span>
+      <h2>On en parle&nbsp;? Le café est chaud (ou frais).</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="panel reveal">
+        <h3>Coordonnées</h3>
+        <div class="info-row"><span class="ii" style="--c:var(--peach)"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2340" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b>Téléphone</b><a href="tel:+33660134018">06 60 13 40 18</a></div></div>
+        <div class="info-row"><span class="ii" style="--c:var(--sky)"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2340" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><div><b>E-mail</b><a href="mailto:briend-chauffage@outlook.fr">briend-chauffage@outlook.fr</a></div></div>
+        <div class="info-row"><span class="ii" style="--c:var(--mint)"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2340" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>Zone</b><span>Mondeville (14120), Caen et alentours</span></div></div>
+        <div class="info-row"><span class="ii" style="--c:var(--lavender)"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2340" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Horaires</b><span>Sur rendez-vous – appelez pour convenir d'un créneau</span><br><span class="today" id="today"><i></i><em id="todayTxt" style="font-style:normal">Aujourd'hui : un appel suffit</em></span></div></div>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Mondeville%2014120" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8z"/></svg>
+          Itinéraire
+        </a>
+      </div>
+      <div class="panel reveal d2">
+        <h3>Demande de devis</h3>
+        <form id="form" novalidate>
+          <div class="row2">
+            <div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="name" placeholder="Votre nom"></div>
+            <div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" placeholder="06 …"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr"></div>
+            <div class="field"><label for="f-ville">Commune</label><input id="f-ville" name="ville" placeholder="Ex. Caen"></div>
+          </div>
+          <fieldset class="field" style="border:0;padding:0;margin:0">
+            <legend style="font-weight:700;font-size:.9rem;margin-bottom:6px">Votre projet</legend>
+            <div class="pills">
+              <input type="radio" name="projet" id="p1" value="PAC air-eau" checked><label for="p1">PAC air-eau</label>
+              <input type="radio" name="projet" id="p2" value="PAC air-air"><label for="p2">PAC air-air</label>
+              <input type="radio" name="projet" id="p3" value="Clim réversible"><label for="p3">Clim réversible</label>
+              <input type="radio" name="projet" id="p4" value="Entretien"><label for="p4">Entretien</label>
+            </div>
+          </fieldset>
+          <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Surface, type de logement, chauffage actuel…"></textarea></div>
+          <button class="btn btn-accent" type="submit">Envoyer ma demande</button>
+          <p class="form-msg" id="formMsg" role="status">Maquette de démonstration – le formulaire sera actif sur le site final.</p>
+          <p class="form-note">Vous préférez écrire directement ? <a href="mailto:briend-chauffage@outlook.fr">briend-chauffage@outlook.fr</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <a href="#top" class="logo">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 3c9 0 17 6 17 16s-7 18-17 18S3 29 3 19 11 3 20 3z" fill="#b9dcff"/>
+          <path d="M20 3C11 3 3 9 3 19s7 18 17 18V3z" fill="#ffcfb3"/>
+          <rect x="10" y="12" width="20" height="17" rx="5" fill="#fff" stroke="#1f2340" stroke-width="2.2"/>
+          <circle cx="16" cy="18" r="1.4" fill="#1f2340"/><circle cx="24" cy="18" r="1.4" fill="#1f2340"/>
+          <path d="M16.5 22.5q3.5 3 7 0" fill="none" stroke="#1f2340" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Briend Chauffage<small>PAC &amp; clim · Mondeville</small></span>
+      </a>
+      <p style="margin-top:14px;max-width:320px">Installation et entretien de pompes à chaleur air-eau, air-air et de climatisation réversible à Mondeville, Caen et alentours.</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+33660134018">06 60 13 40 18</a></li>
+        <li><a href="mailto:briend-chauffage@outlook.fr">briend-chauffage@outlook.fr</a></li>
+        <li>Mondeville (14120), Caen et alentours</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Horaires</h4>
+      <ul><li>Sur rendez-vous</li><li>Appelez pour convenir d'un créneau</li></ul>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#exemples">Exemples</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Devis</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© Briend Chauffage</span>
+    <span>Tarifs sur devis</span>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="fab" href="tel:+33660134018" aria-label="Appeler Briend Chauffage au 06 60 13 40 18">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+</a>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* menu burger */
+  var nav = document.getElementById('nav'), burger = document.getElementById('burger');
+  function setMenu(open){
+    nav.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  }
+  burger.addEventListener('click', function(){ setMenu(!nav.classList.contains('open')); });
+  document.querySelectorAll('#navLinks a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
+
+  /* interrupteur saison + alternance automatique */
+  var body = document.body, sw = document.getElementById('seasonSwitch'), auto = null;
+  function setSeason(s){
+    body.setAttribute('data-season', s);
+    sw.setAttribute('aria-checked', s === 'summer');
+  }
+  function toggle(){ setSeason(body.getAttribute('data-season') === 'winter' ? 'summer' : 'winter'); }
+  function stopAuto(){ if(auto){ clearInterval(auto); auto = null; } }
+  sw.addEventListener('click', function(){ stopAuto(); toggle(); });
+  document.querySelectorAll('.switch-wrap .lbl').forEach(function(l){
+    l.addEventListener('click', function(){ stopAuto(); setSeason(l.dataset.set); });
+  });
+  var m = new Date().getMonth();
+  setSeason(m >= 4 && m <= 8 ? 'summer' : 'winter');
+  if(!reduce){ auto = setInterval(toggle, 5000); }
+
+  /* apparition au défilement */
+  var els = document.querySelectorAll('.reveal');
+  if(reduce || !('IntersectionObserver' in window)){
+    els.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  /* bouton flottant : masqué tant que le hero (et ses boutons) est visible */
+  var fab=document.querySelector('.fab'), heroCta=document.querySelector('.hero-cta');
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(en){ fab.classList.toggle('hide', en[0].isIntersecting); }).observe(heroCta); }
+
+  /* FAQ accordéon */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement, open = !item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(o){ o.classList.remove('open'); o.querySelector('.faq-q').setAttribute('aria-expanded','false'); });
+      item.classList.toggle('open', open);
+      q.setAttribute('aria-expanded', open);
+    });
+  });
+
+  /* jour actuel */
+  var jours = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  document.getElementById('todayTxt').textContent = "Aujourd'hui, " + jours[new Date().getDay()] + " : un appel suffit";
+
+  /* formulaire (maquette) */
+  var form = document.getElementById('form'), msg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    msg.classList.remove('show'); void msg.offsetWidth; msg.classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>

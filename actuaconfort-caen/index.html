@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actuaconfort – Chauffagiste à Caen</title>
+<meta name="description" content="Actuaconfort, chauffagiste QUALIBAT à Caen, Villiers-le-Sec et environs (Calvados) : remplacement de chaudière gaz ou fioul, pompe à chaleur, climatisation, chauffe-eau thermodynamique et entretien.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#0e1a1c;
+  --sapin:#17292b;
+  --sapin-2:#1d3436;
+  --cuivre:#c07a4a;
+  --cuivre-clair:#d69467;
+  --champagne:#e8cfa4;
+  --ivoire:#f3ece0;
+  --gris:#8fa19f;
+  --filet:rgba(232,207,164,.22);
+  --filet-fort:rgba(192,122,74,.55);
+  --serif:"Cormorant Garamond","Cormorant",Garamond,"EB Garamond","Times New Roman",Georgia,serif;
+  --sans:"Lato","Helvetica Neue",Arial,system-ui,sans-serif;
+  --max:1180px;
+  --rayon:2px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-variant-numeric:lining-nums;background:var(--nuit);color:var(--ivoire);font-family:var(--sans);font-size:17px;line-height:1.65;font-weight:400;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:var(--champagne)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0;color:var(--ivoire)}
+p{margin:0 0 1em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.caps{font-family:var(--sans);font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;font-weight:700;color:var(--champagne)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:15px 26px;font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--cuivre);border-radius:var(--rayon);transition:background .3s,color .3s,box-shadow .3s,transform .3s;cursor:pointer}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-plein{background:var(--cuivre);color:var(--nuit)}
+.btn-plein:hover{background:var(--champagne);border-color:var(--champagne);box-shadow:0 0 30px rgba(232,207,164,.35);transform:translateY(-2px)}
+.btn-trait{background:transparent;color:var(--champagne)}
+.btn-trait:hover{background:rgba(192,122,74,.14);color:var(--ivoire);transform:translateY(-2px)}
+
+/* ---------- Navigation ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+.nav.solide{background:rgba(14,26,28,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom-color:var(--filet)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ivoire)}
+.logo svg{width:34px;height:38px}
+.logo b{font-family:var(--serif);font-size:1.55rem;font-weight:500;letter-spacing:.04em}
+.logo small{display:block;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);margin-top:-2px}
+.nav ul{list-style:none;display:flex;gap:30px;margin:0;padding:0;align-items:center}
+.nav ul a{color:var(--ivoire);text-decoration:none;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;position:relative;padding:6px 0}
+.nav ul a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--cuivre);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.nav ul a:not(.btn):hover::after{transform:scaleX(1)}
+.nav ul .btn{padding:11px 18px;font-size:.68rem}
+.burger{display:none;width:46px;height:46px;background:none;border:1px solid var(--filet-fort);border-radius:var(--rayon);cursor:pointer;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:1px;background:var(--champagne);transition:transform .3s,opacity .3s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 70px;overflow:hidden;
+  background:
+    radial-gradient(ellipse 60% 55% at 75% 55%,rgba(192,122,74,.16),transparent 70%),
+    radial-gradient(ellipse 80% 60% at 10% 0%,rgba(23,41,43,.9),transparent 70%),
+    linear-gradient(180deg,#0b1517 0%,var(--nuit) 55%,#12221f 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--filet-fort),transparent)}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center;width:100%}
+.hero .caps{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.hero .caps::before{content:"";width:42px;height:1px;background:var(--cuivre)}
+.hero h1{font-size:clamp(2.6rem,5vw,4.5rem);font-weight:400;letter-spacing:.005em}
+.hero h1 em{font-style:italic;color:var(--champagne)}
+.hero h1 .nom{display:block;font-size:.42em;font-style:normal;letter-spacing:.3em;text-transform:uppercase;color:var(--cuivre-clair);margin-top:18px;font-weight:500}
+.accroche{font-size:1.12rem;color:#d9d2c5;max-width:520px;margin:26px 0 34px;font-weight:300}
+.accroche strong{color:var(--ivoire);font-weight:400}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px}
+.labels{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+.label{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border:1px solid var(--filet-fort);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--champagne);position:relative}
+.label::before,.label::after{content:"";position:absolute;width:5px;height:5px;border:1px solid var(--cuivre);transform:rotate(45deg);background:var(--nuit);top:50%;margin-top:-3px}
+.label::before{left:-3px}.label::after{right:-3px}
+.label svg{width:15px;height:15px}
+.abbaye{position:relative;max-width:520px;margin-left:auto;width:100%}
+.abbaye svg{width:100%;height:auto;overflow:visible}
+.lueur{animation:pulse 4.2s ease-in-out infinite;transform-origin:center}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.etoile{animation:scintille 3.6s ease-in-out infinite}
+.etoile:nth-child(2n){animation-delay:1.2s}.etoile:nth-child(3n){animation-delay:2.1s}
+@keyframes scintille{0%,100%{opacity:.25}50%{opacity:.95}}
+.trace{stroke-dasharray:1400;stroke-dashoffset:1400;animation:trace 3.2s ease-out .2s forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+.flamme{animation:flamme 1.8s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
+@keyframes flamme{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.15)}}
+.helice{animation:tourne 6s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tourne{to{transform:rotate(360deg)}}
+
+/* ---------- Bandeau confiance ---------- */
+.confiance{background:var(--sapin);border-bottom:1px solid var(--filet)}
+.confiance ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.confiance li{padding:30px 24px;display:flex;gap:16px;align-items:center;border-left:1px solid var(--filet)}
+.confiance li:first-child{border-left:0}
+.confiance svg{width:34px;height:34px;flex:none}
+.confiance b{display:block;font-family:var(--serif);font-size:1.25rem;font-weight:500;line-height:1.2;color:var(--ivoire)}
+.confiance span{font-size:.82rem;color:var(--gris)}
+
+/* ---------- Sections ---------- */
+section{position:relative}
+.bloc{padding:120px 0}
+.bloc.alt{background:linear-gradient(180deg,var(--sapin) 0%,#132426 100%)}
+.entete{max-width:720px;margin-bottom:64px}
+.entete.centre{margin-left:auto;margin-right:auto;text-align:center}
+.num{display:inline-flex;align-items:center;gap:14px;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--cuivre-clair);margin-bottom:18px}
+.num i{font-style:normal;font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:var(--champagne)}
+.num::after{content:"";width:40px;height:1px;background:var(--cuivre)}
+.entete.centre .num::before{content:"";width:40px;height:1px;background:var(--cuivre)}
+.entete h2{font-size:clamp(2.2rem,4.4vw,3.4rem);font-weight:400}
+.entete h2 em{color:var(--champagne)}
+.entete p{color:#cfc8bb;margin-top:20px;font-weight:300;font-size:1.05rem}
+
+/* Services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--filet);border:1px solid var(--filet)}
+.carte{background:var(--nuit);padding:42px 34px 38px;position:relative;transition:background .4s;overflow:hidden}
+.carte::before{content:"";position:absolute;left:50%;top:-60%;width:260px;height:260px;margin-left:-130px;border-radius:50%;background:radial-gradient(circle,rgba(192,122,74,.22),transparent 70%);opacity:0;transition:opacity .5s}
+.carte:hover{background:#112022}
+.carte:hover::before{opacity:1}
+.carte .rom{position:absolute;top:26px;right:30px;font-family:var(--serif);font-style:italic;color:var(--gris);font-size:1rem}
+.carte svg{width:58px;height:58px;margin-bottom:26px;position:relative;transition:transform .4s}
+.carte:hover svg{transform:translateY(-4px)}
+.carte h3{font-size:1.7rem;margin-bottom:12px;position:relative}
+.carte p{color:#c9c2b5;font-size:.95rem;margin:0;position:relative;font-weight:300}
+
+/* Pourquoi */
+.atouts{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.atout{padding:34px 26px 30px;border:1px solid var(--filet);border-radius:120px 120px var(--rayon) var(--rayon);text-align:center;background:linear-gradient(180deg,rgba(192,122,74,.07),transparent 60%);transition:border-color .4s,transform .4s}
+.atout:hover{border-color:var(--filet-fort);transform:translateY(-6px)}
+.atout svg{width:48px;height:48px;margin:18px auto 20px}
+.atout h3{font-size:1.5rem;margin-bottom:12px}
+.atout p{font-size:.93rem;color:#c9c2b5;margin:0;font-weight:300}
+
+/* Étapes */
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;counter-reset:e}
+.etapes::before{content:"";position:absolute;top:44px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--cuivre),var(--cuivre),transparent)}
+.etape{text-align:center;padding:0 18px;position:relative}
+.etape .rond{width:88px;height:88px;margin:0 auto 28px;border:1px solid var(--cuivre);border-radius:50%;display:grid;place-items:center;background:var(--nuit);font-family:var(--serif);font-size:2.1rem;color:var(--champagne);position:relative;box-shadow:0 0 0 8px var(--nuit)}
+.bloc.alt .etape .rond{background:#152729;box-shadow:0 0 0 8px #152729}
+.etape .rond::after{content:"";position:absolute;inset:6px;border:1px solid var(--filet);border-radius:50%}
+.etape h3{font-size:1.5rem;margin-bottom:10px}
+.etape p{color:#c9c2b5;font-size:.94rem;font-weight:300;margin:0}
+
+/* À propos */
+.apropos{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+.apropos-visu{position:relative;aspect-ratio:4/5;border:1px solid var(--filet);border-radius:240px 240px var(--rayon) var(--rayon);overflow:hidden;background:radial-gradient(ellipse at 50% 70%,rgba(192,122,74,.25),transparent 65%),linear-gradient(180deg,var(--sapin),var(--nuit))}
+.apropos-visu svg{position:absolute;inset:0;width:100%;height:100%}
+.apropos-txt p{color:#d3ccbf;font-weight:300;font-size:1.05rem}
+.apropos-txt p:first-of-type::first-letter{font-family:var(--serif);font-size:4.2em;float:left;line-height:.85;margin:6px 12px 0 0;color:var(--cuivre-clair)}
+.fiche{margin-top:30px;border-top:1px solid var(--filet)}
+.fiche div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--filet);font-size:.92rem}
+.fiche dt{color:var(--gris);letter-spacing:.18em;text-transform:uppercase;font-size:.7rem;font-weight:700;padding-top:3px}
+.fiche dd{margin:0;text-align:right;color:var(--ivoire)}
+
+/* Galerie */
+.galerie{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.real{margin:0;border:1px solid var(--filet);background:var(--nuit);transition:border-color .4s,transform .4s}
+.real:hover{border-color:var(--filet-fort);transform:translateY(-6px)}
+.real .vue{aspect-ratio:1/1;background:radial-gradient(circle at 50% 60%,rgba(192,122,74,.18),transparent 65%),linear-gradient(180deg,#12231f,var(--nuit));border-bottom:1px solid var(--filet);display:grid;place-items:center;border-radius:160px 160px 0 0;margin:14px 14px 0;overflow:hidden}
+.real .vue svg{width:78%;height:78%}
+.real figcaption{padding:18px 20px 22px}
+.real figcaption small{display:block;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cuivre-clair);font-weight:700;margin-bottom:6px}
+.real figcaption span{font-family:var(--serif);font-size:1.3rem;line-height:1.2;color:var(--ivoire)}
+.tarif{margin-top:48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:30px 36px;border:1px solid var(--filet-fort);background:linear-gradient(90deg,rgba(192,122,74,.12),transparent)}
+.tarif h3{font-size:1.9rem}
+.tarif p{margin:6px 0 0;color:#cfc8bb;font-weight:300}
+
+/* Avis */
+.avis{max-width:760px;margin:0 auto;text-align:center;padding:60px 40px;border:1px solid var(--filet);position:relative;border-radius:300px 300px var(--rayon) var(--rayon);background:radial-gradient(ellipse at 50% 0%,rgba(232,207,164,.08),transparent 60%)}
+.avis svg{width:56px;height:56px;margin:0 auto 18px}
+.avis h2{font-size:clamp(2rem,4vw,3rem);font-weight:400;margin-bottom:16px}
+.avis p{color:#cfc8bb;font-weight:300;max-width:520px;margin:0 auto 28px}
+
+/* FAQ */
+.faq{max-width:860px;margin:0 auto;border-top:1px solid var(--filet)}
+.q{border-bottom:1px solid var(--filet)}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;background:none;border:0;color:var(--ivoire);padding:26px 4px;text-align:left;font-family:var(--serif);font-size:1.4rem;cursor:pointer;line-height:1.25}
+.q button:hover{color:var(--champagne)}
+.q button .rom{font-style:italic;color:var(--cuivre-clair);margin-right:14px;font-size:1.1rem;min-width:28px;display:inline-block}
+.q .plus{flex:none;width:30px;height:30px;border:1px solid var(--filet-fort);border-radius:50%;position:relative;transition:transform .35s,background .35s}
+.q .plus::before,.q .plus::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1px;background:var(--champagne);transform:translate(-50%,-50%)}
+.q .plus::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .35s}
+.q.open .plus{background:rgba(192,122,74,.2)}
+.q.open .plus::after{transform:translate(-50%,-50%) rotate(0)}
+.q .rep{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.q.open .rep{grid-template-rows:1fr}
+.q .rep>div{overflow:hidden}
+.q .rep p{padding:0 50px 26px 46px;margin:0;color:#cfc8bb;font-weight:300}
+
+/* Infos pratiques */
+.infos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.info{padding:38px 32px;border:1px solid var(--filet);background:var(--nuit)}
+.info svg{width:40px;height:40px;margin-bottom:20px}
+.info h3{font-size:1.6rem;margin-bottom:12px}
+.info p{color:#cfc8bb;font-weight:300;margin-bottom:20px}
+.info .gros{font-family:var(--serif);font-size:1.5rem;color:var(--champagne);text-decoration:none;display:block;margin-bottom:6px;word-break:break-word}
+.info .gros:hover{color:var(--ivoire)}
+.rdv{display:inline-block;padding:8px 14px;border:1px solid var(--filet-fort);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--champagne);font-weight:700;margin-bottom:16px}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.contact-intro p{color:#cfc8bb;font-weight:300}
+.coord{list-style:none;padding:0;margin:30px 0 0}
+.coord li{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--filet)}
+.coord svg{width:22px;height:22px;flex:none}
+.coord a{color:var(--ivoire);text-decoration:none;word-break:break-all}
+.coord a:hover{color:var(--champagne)}
+form{padding:44px 40px;border:1px solid var(--filet-fort);background:linear-gradient(180deg,rgba(23,41,43,.8),rgba(14,26,28,.9));position:relative}
+form::before{content:"";position:absolute;inset:8px;border:1px solid var(--filet);pointer-events:none}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:20px;position:relative}
+.champ{display:flex;flex-direction:column;gap:8px}
+.champ.large{grid-column:1/-1}
+.champ label{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--champagne)}
+.champ input,.champ select,.champ textarea{font:inherit;font-size:1rem;color:var(--ivoire);background:rgba(14,26,28,.7);border:0;border-bottom:1px solid var(--filet-fort);padding:12px 4px;border-radius:0;transition:border-color .3s,background .3s;width:100%}
+.champ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--cuivre) 50%),linear-gradient(135deg,var(--cuivre) 50%,transparent 50%);background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.champ select option{background:var(--sapin);color:var(--ivoire)}
+.champ textarea{min-height:120px;resize:vertical}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-bottom-color:var(--champagne);background:rgba(23,41,43,.9)}
+form .btn{margin-top:28px;position:relative}
+.msg{display:none;margin-top:22px;padding:16px 18px;border:1px solid var(--cuivre);background:rgba(192,122,74,.12);color:var(--champagne);position:relative}
+.msg.vu{display:block}
+
+/* Pied */
+footer{background:#0a1314;border-top:1px solid var(--filet);padding:80px 0 0}
+.pied{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:56px}
+.pied h4{font-family:var(--sans);font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--champagne);margin:0 0 18px;font-weight:700}
+.pied p,.pied li{color:#b8c3c1;font-size:.93rem;font-weight:300}
+.pied ul{list-style:none;padding:0;margin:0}
+.pied li{margin-bottom:8px}
+.pied a{color:#d9d2c5;text-decoration:none}
+.pied a:hover{color:var(--champagne)}
+.copy{border-top:1px solid var(--filet);padding:22px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--gris)}
+.demo{background:#060d0e;color:#a9b6b4;text-align:center;font-size:.78rem;padding:12px 16px;letter-spacing:.04em;border-top:1px solid rgba(192,122,74,.25)}
+
+/* Appel flottant */
+.flottant{display:none;position:fixed;right:18px;bottom:18px;z-index:40;width:60px;height:60px;border-radius:50%;background:var(--cuivre);color:var(--nuit);align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.45),0 0 0 0 rgba(232,207,164,.5);animation:appel 2.6s ease-out infinite}
+.flottant svg{width:26px;height:26px}
+@keyframes appel{0%{box-shadow:0 8px 30px rgba(0,0,0,.45),0 0 0 0 rgba(232,207,164,.5)}80%,100%{box-shadow:0 8px 30px rgba(0,0,0,.45),0 0 0 18px rgba(232,207,164,0)}}
+
+/* Apparitions */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  .nav ul{gap:20px}
+  .atouts{grid-template-columns:repeat(2,1fr)}
+  .galerie{grid-template-columns:repeat(2,1fr)}
+  .pied{grid-template-columns:1fr 1fr}
+}
+@media (max-width:940px){
+  .burger{display:block}
+  .nav ul{position:fixed;top:74px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(14,26,28,.98);border-bottom:1px solid var(--filet);padding:10px 24px 26px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s}
+  .nav.ouvert ul{opacity:1;visibility:visible;transform:none}
+  .nav.ouvert{background:rgba(14,26,28,.98)}
+  .nav ul li{border-bottom:1px solid var(--filet)}
+  .nav ul li:last-child{border:0;padding-top:18px}
+  .nav ul a{display:block;padding:16px 0}
+  .nav ul .btn{display:flex;justify-content:center;padding:15px}
+  .hero{padding-top:110px;min-height:auto}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .abbaye{max-width:420px;margin:0 auto}
+  .confiance ul{grid-template-columns:1fr 1fr}
+  .confiance li:nth-child(3){border-left:0}
+  .confiance li:nth-child(n+3){border-top:1px solid var(--filet)}
+  .services{grid-template-columns:1fr 1fr}
+  .etapes{grid-template-columns:1fr 1fr;row-gap:50px}
+  .etapes::before{display:none}
+  .apropos,.contact{grid-template-columns:1fr;gap:48px}
+  .apropos-visu{max-width:380px;margin:0 auto;width:100%}
+  .infos{grid-template-columns:1fr}
+  .flottant{display:flex}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .bloc{padding:84px 0}
+  .entete{margin-bottom:44px}
+  .hero h1 .nom{letter-spacing:.22em}
+  .hero-btns .btn{flex:1 1 100%;justify-content:center}
+  .confiance ul{grid-template-columns:1fr}
+  .confiance li{border-left:0!important;border-top:1px solid var(--filet);padding:20px 4px}
+  .confiance li:first-child{border-top:0}
+  .services,.atouts,.galerie,.etapes{grid-template-columns:1fr}
+  .carte{padding:36px 26px 32px}
+  .avis{padding:50px 22px;border-radius:180px 180px var(--rayon) var(--rayon)}
+  .q button{font-size:1.2rem;padding:22px 2px}
+  .q .rep p{padding:0 8px 22px 44px}
+  form{padding:34px 22px}
+  .champs{grid-template-columns:1fr}
+  .tarif{padding:26px 22px}
+  .tarif .btn{width:100%;justify-content:center}
+  .pied{grid-template-columns:1fr;gap:34px}
+  .fiche div{flex-direction:column;gap:2px}
+  .fiche dd{text-align:left}
+  .demo{padding-bottom:88px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .trace{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVIGATION ===================== -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#accueil" class="logo" aria-label="Actuaconfort, retour en haut">
+      <svg viewBox="0 0 34 38" fill="none" stroke="#c07a4a" stroke-width="1.3" aria-hidden="true">
+        <path d="M3 37V15a14 14 0 0 1 28 0v22"/><path d="M9 37V17a8 8 0 0 1 16 0v20"/>
+        <path d="M17 31c-3-2.4-3.4-5.2-1-8.2.4 1.7 1.4 2.4 2.4 2.6.2-2 .9-3.4 2-4.6 1.6 3.8 1.6 7.4-3.4 10.2z" fill="#e8cfa4" stroke="none"/>
+        <path d="M1 37h32"/>
+      </svg>
+      <span><b>Actuaconfort</b><small>Chauffage · PAC</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul id="menu">
+      <li><a href="#services">Prestations</a></li>
+      <li><a href="#methode">Méthode</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#exemples">Exemples</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact" class="btn btn-plein">Devis</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="accueil">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <p class="caps rv">Calvados · Chauffage &amp; confort</p>
+      <h1 class="rv d1">Une chaleur <em>sereine</em>,<br>des nuits plus douces.<span class="nom">Actuaconfort</span></h1>
+      <p class="accroche rv d2">Votre chaudière gaz ou fioul fatigue&nbsp;? Vous pensez à la <strong>pompe à chaleur</strong>, à la <strong>climatisation</strong> ou à un <strong>chauffe-eau thermodynamique</strong>&nbsp;? Actuaconfort vous accompagne autour de Caen avec des installations soignées, labellisées QUALIBAT.</p>
+      <div class="hero-btns rv d3">
+        <a href="tel:+33761712795" class="btn btn-plein">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+          Appeler
+        </a>
+        <a href="#contact" class="btn btn-trait">Demander un devis</a>
+      </div>
+      <div class="labels rv d4">
+        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="#c07a4a" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3 3h4v4l3 3-3 3v4h-4l-3 3-3-3H5v-4l-3-3 3-3V5h4z"/><path d="M8.5 12l2.4 2.4L15.5 9.8"/></svg>QUALIBAT Remplacement chaudière</span>
+        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="#c07a4a" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3 3h4v4l3 3-3 3v4h-4l-3 3-3-3H5v-4l-3-3 3-3V5h4z"/><path d="M8.5 12l2.4 2.4L15.5 9.8"/></svg>QUALIBAT PAC</span>
+      </div>
+    </div>
+
+    <!-- Façade stylisée de l'Abbaye-aux-Hommes -->
+    <div class="abbaye rv d2" aria-hidden="true">
+      <svg viewBox="0 0 520 600" fill="none">
+        <defs>
+          <radialGradient id="halo" cx="50%" cy="60%" r="50%">
+            <stop offset="0" stop-color="#e8cfa4" stop-opacity=".55"/>
+            <stop offset=".45" stop-color="#c07a4a" stop-opacity=".22"/>
+            <stop offset="1" stop-color="#c07a4a" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="sol" x1="0" x2="1">
+            <stop offset="0" stop-color="#c07a4a" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#c07a4a"/>
+            <stop offset="1" stop-color="#c07a4a" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <clipPath id="archeC"><path d="M196 560V362a64 64 0 0 1 128 0v198z"/></clipPath>
+        </defs>
+        <!-- étoiles -->
+        <g fill="#e8cfa4">
+          <circle class="etoile" cx="40" cy="60" r="1.4"/><circle class="etoile" cx="96" cy="28" r="1"/><circle class="etoile" cx="190" cy="40" r="1.2"/>
+          <circle class="etoile" cx="330" cy="22" r="1"/><circle class="etoile" cx="470" cy="70" r="1.5"/><circle class="etoile" cx="500" cy="190" r="1"/>
+          <circle class="etoile" cx="20" cy="230" r="1.1"/><circle class="etoile" cx="260" cy="70" r="1.6"/><circle class="etoile" cx="410" cy="34" r="1.1"/>
+          <path class="etoile" d="M262 108l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+        </g>
+        <!-- halo central -->
+        <ellipse class="lueur" cx="260" cy="450" rx="190" ry="170" fill="url(#halo)"/>
+
+        <g stroke="#c07a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <!-- tour gauche + flèche -->
+          <path class="trace" d="M78 560V210h80v350"/>
+          <path class="trace" d="M72 210h92M78 250h80M78 330h80M78 410h80"/>
+          <path d="M84 210L118 70l34 140"/>
+          <path d="M118 70V48M112 56h12" />
+          <path d="M96 210l22-90 22 90" stroke-opacity=".55"/>
+          <path d="M100 240v-14a6 6 0 0 1 12 0v14M124 240v-14a6 6 0 0 1 12 0v14" stroke-opacity=".75"/>
+          <path d="M94 318v-34a10 10 0 0 1 20 0v34M122 318v-34a10 10 0 0 1 20 0v34" stroke-opacity=".75"/>
+          <path d="M98 398v-40a8 8 0 0 1 16 0v40M122 398v-40a8 8 0 0 1 16 0v40" stroke-opacity=".6"/>
+          <!-- tour droite + flèche -->
+          <path class="trace" d="M362 560V210h80v350"/>
+          <path class="trace" d="M356 210h92M362 250h80M362 330h80M362 410h80"/>
+          <path d="M368 210L402 70l34 140"/>
+          <path d="M402 70V48M396 56h12"/>
+          <path d="M380 210l22-90 22 90" stroke-opacity=".55"/>
+          <path d="M384 240v-14a6 6 0 0 1 12 0v14M408 240v-14a6 6 0 0 1 12 0v14" stroke-opacity=".75"/>
+          <path d="M378 318v-34a10 10 0 0 1 20 0v34M406 318v-34a10 10 0 0 1 20 0v34" stroke-opacity=".75"/>
+          <path d="M382 398v-40a8 8 0 0 1 16 0v40M406 398v-40a8 8 0 0 1 16 0v40" stroke-opacity=".6"/>
+          <!-- corps central + pignon -->
+          <path class="trace" d="M158 560V250h204v310"/>
+          <path d="M158 250l102-62 102 62"/>
+          <circle cx="260" cy="226" r="14" stroke-opacity=".8"/>
+          <path d="M260 212v28M246 226h28" stroke-opacity=".5"/>
+          <path d="M158 298h204" stroke-opacity=".6"/>
+          <!-- arcature aveugle -->
+          <path d="M176 290v-16a8 8 0 0 1 16 0v16M200 290v-16a8 8 0 0 1 16 0v16M224 290v-16a8 8 0 0 1 16 0v16M280 290v-16a8 8 0 0 1 16 0v16M304 290v-16a8 8 0 0 1 16 0v16M328 290v-16a8 8 0 0 1 16 0v16" stroke-opacity=".55"/>
+        </g>
+        <!-- arches latérales -->
+        <g stroke="#c07a4a" stroke-width="1.4">
+          <path d="M84 560V470a34 34 0 0 1 68 0v90"/><path d="M92 560V470a26 26 0 0 1 52 0v90" stroke-opacity=".5"/>
+          <path d="M368 560V470a34 34 0 0 1 68 0v90"/><path d="M376 560V470a26 26 0 0 1 52 0v90" stroke-opacity=".5"/>
+          <!-- arche centrale à voussures -->
+          <path d="M180 560V362a80 80 0 0 1 160 0v198" stroke="#e8cfa4" stroke-opacity=".9"/>
+          <path d="M188 560V362a72 72 0 0 1 144 0v198" stroke-opacity=".7"/>
+          <path d="M196 560V362a64 64 0 0 1 128 0v198" stroke-opacity=".9"/>
+          <path d="M180 362h16M324 362h16" stroke-opacity=".7"/>
+        </g>
+        <!-- intérieur lumineux -->
+        <g clip-path="url(#archeC)">
+          <rect x="196" y="290" width="128" height="280" fill="#c07a4a" fill-opacity=".08"/>
+        </g>
+        <g filter="url(#glow)" stroke="#e8cfa4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <!-- chaudière murale -->
+          <rect x="218" y="352" width="56" height="80" rx="5"/>
+          <rect x="228" y="364" width="36" height="12" rx="2" stroke-opacity=".8"/>
+          <circle cx="234" cy="390" r="3.4"/><circle cx="246" cy="390" r="3.4"/>
+          <path d="M256 388h10M256 393h7" stroke-opacity=".7"/>
+          <path class="flamme" d="M246 422c-6-4-6-10-1-15 .5 2.6 2 3.6 3.4 3.8.3-3 1.3-5 3-6.7 2.6 6 2 12-5.4 17.9z" fill="#c07a4a" fill-opacity=".9" stroke="#e8cfa4" stroke-width="1"/>
+          <path d="M228 432v22M240 432v22M252 432v22M264 432v22" stroke-opacity=".75"/>
+          <path d="M226 454h40" stroke-opacity=".5"/>
+          <!-- pompe à chaleur au sol -->
+          <rect x="226" y="482" width="72" height="56" rx="4"/>
+          <circle cx="250" cy="510" r="18" stroke-opacity=".9"/>
+          <g class="helice" stroke-width="1.3">
+            <path d="M250 510c0-8 5-12 9-10M250 510c7 4 8 10 4 12M250 510c-7 4-13 2-13-2" />
+          </g>
+          <circle cx="250" cy="510" r="2" fill="#e8cfa4"/>
+          <path d="M276 494h14M276 502h14M276 510h14M276 518h14M276 526h14" stroke-opacity=".6"/>
+          <path d="M232 538v8M292 538v8" stroke-opacity=".8"/>
+          <path d="M298 498h12v-78h-36" stroke="#c07a4a" stroke-dasharray="3 4"/>
+        </g>
+        <!-- sol -->
+        <path d="M30 560h460" stroke="url(#sol)" stroke-width="1.2"/>
+        <path d="M70 572h380" stroke="url(#sol)" stroke-width=".8" stroke-opacity=".6"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONFIANCE ===================== -->
+<section class="confiance" aria-label="Repères">
+  <div class="wrap">
+    <ul>
+      <li class="rv"><svg viewBox="0 0 34 34" fill="none" stroke="#c07a4a" stroke-width="1.3"><path d="M17 2l4 4h6v6l4 5-4 5v6h-6l-4 4-4-4H7v-6l-4-5 4-5V6h6z"/><path d="M12 17l3.4 3.4L22.5 13"/></svg><div><b>QUALIBAT</b><span>Remplacement chaudière</span></div></li>
+      <li class="rv d1"><svg viewBox="0 0 34 34" fill="none" stroke="#c07a4a" stroke-width="1.3"><path d="M17 2l4 4h6v6l4 5-4 5v6h-6l-4 4-4-4H7v-6l-4-5 4-5V6h6z"/><circle cx="17" cy="17" r="5"/><path d="M17 12v10M12 17h10" stroke-opacity=".6"/></svg><div><b>QUALIBAT</b><span>Pompe à chaleur</span></div></li>
+      <li class="rv d2"><svg viewBox="0 0 34 34" fill="none" stroke="#c07a4a" stroke-width="1.3"><path d="M17 32s-10-9.5-10-17a10 10 0 0 1 20 0c0 7.5-10 17-10 17z"/><circle cx="17" cy="15" r="3.6"/></svg><div><b>Caen &amp; environs</b><span>Villiers-le-Sec, Calvados</span></div></li>
+      <li class="rv d3"><svg viewBox="0 0 34 34" fill="none" stroke="#c07a4a" stroke-width="1.3"><path d="M6 31V14a11 11 0 0 1 22 0v17"/><path d="M17 26c-3.4-2.6-3.6-6-1-9 .4 1.8 1.4 2.6 2.5 2.8.3-2.2 1-3.6 2-4.8 1.8 4.2 1.6 8-3.5 11z" fill="#c07a4a" fill-opacity=".35"/><path d="M3 31h28"/></svg><div><b>Chauffage &amp; climatisation</b><span>Chaudière, PAC, ECS</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== SERVICES ===================== -->
+<section class="bloc" id="services">
+  <div class="wrap">
+    <div class="entete rv">
+      <p class="num">I <i>Prestations</i></p>
+      <h2>Du vieux brûleur à la <em>pompe à chaleur</em>, un même soin du détail.</h2>
+      <p>Actuaconfort intervient sur l'ensemble de votre production de chaleur et d'eau chaude, de la dépose de l'ancien appareil à la mise en service du nouveau.</p>
+    </div>
+    <div class="services">
+      <article class="carte rv">
+        <span class="rom">i</span>
+        <svg viewBox="0 0 58 58" fill="none" stroke="#c07a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="6" width="30" height="40" rx="3"/><rect x="19" y="11" width="20" height="7" rx="1"/><circle cx="23" cy="25" r="2"/><circle cx="30" cy="25" r="2"/><path d="M29 41c-3-2-3.2-5-.8-7.6.3 1.4 1.1 2 1.9 2.2.2-1.6.8-2.7 1.6-3.6 1.4 3.2 1.2 6.4-2.7 9z" fill="#e8cfa4" fill-opacity=".5"/><path d="M20 46v7M27 46v7M34 46v7M40 46v7"/></svg>
+        <h3>Chaudière gaz</h3>
+        <p>Remplacement de votre chaudière gaz par un modèle récent, adapté à votre logement et à vos besoins en eau chaude.</p>
+      </article>
+      <article class="carte rv d1">
+        <span class="rom">ii</span>
+        <svg viewBox="0 0 58 58" fill="none" stroke="#c07a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="38" height="36" rx="3"/><path d="M10 24h38"/><circle cx="19" cy="19" r="2"/><path d="M26 19h16"/><rect x="18" y="30" width="22" height="13" rx="2"/><path d="M29 41c-2.4-1.6-2.6-4-.6-6 .3 1.1.9 1.6 1.6 1.7.2-1.3.6-2.1 1.3-2.8 1.1 2.5.9 5-2.3 7.1z" fill="#e8cfa4" fill-opacity=".5"/><path d="M29 14V6h10"/></svg>
+        <h3>Chaudière fioul</h3>
+        <p>Remplacement d'une chaudière fioul vieillissante et conseil sur les solutions de chauffage les plus adaptées à votre maison.</p>
+      </article>
+      <article class="carte rv d2">
+        <span class="rom">iii</span>
+        <svg viewBox="0 0 58 58" fill="none" stroke="#c07a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="14" width="48" height="32" rx="3"/><circle cx="22" cy="30" r="11"/><circle cx="22" cy="30" r="2" fill="#e8cfa4"/><path d="M22 30c0-6 4-8 6-6M22 30c5 3 5 7 2 9M22 30c-5 3-9 1-9-2"/><path d="M39 22h9M39 27h9M39 32h9M39 37h9"/><path d="M11 46v5M47 46v5"/></svg>
+        <h3>Pompe à chaleur</h3>
+        <p>Étude et installation de pompe à chaleur pour chauffer votre logement en puisant les calories de l'air extérieur.</p>
+      </article>
+      <article class="carte rv">
+        <span class="rom">iv</span>
+        <svg viewBox="0 0 58 58" fill="none" stroke="#c07a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="46" height="18" rx="4"/><path d="M12 24h34"/><circle cx="44" cy="18" r="1.5" fill="#e8cfa4"/><path d="M16 36c2 3 2 6 0 9M29 36c2 3 2 6 0 9M42 36c2 3 2 6 0 9" stroke="#e8cfa4" stroke-opacity=".7"/><path d="M29 4v4M25 6l4 2 4-2" stroke-opacity=".6"/></svg>
+        <h3>Climatisation</h3>
+        <p>Pose de climatisation pour garder une fraîcheur agréable l'été, avec des unités discrètes et bien implantées.</p>
+      </article>
+      <article class="carte rv d1">
+        <span class="rom">v</span>
+        <svg viewBox="0 0 58 58" fill="none" stroke="#c07a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12a10 10 0 0 1 20 0v38H19z"/><circle cx="29" cy="10" r="5"/><path d="M27 9c1-2 3-2 4 0" stroke-opacity=".7"/><path d="M23 24h12M23 30h12" stroke-opacity=".5"/><path d="M29 44c-3-2-3.2-5-1-7.5.4 1.4 1.1 2 2 2.2.2-1.6.8-2.7 1.6-3.6 1.3 3.2 1.1 6.3-2.6 8.9z" fill="#e8cfa4" fill-opacity=".5"/><path d="M24 50v4M34 50v4M14 54h30"/></svg>
+        <h3>Chauffe-eau thermodynamique</h3>
+        <p>Installation d'un ballon thermodynamique pour produire votre eau chaude sanitaire de façon plus économe.</p>
+      </article>
+      <article class="carte rv d2">
+        <span class="rom">vi</span>
+        <svg viewBox="0 0 58 58" fill="none" stroke="#c07a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M37 8a10 10 0 0 0-12 12L9 36a4 4 0 0 0 6 6l16-16a10 10 0 0 0 12-12l-6 6-5-1-1-5z"/><path d="M40 36l8 8M44 32l8 8" stroke-opacity=".6"/><circle cx="46" cy="40" r="9" stroke="#e8cfa4" stroke-opacity=".7"/><path d="M46 35v5l3 2" stroke="#e8cfa4"/></svg>
+        <h3>Entretien</h3>
+        <p>Suivi et entretien de vos équipements de chauffage pour qu'ils restent fiables et performants au fil des saisons.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== POURQUOI ===================== -->
+<section class="bloc alt" id="pourquoi">
+  <div class="wrap">
+    <div class="entete centre rv">
+      <p class="num">II <i>Pourquoi nous choisir</i></p>
+      <h2>Ce qui fait la <em>différence</em>, à la lueur des détails.</h2>
+    </div>
+    <div class="atouts">
+      <div class="atout rv">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#c07a4a" stroke-width="1.4" stroke-linejoin="round"><path d="M24 3l5 5h7v7l5 6-5 6v7h-7l-5 5-5-5h-7v-7l-5-6 5-6V8h7z"/><path d="M17 24l5 5 9-10"/></svg>
+        <h3>Doublement labellisé</h3>
+        <p>QUALIBAT pour le remplacement de chaudière et pour la pompe à chaleur&nbsp;: deux qualifications reconnues sur les métiers que nous exerçons.</p>
+      </div>
+      <div class="atout rv d1">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#c07a4a" stroke-width="1.4" stroke-linecap="round"><path d="M9 14h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H19l-7 6v-6H9a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z"/><path d="M35 20h4a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-2v5l-6-5" stroke-opacity=".6"/><path d="M12 23h16M12 27h10"/></svg>
+        <h3>Un interlocuteur direct</h3>
+        <p>Un seul numéro pour parler de votre projet, poser vos questions et suivre l'intervention, du premier appel à la mise en service.</p>
+      </div>
+      <div class="atout rv d2">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#c07a4a" stroke-width="1.4" stroke-linejoin="round"><path d="M6 22L24 8l18 14"/><path d="M10 19v22h28V19"/><path d="M20 41V30h8v11"/><circle cx="34" cy="13" r="3" stroke="#e8cfa4"/></svg>
+        <h3>Une solution sur mesure</h3>
+        <p>Gaz, fioul, pompe à chaleur&nbsp;: chaque logement est différent. Le choix de l'équipement part de votre maison, pas d'un catalogue.</p>
+      </div>
+      <div class="atout rv d3">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#c07a4a" stroke-width="1.4" stroke-linecap="round"><path d="M24 44s-14-12-14-24a14 14 0 0 1 28 0c0 12-14 24-14 24z"/><circle cx="24" cy="20" r="5"/></svg>
+        <h3>Ancré dans le Calvados</h3>
+        <p>Basé entre Caen et Villiers-le-Sec, Actuaconfort connaît les maisons normandes, leurs hivers humides et leurs installations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ÉTAPES ===================== -->
+<section class="bloc" id="methode">
+  <div class="wrap">
+    <div class="entete centre rv">
+      <p class="num">III <i>Comment ça se passe</i></p>
+      <h2>Quatre temps, <em>sans surprise</em>.</h2>
+    </div>
+    <div class="etapes">
+      <div class="etape rv"><div class="rond">I</div><h3>Premier échange</h3><p>Vous appelez ou écrivez&nbsp;: nous faisons le point sur votre équipement actuel et vos attentes.</p></div>
+      <div class="etape rv d1"><div class="rond">II</div><h3>Visite &amp; conseil</h3><p>Sur place, nous observons le logement et vous orientons vers la solution la plus pertinente.</p></div>
+      <div class="etape rv d2"><div class="rond">III</div><h3>Devis détaillé</h3><p>Vous recevez une proposition claire, poste par poste, pour décider en toute connaissance.</p></div>
+      <div class="etape rv d3"><div class="rond">IV</div><h3>Installation</h3><p>Dépose, pose, mise en service et explications d'usage&nbsp;: vous retrouvez une chaleur maîtrisée.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== À PROPOS ===================== -->
+<section class="bloc alt" id="apropos">
+  <div class="wrap apropos">
+    <div class="apropos-visu rv" aria-hidden="true">
+      <svg viewBox="0 0 400 500" fill="none" preserveAspectRatio="xMidYMid slice">
+        <g fill="#e8cfa4"><circle class="etoile" cx="80" cy="90" r="1.3"/><circle class="etoile" cx="300" cy="70" r="1.1"/><circle class="etoile" cx="200" cy="40" r="1.5"/><circle class="etoile" cx="340" cy="160" r="1"/><circle class="etoile" cx="60" cy="190" r="1"/></g>
+        <g stroke="#c07a4a" stroke-width="1.3">
+          <path d="M60 500V300a140 140 0 0 1 280 0v200"/>
+          <path d="M80 500V300a120 120 0 0 1 240 0v200" stroke-opacity=".55"/>
+          <path d="M100 500V300a100 100 0 0 1 200 0v200" stroke-opacity=".35"/>
+        </g>
+        <ellipse class="lueur" cx="200" cy="380" rx="120" ry="110" fill="url(#halo)"/>
+        <g stroke="#e8cfa4" stroke-width="1.5" stroke-linecap="round" filter="url(#glow)">
+          <path d="M200 420c-30-20-32-48-10-74 3 14 12 20 20 22 2-18 8-30 18-40 14 32 12 64-28 92z" fill="#c07a4a" fill-opacity=".35"/>
+          <path d="M200 410c-12-9-13-20-4-30 1.4 5 4.6 7.6 7.6 8.2 1-6.6 3-11 6.4-14.6 5 12 4 24-10 36.4z" fill="#e8cfa4" fill-opacity=".5" class="flamme"/>
+          <path d="M150 440h100M165 454h70" stroke-opacity=".6"/>
+        </g>
+      </svg>
+    </div>
+    <div class="apropos-txt">
+      <div class="entete rv" style="margin-bottom:30px">
+        <p class="num">IV <i>À propos</i></p>
+        <h2>Actuaconfort, le <em>confort thermique</em> comme métier.</h2>
+      </div>
+      <div class="rv d1">
+        <p>Actuaconfort est une entreprise de chauffage installée dans le Calvados, qui intervient à Caen, à Villiers-le-Sec et dans les communes alentour.</p>
+        <p>Son cœur de métier&nbsp;: le remplacement de chaudières gaz ou fioul, l'installation de pompes à chaleur et de climatisation, ainsi que la pose de chauffe-eau thermodynamiques.</p>
+        <p>L'entreprise est titulaire de deux qualifications QUALIBAT&nbsp;: Remplacement chaudière et Pompe à chaleur. Une exigence qui guide chaque chantier, de l'étude à l'entretien.</p>
+      </div>
+      <dl class="fiche rv d2">
+        <div><dt>Forme</dt><dd>EURL</dd></div>
+        <div><dt>Métier</dt><dd>Chauffagiste, pompe à chaleur</dd></div>
+        <div><dt>Labels</dt><dd>QUALIBAT Remplacement chaudière · QUALIBAT PAC</dd></div>
+        <div><dt>Zone</dt><dd>Caen, Villiers-le-Sec et environs (Calvados)</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXEMPLES ===================== -->
+<section class="bloc" id="exemples">
+  <div class="wrap">
+    <div class="entete rv">
+      <p class="num">V <i>Types de chantiers</i></p>
+      <h2>Les interventions que nous <em>réalisons</em>.</h2>
+      <p>Illustrations indicatives des chantiers types menés par Actuaconfort, pour vous aider à vous projeter.</p>
+    </div>
+    <div class="galerie">
+      <figure class="real rv">
+        <div class="vue"><svg viewBox="0 0 200 200" fill="none" stroke="#e8cfa4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 30h160" stroke="#c07a4a" stroke-opacity=".5"/><rect x="62" y="40" width="76" height="100" rx="6"/><rect x="76" y="54" width="48" height="16" rx="2" stroke-opacity=".8"/><circle cx="84" cy="86" r="4"/><circle cx="100" cy="86" r="4"/><path class="flamme" d="M100 128c-8-5-8.5-13-2-20 .7 3.4 2.6 4.8 4.4 5.2.4-4 1.7-6.6 4-8.8 3.4 8 3 16-6.4 23.6z" fill="#c07a4a" fill-opacity=".7"/><path d="M76 140v34M90 140v34M110 140v34M124 140v34" stroke="#c07a4a"/><path d="M60 174h80" stroke="#c07a4a" stroke-opacity=".6"/></svg></div>
+        <figcaption><small>Exemple</small><span>Remplacement de chaudière murale gaz</span></figcaption>
+      </figure>
+      <figure class="real rv d1">
+        <div class="vue"><svg viewBox="0 0 200 200" fill="none" stroke="#e8cfa4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M30 150V70l50-34 50 34v80" stroke="#c07a4a"/><rect x="58" y="96" width="22" height="26" stroke="#c07a4a" stroke-opacity=".7"/><rect x="120" y="112" width="60" height="44" rx="4"/><circle cx="140" cy="134" r="14"/><g class="helice"><path d="M140 134c0-7 4-10 7-8M140 134c6 3 7 8 3 10M140 134c-6 3-10 1-10-2"/></g><path d="M160 122h14M160 130h14M160 138h14M160 146h14" stroke-opacity=".6"/><path d="M120 134h-20v-20" stroke="#c07a4a" stroke-dasharray="3 4"/><path d="M14 160h176" stroke="#c07a4a" stroke-opacity=".6"/></svg></div>
+        <figcaption><small>Exemple</small><span>Installation de pompe à chaleur air/eau</span></figcaption>
+      </figure>
+      <figure class="real rv d2">
+        <div class="vue"><svg viewBox="0 0 200 200" fill="none" stroke="#e8cfa4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M70 52a30 30 0 0 1 60 0v116H70z"/><circle cx="100" cy="46" r="14"/><g class="helice" stroke-width="1.3"><path d="M100 46c0-6 3-8 6-6M100 46c5 2 5 6 2 8M100 46c-5 2-8 1-8-2"/></g><path d="M82 90h36M82 104h36" stroke-opacity=".5"/><path d="M100 150c-6-4-6.4-10-1.6-15 .6 2.6 2 3.6 3.4 4 .3-3 1.2-5 3-6.6 2.6 6 2.2 12-4.8 17.6z" fill="#c07a4a" fill-opacity=".6"/><path d="M84 168v12M116 168v12M50 180h100" stroke="#c07a4a"/><path d="M130 130h30v40" stroke="#c07a4a" stroke-dasharray="3 4"/></svg></div>
+        <figcaption><small>Exemple</small><span>Pose d'un chauffe-eau thermodynamique</span></figcaption>
+      </figure>
+      <figure class="real rv d3">
+        <div class="vue"><svg viewBox="0 0 200 200" fill="none" stroke="#e8cfa4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 40h160M20 40v130" stroke="#c07a4a" stroke-opacity=".5"/><rect x="40" y="56" width="120" height="36" rx="8"/><path d="M52 80h96"/><circle cx="146" cy="68" r="2" fill="#e8cfa4"/><path d="M60 108c4 6 4 12 0 18M100 108c4 6 4 12 0 18M140 108c4 6 4 12 0 18" stroke="#c07a4a"/><path d="M92 146l8-6 8 6M100 140v24M92 158l8 6 8-6" stroke-opacity=".7"/></svg></div>
+        <figcaption><small>Exemple</small><span>Climatisation murale dans un séjour</span></figcaption>
+      </figure>
+    </div>
+    <div class="tarif rv">
+      <div>
+        <h3>Tarifs : sur devis</h3>
+        <p>Chaque logement est unique&nbsp;: le prix est établi après échange et visite, de façon détaillée.</p>
+      </div>
+      <a href="#contact" class="btn btn-plein">Demander un devis</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AVIS ===================== -->
+<section class="bloc alt" id="avis">
+  <div class="wrap">
+    <div class="avis rv">
+      <p class="num" style="justify-content:center">VI <i>Avis clients</i></p>
+      <svg viewBox="0 0 56 56" fill="none" stroke="#c07a4a" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M28 6l6.4 13 14.4 2.1-10.4 10.1 2.4 14.3L28 38.8l-12.8 6.7 2.4-14.3L7.2 21.1l14.4-2.1z"/></svg>
+      <h2>Vos avis <em style="color:var(--champagne)">comptent</em></h2>
+      <p>Vous avez fait appel à Actuaconfort&nbsp;? Votre retour aide d'autres habitants du Calvados à choisir leur chauffagiste en confiance.</p>
+      <a href="mailto:actuaconfort@gmail.com?subject=Mon%20avis%20sur%20Actuaconfort" class="btn btn-trait">Partager mon avis</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="bloc" id="faq">
+  <div class="wrap">
+    <div class="entete centre rv">
+      <p class="num">VII <i>Questions fréquentes</i></p>
+      <h2>Vos questions, <em>nos réponses</em>.</h2>
+    </div>
+    <div class="faq rv">
+      <div class="q"><button aria-expanded="false"><span><span class="rom">i.</span>Quand faut-il envisager de remplacer sa chaudière&nbsp;?</span><span class="plus"></span></button><div class="rep"><div><p>Des pannes répétées, une consommation qui grimpe, un confort irrégulier ou un appareil ancien sont autant de signaux. Un diagnostic sur place permet de savoir si une réparation suffit ou si un remplacement est plus raisonnable.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span><span class="rom">ii.</span>Une pompe à chaleur convient-elle à ma maison&nbsp;?</span><span class="plus"></span></button><div class="rep"><div><p>Cela dépend de l'isolation, du type d'émetteurs (radiateurs, plancher chauffant) et de la configuration du terrain. C'est précisément l'objet de la visite préalable&nbsp;: vérifier la pertinence du projet avant tout devis.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span><span class="rom">iii.</span>Pourquoi choisir un professionnel QUALIBAT&nbsp;?</span><span class="plus"></span></button><div class="rep"><div><p>La qualification QUALIBAT atteste de compétences contrôlées sur un domaine précis. Elle est aussi souvent demandée pour accéder à certaines aides à la rénovation énergétique, selon les dispositifs en vigueur au moment de votre projet.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span><span class="rom">iv.</span>Puis-je bénéficier d'aides financières&nbsp;?</span><span class="plus"></span></button><div class="rep"><div><p>Des aides existent pour certains travaux de chauffage, mais leurs conditions évoluent régulièrement et dépendent de votre situation. Nous pouvons en parler lors du devis&nbsp;; les sites officiels restent la référence pour vérifier votre éligibilité.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span><span class="rom">v.</span>À quelle fréquence entretenir son installation&nbsp;?</span><span class="plus"></span></button><div class="rep"><div><p>Un entretien régulier est recommandé, et pour les chaudières il est encadré par la réglementation. Il préserve la sécurité, le rendement et la durée de vie de l'équipement. Parlons-en pour définir le suivi adapté à votre appareil.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span><span class="rom">vi.</span>Dans quel secteur intervenez-vous&nbsp;?</span><span class="plus"></span></button><div class="rep"><div><p>Actuaconfort intervient à Caen, à Villiers-le-Sec et dans les environs, dans le Calvados. Appelez-nous pour vérifier que votre commune est bien couverte.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== INFOS PRATIQUES ===================== -->
+<section class="bloc alt" id="infos">
+  <div class="wrap">
+    <div class="entete rv">
+      <p class="num">VIII <i>Infos pratiques</i></p>
+      <h2>Nous <em>trouver</em>, nous joindre.</h2>
+    </div>
+    <div class="infos">
+      <div class="info rv">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#c07a4a" stroke-width="1.4" stroke-linecap="round"><circle cx="20" cy="20" r="16"/><path d="M20 10v10l7 4"/></svg>
+        <h3>Horaires</h3>
+        <span class="rdv">Sur rendez-vous</span>
+        <p>Sur rendez-vous – appelez pour convenir d'un créneau.</p>
+        <a href="tel:+33761712795" class="btn btn-trait">Appeler</a>
+      </div>
+      <div class="info rv d1">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#c07a4a" stroke-width="1.4"><path d="M20 37s-12-11-12-20a12 12 0 0 1 24 0c0 9-12 20-12 20z"/><circle cx="20" cy="17" r="4.4"/></svg>
+        <h3>Zone d'intervention</h3>
+        <p>Caen, Villiers-le-Sec et environs (Calvados).</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Caen" target="_blank" rel="noopener" class="btn btn-trait">Itinéraire</a>
+      </div>
+      <div class="info rv d2">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#c07a4a" stroke-width="1.4" stroke-linejoin="round"><path d="M9 5h7l3 8-4 2.5a18 18 0 0 0 9.5 9.5L27 21l8 3v7a3 3 0 0 1-3 3A27 27 0 0 1 6 8a3 3 0 0 1 3-3z"/></svg>
+        <h3>Contact direct</h3>
+        <a href="tel:+33761712795" class="gros">07 61 71 27 95</a>
+        <a href="mailto:actuaconfort@gmail.com" class="gros" style="font-size:1.15rem">actuaconfort@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="bloc" id="contact">
+  <div class="wrap contact">
+    <div class="contact-intro rv">
+      <div class="entete" style="margin-bottom:24px">
+        <p class="num">IX <i>Contact</i></p>
+        <h2>Parlons de votre <em>projet</em>.</h2>
+      </div>
+      <p>Remplacement de chaudière, pompe à chaleur, climatisation ou chauffe-eau&nbsp;: décrivez votre besoin, Actuaconfort revient vers vous pour en discuter.</p>
+      <ul class="coord">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#c07a4a" stroke-width="1.5"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><a href="tel:+33761712795">07 61 71 27 95</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#c07a4a" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg><a href="mailto:actuaconfort@gmail.com">actuaconfort@gmail.com</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#c07a4a" stroke-width="1.5"><path d="M12 22s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Caen, Villiers-le-Sec et environs</span></li>
+      </ul>
+    </div>
+    <form id="form" class="rv d1" novalidate>
+      <div class="champs">
+        <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" type="text" autocomplete="name" required></div>
+        <div class="champ"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+        <div class="champ"><label for="mail">Email</label><input id="mail" name="mail" type="email" autocomplete="email"></div>
+        <div class="champ"><label for="commune">Commune</label><input id="commune" name="commune" type="text" autocomplete="address-level2"></div>
+        <div class="champ large"><label for="objet">Votre projet</label>
+          <select id="objet" name="objet">
+            <option>Remplacement de chaudière gaz</option>
+            <option>Remplacement de chaudière fioul</option>
+            <option>Pompe à chaleur</option>
+            <option>Climatisation</option>
+            <option>Chauffe-eau thermodynamique</option>
+            <option>Entretien</option>
+            <option>Autre demande</option>
+          </select>
+        </div>
+        <div class="champ large"><label for="message">Message</label><textarea id="message" name="message" placeholder="Type de logement, équipement actuel, vos attentes…"></textarea></div>
+      </div>
+      <button type="submit" class="btn btn-plein">Envoyer ma demande</button>
+      <p class="msg" id="msg" role="status">Maquette de démonstration – le formulaire sera actif sur le site final.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ===================== PIED ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="pied">
+      <div>
+        <a href="#accueil" class="logo" style="margin-bottom:18px">
+          <svg viewBox="0 0 34 38" fill="none" stroke="#c07a4a" stroke-width="1.3" aria-hidden="true"><path d="M3 37V15a14 14 0 0 1 28 0v22"/><path d="M9 37V17a8 8 0 0 1 16 0v20"/><path d="M17 31c-3-2.4-3.4-5.2-1-8.2.4 1.7 1.4 2.4 2.4 2.6.2-2 .9-3.4 2-4.6 1.6 3.8 1.6 7.4-3.4 10.2z" fill="#e8cfa4" stroke="none"/><path d="M1 37h32"/></svg>
+          <span><b>Actuaconfort</b><small>Chauffage · PAC</small></span>
+        </a>
+        <p>Chauffagiste dans le Calvados&nbsp;: chaudières gaz et fioul, pompes à chaleur, climatisation et chauffe-eau thermodynamiques. QUALIBAT Remplacement chaudière et QUALIBAT PAC.</p>
+      </div>
+      <div>
+        <h4>Coordonnées</h4>
+        <ul>
+          <li><a href="tel:+33761712795">07 61 71 27 95</a></li>
+          <li><a href="mailto:actuaconfort@gmail.com">actuaconfort@gmail.com</a></li>
+          <li>Caen, Villiers-le-Sec et environs (Calvados)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Horaires</h4>
+        <ul><li>Sur rendez-vous</li><li>Appelez pour convenir d'un créneau</li></ul>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#services">Prestations</a></li>
+          <li><a href="#methode">Méthode</a></li>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy"><span>© <span id="annee">2026</span> Actuaconfort – EURL</span><span>Chauffage &amp; confort · Calvados</span></div>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a href="tel:+33761712795" class="flottant" aria-label="Appeler Actuaconfort au 07 61 71 27 95">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+</a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  function scrolled(){nav.classList.toggle('solide',window.scrollY>30)}
+  scrolled();window.addEventListener('scroll',scrolled,{passive:true});
+  function fermer(){nav.classList.remove('ouvert');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Ouvrir le menu')}
+  burger.addEventListener('click',function(){
+    var o=nav.classList.toggle('ouvert');
+    burger.setAttribute('aria-expanded',o?'true':'false');
+    burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');
+  });
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',fermer)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fermer()});
+
+  // FAQ
+  document.querySelectorAll('.q button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var q=b.parentElement,o=q.classList.toggle('open');
+      b.setAttribute('aria-expanded',o?'true':'false');
+    });
+  });
+
+  // Apparitions
+  var els=document.querySelectorAll('.rv');
+  var reduit=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduit||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}
+  else{
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(e){io.observe(e)});
+  }
+
+  // Formulaire
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    document.getElementById('msg').classList.add('vu');
+  });
+
+  document.getElementById('annee').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
