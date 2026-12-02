@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pannier – chauffagiste à Le Mans</title>
+<meta name="description" content="Pannier, chauffagiste au Mans et en Sarthe : chaudière gaz ou fioul, pompe à chaleur, climatisation, chauffe-eau thermodynamique. QUALIBAT PAC et QUALIBAT Remplacement chaudière. Tél. 02 43 84 27 15.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500&family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blanc:#ffffff;
+  --noir:#0d0d0d;
+  --gris:#7a7a7a;
+  --gris-texte:#5f5f5f;   /* gris lisible AA pour petits textes */
+  --gris-clair:#efefef;
+  --orange:#ff5a1f;
+  --filet:1px solid var(--noir);
+  --filet-l:1px solid var(--gris-clair);
+  --sans:"Familjen Grotesk",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Azeret Mono",ui-monospace,Menlo,monospace;
+  --pad:40px;
+  --gap:24px;
+  --nav-h:64px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blanc);color:var(--noir);font-family:var(--sans);font-size:18px;line-height:1.5;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--noir);color:var(--blanc);padding:8px 12px;z-index:100}
+.skip:focus{left:16px;top:8px}
+
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.meta{font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase;font-weight:400}
+.meta--g{color:var(--gris-texte)}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 24px;border:var(--filet);text-decoration:none;font-weight:500;font-size:17px;letter-spacing:-.005em;transition:background .25s,color .25s,border-color .25s;cursor:pointer;background:transparent}
+.btn svg{width:18px;height:18px;flex:none;transition:transform .25s}
+.btn--plein{background:var(--orange);border-color:var(--orange);color:var(--noir)}
+.btn--plein:hover{background:var(--noir);border-color:var(--noir);color:var(--blanc)}
+.btn--trait:hover{background:var(--noir);color:var(--blanc)}
+.btn:hover svg{transform:translateX(3px)}
+
+/* ---------- Navigation ---------- */
+.nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);background:rgba(255,255,255,.96);backdrop-filter:blur(6px);z-index:50;border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.is-scrolled{border-bottom-color:var(--noir)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font-weight:700;font-size:22px;letter-spacing:-.04em;text-decoration:none;display:inline-flex;align-items:baseline}
+.logo i{font-style:normal;color:var(--orange)}
+.nav__links{display:flex;gap:28px;align-items:center}
+.nav__links a{text-decoration:none;font-size:15px;position:relative;padding:4px 0}
+.nav__links a span{font-family:var(--mono);font-size:10px;color:var(--gris-texte);margin-right:6px;vertical-align:2px}
+.nav__links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--noir);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav__links a:hover::after{transform:scaleX(1)}
+.nav__mob-tel{display:none!important}
+.nav__tel{font-family:var(--mono);font-size:13px;text-decoration:none;border:var(--filet);padding:8px 12px;transition:background .25s,color .25s}
+.nav__tel:hover{background:var(--noir);color:var(--blanc)}
+.burger{display:none;width:44px;height:44px;border:var(--filet);background:var(--blanc);cursor:pointer;position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:1.5px;background:var(--noir);transition:transform .3s,opacity .3s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:26px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(var(--nav-h) + 40px) var(--pad) 120px;position:relative;overflow:hidden}
+.hero__kicker{margin-bottom:28px}
+.hero__title{font-weight:700;font-size:clamp(5rem,19vw,19rem);line-height:.86;letter-spacing:-.06em;position:relative;z-index:1;margin-left:-.04em}
+.hero__dot{position:relative;display:inline-block}
+.hero__bl{display:inline-block;width:0;height:0;vertical-align:baseline}
+.hero__sun{position:absolute;z-index:-1;width:.46em;height:.46em;max-width:none;left:50%;top:var(--sun-top,50%);transform:translate(-50%,-50%);pointer-events:none}
+.hero__sun circle{fill:var(--orange);transform-origin:50% 50%;animation:pulse 5.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(.9);opacity:.95}50%{transform:scale(1.04);opacity:1}}
+.hero__line{margin-top:36px;font-size:clamp(1.15rem,2.2vw,1.75rem);font-weight:500;letter-spacing:-.015em}
+.hero__line b{font-weight:400;color:var(--gris)}
+.hero__accroche{max-width:34em;margin:18px auto 0;color:var(--gris-texte);font-size:17px}
+.hero__curve{width:min(320px,80%);margin:34px auto 0;height:auto}
+.hero__cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.hero__meta{position:absolute;left:var(--pad);right:var(--pad);bottom:28px;border-top:var(--filet);padding-top:14px;display:flex;justify-content:center;gap:10px 18px;flex-wrap:wrap}
+.hero__meta span+span::before{content:"·";margin-right:18px;color:var(--orange)}
+
+/* ---------- Bandeau confiance ---------- */
+.trust{border-top:var(--filet);border-bottom:var(--filet)}
+.trust .grid{padding:0}
+.trust__item{grid-column:span 3;padding:26px 0 26px 0;display:flex;gap:16px;align-items:flex-start;border-left:var(--filet);padding-left:20px}
+.trust__item:first-child{border-left:0;padding-left:0}
+.trust__item svg{width:28px;height:28px;flex:none;margin-top:2px}
+.trust__item strong{display:block;font-weight:600;font-size:17px;line-height:1.25}
+.trust__item small{display:block;margin-top:4px}
+
+/* ---------- Sections ---------- */
+section.sec{padding:140px 0 0}
+.sec-head{margin-bottom:72px;align-items:start}
+.sec-num{grid-column:1 / span 2;font-family:var(--mono);font-size:13px;padding-top:14px;border-top:var(--filet);display:flex;gap:10px}
+.sec-num em{font-style:normal;color:var(--orange)}
+.sec-title{grid-column:3 / span 7;font-size:clamp(2.6rem,5.4vw,5rem);line-height:.95;letter-spacing:-.045em;font-weight:600;border-top:var(--filet);padding-top:10px}
+.sec-lede{grid-column:3 / span 6;margin-top:28px;font-size:20px;line-height:1.45;color:var(--noir);max-width:36em}
+.sec-side{grid-column:10 / span 3;border-top:var(--filet);padding-top:14px}
+
+/* Services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:var(--filet)}
+.svc__card{padding:32px 28px 40px 0;border-bottom:var(--filet);position:relative;transition:background .3s}
+.svc__card:not(:nth-child(3n+1)){padding-left:28px;border-left:var(--filet)}
+.svc__card .n{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px}
+.svc__card svg.ic{width:52px;height:52px;transition:transform .4s}
+.svc__card h3{font-size:26px;letter-spacing:-.025em;font-weight:600;line-height:1.1;margin-bottom:12px}
+.svc__card p{color:var(--gris-texte);font-size:16.5px;max-width:24em}
+.svc__card::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--orange);transition:width .45s}
+.svc__card:hover::after{width:100%}
+.svc__card:hover svg.ic{transform:translateY(-4px)}
+.svc__card:hover .ic .acc{stroke:var(--orange)}
+.ic{fill:none;stroke:var(--noir);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ic .acc{transition:stroke .3s}
+
+/* Atouts */
+.why{align-items:start}
+.why__list{grid-column:1 / span 7;border-top:var(--filet)}
+.why__item{display:grid;grid-template-columns:80px 1fr;gap:var(--gap);padding:28px 0;border-bottom:var(--filet)}
+.why__item h3{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-bottom:8px}
+.why__item p{color:var(--gris-texte);font-size:17px}
+.why__fig{grid-column:9 / span 4;border-top:var(--filet);padding-top:14px;position:sticky;top:calc(var(--nav-h) + 24px)}
+.why__fig svg{width:100%;height:auto;margin:22px 0 14px}
+.why__fig figcaption{font-size:15px;color:var(--gris-texte)}
+.chart .ax{stroke:var(--noir);stroke-width:1}
+.chart .gd{stroke:var(--gris-clair);stroke-width:1}
+.chart .cs{stroke:var(--gris);stroke-width:1;stroke-dasharray:4 4;fill:none}
+.chart .cv{stroke:var(--orange);stroke-width:1.5;fill:none}
+.chart .cn{stroke:var(--noir);stroke-width:1.5;fill:none}
+.chart text{font-family:var(--mono);font-size:9.5px;fill:var(--gris-texte);text-transform:uppercase}
+.draw{stroke-dasharray:var(--len,900);stroke-dashoffset:var(--len,900);transition:stroke-dashoffset 2.4s cubic-bezier(.6,.1,.2,1)}
+.is-in .draw,.is-in.draw{stroke-dashoffset:0}
+
+/* Étapes */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.step{border-top:var(--filet);padding-top:18px;position:relative}
+.step__n{font-size:clamp(4rem,7vw,6.5rem);font-weight:600;letter-spacing:-.06em;line-height:.9;margin-bottom:40px;display:flex;align-items:flex-start;gap:6px}
+.step__n small{font-family:var(--mono);font-size:11px;letter-spacing:0;font-weight:400;color:var(--gris-texte);margin-top:8px}
+.step h3{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-bottom:8px}
+.step p{color:var(--gris-texte);font-size:16.5px}
+.step::before{content:"";position:absolute;top:-1px;left:0;height:2px;width:0;background:var(--orange);transition:width 1s .2s}
+.step.is-in::before{width:36px}
+
+/* À propos */
+.about{align-items:start}
+.about__txt{grid-column:3 / span 5}
+.about__txt p{font-size:22px;line-height:1.45;letter-spacing:-.01em}
+.about__txt p+p{margin-top:22px}
+.about__txt .sig{margin-top:36px;padding-top:14px;border-top:var(--filet);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.about__fig{grid-column:9 / span 4}
+.about__fig svg{width:100%;height:auto}
+.about__fig figcaption{margin-top:12px;padding-top:12px;border-top:var(--filet)}
+.city{fill:none;stroke:var(--noir);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.city .thin{stroke-width:1;stroke:var(--gris)}
+
+/* Galerie */
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px var(--gap)}
+.gal__item{grid-column:span 6}
+.gal__item:nth-child(3n){grid-column:span 6}
+.gal__frame{background:var(--blanc);border:var(--filet);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.gal__frame svg{width:82%;height:82%}
+.gal__frame .tag{position:absolute;left:14px;top:12px}
+.gal__item figcaption{display:grid;grid-template-columns:auto 1fr;gap:16px;padding-top:14px}
+.gal__item h3{font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.gal__item p{color:var(--gris-texte);font-size:16px;margin-top:4px}
+.gal__frame svg .acc{transition:stroke .3s,fill .3s}
+.gal__item:hover .gal__frame{border-color:var(--orange)}
+.gal__item:hover .gal__frame svg .acc{stroke:var(--orange)}
+.gal__note{margin-top:40px}
+
+/* Tableau tarifs */
+.tbl{width:100%;border-collapse:collapse;font-size:17px}
+.tbl th{font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.03em;color:var(--gris-texte);text-align:left;padding:0 16px 14px 0;border-bottom:var(--filet)}
+.tbl td{padding:20px 16px 20px 0;border-bottom:1px solid #d6d6d6;vertical-align:top}
+.tbl tr:last-child td{border-bottom:var(--filet)}
+.tbl td:first-child{font-family:var(--mono);font-size:12px;color:var(--gris-texte);width:72px;padding-top:24px}
+.tbl td.p{font-weight:600;font-size:20px;letter-spacing:-.015em}
+.tbl td.r{text-align:right;padding-right:0;white-space:nowrap}
+.tbl th.r{text-align:right;padding-right:0}
+.tbl tbody tr{transition:background .25s}
+.tbl tbody tr:hover{background:var(--gris-clair)}
+.tbl .pill{display:inline-block;border:1px solid var(--noir);padding:3px 10px;font-family:var(--mono);font-size:11px;text-transform:uppercase}
+.tbl tbody tr:hover .pill{background:var(--orange);border-color:var(--orange)}
+.tbl-note{margin-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* Avis */
+.reviews{border:var(--filet);padding:56px 48px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:center}
+.reviews__q{grid-column:1 / span 2;font-size:120px;line-height:.6;font-weight:600;color:var(--gris-clair);height:60px}
+.reviews__txt{grid-column:3 / span 6}
+.reviews__txt h3{font-size:32px;letter-spacing:-.03em;font-weight:600;line-height:1.1}
+.reviews__txt p{margin-top:12px;color:var(--gris-texte)}
+.reviews__act{grid-column:10 / span 3;justify-self:end}
+
+/* FAQ */
+.faq{grid-column:3 / span 10;border-top:var(--filet)}
+.faq details{border-bottom:var(--filet)}
+.faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px 1fr 32px;gap:16px;align-items:center;padding:26px 0;font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1.25}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .meta{align-self:start;padding-top:7px}
+.faq summary .pm{width:24px;height:24px;position:relative;justify-self:end}
+.faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;left:3px;right:3px;top:50%;height:1.5px;background:var(--noir);transition:transform .3s,background .3s}
+.faq summary .pm::after{transform:rotate(90deg)}
+.faq details[open] summary .pm::after{transform:rotate(0)}
+.faq details[open] summary .pm::before{background:var(--orange)}
+.faq summary:hover{color:var(--noir)}
+.faq summary:hover .pm::before,.faq summary:hover .pm::after{background:var(--orange)}
+.faq .ans{padding:0 48px 30px 80px;color:var(--gris-texte);max-width:52em;font-size:17.5px}
+.faq .ans a{color:var(--noir)}
+
+/* Horaires & zone */
+.hz{align-items:start}
+.hours{grid-column:1 / span 5}
+.hours table{width:100%;border-collapse:collapse}
+.hours td{padding:14px 0;border-bottom:1px solid #d6d6d6;font-size:18px}
+.hours tr:first-child td{border-top:var(--filet)}
+.hours td:last-child{text-align:right;font-family:var(--mono);font-size:13px}
+.hours tr.today td{font-weight:600}
+.hours tr.today td:first-child::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-right:10px;vertical-align:2px}
+.hours tr.today td:last-child{color:var(--noir)}
+.hours .note{margin-top:16px}
+.zone{grid-column:7 / span 6}
+.zone__map{border-top:var(--filet);padding-top:14px}
+.zone__map svg{width:100%;height:auto;margin:16px 0}
+.zone__row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:var(--filet);padding-top:20px}
+.zone__row strong{font-size:26px;letter-spacing:-.025em;font-weight:600;display:block}
+
+/* Contact */
+.contact{align-items:start}
+.contact__info{grid-column:1 / span 4}
+.contact__info dl{border-top:var(--filet)}
+.contact__info dt{padding-top:16px}
+.contact__info dd{padding:4px 0 16px;border-bottom:1px solid #d6d6d6;font-size:22px;letter-spacing:-.02em;font-weight:500;word-break:break-word}
+.contact__info dd a{text-decoration:none;background:linear-gradient(var(--orange),var(--orange)) 0 100%/0 1.5px no-repeat;transition:background-size .3s}
+.contact__info dd a:hover{background-size:100% 1.5px}
+.form{grid-column:6 / span 7;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap)}
+.f{display:flex;flex-direction:column;margin-bottom:28px}
+.f--full{grid-column:1 / -1}
+.f label{margin-bottom:6px}
+.f input,.f select,.f textarea{font:inherit;font-size:19px;border:0;border-bottom:var(--filet);border-radius:0;padding:10px 0;background:transparent;color:var(--noir);transition:border-color .25s;width:100%}
+.f select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none' stroke='%230d0d0d' stroke-width='1.5'%3E%3Cpath d='M2 5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;padding-right:24px}
+.f textarea{resize:vertical;min-height:120px}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-bottom:2px solid var(--orange);padding-bottom:9px}
+.f input::placeholder,.f textarea::placeholder{color:#8f8f8f}
+.form__foot{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.form__msg{grid-column:1 / -1;margin-top:20px;border-left:2px solid var(--orange);padding:12px 16px;background:var(--gris-clair);font-size:16px;display:none}
+.form__msg.show{display:block}
+
+/* Footer */
+.foot{margin-top:160px;border-top:var(--filet);padding:48px 0 0}
+.foot__big{font-weight:700;font-size:clamp(4.5rem,15vw,15rem);letter-spacing:-.06em;line-height:.85;margin:0 0 56px -.04em}
+.foot__big i{font-style:normal;color:var(--orange)}
+.foot__col{grid-column:span 3;border-top:var(--filet);padding-top:14px;padding-bottom:40px}
+.foot__col h4{margin-bottom:14px}
+.foot__col li{margin-bottom:6px;font-size:16px}
+.foot__col a{text-decoration:none}
+.foot__col a:hover{text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px}
+.foot__col p{font-size:16px}
+.demo{border-top:var(--filet);padding:16px var(--pad);text-align:left;max-width:1440px;margin:0 auto}
+
+/* Appel flottant */
+.fab{display:none;opacity:0;visibility:hidden;transform:scale(.8);transition:opacity .3s,transform .3s,visibility .3s;position:fixed;right:16px;bottom:16px;z-index:40;width:56px;height:56px;border-radius:50%;background:var(--orange);align-items:center;justify-content:center;box-shadow:0 0 0 1px var(--noir)}
+.fab svg{width:24px;height:24px}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1)}
+.reveal.is-in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .draw{stroke-dashoffset:0}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .nav__links{gap:20px}
+  .nav__links a span{display:none}
+  .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc__card:not(:nth-child(3n+1)){padding-left:0;border-left:0}
+  .svc__card:nth-child(2n){padding-left:28px;border-left:var(--filet)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:56px}
+  .why__list{grid-column:1 / -1}
+  .why__fig{grid-column:1 / span 8;position:static;margin-top:56px}
+  .about__txt{grid-column:1 / span 7}
+  .about__fig{grid-column:8 / span 5}
+  .faq{grid-column:1 / -1}
+  .trust__item{grid-column:span 6;border-left:0;padding-left:0;border-top:1px solid #d6d6d6}
+  .trust__item:nth-child(-n+2){border-top:0}
+  .trust__item:nth-child(2n){border-left:var(--filet);padding-left:20px}
+}
+@media (max-width:900px){
+  :root{--pad:20px;--gap:16px;--nav-h:60px}
+  body{font-size:17px}
+  .burger{display:block}
+  .nav__tel{display:none}
+  .nav__links{position:fixed;top:var(--nav-h);left:0;right:0;height:calc(100vh - var(--nav-h));background:var(--blanc);flex-direction:column;align-items:stretch;gap:0;padding:12px var(--pad) 40px;border-top:var(--filet);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s;overflow-y:auto}
+  .nav__links.open{opacity:1;transform:none;visibility:visible}
+  .nav__links a{font-size:30px;font-weight:600;letter-spacing:-.03em;padding:14px 0;border-bottom:1px solid #d6d6d6}
+  .nav__links a span{display:inline;font-size:11px;vertical-align:8px;margin-right:12px}
+  .nav__links a::after{display:none}
+  .nav__links .nav__mob-tel{display:flex!important;margin-top:24px;border:0;justify-content:center;font-size:18px;font-weight:500;letter-spacing:0;padding:0 24px}
+  section.sec{padding-top:96px}
+  .sec-head{margin-bottom:44px}
+  .sec-num{grid-column:1 / -1;border-top:0;padding-top:0;margin-bottom:12px}
+  .sec-title,.sec-lede,.sec-side{grid-column:1 / -1}
+  .sec-lede{margin-top:20px;font-size:18px}
+  .sec-side{margin-top:24px}
+  .svc{grid-template-columns:1fr}
+  .svc__card,.svc__card:nth-child(2n),.svc__card:not(:nth-child(3n+1)){padding:28px 0 32px;border-left:0}
+  .svc__card .n{margin-bottom:32px}
+  .why__fig{grid-column:1 / -1}
+  .why__item{grid-template-columns:48px 1fr;gap:12px}
+  .steps{grid-template-columns:1fr;row-gap:44px}
+  .step__n{margin-bottom:20px}
+  .about__txt,.about__fig{grid-column:1 / -1}
+  .about__txt p{font-size:19px}
+  .about__fig{margin-top:48px}
+  .gal{gap:44px;grid-template-columns:1fr}
+  .gal__item,.gal__item:nth-child(3n){grid-column:1 / -1}
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{border-bottom:1px solid #d6d6d6;padding:18px 0;display:grid;grid-template-columns:48px 1fr auto;gap:4px 12px}
+  .tbl tr:first-child{border-top:var(--filet)}
+  .tbl td{border:0!important;padding:0!important}
+  .tbl td:first-child{grid-row:1 / span 3;width:auto;padding-top:4px!important}
+  .tbl td.p{grid-column:2 / span 2;font-size:19px}
+  .tbl td.e{grid-column:2;font-size:15px;color:var(--gris-texte)}
+  .tbl td.l{grid-column:2;font-size:15px}
+  .tbl td.r{grid-column:3;grid-row:2 / span 2;align-self:end;text-align:right}
+  .reviews{padding:36px 24px;grid-template-columns:1fr}
+  .reviews__q,.reviews__txt,.reviews__act{grid-column:1 / -1;justify-self:start}
+  .reviews__q{font-size:90px;height:40px}
+  .reviews__txt h3{font-size:26px}
+  .faq summary{grid-template-columns:36px 1fr 24px;font-size:19px;gap:10px;padding:22px 0}
+  .faq .ans{padding:0 0 24px 46px;font-size:16.5px}
+  .hours,.zone{grid-column:1 / -1}
+  .zone{margin-top:56px}
+  .contact__info,.form{grid-column:1 / -1}
+  .form{margin-top:48px;grid-template-columns:1fr}
+  .contact__info dd{font-size:20px}
+  .foot__col{grid-column:1 / -1;padding-bottom:28px}
+  .fab{display:flex}
+  .fab.show{opacity:1;visibility:visible;transform:none}
+  .hero__meta{flex-direction:column;align-items:center}
+  .hero__meta span+span::before{display:none}
+  .hero{padding-bottom:150px}
+  .hero__meta{bottom:20px}
+  .hero__meta span+span::before{margin-right:10px}
+  .hero__meta{gap:6px 10px}
+  .trust__item,.trust__item:nth-child(2n){grid-column:1 / -1;border-left:0;padding-left:0;border-top:1px solid #d6d6d6;padding:20px 0}
+  .trust__item:first-child{border-top:0}
+  .demo{padding-bottom:90px}
+}
+@media (max-width:480px){
+  .hero__cta .btn{width:100%;justify-content:center}
+  .hero__line{font-size:1.1rem}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Pannier, retour en haut">Pannier<i>.</i></a>
+    <nav class="nav__links" id="menu" aria-label="Navigation principale">
+      <a href="#prestations"><span>01</span>Prestations</a>
+      <a href="#methode"><span>03</span>Méthode</a>
+      <a href="#realisations"><span>05</span>Réalisations</a>
+      <a href="#tarifs"><span>06</span>Tarifs</a>
+      <a href="#faq"><span>08</span>FAQ</a>
+      <a href="#contact"><span>10</span>Contact</a>
+      <a href="tel:+33243842715" class="btn btn--plein nav__mob-tel">Appeler le 02 43 84 27 15</a>
+    </nav>
+    <a class="nav__tel" href="tel:+33243842715">02 43 84 27 15</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="contenu">
+<!-- ============ EN-TÊTE ============ -->
+<section class="hero" id="top" aria-labelledby="h-titre">
+  <p class="meta meta--g hero__kicker">Chauffagiste — Le Mans, Sarthe (72)</p>
+  <h1 class="hero__title" id="h-titre">Pannier<span class="hero__dot">.<i class="hero__bl" aria-hidden="true"></i><svg class="hero__sun" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/></svg></span></h1>
+  <p class="hero__line">Chauffage <b>—</b> Pompes à chaleur <b>—</b> Eau chaude</p>
+  <p class="hero__accroche">Au Mans et dans toute la Sarthe, de la chaudière gaz ou fioul à la pompe à chaleur : une chaleur juste, installée par un professionnel qualifié QUALIBAT.</p>
+  <!-- Illustration originale : courbe de montée en température vers le point de consigne -->
+  <svg class="hero__curve chart" viewBox="0 0 320 70" aria-hidden="true">
+    <line class="ax" x1="0" y1="62" x2="320" y2="62"/>
+    <line class="cs" x1="0" y1="14" x2="320" y2="14"/>
+    <path class="cn draw" style="--len:420" d="M0 58 C 60 58, 80 54, 120 40 S 190 15, 240 14 L 320 14"/>
+    <circle cx="240" cy="14" r="3.5" fill="#ff5a1f"/>
+    <text x="0" y="9">consigne</text>
+    <text x="252" y="32">confort</text>
+  </svg>
+  <div class="hero__cta">
+    <a class="btn btn--plein" href="tel:+33243842715">
+      <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.3-2.1 1.3a11 11 0 0 0 7.2 7.2l1.3-2.1 4.3 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5z"/></svg>
+      Appeler — 02 43 84 27 15
+    </a>
+    <a class="btn btn--trait" href="#contact">Demander un devis
+      <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+  <p class="hero__meta meta"><span>Le Mans</span><span>QUALIBAT PAC</span><span>QUALIBAT Remplacement chaudière</span></p>
+</section>
+
+<!-- ============ BANDEAU CONFIANCE ============ -->
+<div class="trust" aria-label="Informations clés">
+  <div class="wrap">
+    <ul class="grid">
+      <li class="trust__item reveal">
+        <svg viewBox="0 0 28 28" class="ic" aria-hidden="true"><path d="M14 2.5l9 3.5v7c0 6-4 10.5-9 12.5C9 23.5 5 19 5 13V6z"/><path class="acc" d="M10 14l3 3 5.5-6" stroke="#ff5a1f"/></svg>
+        <div><strong>QUALIBAT PAC</strong><small class="meta meta--g">Qualification</small></div>
+      </li>
+      <li class="trust__item reveal d1">
+        <svg viewBox="0 0 28 28" class="ic" aria-hidden="true"><path d="M14 2.5l9 3.5v7c0 6-4 10.5-9 12.5C9 23.5 5 19 5 13V6z"/><path d="M10 14l3 3 5.5-6" stroke="#ff5a1f"/></svg>
+        <div><strong>QUALIBAT Remplacement chaudière</strong><small class="meta meta--g">Qualification</small></div>
+      </li>
+      <li class="trust__item reveal d2">
+        <svg viewBox="0 0 28 28" class="ic" aria-hidden="true"><path d="M14 25s-8-7.5-8-13.5a8 8 0 0 1 16 0C22 17.5 14 25 14 25z"/><circle cx="14" cy="11.5" r="2.8" stroke="#ff5a1f"/></svg>
+        <div><strong>Le Mans et Sarthe</strong><small class="meta meta--g">Zone d'intervention</small></div>
+      </li>
+      <li class="trust__item reveal d3">
+        <svg viewBox="0 0 28 28" class="ic" aria-hidden="true"><path d="M8 4h4l2 5-2.6 1.6a11 11 0 0 0 6 6L19 14l5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 6 6a2 2 0 0 1 2-2z"/></svg>
+        <div><strong><a href="tel:+33243842715" style="text-decoration:none">02 43 84 27 15</a></strong><small class="meta meta--g">Ligne directe</small></div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ 01 PRESTATIONS ============ -->
+<section class="sec" id="prestations" aria-labelledby="t-01">
+  <div class="wrap">
+    <div class="sec-head grid">
+      <p class="sec-num reveal"><em>01</em><span>/ 10</span></p>
+      <h2 class="sec-title reveal" id="t-01">Prestations</h2>
+      <p class="sec-side meta meta--g reveal">Chaudière · PAC · Clim · ECS</p>
+      <p class="sec-lede reveal">Six métiers d'un même savoir-faire : produire de la chaleur — ou du frais — de façon fiable, au bon endroit, avec le bon équipement.</p>
+    </div>
+    <div class="svc">
+      <article class="svc__card reveal">
+        <div class="n"><span class="meta meta--g">01.1</span>
+          <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="12" y="4" width="28" height="36" rx="2"/><line x1="12" y1="14" x2="40" y2="14"/><circle cx="18" cy="9" r="1.4"/><path class="acc" d="M26 35c-4 0-6-2.6-6-5.6 0-3.4 3.4-5 3.6-9 2.4 1.6 3.4 3.6 3.4 5.4 1-.8 1.6-2 1.8-3 1.8 1.6 3.2 3.6 3.2 6.4 0 3.2-2.4 5.8-6 5.8z"/><path d="M20 40v6M32 40v6M16 48h20"/></svg>
+        </div>
+        <h3>Chaudière gaz</h3>
+        <p>Installation et remplacement de chaudières gaz, avec un réglage soigné pour un chauffage régulier et une eau chaude disponible.</p>
+      </article>
+      <article class="svc__card reveal d1">
+        <div class="n"><span class="meta meta--g">01.2</span>
+          <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="10" y="10" width="32" height="32" rx="2"/><line x1="10" y1="20" x2="42" y2="20"/><path d="M18 4v6M34 4v6"/><path class="acc" d="M26 25c-3.6 4.6-5.4 7.4-5.4 9.6a5.4 5.4 0 0 0 10.8 0c0-2.2-1.8-5-5.4-9.6z"/><path d="M14 46h24"/></svg>
+        </div>
+        <h3>Chaudière fioul</h3>
+        <p>Pose et remplacement de chaudières fioul, et conseil si vous envisagez de passer à une autre énergie pour votre maison.</p>
+      </article>
+      <article class="svc__card reveal d2">
+        <div class="n"><span class="meta meta--g">01.3</span>
+          <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="16" y="14" width="20" height="26" rx="2"/><line x1="16" y1="22" x2="36" y2="22"/><path class="acc" d="M8 22a18 18 0 0 1 30-13M38 4v5h-5"/><path class="acc" d="M44 30a18 18 0 0 1-30 13M14 48v-5h5"/></svg>
+        </div>
+        <h3>Remplacement de chaudière</h3>
+        <p>Dépose de l'ancien appareil, installation du nouveau et mise en service, par une entreprise qualifiée QUALIBAT Remplacement chaudière.</p>
+      </article>
+      <article class="svc__card reveal">
+        <div class="n"><span class="meta meta--g">01.4</span>
+          <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="4" y="12" width="44" height="28" rx="2"/><circle cx="20" cy="26" r="9"/><path class="acc" d="M20 17v18M11 26h18M13.6 19.6l12.8 12.8M26.4 19.6L13.6 32.4"/><path d="M36 18h7M36 22h7M36 26h7M36 30h7"/><path d="M10 40v5M42 40v5"/></svg>
+        </div>
+        <h3>Pompe à chaleur</h3>
+        <p>Étude et installation de pompes à chaleur, par une entreprise qualifiée QUALIBAT PAC, en remplacement ou en complément de votre chauffage.</p>
+      </article>
+      <article class="svc__card reveal d1">
+        <div class="n"><span class="meta meta--g">01.5</span>
+          <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="4" y="8" width="44" height="16" rx="3"/><path d="M8 19h36"/><path class="acc" d="M14 30c0 3-2 4-2 7M26 30c0 3-2 4-2 7M38 30c0 3-2 4-2 7"/><path d="M12 44h28" stroke-dasharray="2 4"/></svg>
+        </div>
+        <h3>Climatisation</h3>
+        <p>Installation de systèmes de climatisation pour garder un intérieur agréable lors des fortes chaleurs sarthoises.</p>
+      </article>
+      <article class="svc__card reveal d2">
+        <div class="n"><span class="meta meta--g">01.6</span>
+          <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M16 12h20v34a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2z"/><rect x="14" y="4" width="24" height="8" rx="2"/><path d="M20 8h4"/><path class="acc" d="M21 26c2-2 3 2 5 0s3 2 5 0M21 33c2-2 3 2 5 0s3 2 5 0M21 40c2-2 3 2 5 0s3 2 5 0"/></svg>
+        </div>
+        <h3>Chauffe-eau thermodynamique</h3>
+        <p>Pose de chauffe-eau thermodynamiques, qui puisent les calories de l'air pour produire l'eau chaude sanitaire du foyer.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 POURQUOI ============ -->
+<section class="sec" id="atouts" aria-labelledby="t-02">
+  <div class="wrap">
+    <div class="sec-head grid">
+      <p class="sec-num reveal"><em>02</em><span>/ 10</span></p>
+      <h2 class="sec-title reveal" id="t-02">Pourquoi Pannier</h2>
+    </div>
+    <div class="grid why">
+      <ol class="why__list">
+        <li class="why__item reveal"><span class="meta">02.1</span><div><h3>Des qualifications vérifiables</h3><p>QUALIBAT PAC et QUALIBAT Remplacement chaudière : deux qualifications qui correspondent exactement aux travaux proposés.</p></div></li>
+        <li class="why__item reveal"><span class="meta">02.2</span><div><h3>Un interlocuteur direct</h3><p>Vous échangez avec l'artisan qui étudie votre projet, du premier appel jusqu'à la mise en service.</p></div></li>
+        <li class="why__item reveal"><span class="meta">02.3</span><div><h3>Un conseil multi-énergie</h3><p>Gaz, fioul, pompe à chaleur, thermodynamique : la solution est choisie pour votre logement, pas l'inverse.</p></div></li>
+        <li class="why__item reveal"><span class="meta">02.4</span><div><h3>La proximité sarthoise</h3><p>Une entreprise du Mans, qui intervient au Mans et en Sarthe.</p></div></li>
+      </ol>
+      <figure class="why__fig reveal">
+        <p class="meta meta--g">Fig. 02 — Montée en température</p>
+        <svg class="chart" viewBox="0 0 300 200" role="img" aria-label="Schéma de principe : un chauffage bien dimensionné atteint la température de consigne sans dépassement.">
+          <g class="gd"><line x1="30" y1="40" x2="290" y2="40"/><line x1="30" y1="80" x2="290" y2="80"/><line x1="30" y1="120" x2="290" y2="120"/></g>
+          <line class="ax" x1="30" y1="10" x2="30" y2="170"/><line class="ax" x1="30" y1="170" x2="290" y2="170"/>
+          <line class="cs" x1="30" y1="60" x2="290" y2="60"/>
+          <path class="cn draw" style="--len:400" d="M30 150 C 70 150, 90 40, 130 38 S 170 88, 200 70 S 250 52, 290 60"/>
+          <path class="cv draw" style="--len:400" d="M30 150 C 80 150, 110 66, 160 61 L 290 60"/>
+          <text x="34" y="54">consigne</text>
+          <text x="196" y="190">temps</text>
+          <text x="0" y="18">t°</text>
+          <line x1="180" y1="132" x2="196" y2="132" stroke="#ff5a1f" stroke-width="1.5"/><text x="202" y="135">réglage soigné</text>
+          <line x1="180" y1="148" x2="196" y2="148" stroke="#0d0d0d" stroke-width="1.5"/><text x="202" y="151">mal réglé</text>
+        </svg>
+        <figcaption>Schéma de principe, sans valeurs : un équipement bien dimensionné et bien réglé atteint la température voulue sans à-coups.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 MÉTHODE ============ -->
+<section class="sec" id="methode" aria-labelledby="t-03">
+  <div class="wrap">
+    <div class="sec-head grid">
+      <p class="sec-num reveal"><em>03</em><span>/ 10</span></p>
+      <h2 class="sec-title reveal" id="t-03">Comment ça se passe</h2>
+      <p class="sec-lede reveal">Quatre étapes, sans surprise. Chacune vous est expliquée avant d'être engagée.</p>
+    </div>
+    <ol class="steps">
+      <li class="step reveal"><p class="step__n">1<small>/4</small></p><h3>Premier échange</h3><p>Vous appelez ou écrivez : nous faisons le point sur votre installation actuelle et vos attentes.</p></li>
+      <li class="step reveal d1"><p class="step__n">2<small>/4</small></p><h3>Visite et diagnostic</h3><p>Étude du logement, de l'équipement existant et des contraintes de pose, sur place.</p></li>
+      <li class="step reveal d2"><p class="step__n">3<small>/4</small></p><h3>Devis détaillé</h3><p>Un devis clair, poste par poste, avec la solution recommandée et ses alternatives éventuelles.</p></li>
+      <li class="step reveal d3"><p class="step__n">4<small>/4</small></p><h3>Installation et mise en service</h3><p>Pose, réglages, mise en service et explication du fonctionnement de votre nouvel équipement.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 04 À PROPOS ============ -->
+<section class="sec" id="apropos" aria-labelledby="t-04">
+  <div class="wrap">
+    <div class="sec-head grid">
+      <p class="sec-num reveal"><em>04</em><span>/ 10</span></p>
+      <h2 class="sec-title reveal" id="t-04">À propos</h2>
+    </div>
+    <div class="grid about">
+      <div class="about__txt reveal">
+        <p>Pannier est une entreprise de chauffage du Mans, menée par Yann Pannier, qui intervient au Mans et en Sarthe.</p>
+        <p>Son métier : installer et remplacer chaudières gaz ou fioul, pompes à chaleur, climatisations et chauffe-eau thermodynamiques.</p>
+        <p>L'entreprise est titulaire des qualifications QUALIBAT Remplacement chaudière et QUALIBAT PAC. Pour un projet ou une question, le plus simple reste d'appeler directement.</p>
+        <div class="sig"><span class="meta">Pannier — Le Mans (72)</span><a class="meta" href="tel:+33243842715">02 43 84 27 15</a></div>
+      </div>
+      <figure class="about__fig reveal d1">
+        <svg class="city" viewBox="0 0 400 300" role="img" aria-label="Dessin au trait : silhouette de la cathédrale Saint-Julien au-dessus de la Cité Plantagenêt et de la Sarthe.">
+          <!-- soleil -->
+          <circle cx="320" cy="70" r="26" fill="#ff5a1f" stroke="none"/>
+          <!-- cathédrale -->
+          <path d="M70 200V130l20-16 20 16v70"/>
+          <path d="M110 200V150h50v50"/>
+          <path d="M110 150l25-22 25 22"/>
+          <path d="M160 200V110l12-26 12 26v90"/>
+          <path d="M172 84V64"/><path d="M167 70h10"/>
+          <path d="M184 200V140h80v60"/>
+          <path d="M184 140l40-30 40 30"/>
+          <path d="M264 200V156l16-12 16 12v44"/>
+          <path class="thin" d="M200 170a8 8 0 0 1 16 0v30M232 170a8 8 0 0 1 16 0v30M82 160a8 8 0 0 1 16 0v14M128 168h14v14h-14z"/>
+          <circle class="thin" cx="172" cy="128" r="8"/>
+          <!-- arcs-boutants -->
+          <path class="thin" d="M264 168c10-8 16-8 22 0M184 168c-10-8-16-8-24 0"/>
+          <!-- muraille / Cité Plantagenêt -->
+          <path d="M30 200h340"/>
+          <path class="thin" d="M30 200v20h340v-20"/>
+          <path class="thin" d="M46 200v20M86 200v20M126 200v20M166 200v20M206 200v20M246 200v20M286 200v20M326 200v20"/>
+          <!-- maisons -->
+          <path d="M300 200v-26l14-12 14 12v26M328 200v-18l10-8 10 8v18"/>
+          <path d="M30 200v-22l12-10 12 10v22"/>
+          <!-- rivière -->
+          <path d="M20 246c30-8 50 8 80 0s50-8 80 0 50 8 80 0 50-8 80 0 40 6 60 0"/>
+          <path class="thin" d="M50 266c30-6 50 6 80 0s50-6 80 0 50 6 80 0 50-6 80 0"/>
+        </svg>
+        <figcaption class="meta meta--g">Fig. 04 — Le Mans, cathédrale Saint-Julien et la Sarthe · dessin original</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 RÉALISATIONS ============ -->
+<section class="sec" id="realisations" aria-labelledby="t-05">
+  <div class="wrap">
+    <div class="sec-head grid">
+      <p class="sec-num reveal"><em>05</em><span>/ 10</span></p>
+      <h2 class="sec-title reveal" id="t-05">Types de chantiers</h2>
+      <p class="sec-lede reveal">Quelques situations typiques rencontrées en Sarthe, représentées en schémas. Les photos de chantiers réels prendront place ici.</p>
+    </div>
+    <div class="gal">
+      <figure class="gal__item reveal">
+        <div class="gal__frame"><span class="tag meta meta--g">A</span>
+          <svg class="ic" viewBox="0 0 320 240" aria-hidden="true">
+            <path d="M40 210V100l80-60 80 60v110z"/><path d="M20 115l100-75 100 75"/>
+            <rect x="96" y="120" width="48" height="70" rx="2"/><line x1="96" y1="136" x2="144" y2="136"/>
+            <path class="acc" d="M120 178c-6 0-9-4-9-8 0-5 5-7 5-13 4 2 5 5 5 8 1.5-1 2.4-3 2.6-4.4 2.6 2.4 4.4 5.2 4.4 9.4 0 4.6-3.4 8-8 8z"/>
+            <path d="M144 160h40v40" stroke-dasharray="3 5"/>
+            <rect x="230" y="150" width="60" height="60" rx="2"/><path d="M240 170h40M240 182h40M240 194h40"/>
+            <path d="M200 180h30"/>
+            <line x1="10" y1="210" x2="310" y2="210"/>
+          </svg>
+        </div>
+        <figcaption><span class="meta">05.1</span><div><h3>Remplacement d'une chaudière en maison individuelle</h3><p>Ancien appareil déposé, nouvelle chaudière gaz raccordée au réseau de radiateurs existant.</p></div></figcaption>
+      </figure>
+      <figure class="gal__item reveal d1">
+        <div class="gal__frame"><span class="tag meta meta--g">B</span>
+          <svg class="ic" viewBox="0 0 320 240" aria-hidden="true">
+            <path d="M30 210V90h170v120"/><path d="M20 96l95-56 95 56"/>
+            <rect x="60" y="120" width="34" height="40"/><rect x="130" y="150" width="40" height="60"/>
+            <rect x="222" y="150" width="76" height="54" rx="3"/><circle cx="250" cy="177" r="18"/><path class="acc" d="M250 159v36M232 177h36M237 164l26 26M263 164l-26 26"/>
+            <path d="M282 160v34"/>
+            <path class="acc" d="M200 186h22M200 196h22"/>
+            <line x1="10" y1="210" x2="310" y2="210"/>
+            <path d="M226 70c8-8 16 8 24 0s16 8 24 0M226 86c8-8 16 8 24 0s16 8 24 0" class="acc"/>
+          </svg>
+        </div>
+        <figcaption><span class="meta">05.2</span><div><h3>Pompe à chaleur en pavillon</h3><p>Unité extérieure posée contre la façade, liaison vers le module intérieur et le circuit de chauffage.</p></div></figcaption>
+      </figure>
+      <figure class="gal__item reveal">
+        <div class="gal__frame"><span class="tag meta meta--g">C</span>
+          <svg class="ic" viewBox="0 0 320 240" aria-hidden="true">
+            <rect x="30" y="30" width="260" height="180"/>
+            <rect x="70" y="56" width="140" height="34" rx="6"/><path d="M78 80h124"/>
+            <path class="acc" d="M96 104c0 10-6 14-6 24M140 104c0 10-6 14-6 24M184 104c0 10-6 14-6 24"/>
+            <rect x="226" y="70" width="40" height="100"/><path d="M246 70v100"/>
+            <path d="M60 210v-40h90v40"/><path d="M50 170h110"/>
+            <path d="M210 73h16" stroke-dasharray="2 3"/>
+          </svg>
+        </div>
+        <figcaption><span class="meta">05.3</span><div><h3>Climatisation d'un séjour</h3><p>Unité murale intérieure, liaisons discrètes et unité extérieure installée selon la configuration du logement.</p></div></figcaption>
+      </figure>
+      <figure class="gal__item reveal d1">
+        <div class="gal__frame"><span class="tag meta meta--g">D</span>
+          <svg class="ic" viewBox="0 0 320 240" aria-hidden="true">
+            <path d="M30 210h260"/>
+            <rect x="120" y="24" width="80" height="28" rx="4"/><circle cx="160" cy="38" r="8"/>
+            <path d="M126 52h68v150a8 8 0 0 1-8 8h-52a8 8 0 0 1-8-8z"/>
+            <path class="acc" d="M140 100c6-6 8 6 14 0s8 6 14 0 8 6 14 0M140 130c6-6 8 6 14 0s8 6 14 0 8 6 14 0M140 160c6-6 8 6 14 0s8 6 14 0 8 6 14 0"/>
+            <path d="M200 70h50v-30M250 40h24" />
+            <path d="M120 70H70v-30M70 40H46" />
+            <path d="M58 30l-8 10 8 10M262 30l8 10-8 10" class="acc"/>
+            <path d="M194 190h40v20M206 210v-20" stroke-dasharray="3 4"/>
+          </svg>
+        </div>
+        <figcaption><span class="meta">05.4</span><div><h3>Chauffe-eau thermodynamique en buanderie</h3><p>Ballon sur pied, prise et rejet d'air, raccordement à l'eau froide et au circuit sanitaire.</p></div></figcaption>
+      </figure>
+    </div>
+    <p class="gal__note meta meta--g">Illustrations schématiques — pas de photographies de chantiers clients.</p>
+  </div>
+</section>
+
+<!-- ============ 06 TARIFS ============ -->
+<section class="sec" id="tarifs" aria-labelledby="t-06">
+  <div class="wrap">
+    <div class="sec-head grid">
+      <p class="sec-num reveal"><em>06</em><span>/ 10</span></p>
+      <h2 class="sec-title reveal" id="t-06">Prestations &amp; tarifs</h2>
+      <p class="sec-lede reveal">Chaque logement est différent : chaque prix est établi sur devis, après étude de votre installation.</p>
+    </div>
+    <div class="reveal">
+      <table class="tbl">
+        <thead><tr><th>N°</th><th>Prestation</th><th>Énergie</th><th>Qualification</th><th class="r">Tarif</th></tr></thead>
+        <tbody>
+          <tr><td>06.1</td><td class="p">Installation de chaudière gaz</td><td class="e">Gaz</td><td class="l">—</td><td class="r"><span class="pill">Sur devis</span></td></tr>
+          <tr><td>06.2</td><td class="p">Installation de chaudière fioul</td><td class="e">Fioul</td><td class="l">—</td><td class="r"><span class="pill">Sur devis</span></td></tr>
+          <tr><td>06.3</td><td class="p">Remplacement de chaudière</td><td class="e">Gaz · Fioul</td><td class="l">QUALIBAT Remplacement chaudière</td><td class="r"><span class="pill">Sur devis</span></td></tr>
+          <tr><td>06.4</td><td class="p">Pompe à chaleur</td><td class="e">Électricité · air</td><td class="l">QUALIBAT PAC</td><td class="r"><span class="pill">Sur devis</span></td></tr>
+          <tr><td>06.5</td><td class="p">Climatisation</td><td class="e">Électricité</td><td class="l">—</td><td class="r"><span class="pill">Sur devis</span></td></tr>
+          <tr><td>06.6</td><td class="p">Chauffe-eau thermodynamique</td><td class="e">Électricité · air</td><td class="l">—</td><td class="r"><span class="pill">Sur devis</span></td></tr>
+        </tbody>
+      </table>
+      <div class="tbl-note"><p class="meta meta--g">Aides éventuelles : selon votre situation, renseignez-vous sur france-renov.gouv.fr</p><a class="btn btn--trait" href="#contact">Demander un devis <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 AVIS ============ -->
+<section class="sec" id="avis" aria-labelledby="t-07">
+  <div class="wrap">
+    <div class="sec-head grid">
+      <p class="sec-num reveal"><em>07</em><span>/ 10</span></p>
+      <h2 class="sec-title reveal" id="t-07">Avis clients</h2>
+    </div>
+    <div class="reviews reveal">
+      <div class="reviews__q" aria-hidden="true">“</div>
+      <div class="reviews__txt">
+        <h3>Les avis de vos clients apparaîtront ici.</h3>
+        <p>Aucun avis n'est publié pour le moment. Les retours authentiques des clients de Pannier seront affichés dans cet espace, avec leur source.</p>
+      </div>
+      <div class="reviews__act"><a class="btn btn--trait" href="#contact">Nous contacter</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 FAQ ============ -->
+<section class="sec" id="faq" aria-labelledby="t-08">
+  <div class="wrap">
+    <div class="sec-head grid">
+      <p class="sec-num reveal"><em>08</em><span>/ 10</span></p>
+      <h2 class="sec-title reveal" id="t-08">Questions fréquentes</h2>
+    </div>
+    <div class="grid">
+      <div class="faq reveal">
+        <details>
+          <summary><span class="meta">08.1</span><span>L'entretien annuel de ma chaudière est-il obligatoire ?</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="ans"><p>Oui, l'entretien annuel est obligatoire pour la plupart des chaudières gaz et fioul. Pour les pompes à chaleur, une réglementation spécifique s'applique selon la puissance de l'appareil. Dans tous les cas, un entretien régulier aide à préserver la sécurité et le bon fonctionnement de l'installation.</p></div>
+        </details>
+        <details>
+          <summary><span class="meta">08.2</span><span>Quels sont les délais pour une installation ?</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="ans"><p>Ils dépendent du type d'équipement, de la disponibilité du matériel et de la période de l'année. Le délai vous est indiqué au moment du devis, après la visite.</p></div>
+        </details>
+        <details>
+          <summary><span class="meta">08.3</span><span>Puis-je bénéficier d'aides comme MaPrimeRénov' ?</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="ans"><p>Certaines aides peuvent exister pour une pompe à chaleur, un chauffe-eau thermodynamique ou un remplacement de chaudière, selon votre situation et les règles en vigueur. Renseignez-vous sur <a href="https://france-renov.gouv.fr" target="_blank" rel="noopener">france-renov.gouv.fr</a> avant de signer votre devis.</p></div>
+        </details>
+        <details>
+          <summary><span class="meta">08.4</span><span>Le devis est-il gratuit ?</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="ans"><p>Les modalités du devis vous sont précisées dès le premier échange, avant tout déplacement. N'hésitez pas à poser la question par téléphone au 02 43 84 27 15.</p></div>
+        </details>
+        <details>
+          <summary><span class="meta">08.5</span><span>Dans quelle zone intervenez-vous ?</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="ans"><p>Pannier intervient au Mans et en Sarthe. Pour savoir si votre commune est couverte, le plus simple est d'appeler.</p></div>
+        </details>
+        <details>
+          <summary><span class="meta">08.6</span><span>Quelle marque de chaudière ou de pompe à chaleur choisir ?</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="ans"><p>Le choix du matériel se fait selon votre logement, vos besoins en chauffage et en eau chaude, et votre budget. Les options adaptées vous sont présentées et expliquées lors de l'établissement du devis.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 HORAIRES & ZONE ============ -->
+<section class="sec" id="horaires" aria-labelledby="t-09">
+  <div class="wrap">
+    <div class="sec-head grid">
+      <p class="sec-num reveal"><em>09</em><span>/ 10</span></p>
+      <h2 class="sec-title reveal" id="t-09">Horaires &amp; zone</h2>
+    </div>
+    <div class="grid hz">
+      <div class="hours reveal">
+        <table id="hours" aria-label="Horaires indicatifs, à confirmer">
+          <tbody>
+            <tr data-d="1"><td>Lundi</td><td>Nous contacter</td></tr>
+            <tr data-d="2"><td>Mardi</td><td>Nous contacter</td></tr>
+            <tr data-d="3"><td>Mercredi</td><td>Nous contacter</td></tr>
+            <tr data-d="4"><td>Jeudi</td><td>Nous contacter</td></tr>
+            <tr data-d="5"><td>Vendredi</td><td>Nous contacter</td></tr>
+            <tr data-d="6"><td>Samedi</td><td>Nous contacter</td></tr>
+            <tr data-d="0"><td>Dimanche</td><td>Nous contacter</td></tr>
+          </tbody>
+        </table>
+        <p class="note meta meta--g">Horaires à confirmer par téléphone.</p>
+      </div>
+      <div class="zone reveal d1">
+        <div class="zone__map">
+          <p class="meta meta--g">Fig. 09 — Zone d'intervention</p>
+          <svg class="chart" viewBox="0 0 480 260" role="img" aria-label="Schéma : Le Mans au centre de la zone d'intervention en Sarthe.">
+            <g fill="none" stroke-width="1">
+              <circle cx="240" cy="130" r="120" stroke="#efefef"/>
+              <circle cx="240" cy="130" r="84" stroke="#d6d6d6"/>
+              <circle cx="240" cy="130" r="48" stroke="#7a7a7a"/>
+            </g>
+            <line class="gd" x1="0" y1="130" x2="480" y2="130"/><line class="gd" x1="240" y1="0" x2="240" y2="260"/>
+            <path d="M20 190c40-30 90-40 140-50s70-20 80-10 40 30 90 20 90-20 130 0" fill="none" stroke="#0d0d0d" stroke-width="1.5"/>
+            <circle cx="240" cy="130" r="7" fill="#ff5a1f"/>
+            <text x="254" y="122">Le Mans</text>
+            <text x="300" y="68">Sarthe (72)</text>
+            <text x="24" y="210">la Sarthe</text>
+          </svg>
+        </div>
+        <div class="zone__row">
+          <div><span class="meta meta--g">Zone</span><strong>Le Mans et Sarthe</strong></div>
+          <a class="btn btn--trait" href="https://www.google.com/maps/search/?api=1&amp;query=Pannier+chauffagiste+Le+Mans+Sarthe" target="_blank" rel="noopener">Itinéraire
+            <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 CONTACT ============ -->
+<section class="sec" id="contact" aria-labelledby="t-10">
+  <div class="wrap">
+    <div class="sec-head grid">
+      <p class="sec-num reveal"><em>10</em><span>/ 10</span></p>
+      <h2 class="sec-title reveal" id="t-10">Demander un devis</h2>
+      <p class="sec-lede reveal">Décrivez votre projet en quelques lignes : type de logement, équipement actuel, ce que vous souhaitez changer.</p>
+    </div>
+    <div class="grid contact">
+      <div class="contact__info reveal">
+        <dl>
+          <dt class="meta meta--g">Téléphone</dt><dd><a href="tel:+33243842715">02 43 84 27 15</a></dd>
+          <dt class="meta meta--g">Email</dt><dd><a href="mailto:yann.pannier@wanadoo.fr">yann.pannier@wanadoo.fr</a></dd>
+          <dt class="meta meta--g">Zone</dt><dd>Le Mans et Sarthe</dd>
+          <dt class="meta meta--g">Horaires</dt><dd>Nous contacter</dd>
+        </dl>
+      </div>
+      <form class="form reveal d1" id="form" novalidate>
+        <div class="f"><label class="meta meta--g" for="nom">Nom</label><input id="nom" name="nom" type="text" autocomplete="name" placeholder="Votre nom"></div>
+        <div class="f"><label class="meta meta--g" for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="06 …"></div>
+        <div class="f"><label class="meta meta--g" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr"></div>
+        <div class="f"><label class="meta meta--g" for="objet">Prestation</label>
+          <select id="objet" name="objet">
+            <option>Chaudière gaz</option><option>Chaudière fioul</option><option>Remplacement de chaudière</option><option>Pompe à chaleur</option><option>Climatisation</option><option>Chauffe-eau thermodynamique</option><option>Autre demande</option>
+          </select></div>
+        <div class="f f--full"><label class="meta meta--g" for="msg">Votre projet</label><textarea id="msg" name="msg" placeholder="Maison, appartement, équipement actuel, commune…"></textarea></div>
+        <div class="form__foot">
+          <p class="meta meta--g">Ou écrivez à <a href="mailto:yann.pannier@wanadoo.fr">yann.pannier@wanadoo.fr</a></p>
+          <button type="submit" class="btn btn--plein">Envoyer la demande <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <p class="form__msg" id="formMsg" role="status" aria-live="polite">Maquette de démonstration – le formulaire sera actif sur le site final. En attendant, appelez le 02 43 84 27 15.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ PIED DE PAGE ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__big" aria-hidden="true">Pannier<i>.</i></p>
+    <div class="grid">
+      <div class="foot__col"><h4 class="meta meta--g">Coordonnées</h4><ul><li><a href="tel:+33243842715">02 43 84 27 15</a></li><li><a href="mailto:yann.pannier@wanadoo.fr">yann.pannier@wanadoo.fr</a></li><li>Le Mans et Sarthe (72)</li></ul></div>
+      <div class="foot__col"><h4 class="meta meta--g">Prestations</h4><ul><li>Chaudière gaz ou fioul</li><li>Pompe à chaleur</li><li>Climatisation</li><li>Chauffe-eau thermodynamique</li></ul></div>
+      <div class="foot__col"><h4 class="meta meta--g">Qualifications</h4><ul><li>QUALIBAT PAC</li><li>QUALIBAT Remplacement chaudière</li></ul></div>
+      <div class="foot__col"><h4 class="meta meta--g">Plan</h4><ul><li><a href="#prestations">Prestations</a></li><li><a href="#tarifs">Tarifs</a></li><li><a href="#faq">FAQ</a></li><li><a href="#horaires">Horaires &amp; zone</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    </div>
+    <p class="meta meta--g" style="padding:0 0 28px">Source des informations : <a href="https://www.hellowatt.fr/pompe-a-chaleur/climatisation/installateur/le-mans" target="_blank" rel="noopener">HelloWatt</a></p>
+  </div>
+  <p class="demo meta meta--g">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</p>
+</footer>
+
+<a class="fab" href="tel:+33243842715" aria-label="Appeler Pannier au 02 43 84 27 15">
+  <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.3-2.1 1.3a11 11 0 0 0 7.2 7.2l1.3-2.1 4.3 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5z"/></svg>
+</a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  function setMenu(open){
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');
+    menu.classList.toggle('open',open);
+    document.body.style.overflow=open?'hidden':'';
+  }
+  // place le soleil exactement derrière le point final
+  var dot=document.querySelector('.hero__dot');
+  function placeSun(){
+    var bl=dot.querySelector('.hero__bl'),b=dot.getBoundingClientRect(),fs=parseFloat(getComputedStyle(dot).fontSize);
+    // centre du point ≈ ligne de base - 0.07em
+    dot.style.setProperty('--sun-top',(bl.getBoundingClientRect().top-b.top-fs*0.07)+'px');
+  }
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(placeSun);} placeSun();
+  window.addEventListener('resize',placeSun);
+  var fab=document.querySelector('.fab');
+  burger.addEventListener('click',function(){setMenu(burger.getAttribute('aria-expanded')!=='true');});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+
+  function onScroll(){nav.classList.toggle('is-scrolled',window.scrollY>8);fab.classList.toggle('show',window.scrollY>window.innerHeight*.6);}
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+  var els=document.querySelectorAll('.reveal,.draw,.step');
+  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('is-in');io.unobserve(en.target);}});
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el);});
+  } else { els.forEach(function(el){el.classList.add('is-in');}); }
+
+  var d=new Date().getDay(),row=document.querySelector('#hours tr[data-d="'+d+'"]');
+  if(row){row.classList.add('today');row.cells[0].insertAdjacentHTML('beforeend',' <span class="meta" style="color:var(--gris-texte)">— aujourd’hui</span>');}
+
+  var form=document.getElementById('form'),msg=document.getElementById('formMsg');
+  form.addEventListener('submit',function(e){e.preventDefault();msg.classList.add('show');});
+})();
+</script>
+</body>
+</html>
