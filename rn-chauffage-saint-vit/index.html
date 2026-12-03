@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RN Chauffage – chauffagiste plombier à Saint-Vit</title>
+<meta name="description" content="RN Chauffage – Nicolas Roger, plombier chauffagiste à Saint-Vit depuis 2011 : plomberie, sanitaire, salle de bain, chaudière gaz ou fioul, climatisation réversible. Installation, entretien, dépannage autour de Besançon.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --turquoise:#00c2a8;
+  --rouge:#ff3b30;
+  --creme:#fff1c1;
+  --noir:#0f0f0f;
+  --blanc:#ffffff;
+  --ciel:#8fd3ff;
+  --bord:3px solid var(--noir);
+  --bord-epais:4px solid var(--noir);
+  --ombre:6px 6px 0 var(--noir);
+  --ombre-s:4px 4px 0 var(--noir);
+  --titre:'Unbounded', 'Arial Black', sans-serif;
+  --texte:'Inter', system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--texte);color:var(--noir);font-size:1.04rem;line-height:1.6;overflow-x:hidden;
+  background-color:var(--creme);
+  background-image:linear-gradient(rgba(15,15,15,.09) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(15,15,15,.09) 1.5px,transparent 1.5px);
+  background-size:32px 32px;}
+svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--titre);line-height:1.1;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,5vw,3.4rem);font-weight:900;text-transform:uppercase}
+h3{font-size:clamp(1.02rem,1.6vw,1.2rem);font-weight:800}
+p{margin:0 0 1em}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--noir);color:var(--blanc);padding:10px 14px}
+.skip:focus{left:8px}
+:focus-visible{outline:3px dashed var(--rouge);outline-offset:3px}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.6em;font-family:var(--titre);font-weight:800;font-size:1rem;text-transform:uppercase;text-decoration:none;
+  padding:.95em 1.35em;border:var(--bord);background:var(--blanc);color:var(--noir);box-shadow:var(--ombre-s);cursor:pointer;
+  transition:transform .12s ease,box-shadow .12s ease,background .2s;letter-spacing:.01em}
+.btn svg{width:1.25em;height:1.25em;flex:none}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--noir)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--noir)}
+.btn-rouge{background:var(--rouge)}
+.btn-turq{background:var(--turquoise)}
+.btn-jaune{background:var(--creme)}
+.btn-ciel{background:var(--ciel)}
+
+/* ---------- Nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;background:var(--blanc);border-bottom:var(--bord-epais)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--titre);font-weight:900;font-size:1.05rem}
+.logo-mark{display:grid;place-items:center;width:44px;height:44px;background:var(--turquoise);border:var(--bord);box-shadow:3px 3px 0 var(--noir);font-size:1rem;transform:rotate(-4deg)}
+.logo small{display:block;font-family:var(--texte);font-weight:600;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
+.menu{display:flex;gap:4px;list-style:none;margin:0;padding:0;align-items:center}
+.menu a{display:block;padding:8px 11px;font-weight:700;font-size:.92rem;text-decoration:none;border:2px solid transparent}
+.menu a:hover{border-color:var(--noir);background:var(--creme)}
+.menu .btn{padding:.6em 1em;font-size:.82rem;margin-left:8px}
+.burger{display:none;width:50px;height:46px;border:var(--bord);background:var(--creme);box-shadow:3px 3px 0 var(--noir);cursor:pointer;padding:0;position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:4px;background:var(--noir);transition:transform .25s,opacity .2s}
+.burger span:nth-child(1){top:12px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.burger:active{transform:translate(3px,3px);box-shadow:none}
+@media (max-width:1060px){
+  .burger{display:block}
+  .menu{position:fixed;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--turquoise);border-bottom:var(--bord-epais);padding:12px 16px 20px;
+    transform:translateY(-120%);visibility:hidden;transition:transform .3s ease,visibility .3s}
+  .menu.open{transform:none;visibility:visible}
+  .menu a{font-family:var(--titre);font-size:1.15rem;padding:13px 6px;border:0;border-bottom:3px solid var(--noir);text-transform:uppercase}
+  .menu a:hover{background:transparent;border-color:var(--noir)}
+  .menu li:last-child a{border-bottom:var(--bord)}
+  .menu .btn{margin:16px 0 0;justify-content:center;font-size:1rem;padding:.9em;border:var(--bord);background:var(--rouge);box-shadow:var(--ombre-s)}
+  .menu .btn:hover{background:var(--rouge)}
+}
+
+/* ---------- Hero ---------- */
+.hero{padding:104px 0 0;position:relative;overflow:hidden}
+.hero-art{position:relative}
+.hero-art svg{display:block;width:100%;height:auto;overflow:visible}
+.sticker{position:absolute;font-family:var(--titre);font-weight:900;text-transform:uppercase;border:var(--bord);box-shadow:var(--ombre-s);padding:.45em .8em;font-size:clamp(.7rem,1.5vw,1.05rem);line-height:1.1;z-index:2}
+.st-1{top:4%;left:41%;background:var(--rouge);transform:rotate(-8deg)}
+.st-2{bottom:10%;right:1%;background:var(--ciel);transform:rotate(6deg)}
+.sticker.round{border-radius:50%;width:clamp(78px,11vw,132px);height:clamp(78px,11vw,132px);display:grid;place-items:center;text-align:center;padding:0;background:var(--creme)}
+.st-3{top:-2%;right:3%;transform:rotate(12deg)}
+.hero-txt{display:grid;grid-template-columns:1.3fr 1fr;gap:28px 48px;align-items:end;margin-top:22px}
+.hero h1{font-size:clamp(1.45rem,3.6vw,2.9rem);font-weight:900;text-transform:uppercase;margin:0}
+.hero h1 .mark{background:var(--blanc);border:var(--bord);padding:0 .25em;box-shadow:var(--ombre-s);display:inline-block;transform:rotate(-1.5deg);margin-top:.15em}
+.accroche{font-size:clamp(1.05rem,1.5vw,1.22rem);font-weight:500;margin:0 0 20px}
+.accroche strong{background:linear-gradient(transparent 55%,var(--turquoise) 55%)}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.marquee{margin-top:56px;background:var(--noir);color:var(--creme);transform:rotate(-2deg);width:106%;margin-left:-3%;border-block:4px solid var(--noir);overflow:hidden;padding:16px 0}
+.marquee-track{display:flex;width:max-content;animation:defile 32s linear infinite}
+.marquee span{font-family:var(--titre);font-weight:800;font-size:clamp(1rem,2.2vw,1.5rem);text-transform:uppercase;white-space:nowrap;padding-right:28px;display:flex;align-items:center;gap:28px}
+.marquee b{color:var(--turquoise);font-weight:900}
+.marquee i{font-style:normal;color:var(--rouge)}
+@keyframes defile{to{transform:translateX(-50%)}}
+.drip{animation:goutte 2.4s ease-in infinite}
+@keyframes goutte{0%{transform:translateY(0);opacity:0}15%{opacity:1}80%{transform:translateY(46px);opacity:1}100%{transform:translateY(54px);opacity:0}}
+.wiggle{animation:wig 4s ease-in-out infinite;transform-box:fill-box;transform-origin:20% 80%}
+@keyframes wig{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(-20deg)}}
+.vent{animation:souffle 2s ease-in-out infinite}
+@keyframes souffle{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(6px)}}
+
+/* ---------- Sections ---------- */
+section{position:relative}
+.sec{padding:clamp(64px,9vw,112px) 0}
+.kicker{display:inline-block;font-family:var(--titre);font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;background:var(--noir);color:var(--creme);padding:6px 12px;transform:rotate(-2deg);margin-bottom:16px}
+.sec-head{max-width:760px;margin-bottom:40px}
+.sec-head p{font-size:1.1rem}
+
+/* trust */
+.trust{padding:90px 0 20px}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.t-item{border:var(--bord);background:var(--blanc);box-shadow:var(--ombre);padding:20px;display:flex;flex-direction:column;gap:6px}
+.t-item:nth-child(2){background:var(--ciel)}.t-item:nth-child(3){background:var(--turquoise)}.t-item:nth-child(4){background:var(--creme)}
+.t-big{font-family:var(--titre);font-weight:900;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1}
+.t-item span:last-child{font-weight:600;font-size:.95rem}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.svc{border:var(--bord);background:var(--blanc);box-shadow:var(--ombre);padding:24px;transition:transform .15s,box-shadow .15s;position:relative}
+.svc:hover{transform:translate(-4px,-4px) rotate(-.6deg);box-shadow:10px 10px 0 var(--noir)}
+.svc .ico{width:72px;height:72px;border:var(--bord);display:grid;place-items:center;margin-bottom:16px;box-shadow:3px 3px 0 var(--noir)}
+.svc .ico svg{width:48px;height:48px}
+.svc p{margin:0;font-size:.98rem}
+.svc .tag{position:absolute;top:-14px;right:16px;font-family:var(--titre);font-size:.7rem;font-weight:800;text-transform:uppercase;border:var(--bord);background:var(--creme);padding:3px 8px;transform:rotate(4deg)}
+
+/* pourquoi */
+.why{background:var(--turquoise);border-block:var(--bord-epais)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why-card{background:var(--blanc);border:var(--bord);box-shadow:var(--ombre);padding:22px}
+.why-card:nth-child(even){transform:rotate(1.2deg)}
+.why-card:nth-child(odd){transform:rotate(-1deg)}
+.why-card .em{font-family:var(--titre);font-weight:900;font-size:2rem;display:inline-grid;place-items:center;min-width:58px;padding:0 8px;height:58px;border:var(--bord);background:var(--rouge);margin-bottom:12px}
+.why-card:nth-child(2) .em{background:var(--ciel)}.why-card:nth-child(3) .em{background:var(--creme)}.why-card:nth-child(4) .em{background:var(--turquoise)}
+.why-card p{margin:0;font-size:.97rem}
+
+/* étapes */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+.step{position:relative;padding-top:20px}
+.num{font-family:var(--titre);font-weight:900;font-size:clamp(4.5rem,8vw,7rem);line-height:.9;color:var(--creme);-webkit-text-stroke:3px var(--noir);paint-order:stroke fill;text-shadow:5px 5px 0 var(--noir);display:block;margin-bottom:12px}
+.step:nth-child(2) .num{color:var(--turquoise)}.step:nth-child(3) .num{color:var(--ciel)}.step:nth-child(4) .num{color:var(--rouge)}
+.step-box{border:var(--bord);background:var(--blanc);padding:18px;box-shadow:var(--ombre-s)}
+.step-box p{margin:0;font-size:.96rem}
+
+/* about */
+.about{background:var(--noir);color:var(--creme)}
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.about h2{color:var(--blanc)}
+.about .kicker{background:var(--turquoise);color:var(--noir)}
+.about p{font-size:1.1rem}
+.about .facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.about .facts span{border:3px solid var(--creme);padding:6px 12px;font-weight:700;font-size:.9rem}
+.about-art{border:4px solid var(--creme);background:var(--ciel);box-shadow:8px 8px 0 var(--turquoise);aspect-ratio:5/4}
+.about-art svg{width:100%;height:100%;display:block}
+
+/* galerie */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.g-card{border:var(--bord);background:var(--blanc);box-shadow:var(--ombre);transition:transform .15s,box-shadow .15s}
+.g-card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--noir)}
+.g-art{border-bottom:var(--bord);aspect-ratio:16/10}
+.g-art svg{display:block;width:100%;height:100%}
+.g-body{padding:16px 18px 18px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.g-body h3{margin:0 0 4px;font-size:1rem}
+.g-body p{margin:0;font-size:.9rem}
+.devis{flex:none;font-family:var(--titre);font-weight:800;font-size:.68rem;text-transform:uppercase;background:var(--rouge);border:2px solid var(--noir);padding:4px 7px;transform:rotate(3deg)}
+.note-gal{margin-top:26px;font-weight:600;border:var(--bord);background:var(--ciel);display:inline-block;padding:10px 16px;box-shadow:var(--ombre-s)}
+
+/* avis */
+.avis-box{border:var(--bord-epais);background:var(--ciel);box-shadow:10px 10px 0 var(--noir);padding:clamp(26px,5vw,56px);display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center}
+.bulle{width:clamp(110px,16vw,170px)}
+.avis-box h2{font-size:clamp(1.5rem,3.6vw,2.5rem)}
+.avis-box p{font-size:1.08rem;max-width:620px}
+
+/* FAQ */
+.faq-list{display:grid;gap:14px;max-width:900px}
+.faq-item{border:var(--bord);background:var(--blanc);box-shadow:var(--ombre-s)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;padding:18px 20px;text-align:left;font-family:var(--titre);font-weight:700;font-size:clamp(.92rem,1.5vw,1.05rem);cursor:pointer;color:var(--noir)}
+.faq-q .pm{flex:none;width:34px;height:34px;border:var(--bord);background:var(--turquoise);display:grid;place-items:center;font-size:1.3rem;font-weight:900;transition:transform .25s,background .2s}
+.faq-q[aria-expanded="true"] .pm{transform:rotate(45deg);background:var(--rouge)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.faq-a > div{overflow:hidden}
+.faq-a p{padding:0 20px 18px;margin:0}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-item.open{background:var(--creme)}
+
+/* infos + contact */
+.info-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:start}
+.card{border:var(--bord);background:var(--blanc);box-shadow:var(--ombre);padding:26px}
+.hours{list-style:none;padding:0;margin:0 0 14px}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:9px 10px;border-bottom:2px dashed rgba(15,15,15,.3);font-weight:500}
+.hours li.today{background:var(--turquoise);border:var(--bord);font-weight:800;box-shadow:3px 3px 0 var(--noir);margin:4px 0}
+.hours li.today::after{content:"aujourd'hui";font-family:var(--titre);font-size:.62rem;text-transform:uppercase;background:var(--noir);color:var(--creme);padding:2px 6px;align-self:center;order:3}
+.small{font-size:.88rem}
+.addr{border-top:var(--bord);margin-top:18px;padding-top:18px}
+.addr p{margin:0 0 6px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-weight:700;font-size:.92rem}
+input,select,textarea{font:inherit;border:var(--bord);background:var(--creme);padding:12px;border-radius:0;color:var(--noir);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;background:var(--blanc);box-shadow:4px 4px 0 var(--turquoise)}
+textarea{min-height:120px;resize:vertical}
+.form-msg{display:none;margin-top:16px;border:var(--bord);background:var(--creme);padding:14px;font-weight:700;box-shadow:var(--ombre-s)}
+.form-msg.show{display:block}
+.contact .card h3{font-size:1.3rem}
+
+/* footer */
+footer{background:var(--noir);color:var(--creme);padding:64px 0 0;border-top:var(--bord-epais)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+footer h3{color:var(--turquoise);font-size:.95rem;text-transform:uppercase}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:8px}
+footer a{color:var(--creme);text-decoration:none;border-bottom:2px solid transparent}
+footer a:hover{border-color:var(--turquoise)}
+.foot-logo{font-family:var(--titre);font-weight:900;font-size:clamp(3rem,7vw,5rem);line-height:.9;color:var(--turquoise);-webkit-text-stroke:2px var(--creme);margin-bottom:12px}
+.foot-bottom{margin-top:44px;border-top:2px solid #333;padding:18px 0;font-size:.86rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.demo{background:var(--rouge);color:var(--noir);text-align:center;font-weight:700;font-size:.9rem;padding:12px 16px;border-top:var(--bord)}
+
+/* call float */
+.call-float{display:none;position:fixed;right:16px;bottom:16px;z-index:90;width:64px;height:64px;border:var(--bord);background:var(--rouge);box-shadow:var(--ombre-s);place-items:center;transform:rotate(-6deg)}
+.call-float svg{width:30px;height:30px}
+.call-float:active{transform:translate(4px,4px) rotate(-6deg);box-shadow:none}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.why-card.reveal.in:nth-child(even){transform:rotate(1.2deg)}
+.why-card.reveal.in:nth-child(odd){transform:rotate(-1deg)}
+
+@media (max-width:980px){
+  .trust-grid,.why-grid,.steps{grid-template-columns:repeat(2,1fr)}
+  .svc-grid,.gal{grid-template-columns:repeat(2,1fr)}
+  .about-grid,.info-grid,.hero-txt{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .svc-grid,.gal,.why-grid,.steps{grid-template-columns:1fr}
+  .trust-grid{grid-template-columns:1fr 1fr;gap:14px}
+  .t-item{padding:14px}
+  .form-grid{grid-template-columns:1fr}
+  .avis-box{grid-template-columns:1fr;gap:18px}
+  .foot-grid{grid-template-columns:1fr}
+  .call-float{display:grid}
+  .cta .btn{flex:1 1 100%;justify-content:center}
+  .st-1{top:-6%;left:34%}
+  .st-2{position:static;display:inline-block;margin-top:14px;transform:rotate(-2deg)}
+  .st-3{top:-12%}
+  .marquee{margin-top:40px}
+  .hours li.today::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="RN Chauffage, retour en haut">
+      <span class="logo-mark">RN</span>
+      <span>RN Chauffage<small>Nicolas Roger · Saint-Vit</small></span>
+    </a>
+    <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pourquoi">Atouts</a></li>
+      <li><a href="#etapes">Étapes</a></li>
+      <li><a href="#realisations">Chantiers</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="btn btn-turq" href="tel:+33630073084">06 30 07 30 84</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-art">
+      <span class="sticker st-1">Depuis 2011</span>
+      <span class="sticker round st-3">Saint<br>-Vit<br>25410</span>
+      <svg viewBox="0 0 1200 470" role="img" aria-labelledby="hero-svg-t">
+        <title id="hero-svg-t">Lettres géantes RN d'où sortent un robinet, un radiateur, une climatisation et une clé à molette</title>
+        <!-- lettres : ombre dure puis aplat contouré -->
+        <text x="12" y="438" textLength="1170" lengthAdjust="spacingAndGlyphs" font-family="Unbounded, Arial Black, sans-serif" font-weight="900" font-size="520" fill="#0f0f0f">RN</text>
+        <text x="0" y="426" textLength="1170" lengthAdjust="spacingAndGlyphs" font-family="Unbounded, Arial Black, sans-serif" font-weight="900" font-size="520" fill="#00c2a8" stroke="#0f0f0f" stroke-width="8" stroke-linejoin="round">RN</text>
+        <!-- rayures décoratives dans les lettres -->
+        <g opacity=".22" stroke="#0f0f0f" stroke-width="6">
+          <line x1="70" y1="390" x2="130" y2="390"/><line x1="70" y1="370" x2="130" y2="370"/>
+        </g>
+
+        <!-- ROBINET qui sort du haut du R -->
+        <g transform="translate(240 -6)">
+          <rect x="-18" y="40" width="36" height="60" fill="#ffffff" stroke="#0f0f0f" stroke-width="6"/>
+          <path d="M-60 14 h120 a14 14 0 0 1 0 28 h-120 a14 14 0 0 1 0-28z" fill="#ff3b30" stroke="#0f0f0f" stroke-width="6"/>
+          <rect x="-10" y="-4" width="20" height="20" fill="#0f0f0f"/>
+          <path d="M18 54 h80 a40 40 0 0 1 40 40 v26 h-40 v-22 a6 6 0 0 0-6-6 h-74z" fill="#8fd3ff" stroke="#0f0f0f" stroke-width="6" stroke-linejoin="round"/>
+          <rect x="94" y="118" width="48" height="12" fill="#0f0f0f"/>
+          <path class="drip" d="M118 138 c-10 14-14 22-14 28 a14 14 0 0 0 28 0 c0-6-4-14-14-28z" fill="#8fd3ff" stroke="#0f0f0f" stroke-width="5"/>
+        </g>
+
+        <!-- RADIATEUR devant le bas du R -->
+        <g transform="translate(70 262)">
+          <rect x="10" y="150" width="14" height="30" fill="#0f0f0f"/><rect x="306" y="150" width="14" height="30" fill="#0f0f0f"/>
+          <rect x="0" y="0" width="330" height="156" rx="10" fill="#0f0f0f" transform="translate(10 10)"/>
+          <rect x="0" y="0" width="330" height="156" rx="10" fill="#fff1c1" stroke="#0f0f0f" stroke-width="7"/>
+          <g fill="#ffffff" stroke="#0f0f0f" stroke-width="5">
+            <rect x="22" y="18" width="40" height="120" rx="18"/><rect x="82" y="18" width="40" height="120" rx="18"/>
+            <rect x="142" y="18" width="40" height="120" rx="18"/><rect x="202" y="18" width="40" height="120" rx="18"/>
+            <rect x="262" y="18" width="40" height="120" rx="18"/>
+          </g>
+          <circle cx="318" cy="-6" r="16" fill="#ff3b30" stroke="#0f0f0f" stroke-width="6"/>
+          <rect x="312" y="6" width="12" height="16" fill="#0f0f0f"/>
+          <!-- chaleur -->
+          <g fill="none" stroke="#ff3b30" stroke-width="8" stroke-linecap="round" class="vent">
+            <path d="M70 -14 q-14-20 0-40 q14-20 0-40"/><path d="M150 -14 q-14-20 0-40 q14-20 0-40"/><path d="M230 -14 q-14-20 0-40 q14-20 0-40"/>
+          </g>
+        </g>
+
+        <!-- CLIM (split) sortant en haut du N -->
+        <g transform="translate(690 52)">
+          <rect x="10" y="10" width="380" height="118" rx="16" fill="#0f0f0f"/>
+          <rect x="0" y="0" width="380" height="118" rx="16" fill="#ffffff" stroke="#0f0f0f" stroke-width="7"/>
+          <rect x="22" y="78" width="336" height="22" rx="6" fill="#8fd3ff" stroke="#0f0f0f" stroke-width="5"/>
+          <g stroke="#0f0f0f" stroke-width="4"><line x1="40" y1="89" x2="340" y2="89"/></g>
+          <circle cx="336" cy="34" r="9" fill="#00c2a8" stroke="#0f0f0f" stroke-width="4"/>
+          <rect x="26" y="24" width="120" height="18" fill="#fff1c1" stroke="#0f0f0f" stroke-width="4"/>
+          <text x="86" y="38" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="800" font-size="13" fill="#0f0f0f">21°C</text>
+          <g fill="none" stroke="#8fd3ff" stroke-width="9" stroke-linecap="round" class="vent">
+            <path d="M70 120 q10 30-6 56"/><path d="M160 120 q10 30-6 56"/><path d="M250 120 q10 30-6 56"/>
+          </g>
+          <g fill="none" stroke="#0f0f0f" stroke-width="3" stroke-linecap="round" class="vent">
+            <path d="M115 128 l0 14 m-7 -7 l14 0"/><path d="M205 128 l0 14 m-7 -7 l14 0"/>
+          </g>
+        </g>
+
+        <!-- CLÉ À MOLETTE en diagonale sur le N -->
+        <g transform="translate(900 300)">
+          <g class="wiggle">
+            <path d="M0 0 h230 a22 22 0 0 1 0 44 h-230z" fill="#ff3b30" stroke="#0f0f0f" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M-70 -34 h70 v112 h-70 a10 10 0 0 1-10-10 v-24 h40 v-44 h-40 v-24 a10 10 0 0 1 10-10z" fill="#d9d9d9" stroke="#0f0f0f" stroke-width="7" stroke-linejoin="round"/>
+            <circle cx="208" cy="22" r="10" fill="#fff1c1" stroke="#0f0f0f" stroke-width="5"/>
+            <g stroke="#0f0f0f" stroke-width="4"><line x1="20" y1="8" x2="20" y2="36"/><line x1="34" y1="8" x2="34" y2="36"/></g>
+          </g>
+        </g>
+
+        <!-- éclats -->
+        <g fill="#0f0f0f">
+          <path d="M600 40 l10 26 26 10 -26 10 -10 26 -10-26 -26-10 26-10z"/>
+          <path d="M1150 20 l6 16 16 6 -16 6 -6 16 -6-16 -16-6 16-6z" fill="#ff3b30" stroke="#0f0f0f" stroke-width="3"/>
+        </g>
+      </svg>
+      <span class="sticker st-2">Installation · Entretien · Dépannage</span>
+    </div>
+
+    <div class="hero-txt">
+      <div>
+        <h1><span class="sr-only">RN Chauffage – Nicolas Roger : </span>Chauffage · Plomberie · Clim<br><span class="mark">— Saint-Vit</span></h1>
+      </div>
+      <div>
+        <p class="accroche">Robinet qui goutte, chaudière qui fait des siennes ou salon trop chaud l'été ? <strong>Nicolas Roger</strong> installe, entretient et dépanne chez vous, à Saint-Vit et autour de Besançon, depuis 2011.</p>
+        <div class="cta">
+          <a class="btn btn-rouge" href="tel:+33630073084"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>Appeler</a>
+          <a class="btn btn-jaune" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H7l-3 3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="2.4"/></svg>Demander un devis</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Plomberie <i>✦</i> Sanitaire <i>✦</i> <b>Chaudière gaz</b> <i>✦</i> Chaudière fioul <i>✦</i> <b>Clim réversible</b> <i>✦</i> Salle de bain <i>✦</i> Dépannage <i>✦</i> Entretien <i>✦</i> Saint-Vit <i>✦</i> Besançon <i>✦</i></span>
+      <span>Plomberie <i>✦</i> Sanitaire <i>✦</i> <b>Chaudière gaz</b> <i>✦</i> Chaudière fioul <i>✦</i> <b>Clim réversible</b> <i>✦</i> Salle de bain <i>✦</i> Dépannage <i>✦</i> Entretien <i>✦</i> Saint-Vit <i>✦</i> Besançon <i>✦</i></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONFIANCE ================= -->
+<section class="trust" aria-label="En bref">
+  <div class="wrap trust-grid">
+    <div class="t-item reveal"><span class="t-big">2011</span><span>En activité depuis 2011</span></div>
+    <div class="t-item reveal"><span class="t-big">3 en 1</span><span>Plomberie, chauffage &amp; climatisation</span></div>
+    <div class="t-item reveal"><span class="t-big">25410</span><span>Basé à Saint-Vit</span></div>
+    <div class="t-item reveal"><span class="t-big">Besançon</span><span>&amp; communes alentour</span></div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Ce qu'on fait</span>
+      <h2>Tout ce qui chauffe, coule ou rafraîchit</h2>
+      <p>Un seul interlocuteur pour l'eau, la chaleur et la fraîcheur de votre maison : installation neuve, remplacement, entretien ou dépannage.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <div class="ico" style="background:var(--ciel)"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="20" height="8" fill="#ff3b30" stroke="#0f0f0f" stroke-width="3"/><path d="M18 18v6h14a6 6 0 0 1 6 6v4h-6v-3a1 1 0 0 0-1-1H18" fill="#fff" stroke="#0f0f0f" stroke-width="3" stroke-linejoin="round"/><path d="M35 38c-2 3-3 4-3 5a3 3 0 0 0 6 0c0-1-1-2-3-5z" fill="#8fd3ff" stroke="#0f0f0f" stroke-width="2.5"/></svg></div>
+        <h3>Plomberie &amp; robinetterie</h3>
+        <p>Pose et remplacement de robinets, mitigeurs, WC et chasses d'eau. Recherche et réparation de fuites.</p>
+      </article>
+      <article class="svc reveal">
+        <div class="ico" style="background:var(--creme)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 14h12v8h16v-8h12" fill="none" stroke="#0f0f0f" stroke-width="4"/><path d="M4 32h40" fill="none" stroke="#0f0f0f" stroke-width="4"/><rect x="14" y="8" width="4" height="10" fill="#00c2a8" stroke="#0f0f0f" stroke-width="2"/><rect x="30" y="26" width="6" height="12" fill="#ff3b30" stroke="#0f0f0f" stroke-width="2.5"/><circle cx="12" cy="32" r="3" fill="#8fd3ff" stroke="#0f0f0f" stroke-width="2"/></svg></div>
+        <h3>Réseaux d'eau</h3>
+        <p>Création, modification ou remise à neuf de vos canalisations d'eau, en rénovation comme en neuf.</p>
+      </article>
+      <article class="svc reveal">
+        <span class="tag">Rénovation</span>
+        <div class="ico" style="background:var(--turquoise)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 26h40v4a10 10 0 0 1-10 10H14A10 10 0 0 1 4 30z" fill="#fff" stroke="#0f0f0f" stroke-width="3"/><path d="M10 26V10a4 4 0 0 1 8 0" fill="none" stroke="#0f0f0f" stroke-width="3"/><path d="M14 40l-2 4M34 40l2 4" stroke="#0f0f0f" stroke-width="3"/><circle cx="26" cy="16" r="3" fill="#8fd3ff" stroke="#0f0f0f" stroke-width="2"/><circle cx="33" cy="12" r="2.4" fill="#8fd3ff" stroke="#0f0f0f" stroke-width="2"/></svg></div>
+        <h3>Salle de bain</h3>
+        <p>Rénovation de salle de bain : douche, baignoire, vasque, meuble et toute la plomberie qui va avec.</p>
+      </article>
+      <article class="svc reveal">
+        <div class="ico" style="background:var(--rouge)"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="4" width="28" height="40" fill="#fff" stroke="#0f0f0f" stroke-width="3"/><rect x="15" y="10" width="18" height="8" fill="#fff1c1" stroke="#0f0f0f" stroke-width="2.5"/><path d="M24 26c-4 5-5 7-5 9a5 5 0 0 0 10 0c0-2-1-4-5-9z" fill="#ff3b30" stroke="#0f0f0f" stroke-width="2.5"/></svg></div>
+        <h3>Chaudière gaz ou fioul</h3>
+        <p>Installation et remplacement de chaudière gaz ou fioul, réglage et mise en service.</p>
+      </article>
+      <article class="svc reveal">
+        <span class="tag" style="background:var(--ciel)">Chaud + froid</span>
+        <div class="ico" style="background:var(--ciel)"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="16" rx="3" fill="#fff" stroke="#0f0f0f" stroke-width="3"/><rect x="8" y="17" width="32" height="4" fill="#8fd3ff" stroke="#0f0f0f" stroke-width="2"/><path d="M14 28q2 6-1 11M24 28q2 6-1 11M34 28q2 6-1 11" fill="none" stroke="#0f0f0f" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <h3>Climatisation réversible</h3>
+        <p>Pose de climatisation réversible : fraîcheur en été, appoint de chauffage à la mi-saison.</p>
+      </article>
+      <article class="svc reveal">
+        <span class="tag" style="background:var(--rouge)">Dépannage</span>
+        <div class="ico" style="background:var(--creme)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6a10 10 0 0 0-9 14L6 35a4 4 0 0 0 6 6l15-15a10 10 0 0 0 14-9l-6 6-6-2-2-6z" fill="#00c2a8" stroke="#0f0f0f" stroke-width="3" stroke-linejoin="round"/><circle cx="9" cy="38" r="1.8" fill="#0f0f0f"/></svg></div>
+        <h3>Entretien &amp; dépannage</h3>
+        <p>Entretien annuel de chaudière, contrôle de la clim et dépannage quand quelque chose ne va plus.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POURQUOI ================= -->
+<section class="sec why" id="pourquoi">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Pourquoi RN</span>
+      <h2>Simple, direct, local</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><span class="em">1</span><h3>Un seul interlocuteur</h3><p>Vous parlez directement à Nicolas Roger, du premier appel à la fin du chantier.</p></div>
+      <div class="why-card reveal"><span class="em">3</span><h3>Trois métiers</h3><p>Eau, chauffage et clim : pas besoin de jongler entre plusieurs artisans.</p></div>
+      <div class="why-card reveal"><span class="em">25</span><h3>Tout près de chez vous</h3><p>Installé à Saint-Vit, il intervient à Besançon et dans les communes voisines.</p></div>
+      <div class="why-card reveal"><span class="em">€</span><h3>Devis clair</h3><p>Chaque intervention est chiffrée sur devis, avant de commencer les travaux.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉTAPES ================= -->
+<section class="sec" id="etapes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Comment ça se passe</span>
+      <h2>4 étapes, zéro prise de tête</h2>
+    </div>
+    <ol class="steps" style="list-style:none;padding:0;margin:0">
+      <li class="step reveal"><span class="num">01</span><div class="step-box"><h3>Vous appelez</h3><p>Par téléphone ou via le formulaire : vous décrivez votre besoin ou votre panne.</p></div></li>
+      <li class="step reveal"><span class="num">02</span><div class="step-box"><h3>On regarde</h3><p>Visite sur place si nécessaire pour comprendre l'installation existante.</p></div></li>
+      <li class="step reveal"><span class="num">03</span><div class="step-box"><h3>Le devis</h3><p>Vous recevez un devis détaillé. Vous décidez, sans engagement.</p></div></li>
+      <li class="step reveal"><span class="num">04</span><div class="step-box"><h3>Les travaux</h3><p>Intervention, mise en service, explications et chantier laissé propre.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= À PROPOS ================= -->
+<section class="sec about" id="apropos">
+  <div class="wrap about-grid">
+    <div class="about-art reveal">
+      <svg viewBox="0 0 500 400" role="img" aria-label="Illustration : maison de Saint-Vit avec radiateur, clim et robinet">
+        <rect width="500" height="400" fill="#8fd3ff"/>
+        <g stroke="#0f0f0f" stroke-width="2" opacity=".18"><path d="M0 50h500M0 100h500M0 150h500M0 200h500M0 250h500M0 300h500M0 350h500M50 0v400M100 0v400M150 0v400M200 0v400M250 0v400M300 0v400M350 0v400M400 0v400M450 0v400"/></g>
+        <circle cx="410" cy="80" r="42" fill="#fff1c1" stroke="#0f0f0f" stroke-width="5"/>
+        <rect x="0" y="330" width="500" height="70" fill="#00c2a8" stroke="#0f0f0f" stroke-width="5"/>
+        <path d="M110 330V190l140-100 140 100v140z" fill="#0f0f0f" transform="translate(10 10)"/>
+        <path d="M110 330V190l140-100 140 100v140z" fill="#fff" stroke="#0f0f0f" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M90 200l160-118 160 118" fill="none" stroke="#ff3b30" stroke-width="18" stroke-linejoin="round" stroke-linecap="square"/>
+        <path d="M90 200l160-118 160 118" fill="none" stroke="#0f0f0f" stroke-width="4" stroke-linejoin="round" transform="translate(0 -9)"/>
+        <rect x="220" y="250" width="60" height="80" fill="#ff3b30" stroke="#0f0f0f" stroke-width="5"/>
+        <circle cx="268" cy="292" r="5" fill="#0f0f0f"/>
+        <rect x="140" y="215" width="60" height="50" fill="#fff1c1" stroke="#0f0f0f" stroke-width="5"/>
+        <path d="M170 215v50M140 240h60" stroke="#0f0f0f" stroke-width="4"/>
+        <rect x="300" y="200" width="70" height="26" rx="4" fill="#fff" stroke="#0f0f0f" stroke-width="5"/>
+        <path d="M310 232q3 10-2 18M335 232q3 10-2 18M360 232q3 10-2 18" fill="none" stroke="#0f0f0f" stroke-width="4" stroke-linecap="round"/>
+        <rect x="300" y="268" width="70" height="44" fill="#fff1c1" stroke="#0f0f0f" stroke-width="5"/>
+        <path d="M314 274v32M328 274v32M342 274v32M356 274v32" stroke="#0f0f0f" stroke-width="4"/>
+        <rect x="330" y="120" width="26" height="50" fill="#fff" stroke="#0f0f0f" stroke-width="5"/>
+        <g fill="none" stroke="#0f0f0f" stroke-width="4" stroke-linecap="round" class="vent"><path d="M336 108q-8-12 0-24M350 108q-8-12 0-24"/></g>
+        <g transform="translate(40 360) rotate(-8)"><rect x="0" y="-18" width="150" height="34" fill="#fff1c1" stroke="#0f0f0f" stroke-width="4"/><text x="75" y="6" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="900" font-size="17" fill="#0f0f0f">SAINT-VIT</text></g>
+      </svg>
+    </div>
+    <div class="reveal">
+      <span class="kicker">À propos</span>
+      <h2>Nicolas Roger, l'artisan derrière RN</h2>
+      <p>RN Chauffage est l'entreprise individuelle de Nicolas Roger, installée 2 rue du Moulin du Pré à Saint-Vit et en activité depuis 2011.</p>
+      <p>Plomberie et sanitaire, chaudières gaz ou fioul, climatisation réversible : il s'occupe de l'installation, de l'entretien et du dépannage.</p>
+      <p>Il intervient à Saint-Vit, de Besançon et des communes alentour, avec un devis établi avant chaque chantier.</p>
+      <div class="facts"><span>Entreprise individuelle</span><span>Depuis 2011</span><span>Saint-Vit (25)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RÉALISATIONS ================= -->
+<section class="sec" id="realisations">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Types de chantiers</span>
+      <h2>Ce que Nicolas réalise</h2>
+      <p>Quelques exemples de travaux typiques, illustrés. Chaque projet est différent : le prix est toujours établi sur devis.</p>
+    </div>
+    <div class="gal">
+      <article class="g-card reveal">
+        <div class="g-art"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#8fd3ff"/><g stroke="#0f0f0f" stroke-width="2" opacity=".25"><path d="M0 40h320M0 80h320M0 120h320M40 0v160M80 0v160M120 0v160M160 0v160M200 0v160M240 0v160M280 0v160"/></g><rect x="0" y="160" width="320" height="40" fill="#fff1c1" stroke="#0f0f0f" stroke-width="4"/><path d="M60 120h200v14a26 26 0 0 1-26 26H86a26 26 0 0 1-26-26z" fill="#fff" stroke="#0f0f0f" stroke-width="5"/><path d="M90 120V60a14 14 0 0 1 28 0" fill="none" stroke="#0f0f0f" stroke-width="5"/><g fill="#fff" stroke="#0f0f0f" stroke-width="3"><circle cx="150" cy="80" r="7"/><circle cx="170" cy="96" r="5"/><circle cx="190" cy="76" r="8"/><circle cx="215" cy="100" r="6"/></g><path d="M86 160l-6 14M234 160l6 14" stroke="#0f0f0f" stroke-width="5"/></svg></div>
+        <div class="g-body"><div><h3>Rénovation de salle de bain</h3><p>Baignoire, douche, vasque et plomberie.</p></div><span class="devis">Sur devis</span></div>
+      </article>
+      <article class="g-card reveal">
+        <div class="g-art"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#fff1c1"/><rect x="0" y="170" width="320" height="30" fill="#00c2a8" stroke="#0f0f0f" stroke-width="4"/><rect x="116" y="26" width="100" height="144" fill="#0f0f0f"/><rect x="108" y="18" width="100" height="144" fill="#fff" stroke="#0f0f0f" stroke-width="5"/><rect x="122" y="34" width="72" height="30" fill="#8fd3ff" stroke="#0f0f0f" stroke-width="4"/><text x="158" y="55" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="800" font-size="14">60°</text><circle cx="138" cy="86" r="8" fill="#ff3b30" stroke="#0f0f0f" stroke-width="3"/><circle cx="178" cy="86" r="8" fill="#00c2a8" stroke="#0f0f0f" stroke-width="3"/><path d="M130 162v8M150 162v8M170 162v8M190 162v8" stroke="#0f0f0f" stroke-width="5"/><path d="M158 112c-10 12-12 18-12 22a12 12 0 0 0 24 0c0-4-2-10-12-22z" fill="#ff3b30" stroke="#0f0f0f" stroke-width="4"/><path d="M40 70l20 10-20 10M280 70l-20 10 20 10" fill="none" stroke="#0f0f0f" stroke-width="5" stroke-linejoin="round"/></svg></div>
+        <div class="g-body"><div><h3>Remplacement de chaudière gaz</h3><p>Dépose de l'ancienne, pose et mise en service.</p></div><span class="devis">Sur devis</span></div>
+      </article>
+      <article class="g-card reveal">
+        <div class="g-art"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#00c2a8"/><g fill="#fff" opacity=".35"><circle cx="60" cy="150" r="6"/><circle cx="260" cy="40" r="5"/></g><rect x="50" y="40" width="220" height="64" rx="10" fill="#0f0f0f" transform="translate(7 7)"/><rect x="50" y="40" width="220" height="64" rx="10" fill="#fff" stroke="#0f0f0f" stroke-width="5"/><rect x="66" y="78" width="188" height="14" rx="4" fill="#8fd3ff" stroke="#0f0f0f" stroke-width="4"/><circle cx="248" cy="58" r="6" fill="#ff3b30" stroke="#0f0f0f" stroke-width="3"/><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M100 116q8 20-4 40M160 116q8 20-4 40M220 116q8 20-4 40"/></g><g fill="none" stroke="#0f0f0f" stroke-width="3"><path d="M130 160l0 18M121 169h18M124 163l12 12M136 163l-12 12"/><path d="M190 160l0 18M181 169h18M184 163l12 12M196 163l-12 12"/></g></svg></div>
+        <div class="g-body"><div><h3>Pose de climatisation réversible</h3><p>Unité intérieure murale et groupe extérieur.</p></div><span class="devis">Sur devis</span></div>
+      </article>
+      <article class="g-card reveal">
+        <div class="g-art"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#fff"/><g stroke="#0f0f0f" stroke-width="2" opacity=".15"><path d="M0 40h320M0 80h320M0 120h320M0 160h320"/></g><rect x="70" y="140" width="180" height="40" fill="#8fd3ff" stroke="#0f0f0f" stroke-width="5"/><path d="M90 140a70 30 0 0 1 140 0" fill="#fff" stroke="#0f0f0f" stroke-width="5"/><rect x="150" y="72" width="20" height="36" fill="#d9d9d9" stroke="#0f0f0f" stroke-width="4"/><path d="M170 82h40a20 20 0 0 1 20 20v8h-20v-6a4 4 0 0 0-4-4h-36z" fill="#d9d9d9" stroke="#0f0f0f" stroke-width="4" stroke-linejoin="round"/><path d="M120 60h80a8 8 0 0 1 0 16h-80a8 8 0 0 1 0-16z" fill="#ff3b30" stroke="#0f0f0f" stroke-width="4"/><path d="M220 118c-5 7-6 10-6 12a6 6 0 0 0 12 0c0-2-1-5-6-12z" fill="#8fd3ff" stroke="#0f0f0f" stroke-width="3"/><path d="M40 40l14 14M56 34l-4 18M280 40l-14 14" stroke="#0f0f0f" stroke-width="4" stroke-linecap="round"/></svg></div>
+        <div class="g-body"><div><h3>Remplacement de robinetterie</h3><p>Mitigeur cuisine ou salle de bain, joints et flexibles.</p></div><span class="devis">Sur devis</span></div>
+      </article>
+      <article class="g-card reveal">
+        <div class="g-art"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#ff3b30"/><rect x="90" y="30" width="140" height="150" fill="#0f0f0f" transform="translate(7 7)"/><rect x="90" y="30" width="140" height="150" fill="#fff1c1" stroke="#0f0f0f" stroke-width="5"/><rect x="104" y="46" width="112" height="40" fill="#fff" stroke="#0f0f0f" stroke-width="4"/><circle cx="160" cy="66" r="14" fill="#8fd3ff" stroke="#0f0f0f" stroke-width="4"/><path d="M160 66l8-8" stroke="#0f0f0f" stroke-width="4" stroke-linecap="round"/><rect x="104" y="100" width="112" height="62" fill="#fff" stroke="#0f0f0f" stroke-width="4"/><path d="M118 116h84M118 130h84M118 144h56" stroke="#0f0f0f" stroke-width="4"/><g transform="translate(222 120) rotate(-35)"><rect x="0" y="-8" width="80" height="16" fill="#00c2a8" stroke="#0f0f0f" stroke-width="4"/><path d="M-16-16h18v32h-18v-10h8v-12h-8z" fill="#d9d9d9" stroke="#0f0f0f" stroke-width="4"/></g></svg></div>
+        <div class="g-body"><div><h3>Entretien de chaudière fioul</h3><p>Nettoyage, contrôle et réglages annuels.</p></div><span class="devis">Sur devis</span></div>
+      </article>
+      <article class="g-card reveal">
+        <div class="g-art"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#fff1c1"/><g fill="none" stroke="#0f0f0f" stroke-width="14" stroke-linejoin="round"><path d="M20 60h110v80h90V50h80"/></g><g fill="none" stroke="#8fd3ff" stroke-width="7" stroke-linejoin="round"><path d="M20 60h110v80h90V50h80"/></g><g fill="#ff3b30" stroke="#0f0f0f" stroke-width="4"><rect x="118" y="48" width="24" height="24"/><rect x="208" y="128" width="24" height="24"/><rect x="208" y="38" width="24" height="24"/></g><g transform="translate(60 130)"><circle r="26" fill="#fff" stroke="#0f0f0f" stroke-width="5"/><path d="M0 0l12-12" stroke="#ff3b30" stroke-width="5" stroke-linecap="round"/><circle r="4" fill="#0f0f0f"/></g><text x="270" y="170" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="900" font-size="22" fill="#0f0f0f">H₂O</text></svg></div>
+        <div class="g-body"><div><h3>Création de réseau d'eau</h3><p>Alimentation et évacuations, en neuf ou en rénovation.</p></div><span class="devis">Sur devis</span></div>
+      </article>
+    </div>
+    <p class="note-gal reveal">Tarifs : sur devis, après échange ou visite. Illustrations non contractuelles.</p>
+  </div>
+</section>
+
+<!-- ================= AVIS ================= -->
+<section class="sec" id="avis" style="padding-top:0">
+  <div class="wrap">
+    <div class="avis-box reveal">
+      <svg class="bulle" viewBox="0 0 160 150" aria-hidden="true"><path d="M14 10h132a8 8 0 0 1 8 8v80a8 8 0 0 1-8 8H70l-34 32v-32H14a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z" fill="#0f0f0f" transform="translate(6 6)"/><path d="M14 10h132a8 8 0 0 1 8 8v80a8 8 0 0 1-8 8H70l-34 32v-32H14a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z" fill="#fff1c1" stroke="#0f0f0f" stroke-width="5"/><circle cx="50" cy="58" r="9" fill="#0f0f0f"/><circle cx="80" cy="58" r="9" fill="#ff3b30" stroke="#0f0f0f" stroke-width="3"/><circle cx="110" cy="58" r="9" fill="#00c2a8" stroke="#0f0f0f" stroke-width="3"/></svg>
+      <div>
+        <span class="kicker">Avis clients</span>
+        <h2>Vous avez fait appel à RN&nbsp;Chauffage&nbsp;?</h2>
+        <p>Votre avis aide vos voisins de Saint-Vit et des environs à choisir leur artisan. Racontez en quelques mots votre intervention : c'est précieux pour une petite entreprise locale.</p>
+        <a class="btn btn-turq" href="mailto:rnchauffage@orange.fr?subject=Mon%20avis%20sur%20RN%20Chauffage">Donner mon avis</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec" id="faq" style="background:var(--blanc);border-block:var(--bord-epais)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Questions fréquentes</span>
+      <h2>FAQ</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false" aria-controls="fa1" id="fq1">À quelle fréquence faut-il entretenir sa chaudière&nbsp;?<span class="pm" aria-hidden="true">+</span></button><div class="faq-a" id="fa1" role="region" aria-labelledby="fq1"><div><p>Pour une chaudière gaz ou fioul, un entretien annuel est obligatoire pour la plupart des logements. Il permet de vérifier la sécurité, le bon fonctionnement et de limiter la consommation.</p></div></div></div>
+      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false" aria-controls="fa2" id="fq2">Intervenez-vous pour une fuite d'eau&nbsp;?<span class="pm" aria-hidden="true">+</span></button><div class="faq-a" id="fa2" role="region" aria-labelledby="fq2"><div><p>Oui, la plomberie fait partie du métier. Appelez en décrivant la situation ; en attendant, coupez si possible l'arrivée d'eau générale. Le délai d'intervention dépend du planning du moment.</p></div></div></div>
+      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false" aria-controls="fa3" id="fq3">Une climatisation réversible peut-elle chauffer&nbsp;?<span class="pm" aria-hidden="true">+</span></button><div class="faq-a" id="fa3" role="region" aria-labelledby="fq3"><div><p>Oui, une clim réversible produit du froid l'été et de la chaleur à la mi-saison. Son intérêt dépend de votre logement et de votre chauffage actuel : on en parle lors de la visite.</p></div></div></div>
+      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false" aria-controls="fa4" id="fq4">Combien coûte un remplacement de chaudière&nbsp;?<span class="pm" aria-hidden="true">+</span></button><div class="faq-a" id="fa4" role="region" aria-labelledby="fq4"><div><p>Le prix varie selon le modèle, l'énergie (gaz ou fioul) et la configuration de l'installation. C'est pourquoi chaque projet fait l'objet d'un devis personnalisé.</p></div></div></div>
+      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false" aria-controls="fa5" id="fq5">Quelle zone couvrez-vous&nbsp;?<span class="pm" aria-hidden="true">+</span></button><div class="faq-a" id="fa5" role="region" aria-labelledby="fq5"><div><p>RN Chauffage est basé à Saint-Vit et intervient à Besançon et dans les communes alentour. En cas de doute sur votre commune, il suffit de demander.</p></div></div></div>
+      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false" aria-controls="fa6" id="fq6">Pouvez-vous rénover toute ma salle de bain&nbsp;?<span class="pm" aria-hidden="true">+</span></button><div class="faq-a" id="fa6" role="region" aria-labelledby="fq6"><div><p>La rénovation de salle de bain fait partie des prestations : remplacement des sanitaires, robinetterie et plomberie associée. Le contenu exact du chantier est précisé dans le devis.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HORAIRES + CONTACT ================= -->
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Contact</span>
+      <h2>On en parle&nbsp;?</h2>
+      <p>Un appel, un email ou le formulaire : décrivez votre besoin, Nicolas Roger vous recontacte.</p>
+    </div>
+    <div class="info-grid">
+      <div class="card reveal" style="background:var(--creme)">
+        <h3>Horaires</h3>
+        <ul class="hours" id="hours">
+          <li data-d="1"><span>Lundi</span><span>8h – 18h</span></li>
+          <li data-d="2"><span>Mardi</span><span>8h – 18h</span></li>
+          <li data-d="3"><span>Mercredi</span><span>8h – 18h</span></li>
+          <li data-d="4"><span>Jeudi</span><span>8h – 18h</span></li>
+          <li data-d="5"><span>Vendredi</span><span>8h – 18h</span></li>
+          <li data-d="6"><span>Samedi</span><span>Sur rendez-vous</span></li>
+          <li data-d="0"><span>Dimanche</span><span>Fermé</span></li>
+        </ul>
+        <p class="small"><strong>Horaires indicatifs, à confirmer</strong> par téléphone.</p>
+        <div class="addr">
+          <p><strong>RN Chauffage – Nicolas Roger</strong></p>
+          <p>2 rue du Moulin du Pré<br>25410 Saint-Vit</p>
+          <p>Zone : Saint-Vit, Besançon et alentours</p>
+          <p><a href="tel:+33630073084"><strong>06 30 07 30 84</strong></a><br><a href="mailto:rnchauffage@orange.fr">rnchauffage@orange.fr</a></p>
+          <div class="cta" style="margin-top:14px">
+            <a class="btn btn-ciel" href="https://www.google.com/maps/search/?api=1&amp;query=2%20rue%20du%20Moulin%20du%20Pr%C3%A9%2025410%20Saint-Vit" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="9" r="2.5" fill="currentColor"/></svg>Itinéraire</a>
+          </div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3>Demander un devis</h3>
+        <form id="form" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" required></div>
+            <div class="field"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="mail">Email</label><input id="mail" name="mail" type="email" autocomplete="email"></div>
+            <div class="field"><label for="commune">Commune</label><input id="commune" name="commune" placeholder="Saint-Vit, Besançon…"></div>
+            <div class="field full"><label for="besoin">Votre besoin</label>
+              <select id="besoin" name="besoin"><option>Plomberie / robinetterie</option><option>Rénovation de salle de bain</option><option>Chaudière gaz ou fioul</option><option>Climatisation réversible</option><option>Entretien</option><option>Dépannage</option><option>Autre</option></select></div>
+            <div class="field full"><label for="msg">Message</label><textarea id="msg" name="msg" placeholder="Décrivez votre projet ou votre panne…"></textarea></div>
+          </div>
+          <div class="cta" style="margin-top:16px"><button class="btn btn-rouge" type="submit">Envoyer ma demande</button></div>
+          <p class="form-msg" id="form-msg" role="status">Maquette de démonstration : le formulaire sera activé à la mise en ligne.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-logo">RN</div>
+      <p><strong>RN Chauffage – Nicolas Roger</strong><br>Plomberie, sanitaire, chauffage et climatisation à Saint-Vit depuis 2011.</p>
+    </div>
+    <div>
+      <h3>Coordonnées</h3>
+      <ul>
+        <li>2 rue du Moulin du Pré<br>25410 Saint-Vit</li>
+        <li><a href="tel:+33630073084">06 30 07 30 84</a></li>
+        <li><a href="mailto:rnchauffage@orange.fr">rnchauffage@orange.fr</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Horaires</h3>
+      <ul><li>Lun – Ven : 8h – 18h</li><li>Samedi : sur rendez-vous</li><li>Horaires indicatifs, à confirmer</li></ul>
+    </div>
+    <div>
+      <h3>Liens</h3>
+      <ul><li><a href="#services">Services</a></li><li><a href="#realisations">Chantiers</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Devis</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom"><span>© RN Chauffage – Saint-Vit (25)</span><span>Zone : Saint-Vit, Besançon et alentours</span></div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="call-float" href="tel:+33630073084" aria-label="Appeler RN Chauffage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#0f0f0f"/></svg></a>
+
+<script>
+(function(){
+  var burger=document.querySelector('.burger'),menu=document.getElementById('menu');
+  function setMenu(o){burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');menu.classList.toggle('open',o);}
+  burger.addEventListener('click',function(){setMenu(burger.getAttribute('aria-expanded')!=='true');});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+
+  document.querySelectorAll('.faq-q').forEach(function(b){
+    b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);b.parentElement.classList.toggle('open',!o);});
+  });
+
+  var d=new Date().getDay(),li=document.querySelector('#hours li[data-d="'+d+'"]');
+  if(li)li.classList.add('today');
+
+  var f=document.getElementById('form');
+  f.addEventListener('submit',function(e){e.preventDefault();document.getElementById('form-msg').classList.add('show');});
+
+  var els=document.querySelectorAll('.reveal');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in');});}
+  else{
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el);});
+  }
+})();
+</script>
+</body>
+</html>
