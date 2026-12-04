@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaëtan Desgranges – chauffagiste à Chasseneuil-du-Poitou</title>
+<meta name="description" content="Gaëtan Desgranges (EIRL Desgranges Gaëtan), plombier chauffagiste à Chasseneuil-du-Poitou, Montamisé et environs de Poitiers : chaudière gaz ou fioul, plomberie, chauffage, ramonage, chauffe-eau solaire thermique.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --anthracite:#1b1f24;
+  --acier:#3d4651;
+  --alu:#c7cdd3;
+  --beton:#eef0f2;
+  --orange:#ff6b1a;
+  --orange-txt:#c2470a; /* orange foncé pour texte sur fond clair (contraste AA) */
+  --jaune:#ffc533;
+  --blanc:#ffffff;
+  --display:'Bebas Neue','Oswald','Arial Narrow',Impact,sans-serif;
+  --text:'Source Sans 3','Segoe UI',Roboto,Arial,sans-serif;
+  --cut:14px;
+  --max:1200px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:var(--text);font-size:17px;line-height:1.6;color:var(--anthracite);background:var(--beton);overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.02em;line-height:1;margin:0}
+p{margin:0 0 1em}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* grille millimétrée */
+.mm{background-color:var(--beton);
+  background-image:
+   linear-gradient(rgba(61,70,81,.13) 1px,transparent 1px),
+   linear-gradient(90deg,rgba(61,70,81,.13) 1px,transparent 1px),
+   linear-gradient(rgba(61,70,81,.05) 1px,transparent 1px),
+   linear-gradient(90deg,rgba(61,70,81,.05) 1px,transparent 1px);
+  background-size:50px 50px,50px 50px,10px 10px,10px 10px}
+.mm-dark{background-color:var(--anthracite);
+  background-image:
+   linear-gradient(rgba(199,205,211,.10) 1px,transparent 1px),
+   linear-gradient(90deg,rgba(199,205,211,.10) 1px,transparent 1px),
+   linear-gradient(rgba(199,205,211,.04) 1px,transparent 1px),
+   linear-gradient(90deg,rgba(199,205,211,.04) 1px,transparent 1px);
+  background-size:50px 50px,50px 50px,10px 10px,10px 10px;color:var(--beton)}
+
+/* boutons coins coupés */
+.btn{--bg:var(--orange);--fg:var(--anthracite);display:inline-flex;align-items:center;gap:10px;justify-content:center;
+  font-family:var(--display);font-size:1.35rem;letter-spacing:.06em;text-decoration:none;padding:14px 26px 12px;
+  background:var(--bg);color:var(--fg);border:0;cursor:pointer;
+  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));
+  transition:transform .2s,background .2s,color .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:hover{transform:translateY(-2px);--bg:var(--jaune)}
+.btn:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+.btn-ghost{--bg:var(--blanc);--fg:var(--anthracite)}
+.btn-ghost:hover{--bg:var(--alu)}
+.btn-dark{--bg:var(--anthracite);--fg:var(--blanc)}
+.btn-dark:hover{--bg:var(--acier);--fg:var(--blanc)}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(27,31,36,.96);color:var(--blanc);border-bottom:3px solid var(--orange)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand-mark{width:38px;height:38px;flex:none}
+.brand b{font-family:var(--display);font-weight:400;font-size:1.6rem;letter-spacing:.06em;line-height:1}
+.brand small{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--alu);line-height:1.1}
+.menu{display:flex;gap:4px;list-style:none;margin:0;padding:0;align-items:center}
+.menu a{display:block;text-decoration:none;padding:8px 10px;font-weight:600;font-size:.95rem;letter-spacing:.03em;color:var(--beton);border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.menu a:hover{color:var(--jaune);border-color:var(--jaune)}
+.menu .btn{font-size:1.1rem;padding:10px 16px 8px;color:var(--anthracite);border:0;margin-left:8px}
+.burger{display:none;width:46px;height:46px;background:var(--acier);border:0;cursor:pointer;position:relative;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.burger span{position:absolute;left:12px;right:12px;height:3px;background:var(--blanc);transition:transform .25s,opacity .25s}
+.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);background:var(--orange)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);background:var(--orange)}
+@media (max-width:980px){
+  .burger{display:block}
+  .menu{position:fixed;top:67px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--anthracite);padding:8px 20px 22px;border-bottom:3px solid var(--orange);
+    transform:translateY(-110%);visibility:hidden;transition:transform .3s,visibility .3s;max-height:calc(100vh - 67px);overflow:auto}
+  .menu.open{transform:none;visibility:visible}
+  .menu li{border-bottom:1px solid rgba(199,205,211,.15)}
+  .menu li:last-child{border:0;padding-top:14px}
+  .menu a{padding:14px 4px;font-size:1.05rem}
+  .menu a::before{content:attr(data-n);font-family:var(--display);color:var(--orange);margin-right:12px;font-size:1.1rem}
+  .menu .btn{margin:0;width:100%;font-size:1.3rem;display:flex}
+  .menu .btn::before{content:none}
+}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:110px 0 70px}
+.hero-schema{position:absolute;inset:64px 0 0 0;width:100%;height:calc(100% - 64px);opacity:.95}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 48% at 50% 50%,rgba(238,240,242,.94) 0%,rgba(238,240,242,.78) 55%,rgba(238,240,242,0) 100%);pointer-events:none}
+.hero-in{position:relative;z-index:2;max-width:980px;padding:0 20px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-size:1.05rem;letter-spacing:.16em;background:var(--anthracite);color:var(--jaune);padding:6px 14px 4px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.tag i{width:8px;height:8px;background:var(--orange);border-radius:50%;display:inline-block;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.hero h1{font-size:clamp(4.2rem,17vw,13.5rem);line-height:.86;margin:18px 0 6px;color:var(--anthracite);letter-spacing:.03em;position:relative;display:inline-block}
+.hero h1 .cote{position:absolute;left:0;right:0;top:-14px;height:10px;border-left:2px solid var(--orange);border-right:2px solid var(--orange)}
+.hero h1 .cote::before{content:"";position:absolute;left:0;right:0;top:4px;border-top:1.5px solid var(--orange)}
+.hero .sub{font-family:var(--display);font-size:clamp(1.5rem,4.4vw,2.6rem);letter-spacing:.12em;color:var(--orange-txt);margin:0 0 14px}
+.hero .sub span{color:var(--acier)}
+.hero .lead{font-size:clamp(1.02rem,2.2vw,1.2rem);max-width:640px;margin:0 auto 28px;color:var(--acier);font-weight:600}
+.hero .who{display:block;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acier);font-weight:700}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.flow{stroke-dasharray:14 22;animation:flow 1.4s linear infinite}
+.flow.slow{animation-duration:2.4s}
+.flow.rev{animation-direction:reverse}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.flame{transform-origin:center bottom;animation:flick 1.2s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scaleY(.8)}}
+.smoke{animation:rise 4s ease-in infinite;opacity:0}
+.smoke.d2{animation-delay:1.3s}.smoke.d3{animation-delay:2.6s}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}25%{opacity:.6}100%{opacity:0;transform:translateY(-70px)}}
+.scroll-hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:2;font-family:var(--display);letter-spacing:.2em;font-size:.95rem;color:var(--acier);text-decoration:none}
+
+/* BANDEAU CONFIANCE */
+.trust{background:var(--anthracite);color:var(--beton);border-top:6px solid var(--orange);position:relative}
+.trust::before{content:"";position:absolute;left:0;right:0;top:-6px;height:6px;background:repeating-linear-gradient(-45deg,var(--orange) 0 14px,var(--anthracite) 14px 28px)}
+.trust ul{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.trust li{display:flex;gap:12px;align-items:center;font-weight:600;line-height:1.3}
+.trust li svg{width:36px;height:36px;flex:none}
+.trust li small{display:block;font-family:var(--display);font-size:1rem;letter-spacing:.12em;color:var(--jaune);font-weight:400}
+
+/* SECTIONS */
+section{position:relative}
+.sec{padding:96px 0}
+.head{margin-bottom:46px;max-width:760px}
+.ref{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-size:1.1rem;letter-spacing:.18em;color:var(--orange-txt);margin-bottom:10px}
+.ref b{display:inline-grid;place-items:center;width:30px;height:30px;border:2px solid currentColor;border-radius:50%;font-weight:400;font-size:1rem;letter-spacing:0;padding-top:2px}
+.mm-dark .ref,.dark .ref{color:var(--jaune)}
+.head h2{font-size:clamp(2.6rem,6vw,4.4rem);color:inherit}
+.head p{margin-top:14px;font-size:1.08rem;color:var(--acier)}
+.mm-dark .head p,.dark .head p{color:var(--alu)}
+
+/* plaques rivetées */
+.plate{position:relative;background:linear-gradient(160deg,#ffffff 0%,#f4f6f7 60%,#e3e7ea 100%);border:1px solid #b3bbc3;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(61,70,81,.12),0 6px 0 -2px rgba(27,31,36,.10);padding:30px 26px 24px;
+  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));
+  transition:transform .25s,box-shadow .25s}
+.plate::before,.plate::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff 0 18%,#aeb6be 40%,#5b6672 100%);box-shadow:0 1px 1px rgba(0,0,0,.35)}
+.plate::before{top:10px;right:10px}
+.plate::after{bottom:10px;left:10px}
+.plate .rv{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 18%,#aeb6be 40%,#5b6672 100%);box-shadow:0 1px 1px rgba(0,0,0,.35)}
+.plate .rv.tl{top:10px;left:26px}.plate .rv.br{bottom:10px;right:26px}
+.plate:hover{transform:translateY(-4px)}
+.plate .num{position:absolute;top:0;right:34px;font-family:var(--display);font-size:1rem;letter-spacing:.12em;background:var(--anthracite);color:var(--jaune);padding:4px 10px 2px}
+
+/* SERVICES */
+.grid-s{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc .ico{width:64px;height:64px;margin-bottom:16px;background:var(--anthracite);display:grid;place-items:center;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:background .25s}
+.svc .ico svg{width:40px;height:40px}
+.svc:hover .ico{background:var(--orange)}
+.svc:hover .ico svg *{stroke:var(--anthracite)}
+.svc h3{font-size:1.85rem;margin-bottom:8px}
+.svc p{margin:0;color:var(--acier)}
+.svc .src{display:block;margin-top:12px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:#5b6672;font-weight:700}
+
+/* POURQUOI */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid rgba(199,205,211,.25)}
+.why article{padding:32px 26px;border-right:1px solid rgba(199,205,211,.25);position:relative;transition:background .25s}
+.why article:last-child{border-right:0}
+.why article:hover{background:rgba(255,107,26,.08)}
+.why .lt{font-family:var(--display);font-size:3.6rem;line-height:1;color:var(--orange);display:block;margin-bottom:10px}
+.why h3{font-size:1.7rem;color:var(--blanc);margin-bottom:10px}
+.why p{color:var(--alu);margin:0}
+.why svg{position:absolute;top:28px;right:24px;width:38px;height:38px;opacity:.9}
+
+/* ETAPES */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s;position:relative}
+.steps::before{content:"";position:absolute;top:38px;left:6%;right:6%;height:4px;background:repeating-linear-gradient(90deg,var(--orange) 0 18px,transparent 18px 30px);z-index:0}
+.step{position:relative;z-index:1}
+.step .n{width:76px;height:76px;display:grid;place-items:center;background:var(--anthracite);color:var(--jaune);font-family:var(--display);font-size:2.4rem;padding-top:4px;margin-bottom:18px;border:4px solid var(--beton);outline:2px solid var(--anthracite);border-radius:50%}
+.step h3{font-size:1.7rem;margin-bottom:8px}
+.step p{color:var(--acier);margin:0}
+
+/* A PROPOS */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.about p{font-size:1.08rem}
+.idcard{background:var(--anthracite);color:var(--beton);padding:28px;position:relative;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.idcard h3{font-size:2rem;color:var(--jaune);margin-bottom:16px}
+.idcard dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px}
+.idcard dt{font-family:var(--display);letter-spacing:.12em;color:var(--alu);font-size:1.05rem;padding-top:2px}
+.idcard dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.idcard a{color:var(--blanc)}
+.idcard a:hover{color:var(--jaune)}
+.idcard .stripe{height:10px;margin:-28px -28px 22px;background:repeating-linear-gradient(-45deg,var(--orange) 0 12px,var(--anthracite) 12px 24px)}
+
+/* FICHES */
+.fiches{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.fiche{padding:0;display:flex;flex-direction:column}
+.fiche .draw{background:var(--anthracite);padding:18px;border-bottom:4px solid var(--orange)}
+.fiche .draw svg{width:100%;height:auto;aspect-ratio:16/9}
+.fiche .body{padding:22px 26px 26px}
+.fiche h3{font-size:2rem;margin-bottom:6px}
+.fiche .ex{display:inline-block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--orange-txt);margin-bottom:10px}
+.fiche p{color:var(--acier);margin:0}
+.fiche .num{z-index:2}
+.tarifs{margin-top:44px;background:var(--blanc);border:1px solid var(--alu);overflow-x:auto}
+.tarifs table{width:100%;border-collapse:collapse;min-width:0}
+.tarifs caption{text-align:left;font-family:var(--display);font-size:1.8rem;letter-spacing:.04em;padding:18px 22px 6px}
+.tarifs th,.tarifs td{text-align:left;padding:14px 22px;border-top:1px solid var(--beton)}
+.tarifs th{font-weight:600}
+.tarifs td{font-family:var(--display);font-size:1.25rem;letter-spacing:.08em;color:var(--orange-txt);white-space:nowrap;text-align:right}
+.tarifs tr:hover th,.tarifs tr:hover td{background:var(--beton)}
+.tarifs .note{padding:10px 22px 18px;font-size:.92rem;color:var(--acier);margin:0}
+
+/* AVIS */
+.avis{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:var(--blanc);border:2px dashed var(--acier);padding:34px}
+.avis svg{width:80px;height:80px}
+.avis h3{font-size:2.2rem;margin-bottom:6px}
+.avis p{margin:0;color:var(--acier)}
+
+/* FAQ */
+.faq{max-width:900px}
+.faq details{background:var(--blanc);border:1px solid var(--alu);margin-bottom:10px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 60px 18px 22px;font-weight:700;font-size:1.08rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:32px;height:32px;display:grid;place-items:center;background:var(--anthracite);color:var(--jaune);font-family:var(--display);font-size:1.6rem;padding-top:2px;transition:transform .25s,background .25s}
+.faq details[open] summary::after{content:"–";background:var(--orange);color:var(--anthracite)}
+.faq summary:hover{color:var(--orange-txt)}
+.faq .ans{padding:0 22px 20px;color:var(--acier)}
+.faq .ans p{margin:0}
+.faq a{color:var(--orange-txt);font-weight:700}
+
+/* HORAIRES + CONTACT */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.hours table{width:100%;border-collapse:collapse}
+.hours th,.hours td{padding:11px 16px;text-align:left;border-bottom:1px solid rgba(199,205,211,.18)}
+.hours th{font-family:var(--display);font-weight:400;font-size:1.3rem;letter-spacing:.08em;color:var(--alu)}
+.hours td{text-align:right;font-weight:600}
+.hours tr.today{background:var(--orange);color:var(--anthracite)}
+.hours tr.today th{color:var(--anthracite)}
+.hours tr.today td::after{content:" · aujourd'hui";font-weight:700;font-size:.85rem}
+.hours .warn{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;font-size:.95rem;color:var(--jaune);font-weight:600}
+.hours .warn svg{width:22px;height:22px;flex:none;margin-top:1px}
+.zone{margin-top:26px;padding-top:22px;border-top:1px solid rgba(199,205,211,.25)}
+.zone p{color:var(--alu)}
+.zone strong{color:var(--blanc)}
+.panel{background:rgba(255,255,255,.04);border:1px solid rgba(199,205,211,.22);padding:28px}
+.panel h3{font-size:2rem;color:var(--blanc);margin-bottom:16px}
+form{display:grid;gap:14px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-family:var(--display);letter-spacing:.12em;font-size:1.05rem;color:var(--alu);margin-bottom:4px}
+input,textarea{width:100%;font:inherit;padding:12px 14px;background:var(--beton);color:var(--anthracite);border:2px solid var(--alu);border-radius:0;transition:border-color .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--orange)}
+textarea{min-height:130px;resize:vertical}
+.msg{display:none;padding:14px 16px;background:var(--jaune);color:var(--anthracite);font-weight:700}
+.msg.show{display:block}
+.direct{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:20px}
+.direct a{color:var(--blanc);font-weight:700;text-decoration:none;display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+.direct a:hover{color:var(--jaune)}
+.direct svg{width:20px;height:20px;flex:none}
+
+/* FOOTER */
+footer{background:#121519;color:var(--alu);padding:60px 0 0}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px;padding-bottom:40px}
+footer h4{font-family:var(--display);font-weight:400;font-size:1.4rem;letter-spacing:.1em;color:var(--blanc);margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:6px}
+footer a{text-decoration:none;color:var(--alu);overflow-wrap:anywhere}
+footer a:hover{color:var(--jaune)}
+.fbrand b{font-family:var(--display);font-size:2.6rem;color:var(--blanc);font-weight:400;letter-spacing:.04em;line-height:1}
+.fbrand p{margin-top:8px}
+.demo{background:var(--anthracite);border-top:1px solid #2b3139;text-align:center;font-size:.85rem;padding:14px 20px;color:var(--alu)}
+
+/* appel flottant */
+.fcall{display:none;position:fixed;right:16px;bottom:16px;z-index:60;width:60px;height:60px;background:var(--orange);place-items:center;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.fcall svg{width:28px;height:28px}
+@media (max-width:760px){.fcall{display:grid}.demo{padding-bottom:92px}}
+
+/* reveal */
+.rv-in{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv-in.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media (max-width:1060px){
+  .grid-s{grid-template-columns:repeat(2,1fr)}
+  .why{grid-template-columns:repeat(2,1fr)}
+  .why article:nth-child(2){border-right:0}
+  .why article:nth-child(-n+2){border-bottom:1px solid rgba(199,205,211,.25)}
+  .trust ul{grid-template-columns:repeat(2,1fr)}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .steps{grid-template-columns:repeat(2,1fr);row-gap:34px}
+  .steps::before{display:none}
+  .about,.duo{grid-template-columns:1fr}
+  .fiches{grid-template-columns:1fr}
+  .avis{grid-template-columns:1fr;text-align:left}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .sec{padding:70px 0}
+  .grid-s,.why,.steps,.trust ul,.fgrid,.f2{grid-template-columns:1fr}
+  .why article{border-right:0;border-bottom:1px solid rgba(199,205,211,.25)}
+  .why article:last-child{border-bottom:0}
+  .hero{padding:96px 0 60px}
+  .cta .btn{width:100%}
+  .panel{padding:20px}
+  .avis{padding:24px}
+  .tarifs th,.tarifs td{padding:12px 14px}
+  .tarifs td{font-size:1.1rem}
+  .brand small{display:none}
+  .hours th,.hours td{padding:10px 10px}
+  .idcard dl{grid-template-columns:1fr;gap:2px}
+  .idcard dd{margin-bottom:10px}
+  .hours tr.today td::after{display:block}
+}
+@media (max-width:760px){
+  .hero{display:block;min-height:0;padding:100px 0 0}
+  .hero::after{background:linear-gradient(rgba(238,240,242,.85),rgba(238,240,242,.6) 60%,rgba(238,240,242,0))}
+  .hero-schema{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1440/820;margin-top:18px;z-index:3}
+  .scroll-hint{display:none}
+  .tag{font-size:.88rem;letter-spacing:.1em}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv-in{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Desgranges, retour en haut">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 0h32v32l-8 8H0V8z" fill="#ff6b1a"/><path d="M12 30V12h8a9 9 0 0 1 0 18z" fill="none" stroke="#1b1f24" stroke-width="4"/><circle cx="31" cy="9" r="2" fill="#1b1f24"/></svg>
+      <span><b>DESGRANGES</b><small>Plomberie · Chauffage</small></span>
+    </a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services" data-n="01">Services</a></li>
+      <li><a href="#methode" data-n="02">Méthode</a></li>
+      <li><a href="#apropos" data-n="03">À propos</a></li>
+      <li><a href="#fiches" data-n="04">Fiches</a></li>
+      <li><a href="#faq" data-n="05">FAQ</a></li>
+      <li><a href="#horaires" data-n="06">Horaires</a></li>
+      <li><a class="btn" href="#contact">Devis</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero mm" aria-labelledby="h1">
+  <svg class="hero-schema" id="schema" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff6b1a"/></marker>
+      <linearGradient id="tank" x1="0" x2="1"><stop offset="0" stop-color="#9aa3ac"/><stop offset=".45" stop-color="#e6e9ec"/><stop offset="1" stop-color="#7d8792"/></linearGradient>
+      <linearGradient id="boil" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d5dade"/></linearGradient>
+    </defs>
+    <!-- repères -->
+    <g font-family="Bebas Neue, Arial Narrow, sans-serif" font-size="22" fill="#3d4651">
+      <g><circle cx="230" cy="110" r="18" fill="none" stroke="#3d4651" stroke-width="2"/><text x="230" y="118" text-anchor="middle">A</text></g>
+      <g><circle cx="1200" cy="140" r="18" fill="none" stroke="#3d4651" stroke-width="2"/><text x="1200" y="148" text-anchor="middle">B</text></g>
+      <g><circle cx="110" cy="660" r="18" fill="none" stroke="#3d4651" stroke-width="2"/><text x="110" y="668" text-anchor="middle">C</text></g>
+      <g><circle cx="1330" cy="690" r="18" fill="none" stroke="#3d4651" stroke-width="2"/><text x="1330" y="698" text-anchor="middle">D</text></g>
+      <text x="250" y="92" font-size="16" letter-spacing="2">CHAUDIÈRE GAZ / FIOUL</text>
+      <text x="1050" y="122" font-size="16" letter-spacing="2">CAPTEURS SOLAIRES</text>
+      <text x="132" y="642" font-size="16" letter-spacing="2">RÉSEAU EAU / ÉMETTEURS</text>
+      <text x="1120" y="672" font-size="16" letter-spacing="2">BALLON SOLAIRE</text>
+    </g>
+    <!-- conduit de fumée -->
+    <g>
+      <rect x="196" y="20" width="44" height="160" fill="#c7cdd3" stroke="#3d4651" stroke-width="2"/>
+      <path d="M196 60h44M196 100h44M196 140h44" stroke="#3d4651" stroke-width="1.5"/>
+      <circle class="smoke" cx="218" cy="20" r="12" fill="#c7cdd3"/>
+      <circle class="smoke d2" cx="212" cy="20" r="9" fill="#c7cdd3"/>
+      <circle class="smoke d3" cx="224" cy="20" r="11" fill="#c7cdd3"/>
+      <path d="M180 30v140" stroke="#ff6b1a" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+      <text x="170" y="104" font-family="Bebas Neue, Arial Narrow, sans-serif" font-size="15" fill="#3d4651" transform="rotate(-90 170 104)" text-anchor="middle">Ø 80/125</text>
+    </g>
+    <!-- chaudière -->
+    <g>
+      <rect x="150" y="180" width="140" height="210" rx="6" fill="url(#boil)" stroke="#3d4651" stroke-width="3"/>
+      <rect x="170" y="200" width="100" height="40" fill="#1b1f24"/>
+      <text x="220" y="227" text-anchor="middle" font-family="Bebas Neue, Arial Narrow, sans-serif" font-size="22" fill="#ffc533">65°C</text>
+      <rect x="185" y="270" width="70" height="80" fill="#1b1f24"/>
+      <path class="flame" d="M220 340c-16-8-16-26-4-40 0 12 8 14 10 6 10 10 12 26-6 34z" fill="#ff6b1a"/>
+      <circle cx="180" cy="370" r="5" fill="#3d4651"/><circle cx="260" cy="370" r="5" fill="#3d4651"/>
+    </g>
+    <!-- capteurs solaires -->
+    <g transform="translate(1020 150)">
+      <path d="M0 120L60 0h240l-60 120z" fill="#3d4651" stroke="#1b1f24" stroke-width="3"/>
+      <path d="M20 80h260M40 40h260M80 0L20 120M140 0L80 120M200 0L140 120M260 0L200 120" stroke="#c7cdd3" stroke-width="1.5" opacity=".7"/>
+      <path d="M40 120v40M240 120v40" stroke="#3d4651" stroke-width="4"/>
+    </g>
+    <!-- ballon solaire -->
+    <g>
+      <rect x="1150" y="420" width="120" height="240" rx="56" fill="url(#tank)" stroke="#3d4651" stroke-width="3"/>
+      <path d="M1170 600c20-14 60 14 80 0M1170 570c20-14 60 14 80 0M1170 540c20-14 60 14 80 0" fill="none" stroke="#ff6b1a" stroke-width="3"/>
+      <rect x="1180" y="460" width="60" height="26" fill="#1b1f24"/>
+      <text x="1210" y="480" text-anchor="middle" font-family="Bebas Neue, Arial Narrow, sans-serif" font-size="18" fill="#ffc533">ECS</text>
+      <path d="M1290 430v230" stroke="#ff6b1a" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+      <path d="M1278 420h24M1278 660h24" stroke="#ff6b1a" stroke-width="1.5"/>
+    </g>
+    <!-- radiateurs -->
+    <g fill="#ffffff" stroke="#3d4651" stroke-width="2.5">
+      <rect x="380" y="600" width="160" height="80"/>
+      <rect x="880" y="600" width="160" height="80"/>
+    </g>
+    <g stroke="#c7cdd3" stroke-width="2">
+      <path d="M400 608v64M420 608v64M440 608v64M460 608v64M480 608v64M500 608v64M520 608v64"/>
+      <path d="M900 608v64M920 608v64M940 608v64M960 608v64M980 608v64M1000 608v64M1020 608v64"/>
+    </g>
+    <!-- tuyaux (fond) -->
+    <g fill="none" stroke="#3d4651" stroke-width="10" stroke-linejoin="round">
+      <path id="dep" d="M200 390v120h260v90M460 510h500v90M960 510h120"/>
+      <path d="M240 390v90h1140v0"/>
+      <path d="M1060 310v120h90"/>
+      <path d="M1150 620h-80v60H540M880 680h-60"/>
+    </g>
+    <!-- flux animé -->
+    <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path class="flow" d="M200 390v120h260v90M460 510h500v90M960 510h120" stroke="#ff6b1a" stroke-width="5"/>
+      <path class="flow slow rev" d="M240 390v90h1140" stroke="#ffc533" stroke-width="4"/>
+      <path class="flow slow" d="M1060 310v120h90" stroke="#ff6b1a" stroke-width="4"/>
+      <path class="flow rev" d="M1150 620h-80v60H540" stroke="#c7cdd3" stroke-width="4"/>
+    </g>
+    <!-- vannes -->
+    <g fill="#1b1f24"><path d="M330 500l20 10-20 10zM370 500l-20 10 20 10z"/><path d="M730 500l20 10-20 10zM770 500l-20 10 20 10z"/></g>
+    <!-- pompe -->
+    <g><circle cx="620" cy="480" r="20" fill="#1b1f24"/><path d="M610 472l20 8-20 8z" fill="#ffc533"/></g>
+    <!-- cotes -->
+    <g stroke="#ff6b1a" stroke-width="1.5" font-family="Bebas Neue, Arial Narrow, sans-serif" font-size="15" fill="#3d4651">
+      <path d="M380 720h660" marker-start="url(#ar)" marker-end="url(#ar)"/>
+      <path d="M380 700v30M1040 700v30"/>
+      <text x="710" y="745" stroke="none" text-anchor="middle" letter-spacing="2">CIRCUIT DE CHAUFFAGE · DÉPART / RETOUR</text>
+    </g>
+    <!-- viseurs -->
+    <g stroke="#3d4651" stroke-width="1.5"><path d="M40 40h30M40 40v30M1400 40h-30M1400 40v30M40 780h30M40 780v-30M1400 780h-30M1400 780v-30"/></g>
+  </svg>
+
+  <div class="hero-in">
+    <span class="tag"><i></i>Chasseneuil-du-Poitou · Montamisé · Poitiers</span>
+    <h1 id="h1"><span class="cote" aria-hidden="true"></span>DESGRANGES</h1>
+    <p class="sub">plomberie <span>·</span> chauffage <span>·</span> ramonage</p>
+    <p class="lead">Chaudière gaz ou fioul, réseau d'eau, conduit de fumée ou chauffe-eau solaire&nbsp;: Gaëtan Desgranges suit votre installation de la chaufferie jusqu'au robinet, au nord de Poitiers.</p>
+    <div class="cta">
+      <a class="btn" href="tel:+33549620179"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Appeler · 05 49 62 01 79</a>
+      <a class="btn btn-dark" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg>Demander un devis</a>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#confiance">▼ Lire le plan</a>
+</section>
+
+<section class="trust" id="confiance" aria-label="Informations clés">
+  <div class="wrap">
+    <ul>
+      <li><svg viewBox="0 0 40 40" fill="none" stroke="#ff6b1a" stroke-width="2.5" aria-hidden="true"><path d="M20 37s12-11 12-21a12 12 0 0 0-24 0c0 10 12 21 12 21z"/><circle cx="20" cy="16" r="4"/></svg><span><small>Zone</small>Chasseneuil-du-Poitou, Montamisé et environs de Poitiers</span></li>
+      <li><svg viewBox="0 0 40 40" fill="none" stroke="#ff6b1a" stroke-width="2.5" aria-hidden="true"><rect x="6" y="6" width="28" height="28"/><path d="M12 14h16M12 20h16M12 26h10"/></svg><span><small>Entreprise</small>EIRL Desgranges Gaëtan</span></li>
+      <li><svg viewBox="0 0 40 40" fill="none" stroke="#ff6b1a" stroke-width="2.5" aria-hidden="true"><path d="M10 34V14l10-8 10 8v20z"/><path d="M16 34v-9h8v9"/></svg><span><small>Métier</small>Plombier chauffagiste</span></li>
+      <li><svg viewBox="0 0 40 40" fill="none" stroke="#ff6b1a" stroke-width="2.5" aria-hidden="true"><path d="M8 6h6l3 8-4 3a16 16 0 0 0 9 9l3-4 8 3v6a3 3 0 0 1-3 3C17 34 6 23 6 9a3 3 0 0 1 2-3z"/></svg><span><small>Ligne directe</small><a href="tel:+33549620179" style="text-decoration:none">05 49 62 01 79</a></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec mm" id="services">
+  <div class="wrap">
+    <div class="head rv-in">
+      <span class="ref"><b>A</b>Services</span>
+      <h2>Ce que nous prenons en charge</h2>
+      <p>Les interventions de Gaëtan Desgranges couvrent la production de chaleur, la distribution d'eau et l'évacuation des fumées : un seul interlocuteur pour l'ensemble du circuit.</p>
+    </div>
+    <div class="grid-s">
+      <article class="plate svc rv-in"><i class="rv tl"></i><i class="rv br"></i><span class="num">S-01</span>
+        <div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="#ff6b1a" stroke-width="2.4" aria-hidden="true"><rect x="9" y="4" width="22" height="30" rx="2"/><rect x="13" y="8" width="14" height="6"/><path d="M20 28c-4-2-4-6-1-9 0 3 2 3 2 1 3 2 3 6-1 8z"/><path d="M15 34v3M25 34v3"/></svg></div>
+        <h3>Chaudière gaz</h3><p>Installation, remplacement et entretien de chaudières gaz pour le chauffage et l'eau chaude de votre logement.</p></article>
+      <article class="plate svc rv-in"><i class="rv tl"></i><i class="rv br"></i><span class="num">S-02</span>
+        <div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="#ff6b1a" stroke-width="2.4" aria-hidden="true"><rect x="6" y="10" width="28" height="24" rx="2"/><path d="M6 18h28M14 10V5h12v5"/><path d="M20 22c-3 3-3 6 0 7 3-1 3-4 0-7z"/></svg></div>
+        <h3>Chaudière fioul</h3><p>Mise en service, dépannage et suivi des chaudières fioul, avec contrôle du brûleur et des réglages.</p></article>
+      <article class="plate svc rv-in"><i class="rv tl"></i><i class="rv br"></i><span class="num">S-03</span>
+        <div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="#ff6b1a" stroke-width="2.4" aria-hidden="true"><path d="M4 14h12v8h10v-8h10"/><path d="M26 22v6a4 4 0 0 0 8 0"/><path d="M12 10v4M8 10h8"/><circle cx="30" cy="35" r="1.5" fill="#ff6b1a"/></svg></div>
+        <h3>Plomberie</h3><p>Réseaux d'eau, raccordements, robinetterie et sanitaires : travaux neufs, rénovation ou réparation de fuite.</p></article>
+      <article class="plate svc rv-in"><i class="rv tl"></i><i class="rv br"></i><span class="num">S-04</span>
+        <div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="#ff6b1a" stroke-width="2.4" aria-hidden="true"><rect x="4" y="12" width="32" height="18"/><path d="M10 12v18M16 12v18M22 12v18M28 12v18M8 30v4M32 30v4"/></svg></div>
+        <h3>Chauffage</h3><p>Création, modification ou équilibrage d'un réseau de radiateurs pour une chaleur homogène dans chaque pièce.</p></article>
+      <article class="plate svc rv-in"><i class="rv tl"></i><i class="rv br"></i><span class="num">S-05</span>
+        <div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="#ff6b1a" stroke-width="2.4" aria-hidden="true"><path d="M14 36V10h12v26"/><path d="M12 10h16"/><path d="M20 4c-2 2 2 3 0 5"/><path d="M30 18l-6 6M30 24l-6-6"/></svg></div>
+        <h3>Ramonage</h3><p>Ramonage des conduits d'évacuation de fumées, pour un tirage correct et une installation entretenue.</p></article>
+      <article class="plate svc rv-in"><i class="rv tl"></i><i class="rv br"></i><span class="num">S-06</span>
+        <div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="#ff6b1a" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="4"/><path d="M11 2v2M11 18v2M2 11h2M18 11h2"/><path d="M16 36l6-14h14l-6 14z"/><path d="M24 29h10"/></svg></div>
+        <h3>Solaire thermique</h3><p>Chauffe-eau solaire thermique : les capteurs préchauffent l'eau sanitaire stockée dans un ballon dédié.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec mm-dark" id="pourquoi">
+  <div class="wrap">
+    <div class="head rv-in">
+      <span class="ref"><b>B</b>Pourquoi nous choisir</span>
+      <h2 style="color:#fff">Un artisan, tout le circuit</h2>
+      <p>De la flamme au robinet, chaque élément de votre installation dépend des autres. Autant confier l'ensemble à la même personne.</p>
+    </div>
+    <div class="why rv-in">
+      <article><span class="lt">01</span><svg viewBox="0 0 40 40" fill="none" stroke="#ffc533" stroke-width="2.4" aria-hidden="true"><circle cx="20" cy="14" r="7"/><path d="M6 36c2-8 8-11 14-11s12 3 14 11"/></svg><h3>Interlocuteur unique</h3><p>Vous échangez directement avec Gaëtan Desgranges, du premier appel à la fin du chantier.</p></article>
+      <article><span class="lt">02</span><svg viewBox="0 0 40 40" fill="none" stroke="#ffc533" stroke-width="2.4" aria-hidden="true"><path d="M4 20h10l4-8 6 16 4-8h8"/></svg><h3>Plusieurs énergies</h3><p>Gaz, fioul ou solaire thermique : un conseil adapté à votre logement, sans solution imposée.</p></article>
+      <article><span class="lt">03</span><svg viewBox="0 0 40 40" fill="none" stroke="#ffc533" stroke-width="2.4" aria-hidden="true"><path d="M20 36s11-10 11-19a11 11 0 0 0-22 0c0 9 11 19 11 19z"/><circle cx="20" cy="17" r="3.5"/></svg><h3>Artisan local</h3><p>Basé au nord de Poitiers, entre Chasseneuil-du-Poitou et Montamisé.</p></article>
+      <article><span class="lt">04</span><svg viewBox="0 0 40 40" fill="none" stroke="#ffc533" stroke-width="2.4" aria-hidden="true"><path d="M8 4h18l6 6v26H8z"/><path d="M13 18l4 4 9-9M13 30h14"/></svg><h3>Devis clair</h3><p>Une proposition écrite et détaillée avant toute intervention, poste par poste.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec mm" id="methode">
+  <div class="wrap">
+    <div class="head rv-in">
+      <span class="ref"><b>C</b>Comment ça se passe</span>
+      <h2>Quatre étapes, aucune surprise</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv-in"><div class="n">1</div><h3>Prise de contact</h3><p>Vous appelez ou écrivez en décrivant votre besoin : panne, remplacement, entretien ou projet.</p></div>
+      <div class="step rv-in"><div class="n">2</div><h3>Visite & diagnostic</h3><p>Relevé de l'installation existante : chaudière, réseau, conduit et contraintes du logement.</p></div>
+      <div class="step rv-in"><div class="n">3</div><h3>Devis détaillé</h3><p>Une proposition chiffrée et expliquée. Vous décidez en toute tranquillité.</p></div>
+      <div class="step rv-in"><div class="n">4</div><h3>Intervention</h3><p>Travaux réalisés, essais et mise en service, puis explications sur l'utilisation et l'entretien.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="apropos" style="background:#fff">
+  <div class="wrap about">
+    <div class="rv-in">
+      <span class="ref"><b>D</b>À propos</span>
+      <h2 style="font-size:clamp(2.6rem,6vw,4.4rem);margin-bottom:20px">Gaëtan Desgranges, plombier chauffagiste</h2>
+      <p>Gaëtan Desgranges exerce sous la forme d'une entreprise individuelle, l'EIRL Desgranges Gaëtan, en tant que plombier chauffagiste au nord de Poitiers.</p>
+      <p>Il intervient sur les chaudières gaz et fioul, réalise des travaux de plomberie et de chauffage, et assure le ramonage des conduits d'évacuation de fumées.</p>
+      <p>Il installe aussi des chauffe-eau solaires thermiques, pour produire une partie de l'eau chaude grâce au soleil. Son secteur : Chasseneuil-du-Poitou, Montamisé et les communes autour de Poitiers.</p>
+    </div>
+    <aside class="idcard rv-in" aria-label="Fiche d'identité">
+      <div class="stripe"></div>
+      <h3>Fiche d'identité</h3>
+      <dl>
+        <dt>Raison</dt><dd>EIRL Desgranges Gaëtan</dd>
+        <dt>Métier</dt><dd>Plombier chauffagiste</dd>
+        <dt>Secteur</dt><dd>Chasseneuil-du-Poitou (86360), Montamisé et environs de Poitiers</dd>
+        <dt>Tél.</dt><dd><a href="tel:+33549620179">05 49 62 01 79</a></dd>
+        <dt>Email</dt><dd><a href="mailto:gaetan.desgranges@wanadoo.fr">gaetan.desgranges@wanadoo.fr</a></dd>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="sec mm" id="fiches">
+  <div class="wrap">
+    <div class="head rv-in">
+      <span class="ref"><b>E</b>Réalisations types</span>
+      <h2>Fiches d'intervention</h2>
+      <p>Quatre schémas de principe des prestations courantes. Illustrations indicatives : chaque chantier fait l'objet d'une étude propre.</p>
+    </div>
+    <div class="fiches">
+      <article class="plate fiche rv-in"><i class="rv tl"></i><i class="rv br"></i><span class="num">FI-01</span>
+        <div class="draw"><svg viewBox="0 0 320 180" aria-label="Schéma d'une chaudière murale" role="img">
+          <g stroke="#c7cdd3" stroke-width="1" opacity=".18"><path d="M0 30h320M0 60h320M0 90h320M0 120h320M0 150h320M40 0v180M80 0v180M120 0v180M160 0v180M200 0v180M240 0v180M280 0v180"/></g>
+          <rect x="110" y="20" width="100" height="120" rx="4" fill="#eef0f2" stroke="#ffffff" stroke-width="2"/>
+          <rect x="124" y="32" width="72" height="22" fill="#1b1f24"/><text x="160" y="49" text-anchor="middle" font-family="Bebas Neue, Arial Narrow, sans-serif" font-size="16" fill="#ffc533">55°C</text>
+          <rect x="135" y="66" width="50" height="52" fill="#1b1f24"/><path class="flame" d="M160 112c-10-5-10-16-2-24 0 7 5 8 6 3 6 6 7 16-4 21z" fill="#ff6b1a"/>
+          <path d="M160 20V4" stroke="#c7cdd3" stroke-width="8"/>
+          <g fill="none" stroke-width="4"><path d="M130 140v26" stroke="#ff6b1a"/><path d="M150 140v26" stroke="#ffc533"/><path d="M170 140v26" stroke="#c7cdd3"/><path d="M190 140v26" stroke="#c7cdd3"/></g>
+          <path class="flow" d="M130 140v26" stroke="#ffffff" stroke-width="2" fill="none"/>
+          <g stroke="#ff6b1a" stroke-width="1"><path d="M226 20v120M220 20h12M220 140h12"/></g>
+          <text x="236" y="84" font-family="Bebas Neue, Arial Narrow, sans-serif" font-size="13" fill="#c7cdd3">H</text>
+          <circle cx="60" cy="40" r="12" fill="none" stroke="#ffc533" stroke-width="1.5"/><text x="60" y="45" text-anchor="middle" font-family="Bebas Neue, Arial Narrow, sans-serif" font-size="14" fill="#ffc533">A</text>
+          <path d="M72 40h36" stroke="#ffc533" stroke-width="1" stroke-dasharray="3 3"/>
+        </svg></div>
+        <div class="body"><span class="ex">Exemple de prestation</span><h3>Chaudière gaz ou fioul</h3><p>Remplacement d'une chaudière ancienne, raccordement au réseau et au conduit, réglages et mise en service.</p></div>
+      </article>
+      <article class="plate fiche rv-in"><i class="rv tl"></i><i class="rv br"></i><span class="num">FI-02</span>
+        <div class="draw"><svg viewBox="0 0 320 180" aria-label="Schéma d'un réseau de plomberie" role="img">
+          <g stroke="#c7cdd3" stroke-width="1" opacity=".18"><path d="M0 30h320M0 60h320M0 90h320M0 120h320M0 150h320M40 0v180M80 0v180M120 0v180M160 0v180M200 0v180M240 0v180M280 0v180"/></g>
+          <g fill="none" stroke="#3d4651" stroke-width="9" stroke-linejoin="round"><path d="M20 150h120V60h80M140 110h120V70"/></g>
+          <path class="flow" d="M20 150h120V60h80M140 110h120V70" fill="none" stroke="#ff6b1a" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M218 46h22v28h-22z" fill="#c7cdd3"/><path d="M240 54h14v8" stroke="#c7cdd3" stroke-width="6" fill="none"/>
+          <circle cx="257" cy="78" r="3" fill="#ffc533"><animate attributeName="cy" values="70;96" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.2s" repeatCount="indefinite"/></circle>
+          <rect x="244" y="44" width="34" height="10" fill="#c7cdd3"/>
+          <g fill="#ffc533"><path d="M84 142l12 8-12 8zM108 142l-12 8 12 8z"/></g>
+          <path d="M96 150v-14M90 136h12" stroke="#ffc533" stroke-width="3"/>
+          <text x="20" y="140" font-family="Bebas Neue, Arial Narrow, sans-serif" font-size="13" fill="#c7cdd3" letter-spacing="1">ARRIVÉE</text>
+          <circle cx="40" cy="40" r="12" fill="none" stroke="#ffc533" stroke-width="1.5"/><text x="40" y="45" text-anchor="middle" font-family="Bebas Neue, Arial Narrow, sans-serif" font-size="14" fill="#ffc533">C</text>
+        </svg></div>
+        <div class="body"><span class="ex">Exemple de prestation</span><h3>Plomberie & chauffage</h3><p>Reprise d'un réseau d'alimentation, pose de vannes d'arrêt et raccordement des équipements sanitaires.</p></div>
+      </article>
+      <article class="plate fiche rv-in"><i class="rv tl"></i><i class="rv br"></i><span class="num">FI-03</span>
+        <div class="draw"><svg viewBox="0 0 320 180" aria-label="Schéma d'un ramonage de conduit" role="img">
+          <g stroke="#c7cdd3" stroke-width="1" opacity=".18"><path d="M0 30h320M0 60h320M0 90h320M0 120h320M0 150h320M40 0v180M80 0v180M120 0v180M160 0v180M200 0v180M240 0v180M280 0v180"/></g>
+          <path d="M60 180V90l100-60 100 60v90" fill="none" stroke="#3d4651" stroke-width="4"/>
+          <rect x="190" y="10" width="34" height="170" fill="#3d4651" stroke="#c7cdd3" stroke-width="2"/>
+          <path d="M190 50h34M190 90h34M190 130h34" stroke="#1b1f24" stroke-width="2"/>
+          <g><animateTransform attributeName="transform" type="translate" values="0 0;0 100;0 0" dur="4s" repeatCount="indefinite"/>
+            <path d="M207 0v40" stroke="#c7cdd3" stroke-width="2"/>
+            <g stroke="#ff6b1a" stroke-width="2"><path d="M194 40h26M196 34l22 12M196 46l22-12M207 30v20"/></g>
+          </g>
+          <circle class="smoke" cx="207" cy="8" r="8" fill="#c7cdd3"/><circle class="smoke d2" cx="203" cy="8" r="6" fill="#c7cdd3"/>
+          <g stroke="#ff6b1a" stroke-width="1"><path d="M240 10v170M234 10h12M234 178h12"/></g>
+          <text x="250" y="100" font-family="Bebas Neue, Arial Narrow, sans-serif" font-size="13" fill="#c7cdd3">CONDUIT</text>
+          <circle cx="40" cy="40" r="12" fill="none" stroke="#ffc533" stroke-width="1.5"/><text x="40" y="45" text-anchor="middle" font-family="Bebas Neue, Arial Narrow, sans-serif" font-size="14" fill="#ffc533">B</text>
+        </svg></div>
+        <div class="body"><span class="ex">Exemple de prestation</span><h3>Ramonage</h3><p>Ramonage du conduit d'évacuation de fumées d'une chaudière, avec vérification visuelle du conduit.</p></div>
+      </article>
+      <article class="plate fiche rv-in"><i class="rv tl"></i><i class="rv br"></i><span class="num">FI-04</span>
+        <div class="draw"><svg viewBox="0 0 320 180" aria-label="Schéma d'un chauffe-eau solaire thermique" role="img">
+          <g stroke="#c7cdd3" stroke-width="1" opacity=".18"><path d="M0 30h320M0 60h320M0 90h320M0 120h320M0 150h320M40 0v180M80 0v180M120 0v180M160 0v180M200 0v180M240 0v180M280 0v180"/></g>
+          <circle cx="44" cy="34" r="14" fill="#ffc533"/>
+          <g stroke="#ffc533" stroke-width="2"><path d="M44 10v6M44 52v6M20 34h6M62 34h6M27 17l4 4M57 47l4 4M61 17l-4 4"/></g>
+          <path d="M80 90l30-50h110l-30 50z" fill="#3d4651" stroke="#c7cdd3" stroke-width="2"/>
+          <path d="M100 90l30-50M130 90l30-50M160 90l30-50" stroke="#c7cdd3" stroke-width="1" opacity=".6"/>
+          <rect x="232" y="80" width="56" height="90" rx="26" fill="#c7cdd3" stroke="#ffffff" stroke-width="2"/>
+          <path d="M242 140c10-7 26 7 36 0M242 125c10-7 26 7 36 0" stroke="#ff6b1a" stroke-width="2.5" fill="none"/>
+          <g fill="none" stroke="#3d4651" stroke-width="6" stroke-linejoin="round"><path d="M190 90v40h50M110 90v60h130"/></g>
+          <path class="flow" d="M190 90v40h50" fill="none" stroke="#ff6b1a" stroke-width="3"/>
+          <path class="flow rev" d="M110 90v60h130" fill="none" stroke="#ffc533" stroke-width="3"/>
+          <circle cx="40" cy="140" r="12" fill="none" stroke="#ffc533" stroke-width="1.5"/><text x="40" y="145" text-anchor="middle" font-family="Bebas Neue, Arial Narrow, sans-serif" font-size="14" fill="#ffc533">D</text>
+        </svg></div>
+        <div class="body"><span class="ex">Exemple de prestation</span><h3>Chauffe-eau solaire thermique</h3><p>Pose de capteurs, d'un ballon de stockage et de la boucle solaire pour préchauffer l'eau chaude sanitaire.</p></div>
+      </article>
+    </div>
+
+    <div class="tarifs rv-in">
+      <table>
+        <caption>Tarifs</caption>
+        <tbody>
+          <tr><th scope="row">Installation ou remplacement de chaudière gaz / fioul</th><td>Sur devis</td></tr>
+          <tr><th scope="row">Entretien et dépannage chauffage</th><td>Sur devis</td></tr>
+          <tr><th scope="row">Travaux de plomberie</th><td>Sur devis</td></tr>
+          <tr><th scope="row">Ramonage de conduit de fumée</th><td>Sur devis</td></tr>
+          <tr><th scope="row">Chauffe-eau solaire thermique</th><td>Sur devis</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Chaque installation est différente : le prix est établi après échange ou visite, selon votre logement et le matériel retenu.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="avis" style="background:#fff">
+  <div class="wrap">
+    <div class="head rv-in"><span class="ref"><b>F</b>Avis clients</span><h2>Votre retour compte</h2></div>
+    <div class="avis rv-in">
+      <svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><path d="M8 12h64v44H34L18 70V56H8z" stroke="#3d4651" stroke-width="3"/><path d="M40 22l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#ffc533" stroke="#1b1f24" stroke-width="1.5"/></svg>
+      <div><h3>Les avis clients apparaîtront ici</h3><p>Vous avez fait appel à Gaëtan Desgranges ? Partagez votre expérience sur Google : votre avis aide d'autres habitants du secteur à choisir leur artisan.</p></div>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Desgranges+Ga%C3%ABtan+plombier+Chasseneuil-du-Poitou" target="_blank" rel="noopener">Laisser un avis Google</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec mm" id="faq">
+  <div class="wrap">
+    <div class="head rv-in"><span class="ref"><b>G</b>Questions fréquentes</span><h2>FAQ</h2></div>
+    <div class="faq rv-in">
+      <details><summary>L'entretien annuel de ma chaudière est-il obligatoire ?</summary><div class="ans"><p>Oui, pour les chaudières gaz, fioul ou bois d'une puissance comprise entre 4 et 400 kW, un entretien annuel est obligatoire. Une attestation vous est remise à l'issue de la visite. Le ramonage du conduit est également à prévoir selon la réglementation et votre règlement sanitaire départemental.</p></div></details>
+      <details><summary>Quel est le délai d'intervention ?</summary><div class="ans"><p>Il dépend de la période et de la nature du problème. Le plus simple est d'appeler au 05 49 62 01 79 : un délai réaliste vous sera indiqué lors de l'échange.</p></div></details>
+      <details><summary>Puis-je bénéficier d'aides comme MaPrimeRénov' ?</summary><div class="ans"><p>Certaines aides existent pour la rénovation énergétique, notamment pour le solaire thermique. Leur accès dépend de votre situation, de vos revenus et des travaux envisagés : renseignez-vous sur <a href="https://france-renov.gouv.fr" target="_blank" rel="noopener">france-renov.gouv.fr</a> avant de vous engager.</p></div></details>
+      <details><summary>Une pompe à chaleur est-elle adaptée à ma maison ?</summary><div class="ans"><p>Cela dépend de l'isolation, des émetteurs en place et du type de logement. Selon votre installation, conserver une chaudière performante ou ajouter un chauffe-eau solaire peut aussi être pertinent. Un échange sur place permet d'y voir clair.</p></div></details>
+      <details><summary>Le devis est-il gratuit ?</summary><div class="ans"><p>Contactez Gaëtan Desgranges pour en parler : les conditions d'établissement du devis vous seront précisées dès le premier échange, avant tout déplacement.</p></div></details>
+      <details><summary>Dans quelle zone intervenez-vous ?</summary><div class="ans"><p>À Chasseneuil-du-Poitou, Montamisé et dans les environs de Poitiers. Pour une commune un peu plus éloignée, n'hésitez pas à demander.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec mm-dark" id="horaires">
+  <div class="wrap">
+    <div class="head rv-in"><span class="ref"><b>H</b>Horaires & contact</span><h2 style="color:#fff">Parlons de votre installation</h2></div>
+    <div class="duo">
+      <div class="panel hours rv-in">
+        <h3>Horaires</h3>
+        <table>
+          <tbody>
+            <tr data-d="1"><th>Lundi</th><td>8h–12h / 14h–18h</td></tr>
+            <tr data-d="2"><th>Mardi</th><td>8h–12h / 14h–18h</td></tr>
+            <tr data-d="3"><th>Mercredi</th><td>8h–12h / 14h–18h</td></tr>
+            <tr data-d="4"><th>Jeudi</th><td>8h–12h / 14h–18h</td></tr>
+            <tr data-d="5"><th>Vendredi</th><td>8h–12h / 14h–18h</td></tr>
+            <tr data-d="6"><th>Samedi</th><td>Fermé</td></tr>
+            <tr data-d="0"><th>Dimanche</th><td>Fermé</td></tr>
+          </tbody>
+        </table>
+        <p class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="#ffc533" stroke-width="2.2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>Horaires indicatifs, à confirmer par téléphone.</p>
+        <div class="zone">
+          <p><strong>Zone d'intervention :</strong> Chasseneuil-du-Poitou (86360), Montamisé et environs de Poitiers.</p>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Chasseneuil-du-Poitou" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>Itinéraire</a>
+        </div>
+      </div>
+      <div class="panel rv-in" id="contact">
+        <h3>Demande de devis</h3>
+        <div class="direct">
+          <a href="tel:+33549620179"><svg viewBox="0 0 24 24" fill="none" stroke="#ff6b1a" stroke-width="2.2" aria-hidden="true"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>05 49 62 01 79</a>
+          <a href="mailto:gaetan.desgranges@wanadoo.fr"><svg viewBox="0 0 24 24" fill="none" stroke="#ff6b1a" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>gaetan.desgranges@wanadoo.fr</a>
+        </div>
+        <form id="form" novalidate>
+          <div class="f2">
+            <div><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" required></div>
+            <div><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+          </div>
+          <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+          <div><label for="message">Votre besoin</label><textarea id="message" name="message" placeholder="Ex. : remplacement de chaudière fioul, ramonage, fuite sous évier…"></textarea></div>
+          <button class="btn" type="submit">Envoyer la demande</button>
+          <p class="msg" id="msg" role="status">Maquette de démonstration : le formulaire sera actif sur le site définitif.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fgrid">
+    <div class="fbrand"><b>DESGRANGES</b><p>EIRL Desgranges Gaëtan, plombier chauffagiste. Chaudière gaz et fioul, plomberie, chauffage, ramonage et solaire thermique.</p></div>
+    <div><h4>Coordonnées</h4><ul><li><a href="tel:+33549620179">05 49 62 01 79</a></li><li><a href="mailto:gaetan.desgranges@wanadoo.fr">gaetan.desgranges@wanadoo.fr</a></li><li>Chasseneuil-du-Poitou, Montamisé et environs de Poitiers</li></ul></div>
+    <div><h4>Horaires</h4><ul><li>Lun–Ven : 8h–12h / 14h–18h</li><li>Sam–Dim : fermé</li><li><em>Indicatifs, à confirmer</em></li></ul></div>
+    <div><h4>Navigation</h4><ul><li><a href="#services">Services</a></li><li><a href="#fiches">Fiches d'intervention</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Devis</a></li></ul></div>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="fcall" href="tel:+33549620179" aria-label="Appeler Gaëtan Desgranges"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1f24" stroke-width="2.4" aria-hidden="true"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>
+
+<script>
+(function(){
+  var b=document.querySelector('.burger'),m=document.getElementById('menu');
+  function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');}
+  b.addEventListener('click',function(){set(!m.classList.contains('open'));});
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+
+  var sc=document.getElementById('schema'),hi=document.querySelector('.hero-in');
+  function fit(){if(innerWidth<=760){sc.setAttribute('preserveAspectRatio','xMidYMid meet');hi.parentNode.appendChild(sc);}else{sc.setAttribute('preserveAspectRatio','xMidYMid slice');hi.parentNode.insertBefore(sc,hi);}}
+  fit();addEventListener('resize',fit);
+  var d=new Date().getDay(),r=document.querySelector('.hours tr[data-d="'+d+'"]');if(r)r.classList.add('today');
+
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('msg').classList.add('show');});
+
+  var els=document.querySelectorAll('.rv-in');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(el){el.classList.add('visible');});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>

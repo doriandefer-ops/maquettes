@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Romain Lelievre – chauffagiste à Buxerolles</title>
+<meta name="description" content="Romain Lelievre, chauffagiste à Buxerolles (86180), près de Poitiers : installation, remplacement, entretien et dépannage de chaudières gaz et fioul. Devis sur demande au 05 49 01 20 81.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#ffffff;
+  --paper:#f2f2f0;
+  --rule:#e2e2de;
+  --grey:#6a6a66;
+  --ink:#121212;
+  --accent:#0f7b4f;
+  --accent-dark:#0b5f3d;
+  --sans:"Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono:"DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --gutter:24px;
+  --side:clamp(16px, 4vw, 56px);
+  --max:1360px;
+  --nav-h:64px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;font-weight:400;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4,p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--side)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter)}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.02em;font-weight:400}
+.muted{color:var(--grey)}
+.accent{color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;border:1px solid var(--ink);font-weight:600;font-size:15px;text-decoration:none;transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn .arrow{transition:transform .2s}
+.btn:hover .arrow{transform:translateX(3px)}
+
+/* ---------- Navigation ---------- */
+.nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);background:rgba(255,255,255,.96);border-bottom:1px solid var(--rule);z-index:50;backdrop-filter:saturate(1.2) blur(6px)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+.brand b{font-weight:800;font-size:18px;letter-spacing:-.01em}
+.brand .mono{color:var(--grey)}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{text-decoration:none;font-size:15px;font-weight:500;position:relative;padding:4px 0}
+.nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--accent);transition:width .25s}
+.nav-links a:not(.btn):hover::after{width:100%}
+.nav-links .btn{height:40px;padding:0 16px;font-size:14px}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--rule);background:#fff;cursor:pointer;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:1.5px;background:var(--ink);transition:transform .25s,opacity .2s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------- En-tête ---------- */
+.hero{padding-top:calc(var(--nav-h) + clamp(28px,5vw,64px));padding-bottom:clamp(40px,6vw,80px)}
+.hero-index{display:flex;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:clamp(16px,2.4vw,32px)}
+.hero-index span:last-child{text-align:right}
+.title-block{position:relative}
+.hero h1{font-weight:400;margin:0}
+.hero .pre{display:block;font-family:var(--mono);font-size:clamp(13px,1.2vw,16px);color:var(--grey);margin-bottom:clamp(22px,4.6vw,64px)}
+.giant-box{display:block;position:relative;overflow:visible}
+.giant{display:inline-block;font-weight:900;font-size:18.4vw;line-height:.78;letter-spacing:-.045em;white-space:nowrap;color:var(--ink);padding-top:.04em;margin-left:-.04em}
+.boiler{position:absolute;right:9%;bottom:-9%;height:132%;width:auto;aspect-ratio:200/300;z-index:2;overflow:visible}
+.boiler .body{fill:#fff;stroke:var(--ink)}
+.boiler *{vector-effect:non-scaling-stroke}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:pulse 2.4s ease-in-out infinite}
+.flame-inner{transform-box:fill-box;transform-origin:50% 100%;animation:pulse 2.4s ease-in-out infinite reverse}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.12,1.18);opacity:.78}}
+.hero-row{margin-top:clamp(32px,5vw,64px);padding-top:24px;border-top:1px solid var(--ink);row-gap:24px}
+.hero-pitch{grid-column:1 / span 5;font-size:clamp(19px,1.7vw,23px);line-height:1.4;font-weight:500;letter-spacing:-.01em}
+.hero-pitch em{font-style:normal;color:var(--accent)}
+.hero-cta{grid-column:7 / span 3;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.hero-meta{grid-column:10 / span 3;border-left:1px solid var(--rule);padding-left:16px}
+.hero-meta li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.hero-meta li:last-child{border-bottom:0}
+.hero-meta dt,.hero-meta li span:first-child{color:var(--grey)}
+
+/* ---------- Bandeau de confiance ---------- */
+.trust{background:var(--paper);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.trust ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.trust li{padding:22px 20px 22px 0;display:flex;gap:12px;align-items:flex-start;border-right:1px solid var(--rule);margin-right:20px}
+.trust li:last-child{border-right:0;margin-right:0}
+.trust svg{width:22px;height:22px;flex:none;stroke:var(--accent);margin-top:2px}
+.trust b{display:block;font-weight:700;font-size:15px}
+.trust small{display:block;color:var(--grey);font-size:14px}
+
+/* ---------- Sections ---------- */
+section.block{padding:clamp(64px,9vw,128px) 0;border-bottom:1px solid var(--rule)}
+.sec-head{margin-bottom:clamp(32px,5vw,64px);row-gap:16px}
+.sec-num{grid-column:1 / span 3;font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:10px;border-top:1px solid var(--ink)}
+.sec-title{grid-column:4 / span 9;padding-top:6px;border-top:1px solid var(--rule)}
+.sec-title h2{font-size:clamp(32px,4.4vw,60px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.sec-title p{margin-top:16px;max-width:620px;color:var(--grey);font-size:18px}
+
+/* Services */
+.services{row-gap:0;border-top:1px solid var(--rule)}
+.svc{grid-column:span 4;padding:28px 24px 32px 0;border-bottom:1px solid var(--rule);position:relative;transition:background .25s}
+.svc::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--accent);transition:width .35s}
+.svc:hover::before{width:100%}
+.svc .ico{width:40px;height:40px;stroke:var(--ink);transition:stroke .25s}
+.svc:hover .ico{stroke:var(--accent)}
+.svc .mono{display:block;color:var(--grey);margin:24px 0 8px}
+.svc h3{font-size:22px;font-weight:700;letter-spacing:-.015em;margin-bottom:8px}
+.svc p{color:var(--grey);font-size:16px}
+
+/* Pourquoi */
+.why-list{grid-column:4 / span 9;border-top:1px solid var(--rule)}
+.why{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.3fr);gap:var(--gutter);padding:26px 0;border-bottom:1px solid var(--rule);align-items:start}
+.why .mono{color:var(--accent);padding-top:6px}
+.why h3{font-size:22px;font-weight:700;letter-spacing:-.015em;line-height:1.25}
+.why p{color:var(--grey)}
+
+/* Étapes */
+.steps{border-top:1px solid var(--ink)}
+.step{grid-column:span 3;padding:24px 24px 0 0;position:relative}
+.step + .step{border-left:1px solid var(--rule);padding-left:20px}
+.step .n{font-weight:300;font-size:clamp(48px,5vw,72px);line-height:1;letter-spacing:-.04em;color:var(--accent)}
+.step h3{font-size:19px;font-weight:700;margin:22px 0 8px}
+.step p{color:var(--grey);font-size:16px}
+
+/* À propos */
+.about-text{grid-column:4 / span 6;font-size:clamp(20px,1.9vw,26px);line-height:1.45;font-weight:400;letter-spacing:-.01em}
+.about-text p + p{margin-top:20px}
+.about-text strong{font-weight:700}
+.about-side{grid-column:10 / span 3;border-top:1px solid var(--ink);padding-top:12px}
+.about-side dl{margin:0}
+.about-side dt{color:var(--grey);margin-top:14px}
+.about-side dd{margin:2px 0 0;font-weight:600}
+
+/* Prestations */
+.paper{background:var(--paper)}
+.ptable-wrap{grid-column:1 / -1;overflow:hidden}
+table.ptable{width:100%;border-collapse:collapse;font-size:16px}
+.ptable th{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--grey);text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--ink);text-transform:uppercase;letter-spacing:.06em}
+.ptable td{padding:20px 16px 20px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ptable tbody tr{transition:background .2s}
+.ptable tbody tr:hover{background:var(--white)}
+.ptable td:first-child{font-family:var(--mono);font-size:13px;color:var(--accent);width:56px}
+.ptable td.name{font-weight:700;font-size:18px;letter-spacing:-.01em;width:24%}
+.ptable td.desc{color:var(--grey)}
+.ptable td.en{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.ptable td.price{font-weight:600;white-space:nowrap;text-align:right;padding-right:0}
+.ptable th:last-child{text-align:right;padding-right:0}
+.ptable-note{margin-top:14px;color:var(--grey)}
+.schemas{margin-top:clamp(48px,6vw,80px);row-gap:32px}
+.schema{grid-column:span 4;background:var(--white);border:1px solid var(--rule);display:flex;flex-direction:column;transition:border-color .25s}
+.schema:hover{border-color:var(--ink)}
+.schema svg{width:100%;height:auto;aspect-ratio:4/3;border-bottom:1px solid var(--rule)}
+.schema svg *{vector-effect:non-scaling-stroke}
+.schema figcaption{padding:16px 18px 20px}
+.schema figcaption .mono{display:flex;justify-content:space-between;color:var(--accent);margin-bottom:6px}
+.schema figcaption b{display:block;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.schema figcaption span.d{display:block;color:var(--grey);font-size:15px;margin-top:4px}
+.schema text{font-family:var(--mono);font-size:10px;fill:var(--grey);stroke:none;letter-spacing:.04em}
+
+/* Avis */
+.reviews-box{grid-column:4 / span 9;border:1px solid var(--rule);padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;background:var(--white)}
+.reviews-box h3{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.025em;font-weight:700;line-height:1.15}
+.reviews-box p{color:var(--grey);margin-top:12px;max-width:560px}
+.reviews-box .placeholder{display:flex;gap:6px;margin-bottom:20px}
+.reviews-box .placeholder i{display:block;width:28px;height:1px;background:var(--ink)}
+.reviews-box .placeholder i:nth-child(n+2){background:var(--rule)}
+
+/* FAQ */
+.faq{grid-column:4 / span 9;border-top:1px solid var(--ink)}
+.faq-item{border-bottom:1px solid var(--rule)}
+.faq-q{width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) 24px;gap:12px;align-items:center;text-align:left;background:none;border:0;padding:22px 0;cursor:pointer;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.faq-q .mono{color:var(--grey)}
+.faq-q:hover{color:var(--accent)}
+.faq-q .pm{width:20px;height:20px;position:relative}
+.faq-q .pm::before,.faq-q .pm::after{content:"";position:absolute;left:2px;right:2px;top:9.5px;height:1.5px;background:currentColor;transition:transform .25s}
+.faq-q .pm::after{transform:rotate(90deg)}
+.faq-q[aria-expanded="true"] .pm::after{transform:rotate(0)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.faq-a > div{overflow:hidden}
+.faq-a p{padding:0 36px 24px 60px;color:var(--grey);max-width:760px}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+
+/* Horaires */
+.hours{grid-column:4 / span 5}
+.hours table{width:100%;border-collapse:collapse}
+.hours td{padding:13px 0;border-bottom:1px solid var(--rule)}
+.hours td:last-child{text-align:right;font-family:var(--mono);font-size:14px}
+.hours tr.today td{color:var(--accent);font-weight:700}
+.hours tr.today td:first-child::after{content:"Aujourd’hui";font-family:var(--mono);font-weight:400;font-size:11px;margin-left:10px;padding:2px 6px;border:1px solid var(--accent);vertical-align:2px}
+.hours .note{margin-top:14px;color:var(--grey)}
+.place{grid-column:10 / span 3;border-top:1px solid var(--ink);padding-top:12px}
+.place h3{font-size:22px;font-weight:700;letter-spacing:-.015em;margin:10px 0 8px}
+.place p{color:var(--grey);margin-bottom:20px}
+.mapline{margin-bottom:20px;border:1px solid var(--rule);background:var(--paper)}
+.mapline svg{width:100%;height:auto}
+
+/* Contact */
+.contact-side{grid-column:1 / span 3}
+.contact-side a{text-decoration:none}
+.contact-side .big{display:block;font-size:clamp(24px,2.3vw,30px);font-weight:800;letter-spacing:-.02em;margin:8px 0 18px}
+.contact-side .big:hover{color:var(--accent)}
+.contact-side .mail{word-break:break-all;border-bottom:1px solid var(--rule);font-weight:500}
+.contact-side .mail:hover{border-color:var(--accent);color:var(--accent)}
+form.form{grid-column:4 / span 9;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gutter);border-top:1px solid var(--ink)}
+.field{display:flex;flex-direction:column;border-bottom:1px solid var(--rule);padding:14px 0 6px}
+.field.full{grid-column:1 / -1}
+.field label{font-family:var(--mono);font-size:12px;color:var(--grey);text-transform:uppercase;letter-spacing:.06em}
+.field input,.field textarea{border:0;background:transparent;font:inherit;font-size:18px;padding:8px 0;color:var(--ink);outline:none;resize:vertical;min-width:0}
+.field:focus-within{border-color:var(--accent)}
+.field:focus-within label{color:var(--accent)}
+.form-foot{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:24px}
+.form-foot button{cursor:pointer}
+.form-msg{grid-column:1 / -1;margin-top:16px;padding:14px 16px;border-left:2px solid var(--accent);background:var(--paper);display:none}
+.form-msg.show{display:block}
+
+/* Footer */
+footer{padding:64px 0 32px;background:var(--ink);color:#f2f2f0}
+footer .giant-foot{font-weight:900;font-size:clamp(44px,10vw,150px);letter-spacing:-.05em;line-height:.85;margin-bottom:48px;color:#fff}
+footer .giant-foot span{color:#3fbf86}
+footer .cols{row-gap:32px;border-top:1px solid #3a3a38;padding-top:24px}
+footer .col{grid-column:span 3}
+footer h4{font-family:var(--mono);font-weight:400;font-size:12px;color:#a9a9a3;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+footer li{padding:3px 0}
+footer a{text-decoration:none;color:#f2f2f0}
+footer a:hover{color:#3fbf86}
+footer .mail{word-break:break-all}
+footer .legal{margin-top:48px;padding-top:18px;border-top:1px solid #3a3a38;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#a9a9a3}
+.demo{background:var(--paper);border-top:1px solid var(--rule);text-align:center;padding:12px 16px;font-family:var(--mono);font-size:12px;color:var(--grey)}
+
+/* Appel flottant */
+.fab{display:none;position:fixed;right:16px;bottom:16px;z-index:60;width:56px;height:56px;border-radius:50%;background:var(--accent);color:#fff;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(15,123,79,.35)}
+.fab svg{width:24px;height:24px}
+
+/* Animations */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .flame,.flame-inner{animation:none}
+  *{transition:none !important}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .hero-pitch{grid-column:1 / span 6}
+  .hero-cta{grid-column:7 / span 6}
+  .hero-meta{grid-column:1 / -1;border-left:0;padding-left:0;border-top:1px solid var(--rule)}
+  .hero-meta ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gutter)}
+  .hero-meta li{border-bottom:0;flex-direction:column;gap:2px}
+  .svc{grid-column:span 6}
+  .step{grid-column:span 6;padding-bottom:28px}
+  .step:nth-child(3){border-left:0;padding-left:0}
+  .schema{grid-column:span 6}
+  .about-text{grid-column:4 / span 9}
+  .about-side{grid-column:4 / span 9}
+  .about-side dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter)}
+  .hours{grid-column:4 / span 9}
+  .place{grid-column:4 / span 9;margin-top:40px}
+  .contact-side{grid-column:1 / -1;margin-bottom:32px}
+  form.form{grid-column:1 / -1}
+  footer .col{grid-column:span 6}
+}
+@media (max-width:900px){
+  .burger{display:block}
+  .nav-links{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid var(--ink);padding:8px var(--side) 24px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+  .nav-links.open{opacity:1;transform:none;visibility:visible}
+  .nav-links a{padding:16px 0;border-bottom:1px solid var(--rule);font-size:18px}
+  .nav-links a:not(.btn)::after{display:none}
+  .nav-links .btn{margin-top:16px;height:52px;justify-content:center;border-bottom:1px solid var(--accent)}
+  .sec-num,.sec-title{grid-column:1 / -1}
+  .sec-num{border-top:0;padding-top:0}
+  .why-list,.reviews-box,.faq,.about-text,.about-side,.hours,.place{grid-column:1 / -1}
+  .trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trust li:nth-child(2){border-right:0;margin-right:0}
+  .trust li:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+  .trust li{padding-left:0}
+  .ptable .en{display:none}
+}
+@media (max-width:700px){
+  body{font-size:16px}
+  .hero-pitch,.hero-cta{grid-column:1 / -1}
+  .hero-cta{flex-direction:row;flex-wrap:wrap}
+  .hero-cta .btn{flex:1 1 200px;justify-content:center}
+  .hero-meta ul{grid-template-columns:minmax(0,1fr)}
+  .hero-meta li{flex-direction:row;border-bottom:1px solid var(--rule)}
+  .hero-meta li:last-child{border-bottom:0}
+  .hero-index span:nth-child(2){display:none}
+  .svc,.step,.schema{grid-column:1 / -1}
+  .svc{padding-right:0}
+  .step,.step + .step{border-left:0;padding-left:0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:12px;padding-top:20px}
+  .step .n{grid-row:span 2;font-size:44px}
+  .step h3{margin:4px 0 6px}
+  .why{grid-template-columns:40px minmax(0,1fr)}
+  .why p{grid-column:2}
+  .reviews-box{grid-template-columns:minmax(0,1fr)}
+  .about-side dl{grid-template-columns:minmax(0,1fr)}
+  form.form{grid-template-columns:minmax(0,1fr)}
+  .form-foot .btn{width:100%;justify-content:center}
+  .faq-q{grid-template-columns:32px minmax(0,1fr) 20px;font-size:17px}
+  .faq-a p{padding:0 0 22px 44px}
+  footer .col{grid-column:1 / -1}
+  .fab{display:flex}
+  .demo{padding-bottom:84px}
+  /* Tableau de prestations empilé */
+  .ptable thead{display:none}
+  .ptable,.ptable tbody,.ptable tr,.ptable td{display:block;width:auto !important}
+  .ptable tr{display:grid;grid-template-columns:40px minmax(0,1fr);padding:18px 0;border-bottom:1px solid var(--rule)}
+  .ptable td{border:0;padding:0}
+  .ptable td:first-child{grid-row:span 3;padding-top:4px}
+  .ptable td.desc{margin:6px 0 10px;font-size:15px}
+  .ptable td.price{text-align:left}
+  .ptable td.price::before{content:"Tarif : ";font-family:var(--mono);font-weight:400;font-size:12px;color:var(--grey)}
+}
+@media (max-width:420px){
+  .trust ul{grid-template-columns:minmax(0,1fr)}
+  .trust li{border-right:0;margin-right:0;border-bottom:1px solid var(--rule)}
+  .trust li:last-child{border-bottom:0}
+  .brand .mono{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" aria-label="Navigation principale">
+  <div class="wrap">
+    <a href="#top" class="brand"><b>R. Lelievre</b><span class="mono">Chauffagiste · 86</span></a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="menu">
+      <a href="#services">Services</a>
+      <a href="#prestations">Prestations</a>
+      <a href="#methode">Déroulé</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:+33549012081" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+        05 49 01 20 81</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= EN-TÊTE ================= -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-index mono muted">
+      <span>00 — Chauffagiste</span>
+      <span>Chaudières gaz &amp; fioul</span>
+      <span>Buxerolles, Vienne</span>
+    </div>
+
+    <div class="title-block">
+      <h1>
+        <span class="pre">Romain Lelievre — chauffagiste à Buxerolles</span>
+        <span class="giant-box" id="giantBox">
+          <span class="giant" id="giant">LELIEVRE</span>
+          <svg class="boiler" viewBox="0 0 200 300" aria-hidden="true" fill="none" stroke="#121212" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <!-- conduit -->
+            <path d="M100 0 V18" stroke="#121212"/>
+            <rect x="84" y="14" width="32" height="10" class="body"/>
+            <!-- corps -->
+            <rect class="body" x="22" y="24" width="156" height="196" rx="6"/>
+            <path d="M22 54 H178"/>
+            <path d="M40 38 H70 M40 44 H62" stroke="#6a6a66"/>
+            <circle cx="160" cy="39" r="4" stroke="#0f7b4f"/>
+            <!-- écran -->
+            <rect x="52" y="70" width="96" height="30" rx="2"/>
+            <text x="64" y="90" font-family="DM Mono, monospace" font-size="13" fill="#121212" stroke="none">60°C</text>
+            <path d="M118 80 H136 M118 88 H130" stroke="#6a6a66"/>
+            <!-- foyer -->
+            <circle cx="100" cy="148" r="30"/>
+            <circle cx="100" cy="148" r="24" stroke="#e2e2de"/>
+            <path class="flame" d="M100 124 C112 136 116 146 114 156 C112 166 106 172 100 172 C94 172 88 166 86 156 C84 146 90 138 96 132 C96 140 99 144 102 145 C104 138 102 130 100 124 Z" stroke="#0f7b4f" fill="#0f7b4f" fill-opacity=".12"/>
+            <path class="flame-inner" d="M100 148 C106 154 107 162 103 168 C101 170 99 170 97 168 C93 163 95 156 100 148 Z" stroke="#0f7b4f"/>
+            <!-- commandes -->
+            <path d="M22 196 H178"/>
+            <circle cx="60" cy="208" r="5"/><circle cx="80" cy="208" r="5"/>
+            <path d="M120 208 H150" stroke="#6a6a66"/>
+            <!-- raccordements -->
+            <path d="M48 220 V262 M78 220 V262 M122 220 V262 M152 220 V262"/>
+            <path d="M42 246 H54 M72 246 H84 M116 246 H128 M146 246 H158"/>
+            <path d="M152 262 V284 H180" stroke="#0f7b4f"/>
+          </svg>
+        </span>
+      </h1>
+    </div>
+
+    <div class="grid hero-row">
+      <p class="hero-pitch rv">Votre chaudière <em>gaz ou fioul</em> entre de bonnes mains : installée, remplacée, entretenue ou dépannée par un chauffagiste installé à Buxerolles, à deux pas de Poitiers.</p>
+      <div class="hero-cta rv">
+        <a href="tel:+33549012081" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          Appeler</a>
+        <a href="#contact" class="btn btn-ghost">Demander un devis <span class="arrow">→</span></a>
+      </div>
+      <div class="hero-meta mono rv">
+        <ul>
+          <li><span>Ville</span><span>Buxerolles</span></li>
+          <li><span>Code postal</span><span>86180</span></li>
+          <li><span>Énergies</span><span>Gaz &amp; fioul</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= CONFIANCE ================= -->
+<div class="trust">
+  <div class="wrap">
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Basé à Buxerolles</b><small>86180, Vienne</small></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg><div><b>Poitiers et environs</b><small>Interventions à domicile</small></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3.5 5 6 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 1.5 1 2.5 2 2.5 0-2.5 0-4.5 1-7z"/></svg><div><b>Chaudières gaz &amp; fioul</b><small>Spécialité du métier</small></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><div><b>Un interlocuteur unique</b><small>Contact direct avec l’artisan</small></div></li>
+    </ul>
+  </div>
+</div>
+
+<main>
+<!-- ================= SERVICES ================= -->
+<section class="block" id="services">
+  <div class="wrap">
+    <div class="grid sec-head">
+      <div class="sec-num">01 — Services</div>
+      <div class="sec-title rv">
+        <h2>Tout pour votre chaudière, du premier allumage à l’entretien.</h2>
+        <p>Gaz ou fioul, murale ou au sol : un seul chauffagiste pour suivre votre installation dans le temps.</p>
+      </div>
+    </div>
+    <div class="grid services">
+      <article class="svc rv">
+        <svg class="ico" viewBox="0 0 40 40" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="5" width="22" height="26" rx="2"/><path d="M9 11h22M14 31v5M26 31v5"/><path d="M20 15v8M16 19h8"/></svg>
+        <span class="mono">S.01</span>
+        <h3>Installation</h3>
+        <p>Pose d’une chaudière gaz ou fioul neuve, dimensionnée selon votre logement et vos usages.</p>
+      </article>
+      <article class="svc rv">
+        <svg class="ico" viewBox="0 0 40 40" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="13" height="18" rx="1.5"/><rect x="22" y="9" width="13" height="18" rx="1.5"/><path d="M14 33h12M22 30l4 3-4 3"/><path d="M8 13h7M25 13h7"/></svg>
+        <span class="mono">S.02</span>
+        <h3>Remplacement</h3>
+        <p>Dépose de l’ancienne chaudière et mise en place d’un modèle plus récent, raccordements repris.</p>
+      </article>
+      <article class="svc rv">
+        <svg class="ico" viewBox="0 0 40 40" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="26" height="28" rx="2"/><path d="M7 14h26M13 4v6M27 4v6"/><path d="M14 24l4 4 8-8"/></svg>
+        <span class="mono">S.03</span>
+        <h3>Entretien annuel</h3>
+        <p>Contrôle, nettoyage et réglages de la chaudière, avec remise de l’attestation d’entretien.</p>
+      </article>
+      <article class="svc rv">
+        <svg class="ico" viewBox="0 0 40 40" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M25 6a7 7 0 0 0-8.5 8.8L6 25.3a3 3 0 0 0 4.2 4.2l10.5-10.5A7 7 0 0 0 29.5 10.5l-4 4-3.5-.5-.5-3.5z"/></svg>
+        <span class="mono">S.04</span>
+        <h3>Dépannage</h3>
+        <p>Panne, mise en sécurité, plus d’eau chaude : diagnostic de la cause et remise en route.</p>
+      </article>
+      <article class="svc rv">
+        <svg class="ico" viewBox="0 0 40 40" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="28" height="16" rx="2"/><path d="M12 12v16M18 12v16M24 12v16M30 12v16"/><path d="M3 20h3M34 20h3"/><path d="M14 34c1.5-1.5 3.5-1.5 5 0s3.5 1.5 5 0" stroke-dasharray="0"/></svg>
+        <span class="mono">S.05</span>
+        <h3>Désembouage</h3>
+        <p>Nettoyage du circuit et des radiateurs encrassés pour retrouver une chaleur homogène.</p>
+      </article>
+      <article class="svc rv">
+        <svg class="ico" viewBox="0 0 40 40" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="21" r="12"/><path d="M20 4v9"/><path d="M13 8.5A12 12 0 0 0 8 21"/></svg>
+        <span class="mono">S.06</span>
+        <h3>Mise en service</h3>
+        <p>Remplissage, purge, réglages et essais complets avant de vous confier l’installation.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POURQUOI ================= -->
+<section class="block" id="pourquoi">
+  <div class="wrap">
+    <div class="grid sec-head">
+      <div class="sec-num">02 — Pourquoi nous choisir</div>
+      <div class="sec-title rv"><h2>Un artisan, un numéro, un suivi.</h2></div>
+    </div>
+    <div class="grid">
+      <div class="why-list">
+        <div class="why rv"><span class="mono">A.1</span><h3>Le même interlocuteur du devis à l’entretien</h3><p>Vous échangez directement avec Romain Lelievre : pas de plateforme, pas d’intermédiaire.</p></div>
+        <div class="why rv"><span class="mono">A.2</span><h3>Gaz comme fioul</h3><p>Les deux énergies sont maîtrisées, ce qui permet de conseiller sans parti pris selon votre logement.</p></div>
+        <div class="why rv"><span class="mono">A.3</span><h3>Proche de chez vous</h3><p>Basé à Buxerolles, l’artisan intervient à Poitiers et dans les communes voisines.</p></div>
+        <div class="why rv"><span class="mono">A.4</span><h3>Des explications claires</h3><p>Ce qui est fait, pourquoi, et ce qui reste à prévoir : vous savez où en est votre chaudière.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉTAPES ================= -->
+<section class="block" id="methode">
+  <div class="wrap">
+    <div class="grid sec-head">
+      <div class="sec-num">03 — Comment ça se passe</div>
+      <div class="sec-title rv"><h2>Quatre étapes, sans surprise.</h2></div>
+    </div>
+    <ol class="grid steps">
+      <li class="step rv"><span class="n">01</span><h3>Vous appelez</h3><p>Vous décrivez votre besoin ou votre panne par téléphone ou via le formulaire.</p></li>
+      <li class="step rv"><span class="n">02</span><h3>Visite &amp; diagnostic</h3><p>L’artisan se déplace, examine l’installation et vous conseille la solution adaptée.</p></li>
+      <li class="step rv"><span class="n">03</span><h3>Devis détaillé</h3><p>Vous recevez un devis écrit et prenez le temps de décider.</p></li>
+      <li class="step rv"><span class="n">04</span><h3>Intervention</h3><p>Travaux réalisés proprement, essais, explications et conseils d’usage.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= À PROPOS ================= -->
+<section class="block" id="apropos">
+  <div class="wrap">
+    <div class="grid sec-head">
+      <div class="sec-num">04 — À propos</div>
+      <div class="sec-title rv"><h2>Romain Lelievre, chauffagiste.</h2></div>
+    </div>
+    <div class="grid">
+      <div class="about-text rv">
+        <p><strong>Romain Lelievre</strong> est chauffagiste à <strong>Buxerolles</strong>, dans la Vienne, aux portes de Poitiers.</p>
+        <p>Son métier : les chaudières gaz et fioul, de l’installation au remplacement, en passant par l’entretien annuel et le dépannage.</p>
+        <p>Particuliers de Buxerolles, de Poitiers et des environs peuvent le joindre directement au <a href="tel:+33549012081" class="accent">05 49 01 20 81</a> pour parler de leur projet.</p>
+      </div>
+      <aside class="about-side mono rv">
+        <dl>
+          <dt>Artisan</dt><dd>Romain Lelievre</dd>
+          <dt>Métier</dt><dd>Chauffagiste — gaz &amp; fioul</dd>
+          <dt>Secteur</dt><dd>Buxerolles, Poitiers et environs</dd>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRESTATIONS (MÉTIER) ================= -->
+<section class="block paper" id="prestations">
+  <div class="wrap">
+    <div class="grid sec-head">
+      <div class="sec-num">05 — Prestations chaudière</div>
+      <div class="sec-title rv">
+        <h2>Prestations chaudière.</h2>
+        <p>Chaque logement est différent : chaque prestation fait l’objet d’un devis personnalisé.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="ptable-wrap rv">
+        <table class="ptable">
+          <thead><tr><th>N°</th><th>Prestation</th><th>Contenu</th><th class="en">Énergie</th><th>Tarif</th></tr></thead>
+          <tbody>
+            <tr><td>P.01</td><td class="name">Installation</td><td class="desc">Étude du besoin, pose de la chaudière, raccordements et évacuation des fumées.</td><td class="en">Gaz · Fioul</td><td class="price">Sur devis</td></tr>
+            <tr><td>P.02</td><td class="name">Remplacement</td><td class="desc">Dépose de l’ancien appareil, pose du nouveau et adaptation des raccordements existants.</td><td class="en">Gaz · Fioul</td><td class="price">Sur devis</td></tr>
+            <tr><td>P.03</td><td class="name">Entretien annuel</td><td class="desc">Nettoyage, contrôle de combustion et des sécurités, réglages, attestation remise.</td><td class="en">Gaz · Fioul</td><td class="price">Sur devis</td></tr>
+            <tr><td>P.04</td><td class="name">Dépannage</td><td class="desc">Recherche de panne, remplacement de pièce si nécessaire et remise en service.</td><td class="en">Gaz · Fioul</td><td class="price">Sur devis</td></tr>
+            <tr><td>P.05</td><td class="name">Désembouage</td><td class="desc">Nettoyage du circuit de chauffage et des radiateurs, rinçage et contrôle de pression.</td><td class="en">Circuit eau</td><td class="price">Sur devis</td></tr>
+            <tr><td>P.06</td><td class="name">Mise en service</td><td class="desc">Remplissage, purge, réglages, essais de fonctionnement et explications d’usage.</td><td class="en">Gaz · Fioul</td><td class="price">Sur devis</td></tr>
+          </tbody>
+        </table>
+        <p class="ptable-note mono">Tarifs : sur devis — aucun prix affiché, chaque intervention est chiffrée après échange.</p>
+      </div>
+    </div>
+
+    <div class="grid schemas">
+      <!-- Schéma 1 : chaudière murale gaz -->
+      <figure class="schema rv" style="margin:0">
+        <svg viewBox="0 0 320 240" fill="none" stroke="#121212" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M0 40 H320" stroke="#e2e2de"/>
+          <path d="M150 10 V40" /><rect x="140" y="30" width="20" height="8"/>
+          <rect x="110" y="40" width="80" height="104" rx="4" fill="#fff"/>
+          <path d="M110 58 H190"/>
+          <rect x="128" y="66" width="44" height="14" rx="1"/>
+          <circle cx="150" cy="108" r="14"/>
+          <path d="M150 97 c6 6 7 11 6 15 c-1 4-4 6-6 6 s-5-2-6-6 c-1-4 2-8 4-10 c0 3 1 4 2 4 c1-3 0-6 0-9z" stroke="#0f7b4f"/>
+          <path d="M124 144 V196 M140 144 V196 M160 144 V196 M176 144 V196"/>
+          <path d="M120 170 h8 M136 170 h8 M156 170 h8 M172 170 h8"/>
+          <path d="M176 196 V206 H230" stroke="#0f7b4f"/>
+          <text x="236" y="209">GAZ</text>
+          <path d="M124 196 V212 H64"/><text x="16" y="215">DÉPART</text>
+          <path d="M140 196 V230 H64"/><text x="16" y="233">RETOUR</text>
+          <path d="M160 196 V230 H230"/><text x="236" y="233">ECS</text>
+          <text x="200" y="26">FUMÉES ↑</text>
+        </svg>
+        <figcaption><span class="mono"><span>Fig. 1</span><span>Exemple de prestation</span></span><b>Chaudière murale gaz</b><span class="d">Pose murale et raccordements départ, retour, gaz et eau chaude.</span></figcaption>
+      </figure>
+
+      <!-- Schéma 2 : chaudière fioul au sol + cuve -->
+      <figure class="schema rv" style="margin:0">
+        <svg viewBox="0 0 320 240" fill="none" stroke="#121212" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 200 H310" />
+          <path d="M10 200 l8 8 M40 200 l8 8 M70 200 l8 8 M100 200 l8 8 M130 200 l8 8 M160 200 l8 8 M190 200 l8 8 M220 200 l8 8 M250 200 l8 8 M280 200 l8 8" stroke="#e2e2de"/>
+          <path d="M92 24 V70" /><path d="M84 24 h16"/>
+          <rect x="50" y="70" width="84" height="130" rx="3" fill="#fff"/>
+          <path d="M50 92 H134"/>
+          <rect x="66" y="78" width="30" height="8"/>
+          <rect x="70" y="112" width="44" height="44" rx="2"/>
+          <path d="M92 118 c8 8 10 15 8 21 c-2 6-5 9-8 9 s-6-3-8-9 c-2-6 2-11 5-14 c0 4 2 5 3 5 c1-4 1-8 0-12z" stroke="#0f7b4f"/>
+          <path d="M60 176 H124"/>
+          <rect x="190" y="110" width="104" height="90" rx="10" fill="#fff"/>
+          <path d="M190 132 H294 M190 178 H294" stroke="#e2e2de"/>
+          <path d="M226 110 V96 h16 v14"/>
+          <path d="M210 110 V140" stroke="#6a6a66"/>
+          <path d="M210 140 V160 H160 V150 H134" stroke="#0f7b4f"/>
+          <path d="M154 160 l6-4 v8z" fill="#0f7b4f" stroke="#0f7b4f"/>
+          <text x="212" y="192">CUVE FIOUL</text>
+          <text x="148" y="176">ALIM.</text>
+          <text x="104" y="20">CONDUIT</text>
+          <text x="54" y="222">CHAUDIÈRE AU SOL</text>
+        </svg>
+        <figcaption><span class="mono"><span>Fig. 2</span><span>Exemple de prestation</span></span><b>Chaudière fioul au sol</b><span class="d">Chaudière, conduit de fumées et alimentation depuis la cuve.</span></figcaption>
+      </figure>
+
+      <!-- Schéma 3 : circuit / désembouage -->
+      <figure class="schema rv" style="margin:0">
+        <svg viewBox="0 0 320 240" fill="none" stroke="#121212" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="20" y="70" width="56" height="76" rx="3" fill="#fff"/>
+          <path d="M20 86 H76"/>
+          <circle cx="48" cy="114" r="10"/>
+          <path d="M48 106 c4 4 5 8 4 11 c-1 3-3 4-4 4 s-3-1-4-4 c-1-3 1-6 3-7 c0 2 1 3 1 3 c1-2 0-5 0-7z" stroke="#0f7b4f"/>
+          <!-- départ -->
+          <path d="M76 90 H296 V174" stroke="#0f7b4f"/>
+          <path d="M180 86 l8 4 -8 4" stroke="#0f7b4f"/>
+          <!-- retour -->
+          <path d="M296 190 V200 H40 V146"/>
+          <path d="M160 196 l-8 4 8 4"/>
+          <!-- radiateurs -->
+          <g>
+            <rect x="104" y="120" width="56" height="44" rx="2" fill="#fff"/>
+            <path d="M115 120 v44 M126 120 v44 M137 120 v44 M148 120 v44" stroke="#6a6a66"/>
+            <path d="M112 90 V120 M152 164 V200"/>
+          </g>
+          <g>
+            <rect x="200" y="120" width="56" height="44" rx="2" fill="#fff"/>
+            <path d="M211 120 v44 M222 120 v44 M233 120 v44 M244 120 v44" stroke="#6a6a66"/>
+            <path d="M208 90 V120 M248 164 V200"/>
+          </g>
+          <!-- pot à boues -->
+          <rect x="282" y="174" width="28" height="16" rx="2" fill="#fff"/>
+          <path d="M288 182 h16" stroke="#0f7b4f"/>
+          <text x="98" y="80">DÉPART</text>
+          <text x="98" y="222">RETOUR</text>
+          <text x="236" y="222">FILTRE</text>
+          <text x="20" y="62">GÉNÉRATEUR</text>
+        </svg>
+        <figcaption><span class="mono"><span>Fig. 3</span><span>Exemple de prestation</span></span><b>Désembouage du circuit</b><span class="d">Rinçage du réseau de radiateurs et pose d’un filtre sur le retour.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AVIS ================= -->
+<section class="block" id="avis">
+  <div class="wrap">
+    <div class="grid sec-head">
+      <div class="sec-num">06 — Avis clients</div>
+      <div class="sec-title rv"><h2>Votre avis compte.</h2></div>
+    </div>
+    <div class="grid">
+      <div class="reviews-box rv">
+        <div>
+          <div class="placeholder" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>Les avis clients apparaîtront ici.</h3>
+          <p>Romain Lelievre est intervenu chez vous ? Partagez votre expérience sur Google : votre retour aidera d’autres habitants de Buxerolles et de Poitiers à choisir leur chauffagiste.</p>
+        </div>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Romain%20Lelievre%20chauffagiste%20Buxerolles" target="_blank" rel="noopener">Laisser un avis Google <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="block" id="faq">
+  <div class="wrap">
+    <div class="grid sec-head">
+      <div class="sec-num">07 — Questions fréquentes</div>
+      <div class="sec-title rv"><h2>Vos questions, nos réponses.</h2></div>
+    </div>
+    <div class="grid">
+      <div class="faq rv">
+        <div class="faq-item"><button class="faq-q" aria-expanded="false"><span class="mono">Q.1</span><span>L’entretien annuel de la chaudière est-il obligatoire ?</span><span class="pm"></span></button><div class="faq-a"><div><p>Oui, pour les chaudières gaz et fioul, un entretien par un professionnel est en principe exigé chaque année. Il permet de vérifier la sécurité de l’appareil, d’optimiser sa consommation, et donne lieu à une attestation à conserver.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false"><span class="mono">Q.2</span><span>Sous quel délai pouvez-vous intervenir ?</span><span class="pm"></span></button><div class="faq-a"><div><p>Le délai dépend de la période et de la nature de la demande. Le plus simple est d’appeler au 05 49 01 20 81 : un créneau vous sera proposé selon l’urgence de la situation.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false"><span class="mono">Q.3</span><span>Puis-je bénéficier d’aides comme MaPrimeRénov’ ?</span><span class="pm"></span></button><div class="faq-a"><div><p>Les aides à la rénovation énergétique évoluent régulièrement et dépendent de votre situation (revenus, logement, type d’équipement). Selon votre situation, renseignez-vous sur france-renov.gouv.fr avant de lancer votre projet.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false"><span class="mono">Q.4</span><span>Une pompe à chaleur est-elle adaptée à ma maison ?</span><span class="pm"></span></button><div class="faq-a"><div><p>Cela dépend de l’isolation, des émetteurs de chaleur et du climat local. Pour une maison déjà équipée d’une chaudière, il est utile de comparer les options ; parlez-en lors de la visite pour un avis adapté à votre logement.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false"><span class="mono">Q.5</span><span>Le devis est-il gratuit ?</span><span class="pm"></span></button><div class="faq-a"><div><p>Chaque projet fait l’objet d’un devis écrit avant travaux. Les conditions (déplacement, diagnostic) vous sont précisées lors de votre appel, pour éviter toute surprise.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false"><span class="mono">Q.6</span><span>Dans quelle zone intervenez-vous ?</span><span class="pm"></span></button><div class="faq-a"><div><p>Romain Lelievre est basé à Buxerolles (86180) et intervient à Poitiers et dans les communes environnantes. En cas de doute sur votre commune, un simple appel suffit.</p></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HORAIRES ================= -->
+<section class="block" id="horaires">
+  <div class="wrap">
+    <div class="grid sec-head">
+      <div class="sec-num">08 — Horaires &amp; secteur</div>
+      <div class="sec-title rv"><h2>Quand et où nous joindre.</h2></div>
+    </div>
+    <div class="grid">
+      <div class="hours rv">
+        <table>
+          <tbody>
+            <tr data-day="1"><td>Lundi</td><td>8h–12h · 14h–18h</td></tr>
+            <tr data-day="2"><td>Mardi</td><td>8h–12h · 14h–18h</td></tr>
+            <tr data-day="3"><td>Mercredi</td><td>8h–12h · 14h–18h</td></tr>
+            <tr data-day="4"><td>Jeudi</td><td>8h–12h · 14h–18h</td></tr>
+            <tr data-day="5"><td>Vendredi</td><td>8h–12h · 14h–18h</td></tr>
+            <tr data-day="6"><td>Samedi</td><td>Fermé</td></tr>
+            <tr data-day="0"><td>Dimanche</td><td>Fermé</td></tr>
+          </tbody>
+        </table>
+        <p class="note mono">Horaires indicatifs, à confirmer par téléphone.</p>
+      </div>
+      <div class="place rv">
+        <span class="mono accent">Zone d’intervention</span>
+        <h3>Buxerolles, Poitiers et environs</h3>
+        <div class="mapline" aria-hidden="true">
+          <svg viewBox="0 0 240 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M0 80 C40 70 60 96 100 84 S170 50 240 62" stroke="#e2e2de" stroke-width="1.5"/>
+            <path d="M30 0 C40 40 70 60 64 120" stroke="#e2e2de" stroke-width="1.5"/>
+            <circle cx="120" cy="60" r="34" stroke="#0f7b4f" stroke-width="1" stroke-dasharray="3 4"/>
+            <circle cx="128" cy="48" r="4" fill="#0f7b4f"/>
+            <circle cx="112" cy="70" r="3" stroke="#121212" stroke-width="1.5"/>
+            <text x="160" y="51" font-family="DM Mono, monospace" font-size="9" fill="#121212">BUXEROLLES</text>
+            <text x="30" y="73" font-family="DM Mono, monospace" font-size="9" fill="#6a6a66">POITIERS</text>
+          </svg>
+        </div>
+        <p>Interventions à domicile autour de Buxerolles (86180).</p>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Romain%20Lelievre%20chauffagiste%20Buxerolles" target="_blank" rel="noopener">Itinéraire <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="block" id="contact">
+  <div class="wrap">
+    <div class="grid sec-head">
+      <div class="sec-num">09 — Contact</div>
+      <div class="sec-title rv"><h2>Parlons de votre chaudière.</h2><p>Décrivez votre besoin : installation, remplacement, entretien ou panne. Vous serez recontacté rapidement.</p></div>
+    </div>
+    <div class="grid">
+      <div class="contact-side rv">
+        <span class="mono muted">Téléphone</span>
+        <a class="big" href="tel:+33549012081">05 49 01 20 81</a>
+        <span class="mono muted">Email</span><br>
+        <a class="mail" href="mailto:lelievre_romain@orange.fr">lelievre_romain@orange.fr</a>
+      </div>
+      <form class="form rv" id="form" novalidate>
+        <div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="name" required></div>
+        <div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel"></div>
+        <div class="field full"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email"></div>
+        <div class="field full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="4" placeholder="Ex. : remplacement d’une chaudière fioul, maison à Buxerolles…"></textarea></div>
+        <div class="form-foot">
+          <span class="mono muted">Réponse par téléphone ou par email.</span>
+          <button type="submit" class="btn btn-primary">Envoyer la demande <span class="arrow">→</span></button>
+        </div>
+        <p class="form-msg" id="formMsg" role="status">Maquette de démonstration : le formulaire sera actif sur le site définitif.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="giant-foot">LELIEVRE<span>.</span></div>
+    <div class="grid cols">
+      <div class="col">
+        <h4>Coordonnées</h4>
+        <ul>
+          <li>Romain Lelievre, chauffagiste</li>
+          <li>Buxerolles (86180)</li>
+          <li><a href="tel:+33549012081">05 49 01 20 81</a></li>
+          <li><a class="mail" href="mailto:lelievre_romain@orange.fr">lelievre_romain@orange.fr</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>Horaires</h4>
+        <ul><li>Lun–Ven : 8h–12h / 14h–18h</li><li>Sam–Dim : fermé</li><li style="color:#a9a9a3">Horaires indicatifs</li></ul>
+      </div>
+      <div class="col">
+        <h4>Services</h4>
+        <ul><li><a href="#services">Installation &amp; remplacement</a></li><li><a href="#services">Entretien annuel</a></li><li><a href="#services">Dépannage</a></li><li><a href="#prestations">Prestations chaudière</a></li></ul>
+      </div>
+      <div class="col">
+        <h4>Navigation</h4>
+        <ul><li><a href="#methode">Déroulé</a></li><li><a href="#faq">FAQ</a></li><li><a href="#horaires">Zone d’intervention</a></li><li><a href="#contact">Demander un devis</a></li></ul>
+      </div>
+    </div>
+    <div class="legal mono"><span>© Romain Lelievre — Chauffagiste à Buxerolles</span><span>Buxerolles · Poitiers et environs</span></div>
+  </div>
+</footer>
+<div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+
+<a class="fab" href="tel:+33549012081" aria-label="Appeler Romain Lelievre">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+</a>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  // Ajustement du titre géant sur toute la largeur
+  var giant=document.getElementById('giant'), box=document.querySelector('.title-block');
+  function fit(){
+    giant.style.fontSize='100px';
+    var w=giant.getBoundingClientRect().width, target=box.clientWidth;
+    if(w>0) giant.style.fontSize=(100*target/w*0.995)+'px';
+  }
+  fit();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+  window.addEventListener('resize',fit);
+
+  // Menu burger
+  var burger=document.querySelector('.burger'), menu=document.getElementById('menu');
+  function setMenu(open){
+    menu.classList.toggle('open',open);
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');
+  }
+  burger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+
+  // FAQ
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement, open=!item.classList.contains('open');
+      item.classList.toggle('open',open);
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  // Jour actuel
+  var d=new Date().getDay();
+  var row=document.querySelector('.hours tr[data-day="'+d+'"]');
+  if(row) row.classList.add('today');
+
+  // Formulaire
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    document.getElementById('formMsg').classList.add('show');
+  });
+
+  // Apparitions
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target)}});
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('visible')});
+})();
+</script>
+</body>
+</html>

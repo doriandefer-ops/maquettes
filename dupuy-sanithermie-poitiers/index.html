@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dupuy Sanithermie – chauffagiste à Poitiers</title>
+<meta name="description" content="Dupuy Sanithermie, chauffagiste à Poitiers (86) : chaudière gaz ou fioul, pompe à chaleur, climatisation, chauffe-eau thermodynamique et sanitaire. Devis sur demande.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --jaune:#ffe14d;
+  --cobalt:#2340ff;
+  --tomate:#ff4b3e;
+  --papier:#f7f3ea;
+  --noir:#101010;
+  --blanc:#ffffff;
+  --bord:3px solid var(--noir);
+  --bord-epais:4px solid var(--noir);
+  --ombre:6px 6px 0 var(--noir);
+  --ombre-s:4px 4px 0 var(--noir);
+  --ombre-l:10px 10px 0 var(--noir);
+  --titre:'Syne', 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  --texte:'Outfit', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --max:1240px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--papier);color:var(--noir);font-family:var(--texte);font-size:17px;line-height:1.55;overflow-x:hidden;
+  background-image:radial-gradient(rgba(16,16,16,.09) 1.2px, transparent 1.3px);background-size:22px 22px}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--titre);line-height:1.02;margin:0;letter-spacing:-.01em}
+p{margin:0}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:0;background:var(--jaune);padding:10px;border:var(--bord);z-index:200}
+.skip:focus{left:10px;top:10px}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--titre);font-weight:800;font-size:1rem;text-decoration:none;
+  padding:14px 22px;border:var(--bord);background:var(--blanc);color:var(--noir);box-shadow:var(--ombre-s);cursor:pointer;
+  transition:transform .12s ease, box-shadow .12s ease, background .15s ease;text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--noir)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--noir)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-noir{background:var(--noir);color:var(--jaune)}
+.btn-noir:hover{background:#000}
+.btn-cobalt{background:var(--cobalt);color:var(--blanc)}
+.btn-tomate{background:var(--tomate);color:var(--noir)}
+.btn-jaune{background:var(--jaune)}
+
+/* ---------- Navigation ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--papier);border-bottom:var(--bord-epais)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--titre);font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.logo-mark{width:40px;height:40px;background:var(--jaune);border:var(--bord);box-shadow:3px 3px 0 var(--noir);display:grid;place-items:center;transform:rotate(-4deg)}
+.logo-mark svg{width:26px;height:26px}
+.logo small{display:block;font-family:var(--texte);font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;line-height:1}
+.menu{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.menu a{display:block;text-decoration:none;font-weight:600;padding:8px 12px;border:3px solid transparent;transition:background .15s,border-color .15s}
+.menu a:hover{background:var(--jaune);border-color:var(--noir)}
+.menu .btn{padding:10px 16px;margin-left:8px;font-size:.9rem}
+.menu .btn:hover{background:var(--tomate)}
+.burger{display:none;width:50px;height:46px;border:var(--bord);background:var(--jaune);box-shadow:3px 3px 0 var(--noir);cursor:pointer;padding:0;position:relative}
+.burger:active{transform:translate(3px,3px);box-shadow:none}
+.burger span{position:absolute;left:11px;right:11px;height:3px;background:var(--noir);transition:transform .2s, opacity .2s}
+.burger span:nth-child(1){top:13px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:27px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ---------- Hero bento ---------- */
+.hero{padding:104px 0 56px}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(120px,auto);gap:18px}
+.tile{border:var(--bord-epais);box-shadow:var(--ombre);position:relative;overflow:hidden}
+.t-dupuy{container-type:inline-size;grid-column:1 / span 7;grid-row:1 / span 3;background:var(--jaune);padding:36px 36px 34px;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.t-dupuy .kicker{display:inline-block;align-self:flex-start;background:var(--noir);color:var(--jaune);font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px}
+.t-dupuy h1{font-size:clamp(2.4rem,16.5cqi,10rem);font-weight:800;line-height:.86;letter-spacing:-.045em;margin-top:10px}
+.t-dupuy h1 .sub{letter-spacing:0;display:block;font-size:clamp(1.15rem,2.4vw,1.75rem);letter-spacing:.02em;margin-top:14px;font-weight:700}
+.t-dupuy .accroche{font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:34ch;font-weight:500}
+.t-dupuy .accroche strong{background:var(--blanc);padding:0 4px;border:2px solid var(--noir)}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.t-illu{grid-column:8 / span 5;grid-row:1 / span 2;background:var(--cobalt);padding:20px;display:grid;place-items:center;min-height:300px}
+.t-illu svg{width:100%;max-width:360px;height:auto}
+.t-illu .tag{position:absolute;left:14px;top:14px;background:var(--blanc);border:var(--bord);font-weight:700;font-size:.78rem;padding:4px 10px;text-transform:uppercase;letter-spacing:.1em}
+.t-sani{grid-column:8 / span 3;grid-row:3 / span 1;background:var(--tomate);padding:20px;display:flex;flex-direction:column;justify-content:center}
+.t-sani .eq{font-family:var(--titre);font-weight:800;font-size:clamp(1.3rem,2vw,1.8rem);line-height:.95;letter-spacing:-.02em}
+.t-sani .eq b{display:inline-block;background:var(--noir);color:var(--tomate);padding:0 8px;margin:4px 0}
+.t-sani p{font-size:.9rem;font-weight:600;margin-top:10px}
+.t-sticker{grid-column:11 / span 2;grid-row:3 / span 1;background:var(--blanc);transform:rotate(5deg);display:grid;place-items:center;text-align:center;padding:14px;border-radius:50%;aspect-ratio:1/1;align-self:center;justify-self:center;width:100%;max-width:170px;box-shadow:5px 5px 0 var(--noir)}
+.t-sticker span{font-family:var(--titre);font-weight:800;font-size:1rem;line-height:1.05}
+.t-sticker small{display:block;font-size:.72em;margin-top:2px}
+.t-sticker em{font-style:normal;display:block;font-size:2.4rem;color:var(--cobalt);line-height:1}
+.t-appel{grid-column:1 / span 7;grid-row:4 / span 1;background:var(--noir);color:var(--blanc);padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;text-decoration:none;transition:transform .12s, box-shadow .12s}
+.t-appel:hover{transform:translate(-2px,-2px);box-shadow:var(--ombre-l)}
+.t-appel:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--noir)}
+.t-appel .lbl{font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--jaune)}
+.t-appel .num{font-family:var(--titre);font-weight:800;font-size:clamp(1.6rem,3.6vw,2.6rem);letter-spacing:-.01em;white-space:nowrap}
+.t-appel .ico{width:58px;height:58px;border:3px solid var(--blanc);background:var(--tomate);display:grid;place-items:center;flex:none}
+.t-appel .ico svg{width:30px;height:30px}
+.t-zone{grid-column:8 / span 5;grid-row:4 / span 1;background:var(--blanc);padding:18px 22px;display:flex;align-items:center;gap:14px}
+.t-zone p{font-weight:600}
+.t-zone .pin{width:46px;height:46px;flex:none;background:var(--jaune);border:var(--bord);display:grid;place-items:center}
+
+/* ---------- Bandeau confiance ---------- */
+.trust{background:var(--noir);color:var(--blanc);border-top:var(--bord-epais);border-bottom:var(--bord-epais);overflow:hidden}
+.trust-in{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;padding:18px 20px;max-width:var(--max);margin:0 auto}
+.chip{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem;padding:6px 14px;border:2px solid var(--blanc)}
+.chip i{width:10px;height:10px;background:var(--jaune);display:inline-block;flex:none}
+.chip:nth-child(3n+2) i{background:var(--tomate)}
+.chip:nth-child(3n) i{background:#8fa0ff}
+
+/* ---------- Sections ---------- */
+section{padding:84px 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:44px}
+.eyebrow{display:inline-block;background:var(--blanc);border:var(--bord);padding:4px 12px;font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;box-shadow:3px 3px 0 var(--noir);transform:rotate(-2deg);margin-bottom:16px}
+h2{overflow-wrap:break-word;font-size:clamp(2rem,5vw,3.8rem);font-weight:800;letter-spacing:-.03em}
+h2 .hl{background:var(--jaune);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sec-head p{font-size:1.1rem;max-width:46ch}
+
+/* Services */
+.services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--blanc);border:var(--bord);box-shadow:var(--ombre);padding:26px;transition:transform .15s, box-shadow .15s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--noir)}
+.card .ic{width:68px;height:68px;border:var(--bord);display:grid;place-items:center;margin-bottom:18px}
+.card .ic svg{width:44px;height:44px}
+.card h3{font-size:1.3rem;font-weight:800;margin-bottom:8px}
+.card p{font-size:.98rem}
+.services-grid .card:nth-child(1){grid-column:span 2}
+.services-grid .card:nth-child(6){grid-column:span 3}
+.bg-j{background:var(--jaune)}.bg-c{background:var(--cobalt)}.bg-t{background:var(--tomate)}.bg-p{background:var(--papier)}
+.card.feat{background:var(--jaune);display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start}
+.card.feat .ic{margin:0;background:var(--blanc)}
+.card.feat2{background:var(--cobalt);color:var(--blanc);display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start}
+.card.feat2 .ic{margin:0;background:var(--jaune)}
+
+/* Pourquoi */
+.why{background:var(--cobalt);color:var(--blanc);border-top:var(--bord-epais);border-bottom:var(--bord-epais)}
+.why .eyebrow{color:var(--noir)}
+.why h2 .hl{color:var(--noir)}
+.why-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.why-item{background:var(--papier);color:var(--noir);border:var(--bord);box-shadow:var(--ombre);padding:26px 22px}
+.why-item:nth-child(2){transform:translateY(28px)}
+.why-item:nth-child(4){transform:translateY(28px)}
+.why-item .badge{width:54px;height:54px;border:var(--bord);display:grid;place-items:center;margin-bottom:16px;background:var(--jaune)}
+.why-item:nth-child(2) .badge{background:var(--tomate)}
+.why-item:nth-child(3) .badge{background:var(--blanc)}
+.why-item:nth-child(4) .badge{background:var(--jaune)}
+.why-item .badge svg{width:30px;height:30px}
+.why-item h3{font-size:1.2rem;margin-bottom:8px}
+
+/* Étapes */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{background:var(--blanc);border:var(--bord);box-shadow:var(--ombre);padding:24px 22px;position:relative}
+.step .n{font-family:var(--titre);font-weight:800;font-size:3.6rem;line-height:1;display:inline-block;-webkit-text-stroke:2px var(--noir);color:var(--jaune);margin-bottom:10px}
+.step:nth-child(2) .n{color:var(--tomate)}
+.step:nth-child(3) .n{color:#8fa0ff}
+.step:nth-child(4) .n{color:var(--blanc)}
+.step h3{font-size:1.2rem;margin-bottom:8px}
+.step::after{content:"";position:absolute;right:-20px;top:50%;width:20px;height:4px;background:var(--noir)}
+.step:last-child::after{display:none}
+
+/* À propos */
+.about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center}
+.about-card{background:var(--tomate);border:var(--bord-epais);box-shadow:var(--ombre-l);padding:30px;transform:rotate(-2deg)}
+.about-card .big{font-family:var(--titre);font-weight:800;font-size:clamp(2rem,3.6vw,3.2rem);line-height:.9;letter-spacing:-.03em}
+.about-card .big span{display:block;background:var(--noir);color:var(--tomate);width:max-content;max-width:100%;padding:2px 10px;margin:6px 0}
+.about-card ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px;font-weight:600}
+.about-card li{display:flex;gap:10px;align-items:center}
+.about-card li::before{content:"";width:12px;height:12px;background:var(--noir);flex:none}
+.about-text p{font-size:1.1rem;margin-bottom:16px}
+.about-text p:first-of-type{font-size:1.3rem;font-weight:600}
+
+/* Interventions types */
+.works{background:var(--jaune);border-top:var(--bord-epais);border-bottom:var(--bord-epais)}
+.works-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;padding:10px 0 20px}
+.work{background:var(--blanc);border:var(--bord);box-shadow:var(--ombre);transition:transform .2s ease, box-shadow .2s}
+.work:nth-child(1){transform:rotate(-3deg)}
+.work:nth-child(2){transform:rotate(2deg) translateY(18px)}
+.work:nth-child(3){transform:rotate(-1.5deg)}
+.work:nth-child(4){transform:rotate(3deg) translateY(14px)}
+.work:hover{transform:rotate(0) translateY(-6px);box-shadow:var(--ombre-l)}
+.work .scene{border-bottom:var(--bord);aspect-ratio:4/3.4;display:grid;place-items:center;padding:14px}
+.work .scene svg{width:100%;height:100%}
+.work figcaption{padding:16px 18px 18px}
+.work .ex{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--noir);color:var(--blanc);padding:3px 8px;margin-bottom:8px}
+.work h3{font-size:1.15rem;margin-bottom:4px}
+.work p{font-size:.92rem}
+.tarifs{margin-top:60px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:26px;align-items:start}
+.tarifs h3{font-size:clamp(1.8rem,3.5vw,2.6rem)}
+.tarifs .note{margin-top:12px;font-weight:500}
+.table-wrap{background:var(--blanc);border:var(--bord-epais);box-shadow:var(--ombre)}
+table{width:100%;border-collapse:collapse}
+.tarif-table th,.tarif-table td{text-align:left;padding:14px 18px;border-bottom:var(--bord)}
+.tarif-table tr:last-child td{border-bottom:0}
+.tarif-table th{background:var(--noir);color:var(--blanc);font-family:var(--titre);font-weight:700;font-size:.95rem}
+.tarif-table td:last-child{font-weight:700;white-space:nowrap}
+.tarif-table .sd{background:var(--tomate);border:2px solid var(--noir);padding:2px 8px;display:inline-block}
+
+/* Avis */
+.reviews-box{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border:var(--bord-epais);box-shadow:var(--ombre-l);background:var(--blanc)}
+.reviews-box .l{padding:40px}
+.reviews-box .l h2{font-size:clamp(1.9rem,4vw,3rem);margin-bottom:14px}
+.reviews-box .l p{font-size:1.08rem;margin-bottom:22px;max-width:52ch}
+.reviews-box .r{background:var(--cobalt);border-left:var(--bord-epais);display:grid;place-items:center;padding:30px}
+.bubble{background:var(--papier);border:var(--bord);box-shadow:var(--ombre);padding:22px;transform:rotate(3deg);max-width:280px;position:relative}
+.bubble::after{content:"";position:absolute;left:30px;bottom:-22px;width:30px;height:22px;background:var(--papier);border-left:var(--bord);border-bottom:var(--bord);transform:skewX(-30deg);transform-origin:top left}
+.bubble .dots{display:flex;gap:8px;margin-bottom:12px}
+.bubble .dots i{width:18px;height:18px;border:var(--bord);background:var(--blanc)}
+.bubble p{font-family:var(--titre);font-weight:700;font-size:1.15rem;line-height:1.15}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.faq-item{border:var(--bord);background:var(--blanc);box-shadow:var(--ombre-s);transition:box-shadow .15s, transform .15s}
+.faq-item:nth-child(4n+1) .q[aria-expanded="true"]{background:var(--jaune)}
+.faq-item:nth-child(4n+2) .q[aria-expanded="true"]{background:var(--tomate)}
+.faq-item:nth-child(4n+3) .q[aria-expanded="true"]{background:#c9d0ff}
+.faq-item:nth-child(4n) .q[aria-expanded="true"]{background:var(--jaune)}
+.q{width:100%;text-align:left;background:var(--blanc);border:0;font:inherit;font-family:var(--titre);font-weight:700;font-size:1.08rem;padding:18px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--noir);line-height:1.25}
+.q:hover{background:var(--papier)}
+.q .pm{width:34px;height:34px;border:var(--bord);background:var(--noir);color:var(--jaune);display:grid;place-items:center;flex:none;font-family:var(--texte);font-size:1.4rem;font-weight:700;line-height:1;transition:transform .2s}
+.q[aria-expanded="true"] .pm{transform:rotate(45deg)}
+.a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+.a > div{overflow:hidden}
+.a p{padding:0 20px 20px;border-top:0}
+.faq-item.open .a{grid-template-rows:1fr}
+.faq-item.open .a p{padding-top:16px;border-top:var(--bord)}
+
+/* Horaires + contact */
+.contact{background:var(--noir);color:var(--blanc);border-top:var(--bord-epais)}
+.contact h2{color:var(--blanc)}
+.contact .eyebrow{color:var(--noir)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px;align-items:start}
+.panel{background:var(--papier);color:var(--noir);border:var(--bord-epais);box-shadow:8px 8px 0 var(--jaune);padding:26px}
+.panel h3{font-size:1.5rem;margin-bottom:14px}
+.hours td,.hours th{padding:9px 10px;border-bottom:2px solid var(--noir);text-align:left;font-weight:500}
+.hours th{font-weight:700}
+.hours td{white-space:nowrap}
+.hours tr.today{background:var(--jaune)}
+.hours tr.today th::after{content:"Aujourd'hui";margin-left:8px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:var(--noir);color:var(--jaune);padding:2px 6px;vertical-align:middle}
+.hours .ferme{color:#7a1d16;font-weight:700}
+.hint{margin-top:12px;font-size:.92rem;font-weight:600;background:var(--blanc);border:2px dashed var(--noir);padding:8px 12px}
+.zone-box{margin-top:22px;padding-top:20px;border-top:var(--bord)}
+.zone-box p{margin-bottom:14px}
+.coords{display:grid;gap:10px;margin-top:18px}
+.coords a{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;word-break:break-word}
+.coords a:hover{text-decoration:underline;text-decoration-thickness:3px}
+.coords .ci{width:40px;height:40px;border:var(--bord);background:var(--blanc);display:grid;place-items:center;flex:none}
+.coords .ci svg{width:22px;height:22px}
+form{background:var(--blanc);color:var(--noir);border:var(--bord-epais);box-shadow:8px 8px 0 var(--tomate);padding:28px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+label{font-weight:700;font-size:.92rem}
+input,textarea{font:inherit;border:var(--bord);padding:12px 14px;background:var(--papier);color:var(--noir);border-radius:0;width:100%;transition:box-shadow .12s, background .12s}
+input:focus,textarea:focus{outline:none;background:var(--blanc);box-shadow:4px 4px 0 var(--cobalt)}
+textarea{min-height:140px;resize:vertical}
+.form-msg{display:none;margin-top:16px;background:var(--jaune);border:var(--bord);padding:14px 16px;font-weight:700}
+.form-msg.show{display:block}
+.rgpd{font-size:.85rem;margin-bottom:16px;color:#333}
+
+/* Footer */
+footer{background:var(--papier);border-top:var(--bord-epais)}
+.foot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr) minmax(0,3fr);gap:30px;padding:56px 20px 40px}
+.foot h4{font-family:var(--titre);font-weight:800;font-size:1.05rem;margin:0 0 12px;text-transform:uppercase;letter-spacing:.04em}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.foot a{text-decoration:none;font-weight:500}
+.foot a:hover{background:var(--jaune)}
+.foot .big{font-family:var(--titre);font-weight:800;font-size:clamp(1.9rem,3vw,2.5rem);line-height:.9;letter-spacing:-.04em;margin-bottom:12px}
+.demo{background:var(--noir);color:#d8d8d8;text-align:center;font-size:.85rem;padding:12px 20px 14px}
+
+/* Appel flottant */
+.fab{display:none;position:fixed;right:16px;bottom:16px;z-index:90;width:62px;height:62px;border:var(--bord-epais);background:var(--tomate);box-shadow:4px 4px 0 var(--noir);place-items:center;text-decoration:none}
+.fab:active{transform:translate(4px,4px);box-shadow:none}
+.fab svg{width:30px;height:30px}
+
+/* Animations */
+.reveal{opacity:0;translate:0 26px;transition:opacity .6s ease, translate .6s ease}
+.reveal.visible{opacity:1;translate:0 0}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;translate:none;transition:none}
+  *,*::before,*::after{transition-duration:0s !important;animation:none !important}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .menu a{padding:8px 8px;font-size:.95rem}
+  .t-dupuy{grid-column:1 / span 12;grid-row:auto}
+  .t-illu{grid-column:1 / span 7;grid-row:auto}
+  .t-sani{grid-column:8 / span 5;grid-row:auto}
+  .t-sticker{grid-column:8 / span 5;grid-row:auto;max-width:150px}
+  .t-appel{grid-column:1 / span 12;grid-row:auto}
+  .t-zone{grid-column:1 / span 12;grid-row:auto}
+  .bento{grid-template-areas:none}
+  .why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .why-item:nth-child(n){transform:none}
+  .works-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 26px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step::after{display:none}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:1100px) and (min-width:761px){
+  .t-illu{grid-row:2 / span 2}
+  .t-sani{grid-row:2}
+  .t-sticker{grid-row:3}
+}
+@media (max-width:960px){
+  .burger{display:block}
+  .menu{position:fixed;top:74px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--papier);border-bottom:var(--bord-epais);padding:10px 20px 22px;
+    transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .2s, transform .2s, visibility .2s;max-height:calc(100vh - 74px);overflow-y:auto}
+  .menu.open{transform:none;opacity:1;visibility:visible}
+  .menu li{border-bottom:2px solid var(--noir)}
+  .menu li:last-child{border-bottom:0;padding-top:14px}
+  .menu a{padding:14px 6px;font-size:1.1rem;font-family:var(--titre);font-weight:700}
+  .menu .btn{margin:0;width:100%;padding:14px;font-size:1rem}
+  .sec-head{grid-template-columns:1fr;gap:14px}
+  .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .services-grid .card:nth-child(1),.services-grid .card:nth-child(6){grid-column:span 2}
+  .about-grid,.contact-grid,.tarifs,.reviews-box{grid-template-columns:minmax(0,1fr)}
+  .reviews-box .r{border-left:0;border-top:var(--bord-epais)}
+  .about-card{transform:rotate(-1deg)}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  section{padding:64px 0}
+  .hero{padding:92px 0 40px}
+  .bento{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+  .t-dupuy{grid-column:1 / -1;padding:26px 22px}
+  .t-illu{grid-column:1 / -1;min-height:0}
+  .t-sani{grid-column:1 / span 4}
+  .t-sani{grid-column:1 / -1}
+  .t-sticker{grid-column:1 / -1;border-radius:0;aspect-ratio:auto;max-width:none;width:auto;justify-self:start;padding:10px 18px;transform:rotate(-3deg);margin:2px 0 4px 6px}
+  .t-sticker span{font-size:1.15rem}
+  .t-sticker em{display:inline;font-size:1.6rem;margin:0 6px}
+  .t-sticker small{display:inline;font-size:.85em}
+  .t-appel{flex-wrap:nowrap;gap:10px;padding:18px 16px}
+  .hours tr.today th::after{display:block;width:max-content;margin:4px 0 0}
+  .hours td,.hours th{padding:9px 6px}
+  .t-appel .num{font-size:clamp(1.2rem,6.1vw,2rem)}
+  .t-appel .ico{width:48px;height:48px}
+  .reviews-box .l h2{font-size:clamp(1.55rem,7vw,2.4rem)}
+  .t-appel{grid-column:1 / -1;padding:18px 20px}
+  .t-zone{grid-column:1 / -1}
+  .cta .btn{flex:1 1 220px}
+  .services-grid{grid-template-columns:1fr}
+  .services-grid .card:nth-child(1),.services-grid .card:nth-child(6){grid-column:auto}
+  .card.feat,.card.feat2{grid-template-columns:1fr}
+  .why-grid,.steps,.faq-grid{grid-template-columns:1fr}
+  .works-grid{grid-template-columns:1fr;gap:30px;padding:0 8px}
+  .work:nth-child(n){transform:rotate(-1.5deg)}
+  .work:nth-child(even){transform:rotate(1.5deg)}
+  .f-row{grid-template-columns:1fr;gap:0}
+  .reviews-box .l{padding:26px 22px}
+  form,.panel{padding:22px 18px}
+  .foot{grid-template-columns:1fr;gap:26px}
+  .fab{display:grid}
+  .demo{padding-bottom:90px}
+  .tarif-table th,.tarif-table td{padding:12px 12px}
+}
+@media (max-width:400px){
+  .logo small{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo" aria-label="Dupuy Sanithermie, retour en haut">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M16 3c4 6 9 10 9 16a9 9 0 0 1-18 0c0-6 5-10 9-16z" fill="#ff4b3e" stroke="#101010" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 15c2 3 4 4.5 4 7a4 4 0 0 1-8 0c0-2.5 2-4 4-7z" fill="#2340ff" stroke="#101010" stroke-width="2"/></svg>
+      </span>
+      <span>Dupuy<small>Sanithermie</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#interventions">Interventions</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#horaires">Horaires</a></li>
+      <li><a class="btn btn-jaune" href="#contact">Devis</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+<!-- ===== HERO BENTO ===== -->
+<div class="hero" id="top">
+  <div class="wrap bento">
+    <div class="tile t-dupuy">
+      <div>
+        <span class="kicker">Chauffagiste · Poitiers</span>
+        <h1>DUPUY<span class="sub">Sanithermie</span></h1>
+      </div>
+      <p class="accroche">Votre chaudière boude, votre eau chaude tarde, votre maison mérite une <strong>pompe à chaleur</strong> ? À Poitiers, on s’occupe du chaud, du froid et de l’eau — avec un seul numéro à retenir.</p>
+      <div class="cta">
+        <a class="btn btn-noir" href="tel:+33610152208">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+          Appeler
+        </a>
+        <a class="btn" href="#contact">Demander un devis</a>
+      </div>
+    </div>
+
+    <div class="tile t-illu" aria-hidden="true">
+      <span class="tag">Chaud + eau</span>
+      <svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
+        <!-- mur -->
+        <rect x="18" y="290" width="324" height="10" fill="#101010"/>
+        <!-- tuyaux -->
+        <path d="M120 226 V262 H60 V290" fill="none" stroke="#101010" stroke-width="14"/>
+        <path d="M120 226 V262 H60 V290" fill="none" stroke="#ff4b3e" stroke-width="7"/>
+        <path d="M160 226 V290" fill="none" stroke="#101010" stroke-width="14"/>
+        <path d="M160 226 V290" fill="none" stroke="#ffe14d" stroke-width="7"/>
+        <path d="M200 226 V250 H250 V196 H290" fill="none" stroke="#101010" stroke-width="14"/>
+        <path d="M200 226 V250 H250 V196 H290" fill="none" stroke="#ffffff" stroke-width="7"/>
+        <!-- chaudière -->
+        <rect x="76" y="40" width="168" height="190" fill="#101010"/>
+        <rect x="68" y="32" width="168" height="190" fill="#ffffff" stroke="#101010" stroke-width="5"/>
+        <rect x="68" y="32" width="168" height="34" fill="#ffe14d" stroke="#101010" stroke-width="5"/>
+        <circle cx="90" cy="49" r="6" fill="#ff4b3e" stroke="#101010" stroke-width="3"/>
+        <rect x="106" y="43" width="60" height="12" fill="#101010"/>
+        <!-- écran -->
+        <rect x="92" y="84" width="72" height="42" fill="#2340ff" stroke="#101010" stroke-width="4"/>
+        <text x="128" y="114" text-anchor="middle" font-family="Syne, Arial Black, sans-serif" font-weight="800" font-size="22" fill="#ffe14d">21°</text>
+        <circle cx="198" cy="96" r="12" fill="#ffffff" stroke="#101010" stroke-width="4"/>
+        <line x1="198" y1="96" x2="198" y2="87" stroke="#101010" stroke-width="4"/>
+        <circle cx="198" cy="128" r="9" fill="#ff4b3e" stroke="#101010" stroke-width="4"/>
+        <!-- flamme hublot -->
+        <rect x="92" y="146" width="120" height="58" fill="#101010"/>
+        <path d="M152 196c-14 0-20-10-20-18 0-10 10-14 12-24 6 6 4 12 8 14 2-6 6-8 8-12 6 8 12 14 12 22 0 10-8 18-20 18z" fill="#ff4b3e"/>
+        <path d="M152 196c-6 0-9-4-9-8 0-5 5-7 7-12 3 4 6 6 8 10 2 4 1 10-6 10z" fill="#ffe14d"/>
+        <!-- robinet -->
+        <rect x="282" y="176" width="24" height="40" fill="#101010"/>
+        <rect x="276" y="170" width="24" height="40" fill="#ffe14d" stroke="#101010" stroke-width="4"/>
+        <path d="M296 182 H330 V204" fill="none" stroke="#101010" stroke-width="16" stroke-linejoin="miter"/>
+        <path d="M296 182 H330 V204" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="miter"/>
+        <rect x="270" y="146" width="36" height="12" fill="#ff4b3e" stroke="#101010" stroke-width="4"/>
+        <rect x="284" y="156" width="8" height="16" fill="#101010"/>
+        <!-- gouttes -->
+        <path d="M330 222c-5 8-6 11-6 13a6 6 0 0 0 12 0c0-2-1-5-6-13z" fill="#ffffff" stroke="#101010" stroke-width="3"/>
+        <path d="M330 252c-4 6-5 9-5 10a5 5 0 0 0 10 0c0-1-1-4-5-10z" fill="#ffffff" stroke="#101010" stroke-width="3"/>
+        <!-- étincelles -->
+        <path d="M288 50 l6 18 18 6 -18 6 -6 18 -6 -18 -18 -6 18 -6z" fill="#ffe14d" stroke="#101010" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M30 120 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#ffffff" stroke="#101010" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div class="tile t-sani">
+      <div class="eq">SANI <b>+</b><br>THERMIE</div>
+      <p>Sanitaire + thermique : l’eau et la chaleur de la maison, réunies chez un même artisan.</p>
+    </div>
+
+    <div class="tile t-sticker">
+      <span>Poitiers<em>86</em><small>&amp; alentours</small></span>
+    </div>
+
+    <a class="tile t-appel" href="tel:+33610152208" aria-label="Appel direct au 06 10 15 22 08">
+      <div>
+        <div class="lbl">Appel direct</div>
+        <div class="num">06 10 15 22 08</div>
+      </div>
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="2.6" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span>
+    </a>
+
+    <div class="tile t-zone">
+      <span class="pin" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#101010" stroke-width="2.6"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z" fill="#ff4b3e"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg></span>
+      <p>Chaudière, pompe à chaleur, clim, chauffe-eau thermodynamique, sanitaire.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Bandeau confiance ===== -->
+<div class="trust" aria-label="En bref">
+  <div class="trust-in">
+    <span class="chip"><i></i>Basé à Poitiers (86)</span>
+    <span class="chip"><i></i>Poitiers et alentours</span>
+    <span class="chip"><i></i>Chaudière gaz &amp; fioul</span>
+    <span class="chip"><i></i>Pompe à chaleur &amp; clim</span>
+    <span class="chip"><i></i>Chauffe-eau thermodynamique</span>
+    <span class="chip"><i></i>Devis sur demande</span>
+  </div>
+</div>
+
+<!-- ===== Services ===== -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Services</span><h2>Le chaud, le froid <span class="hl">&amp; l’eau.</span></h2></div>
+      <p>Du remplacement de chaudière à la pose d’une pompe à chaleur, Dupuy Sanithermie couvre les équipements qui font tourner votre maison, toute l’année.</p>
+    </div>
+    <div class="services-grid">
+      <article class="card feat reveal">
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#101010" stroke-width="3" stroke-linejoin="round"><rect x="10" y="5" width="28" height="36" fill="#fff"/><rect x="10" y="5" width="28" height="8" fill="#2340ff"/><path d="M24 35c-4 0-6-3-6-5 0-3 3-4 4-7 2 2 1 3 2 4 1-2 2-2 3-4 2 2 3 4 3 6 0 3-2 6-6 6z" fill="#ff4b3e"/><path d="M18 41v4M30 41v4"/></svg></div>
+        <div><h3>Chaudière gaz ou fioul</h3><p>Installation, remplacement et entretien de votre chaudière gaz ou fioul. Un appareil réglé, c’est un confort stable et une consommation maîtrisée.</p></div>
+      </article>
+      <article class="card reveal">
+        <div class="ic bg-c"><svg viewBox="0 0 48 48" fill="none" stroke="#101010" stroke-width="3" stroke-linejoin="round"><rect x="4" y="10" width="40" height="28" fill="#fff"/><circle cx="18" cy="24" r="9" fill="#ffe14d"/><path d="M18 15v18M9 24h18M12 18l12 12M24 18L12 30" stroke-width="2"/><path d="M32 16h8M32 22h8M32 28h8"/><path d="M10 38v4M38 38v4"/></svg></div>
+        <h3>Pompe à chaleur</h3><p>Étude de votre logement et pose d’une PAC adaptée, pour chauffer autrement en puisant les calories de l’air.</p>
+      </article>
+      <article class="card reveal">
+        <div class="ic bg-j"><svg viewBox="0 0 48 48" fill="none" stroke="#101010" stroke-width="3" stroke-linejoin="round"><rect x="4" y="10" width="40" height="16" fill="#fff"/><path d="M10 20h28"/><path d="M14 32l-3 6M24 32v8M34 32l3 6" stroke="#2340ff" stroke-width="3.5"/><circle cx="38" cy="15" r="2" fill="#ff4b3e"/></svg></div>
+        <h3>Climatisation</h3><p>Fraîcheur l’été, appoint de chaleur à la mi-saison : installation de climatisation réversible et entretien.</p>
+      </article>
+      <article class="card reveal">
+        <div class="ic bg-t"><svg viewBox="0 0 48 48" fill="none" stroke="#101010" stroke-width="3" stroke-linejoin="round"><rect x="14" y="4" width="20" height="40" rx="10" fill="#fff"/><path d="M14 26h20"/><rect x="18" y="10" width="12" height="8" fill="#2340ff"/><path d="M24 30c-2 3-3 4-3 5.5a3 3 0 0 0 6 0c0-1.5-1-2.5-3-5.5z" fill="#ffe14d"/></svg></div>
+        <h3>Chauffe-eau thermo&shy;dynamique</h3><p>Une eau chaude produite grâce à l’air ambiant : on vous aide à dimensionner le ballon et on l’installe proprement.</p>
+      </article>
+      <article class="card reveal">
+        <div class="ic bg-p"><svg viewBox="0 0 48 48" fill="none" stroke="#101010" stroke-width="3" stroke-linejoin="round"><path d="M8 22h22v-6h8v6" fill="none"/><rect x="4" y="22" width="30" height="8" fill="#ffe14d"/><path d="M38 16v14"/><path d="M14 30v8h10v-8" fill="#fff"/><path d="M30 36c-2 3-3 4-3 5a3 3 0 0 0 6 0c0-1-1-2-3-5z" fill="#2340ff"/></svg></div>
+        <h3>Plomberie &amp; sanitaire</h3><p>Raccordements, robinetterie, fuites, équipements sanitaires : le volet « sani » de la sanithermie, au quotidien.</p>
+      </article>
+      <article class="card feat2 reveal">
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#101010" stroke-width="3" stroke-linejoin="round"><path d="M30 6l12 12-6 6-12-12z" fill="#ff4b3e"/><path d="M24 12L8 28l12 12 16-16"/><path d="M14 34l-8 8" stroke-width="4"/><circle cx="20" cy="28" r="3" fill="#fff"/></svg></div>
+        <div><h3>Entretien &amp; dépannage</h3><p>Entretien annuel, diagnostic d’une panne, remise en route : on intervient sur vos équipements de chauffage et d’eau chaude pour qu’ils durent.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Pourquoi ===== -->
+<section class="why" id="pourquoi">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Pourquoi nous choisir</span><h2>Un artisan, <span class="hl">tout le circuit.</span></h2></div>
+      <p>Chauffage, eau chaude, sanitaire : quand tout passe par les mêmes mains, les solutions sont plus cohérentes et les échanges plus simples.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <div class="badge"><svg viewBox="0 0 32 32" fill="none" stroke="#101010" stroke-width="3" stroke-linejoin="round"><path d="M6 16h20M16 6v20"/><circle cx="16" cy="16" r="12"/></svg></div>
+        <h3>Chaud et eau réunis</h3><p>Sanitaire et thermique ensemble : un seul interlocuteur pour la chaudière, la PAC, le ballon et la salle d’eau.</p>
+      </div>
+      <div class="why-item reveal">
+        <div class="badge"><svg viewBox="0 0 32 32" fill="none" stroke="#101010" stroke-width="3" stroke-linejoin="round"><path d="M16 29s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z"/><circle cx="16" cy="14" r="3"/></svg></div>
+        <h3>Proche de chez vous</h3><p>Basé à Poitiers, Dupuy Sanithermie intervient dans la ville et ses alentours.</p>
+      </div>
+      <div class="why-item reveal">
+        <div class="badge"><svg viewBox="0 0 32 32" fill="none" stroke="#101010" stroke-width="3" stroke-linejoin="round"><path d="M5 9h22M5 16h22M5 23h14"/></svg></div>
+        <h3>Conseils sans jargon</h3><p>Gaz, fioul, PAC ou thermodynamique : on vous explique les options possibles pour votre logement, simplement.</p>
+      </div>
+      <div class="why-item reveal">
+        <div class="badge"><svg viewBox="0 0 32 32" fill="none" stroke="#101010" stroke-width="3" stroke-linejoin="round"><rect x="6" y="4" width="20" height="24"/><path d="M11 11h10M11 17h10M11 23h6"/></svg></div>
+        <h3>Devis clair</h3><p>Chaque projet fait l’objet d’un devis détaillé, établi après échange sur vos besoins.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Étapes ===== -->
+<section id="etapes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Comment ça se passe</span><h2>4 étapes, <span class="hl">zéro flou.</span></h2></div>
+      <p>De votre premier appel à la mise en service, vous savez toujours où en est votre projet.</p>
+    </div>
+    <ol class="steps" style="list-style:none;padding:0;margin:0">
+      <li class="step reveal"><span class="n">01</span><h3>Vous appelez</h3><p>Par téléphone ou via le formulaire, vous décrivez votre besoin ou votre panne.</p></li>
+      <li class="step reveal"><span class="n">02</span><h3>On évalue</h3><p>Échange sur place ou à distance pour comprendre votre installation et votre logement.</p></li>
+      <li class="step reveal"><span class="n">03</span><h3>Devis détaillé</h3><p>Vous recevez une proposition claire. Vous décidez à tête reposée.</p></li>
+      <li class="step reveal"><span class="n">04</span><h3>Intervention</h3><p>Pose ou réparation soignée, mise en service et explications sur l’utilisation.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== À propos ===== -->
+<section id="apropos" style="padding-top:20px">
+  <div class="wrap about-grid">
+    <div class="about-card reveal">
+      <div class="big">Sani<span>+&nbsp;thermie</span>à Poitiers</div>
+      <ul>
+        <li>Chaudière gaz ou fioul</li>
+        <li>Pompe à chaleur &amp; climatisation</li>
+        <li>Chauffe-eau thermodynamique</li>
+        <li>Plomberie &amp; sanitaire</li>
+      </ul>
+    </div>
+    <div class="about-text reveal">
+      <span class="eyebrow">À propos</span>
+      <h2 style="margin-bottom:22px">Dupuy, <span class="hl">votre chauffagiste</span> poitevin.</h2>
+      <p>Dupuy Sanithermie est une entreprise de chauffage et de sanitaire installée à Poitiers, dans la Vienne.</p>
+      <p>Son métier : les chaudières gaz ou fioul, les pompes à chaleur et la climatisation, ainsi que les chauffe-eau thermodynamiques.</p>
+      <p>« Sanithermie », c’est l’alliance du sanitaire et du thermique : l’eau et la chaleur de votre logement traitées par le même artisan, à Poitiers et dans les communes alentour.</p>
+      <a class="btn btn-cobalt" href="tel:+33610152208">Parler de votre projet</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Interventions types ===== -->
+<section class="works" id="interventions">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Interventions types</span><h2>Ce qu’on installe <span style="background:var(--blanc);padding:0 .12em">chez vous.</span></h2></div>
+      <p>Quelques exemples de prestations, illustrés pour vous donner une idée des chantiers possibles.</p>
+    </div>
+    <div class="works-grid">
+      <figure class="work reveal" style="margin:0">
+        <div class="scene bg-c">
+          <svg viewBox="0 0 200 170" aria-hidden="true">
+            <rect x="0" y="150" width="200" height="20" fill="#101010"/>
+            <rect x="66" y="22" width="76" height="104" fill="#101010"/>
+            <rect x="60" y="16" width="76" height="104" fill="#fff" stroke="#101010" stroke-width="4"/>
+            <rect x="60" y="16" width="76" height="18" fill="#ffe14d" stroke="#101010" stroke-width="4"/>
+            <rect x="72" y="44" width="34" height="20" fill="#2340ff" stroke="#101010" stroke-width="3"/>
+            <circle cx="120" cy="54" r="7" fill="#ff4b3e" stroke="#101010" stroke-width="3"/>
+            <rect x="72" y="76" width="52" height="34" fill="#101010"/>
+            <path d="M98 106c-7 0-10-5-10-9 0-5 5-7 6-12 3 3 2 6 4 7 1-3 3-4 4-6 3 4 6 7 6 11 0 5-4 9-10 9z" fill="#ff4b3e"/>
+            <path d="M80 120v30M98 120v30M116 120v30" stroke="#101010" stroke-width="8"/>
+            <path d="M80 120v30" stroke="#ff4b3e" stroke-width="3"/><path d="M98 120v30" stroke="#ffe14d" stroke-width="3"/><path d="M116 120v30" stroke="#fff" stroke-width="3"/>
+          </svg>
+        </div>
+        <figcaption><span class="ex">Exemple de prestation</span><h3>Chaudière murale</h3><p>Remplacement d’une chaudière gaz et raccordement.</p></figcaption>
+      </figure>
+      <figure class="work reveal" style="margin:0">
+        <div class="scene bg-t">
+          <svg viewBox="0 0 200 170" aria-hidden="true">
+            <rect x="0" y="146" width="200" height="24" fill="#101010"/>
+            <rect x="34" y="50" width="140" height="90" fill="#101010"/>
+            <rect x="26" y="42" width="140" height="90" fill="#fff" stroke="#101010" stroke-width="4"/>
+            <circle cx="76" cy="87" r="32" fill="#ffe14d" stroke="#101010" stroke-width="4"/>
+            <circle cx="76" cy="87" r="6" fill="#101010"/>
+            <path d="M76 59v56M48 87h56M56 67l40 40M96 67l-40 40" stroke="#101010" stroke-width="3"/>
+            <path d="M120 60h32M120 74h32M120 88h32M120 102h32M120 116h32" stroke="#101010" stroke-width="4"/>
+            <rect x="40" y="132" width="16" height="14" fill="#101010"/><rect x="136" y="132" width="16" height="14" fill="#101010"/>
+            <path d="M176 32c6 6 6 14 0 20M186 24c10 10 10 26 0 36" fill="none" stroke="#101010" stroke-width="4"/>
+          </svg>
+        </div>
+        <figcaption><span class="ex">Exemple de prestation</span><h3>Pompe à chaleur</h3><p>Pose d’une unité extérieure air/eau ou air/air.</p></figcaption>
+      </figure>
+      <figure class="work reveal" style="margin:0">
+        <div class="scene bg-p">
+          <svg viewBox="0 0 200 170" aria-hidden="true">
+            <rect x="0" y="152" width="200" height="18" fill="#101010"/>
+            <rect x="74" y="16" width="64" height="138" rx="30" fill="#101010"/>
+            <rect x="66" y="8" width="64" height="138" rx="30" fill="#fff" stroke="#101010" stroke-width="4"/>
+            <path d="M66 40h64" stroke="#101010" stroke-width="4"/>
+            <path d="M66 40 V38 A32 30 0 0 1 130 38 V40 Z" fill="#2340ff" stroke="#101010" stroke-width="4"/>
+            <path d="M80 24h36" stroke="#ffe14d" stroke-width="5"/>
+            <rect x="80" y="60" width="36" height="20" fill="#ffe14d" stroke="#101010" stroke-width="3"/>
+            <text x="98" y="75" text-anchor="middle" font-family="Syne, Arial Black, sans-serif" font-weight="800" font-size="13" fill="#101010">ECS</text>
+            <path d="M98 96c-7 10-9 14-9 17a9 9 0 0 0 18 0c0-3-2-7-9-17z" fill="#ff4b3e" stroke="#101010" stroke-width="3"/>
+            <path d="M40 60c-8 4-8 12 0 16s8 12 0 16" fill="none" stroke="#101010" stroke-width="4"/>
+            <path d="M156 60c8 4 8 12 0 16s-8 12 0 16" fill="none" stroke="#101010" stroke-width="4"/>
+          </svg>
+        </div>
+        <figcaption><span class="ex">Exemple de prestation</span><h3>Ballon thermo&shy;dynamique</h3><p>Installation d’un chauffe-eau thermodynamique.</p></figcaption>
+      </figure>
+      <figure class="work reveal" style="margin:0">
+        <div class="scene bg-j">
+          <svg viewBox="0 0 200 170" aria-hidden="true">
+            <rect x="0" y="0" width="200" height="170" fill="#ffe14d"/>
+            <path d="M0 0h200v110H0z" fill="#fff" opacity=".0"/>
+            <g stroke="#101010" stroke-width="2" opacity=".35"><path d="M0 30h200M0 60h200M0 90h200M40 0v110M80 0v110M120 0v110M160 0v110"/></g>
+            <rect x="0" y="150" width="200" height="20" fill="#101010"/>
+            <!-- douche -->
+            <path d="M40 150V30h26" fill="none" stroke="#101010" stroke-width="7"/>
+            <rect x="56" y="26" width="30" height="10" fill="#2340ff" stroke="#101010" stroke-width="3"/>
+            <path d="M62 44l-4 10M71 44v12M80 44l4 10" stroke="#2340ff" stroke-width="4"/>
+            <!-- vasque -->
+            <rect x="108" y="96" width="76" height="16" fill="#fff" stroke="#101010" stroke-width="4"/>
+            <rect x="116" y="112" width="60" height="38" fill="#ff4b3e" stroke="#101010" stroke-width="4"/>
+            <path d="M146 96V80h12" fill="none" stroke="#101010" stroke-width="6"/>
+            <rect x="122" y="40" width="48" height="34" fill="#fff" stroke="#101010" stroke-width="4"/>
+            <path d="M130 50l10-4M150 64l12-6" stroke="#2340ff" stroke-width="3"/>
+            <path d="M146 120v20" stroke="#101010" stroke-width="4"/>
+          </svg>
+        </div>
+        <figcaption><span class="ex">Exemple de prestation</span><h3>Salle d’eau</h3><p>Pose d’équipements sanitaires et raccordements.</p></figcaption>
+      </figure>
+    </div>
+
+    <div class="tarifs reveal">
+      <div>
+        <span class="eyebrow">Tarifs</span>
+        <h3>Tarifs : sur devis.</h3>
+        <p class="note">Chaque logement est différent : le prix dépend de l’équipement, de l’existant et des travaux nécessaires. Appelez-nous pour en parler.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="tarif-table">
+          <thead><tr><th>Prestation</th><th>Tarif</th></tr></thead>
+          <tbody>
+            <tr><td>Installation / remplacement de chaudière gaz ou fioul</td><td><span class="sd">Sur devis</span></td></tr>
+            <tr><td>Pompe à chaleur &amp; climatisation</td><td><span class="sd">Sur devis</span></td></tr>
+            <tr><td>Chauffe-eau thermodynamique</td><td><span class="sd">Sur devis</span></td></tr>
+            <tr><td>Entretien &amp; dépannage</td><td><span class="sd">Sur devis</span></td></tr>
+            <tr><td>Plomberie &amp; sanitaire</td><td><span class="sd">Sur devis</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Avis ===== -->
+<section id="avis">
+  <div class="wrap">
+    <div class="reviews-box reveal">
+      <div class="l">
+        <span class="eyebrow">Avis clients</span>
+        <h2>Les avis clients <span class="hl">apparaîtront ici.</span></h2>
+        <p>Vous avez fait appel à Dupuy Sanithermie ? Votre retour aide d’autres habitants de Poitiers à choisir leur artisan. Laissez un avis Google en quelques secondes.</p>
+        <a class="btn btn-jaune" href="https://www.google.com/maps/search/?api=1&amp;query=Dupuy%20Sanithermie%20Poitiers" target="_blank" rel="noopener">Laisser un avis Google</a>
+      </div>
+      <div class="r" aria-hidden="true">
+        <div class="bubble"><div class="dots"><i></i><i></i><i></i></div><p>Votre avis ici, bientôt.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">FAQ</span><h2>Vos questions, <span class="hl">en bloc.</span></h2></div>
+      <p>Les réponses aux questions qu’on nous pose le plus souvent. Pour votre cas précis, un appel reste le plus simple.</p>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item reveal"><button class="q" aria-expanded="false">L’entretien annuel de la chaudière est-il obligatoire ?<span class="pm">+</span></button><div class="a"><div><p>Oui, pour les chaudières gaz, fioul ou bois dont la puissance est comprise entre 4 et 400 kW, un entretien annuel par un professionnel est obligatoire. Il permet de vérifier la sécurité, d’optimiser le rendement et donne lieu à une attestation.</p></div></div></div>
+      <div class="faq-item reveal"><button class="q" aria-expanded="false">Quel est le délai d’intervention ?<span class="pm">+</span></button><div class="a"><div><p>Il dépend de la période et de la nature de l’intervention (panne, entretien ou installation). Le plus simple est d’appeler le 06 10 15 22 08 : nous vous indiquons une disponibilité réaliste.</p></div></div></div>
+      <div class="faq-item reveal"><button class="q" aria-expanded="false">Puis-je bénéficier de MaPrimeRénov’ ?<span class="pm">+</span></button><div class="a"><div><p>Cela dépend de votre situation (revenus, logement, type de travaux). Les règles évoluent régulièrement : renseignez-vous sur <a href="https://france-renov.gouv.fr" target="_blank" rel="noopener">france-renov.gouv.fr</a>, le service public de la rénovation de l’habitat.</p></div></div></div>
+      <div class="faq-item reveal"><button class="q" aria-expanded="false">Une pompe à chaleur est-elle adaptée à ma maison ?<span class="pm">+</span></button><div class="a"><div><p>Souvent, mais pas toujours. Isolation, surface, type d’émetteurs (radiateurs, plancher chauffant) et usage comptent. Une visite permet d’évaluer si une PAC est pertinente ou si une autre solution convient mieux.</p></div></div></div>
+      <div class="faq-item reveal"><button class="q" aria-expanded="false">Le devis est-il gratuit ?<span class="pm">+</span></button><div class="a"><div><p>Contactez-nous pour en parler : les conditions d’établissement du devis vous sont précisées dès le premier échange, avant tout engagement de votre part.</p></div></div></div>
+      <div class="faq-item reveal"><button class="q" aria-expanded="false">Dans quelle zone intervenez-vous ?<span class="pm">+</span></button><div class="a"><div><p>Dupuy Sanithermie est basé à Poitiers et intervient dans la ville et ses alentours, dans la Vienne (86). Un doute sur votre commune ? Appelez-nous.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Horaires + Contact ===== -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Contact</span><h2>Un projet ? <span class="hl" style="color:var(--noir)">On en parle.</span></h2></div>
+      <p>Appelez directement ou laissez un message : décrivez votre équipement et votre besoin, on revient vers vous.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="panel reveal" id="horaires">
+        <h3>Horaires</h3>
+        <table class="hours" aria-label="Horaires d'ouverture">
+          <tbody>
+            <tr data-d="1"><th>Lundi</th><td>8h–12h / 14h–18h</td></tr>
+            <tr data-d="2"><th>Mardi</th><td>8h–12h / 14h–18h</td></tr>
+            <tr data-d="3"><th>Mercredi</th><td>8h–12h / 14h–18h</td></tr>
+            <tr data-d="4"><th>Jeudi</th><td>8h–12h / 14h–18h</td></tr>
+            <tr data-d="5"><th>Vendredi</th><td>8h–12h / 14h–18h</td></tr>
+            <tr data-d="6"><th>Samedi</th><td class="ferme">Fermé</td></tr>
+            <tr data-d="0"><th>Dimanche</th><td class="ferme">Fermé</td></tr>
+          </tbody>
+        </table>
+        <p class="hint">Horaires indicatifs, à confirmer par téléphone.</p>
+        <div class="zone-box">
+          <p><strong>Zone :</strong> Poitiers et alentours (Vienne, 86)</p>
+          <a class="btn btn-cobalt" href="https://www.google.com/maps/search/?api=1&amp;query=Dupuy%20Sanithermie%20Poitiers" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg>Itinéraire</a>
+          <div class="coords">
+            <a href="tel:+33610152208"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="2.4" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span>06 10 15 22 08</a>
+            <a href="mailto:bobrasure@gmail.com"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg></span>bobrasure@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <form id="form" class="reveal" novalidate>
+        <h3 style="font-size:1.6rem;margin-bottom:18px">Demander un devis</h3>
+        <div class="f-row">
+          <div class="field"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" required></div>
+          <div class="field"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" required></div>
+        </div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+        <div class="field"><label for="msg">Votre message</label><textarea id="msg" name="msg" placeholder="Ex. : remplacement d’une chaudière fioul, projet de pompe à chaleur, fuite sous l’évier…"></textarea></div>
+        <p class="rgpd">Vos informations servent uniquement à vous recontacter au sujet de votre demande.</p>
+        <button class="btn btn-tomate" type="submit">Envoyer la demande</button>
+        <p class="form-msg" id="formMsg" role="status">Maquette de démonstration : le formulaire sera actif sur le site définitif.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="big">DUPUY<br>Sanithermie</div>
+      <p>Chauffage, eau chaude et sanitaire à Poitiers et alentours.</p>
+    </div>
+    <div>
+      <h4>Coordonnées</h4>
+      <ul>
+        <li><a href="tel:+33610152208">06 10 15 22 08</a></li>
+        <li><a href="mailto:bobrasure@gmail.com">bobrasure@gmail.com</a></li>
+        <li>Poitiers (86) et alentours</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Horaires</h4>
+      <ul>
+        <li>Lun–Ven : 8h–12h / 14h–18h</li>
+        <li>Sam–Dim : fermé</li>
+        <li><em>Indicatifs, à confirmer</em></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Liens</h4>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#interventions">Interventions types</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact &amp; devis</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n’est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="fab" href="tel:+33610152208" aria-label="Appeler Dupuy Sanithermie"><svg viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="2.6" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'), menu=document.getElementById('menu');
+  function setMenu(open){menu.classList.toggle('open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');}
+  burger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'));});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+
+  document.querySelectorAll('.faq-item .q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement, open=!item.classList.contains('open');
+      item.classList.toggle('open',open); q.setAttribute('aria-expanded',open);
+    });
+  });
+
+  var d=new Date().getDay(), row=document.querySelector('.hours tr[data-d="'+d+'"]');
+  if(row) row.classList.add('today');
+
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault(); document.getElementById('formMsg').classList.add('show');
+  });
+
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(function(el){el.classList.add('visible');});
+  } else {
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target);} });
+    },{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el);});
+  }
+})();
+</script>
+</body>
+</html>

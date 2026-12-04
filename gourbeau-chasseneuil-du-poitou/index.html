@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gourbeau SARL – chauffagiste à Chasseneuil-du-Poitou</title>
+<meta name="description" content="Gourbeau SARL, chauffagiste à Chasseneuil-du-Poitou près de Poitiers et du Futuroscope : chaudière gaz ou fioul, chaudière électrique et radiateurs électriques. Appelez le 05 49 62 36 23.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abricot:#ffc08a;
+  --abricot-soft:#ffe3c9;
+  --turquoise:#8fe3d6;
+  --turquoise-soft:#d6f6f0;
+  --lilas:#cdb8ff;
+  --lilas-soft:#ece4ff;
+  --paille:#fff0a6;
+  --creme:#fffaf2;
+  --encre:#22264b;
+  --encre-2:#474b72;
+  --orange:#ff7b45;
+  --blanc:#ffffff;
+  --ombre:0 10px 0 rgba(34,38,75,.10);
+  --ombre-2:0 18px 40px -18px rgba(34,38,75,.35);
+  --r-xl:42px;
+  --r-l:28px;
+  --titre:"Chewy","Comic Sans MS","Baloo 2",system-ui,cursive;
+  --texte:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--creme);color:var(--encre);font-family:var(--texte);font-size:16px;line-height:1.65;overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--titre);font-weight:400;line-height:1.08;margin:0 0 .5em;letter-spacing:.01em}
+h2{font-size:clamp(2.1rem,4.6vw,3.3rem)}
+h3{font-size:1.55rem}
+p{margin:0 0 1em}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+section{position:relative}
+.sec{padding:clamp(64px,9vw,110px) 0}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;background:var(--blanc);border:2px solid var(--encre);border-radius:99px;padding:5px 14px 4px;margin-bottom:14px}
+.kicker i{width:9px;height:9px;border-radius:50%;background:var(--orange);display:inline-block}
+.lead{font-size:1.08rem;color:var(--encre-2);max-width:60ch}
+.center{text-align:center}
+.center .lead{margin-inline:auto}
+
+/* Boutons pilule */
+.btn{--bg:var(--orange);display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--texte);font-weight:700;font-size:1rem;text-decoration:none;color:var(--encre);background:var(--bg);border:3px solid var(--encre);border-radius:999px;padding:13px 26px;box-shadow:0 5px 0 var(--encre);transition:transform .25s cubic-bezier(.34,1.8,.5,1),box-shadow .2s;cursor:pointer;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 9px 0 var(--encre)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--encre)}
+.btn.alt{--bg:var(--blanc)}
+.btn.tq{--bg:var(--turquoise)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px dashed var(--orange);outline-offset:3px}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:12px 0;transition:background .3s,box-shadow .3s}
+.nav.scrolled{background:rgba(255,250,242,.94);backdrop-filter:blur(8px);box-shadow:0 2px 0 rgba(34,38,75,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--titre);font-size:1.7rem;line-height:1}
+.logo small{display:block;font-family:var(--texte);font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--encre-2);margin-top:3px}
+.logo svg{width:44px;height:44px;flex:none;transition:transform .4s cubic-bezier(.34,1.8,.5,1)}
+.logo:hover svg{transform:rotate(-12deg) scale(1.08)}
+.menu{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.menu a{display:block;text-decoration:none;font-weight:500;font-size:.95rem;padding:8px 13px;border-radius:99px;transition:background .2s,transform .25s cubic-bezier(.34,1.8,.5,1)}
+.menu a:hover{background:var(--paille);transform:translateY(-2px)}
+.menu a.btn{display:inline-flex;padding:9px 18px;font-size:.92rem;margin-left:8px}
+.menu .btn:hover{background:var(--orange)}
+.burger{display:none;width:50px;height:50px;border-radius:50%;border:3px solid var(--encre);background:var(--paille);cursor:pointer;position:relative;box-shadow:0 4px 0 var(--encre)}
+.burger span{position:absolute;left:12px;right:12px;height:3px;border-radius:3px;background:var(--encre);transition:transform .3s,opacity .2s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:29px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Hero */
+.hero{padding:120px 0 70px;overflow:hidden;background:
+  radial-gradient(circle at 92% 14%,var(--lilas-soft) 0 140px,transparent 141px),
+  radial-gradient(circle at 70% 96%,var(--turquoise-soft) 0 90px,transparent 91px),var(--creme)}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,60px);align-items:center}
+.hero-art{position:relative}
+.hero-art svg{width:100%;height:auto;overflow:visible}
+.hero h1{font-size:clamp(2.9rem,7vw,5.4rem);margin-bottom:.25em}
+.hero h1 .hl{color:var(--encre);background:linear-gradient(transparent 58%,var(--turquoise) 58% 92%,transparent 92%);padding:0 .08em}
+.hero .lead{font-size:clamp(1.05rem,1.6vw,1.2rem);margin-bottom:1.6em}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:26px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.chip{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.92rem;padding:7px 16px 7px 8px;border-radius:99px;border:2px solid var(--encre);background:var(--blanc);transition:transform .3s cubic-bezier(.34,1.8,.5,1)}
+.chip:hover{transform:translateY(-4px) rotate(-3deg)}
+.chip b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--encre)}
+.chip b svg{width:14px;height:14px}
+.chip.g b{background:var(--abricot)}.chip.f b{background:var(--paille)}.chip.e b{background:var(--lilas)}
+.chip-sep{align-self:center;font-weight:700;color:var(--orange)}
+.where{display:flex;align-items:center;gap:8px;font-size:.92rem;color:var(--encre-2);margin-top:18px}
+.where svg{width:18px;height:18px;flex:none}
+
+/* SVG anims */
+.sway-a,.sway-b{transform-box:fill-box;transform-origin:50% 100%}
+.sway-a{animation:sway 3.4s ease-in-out infinite alternate}
+.sway-b{animation:sway 3s ease-in-out -1.4s infinite alternate-reverse}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+.blink.late{animation-delay:1.7s}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}96%{transform:scaleY(1)}}
+.flick{transform-box:fill-box;transform-origin:50% 100%;animation:flick .9s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scale(1,1)}to{transform:scale(.88,1.12)}}
+.float{animation:float 4s ease-in-out infinite}
+.float.d2{animation-delay:-2s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.wave-line{stroke-dasharray:10 8;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-36}}
+
+/* Bandeau confiance */
+.trust{background:var(--encre);color:var(--creme);padding:22px 0;border-radius:var(--r-xl);margin:0 16px;position:relative;z-index:2}
+.trust ul{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 34px;list-style:none;margin:0;padding:0}
+.trust li{display:flex;align-items:center;gap:10px;font-weight:500}
+.trust li span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+.trust li span svg{width:18px;height:18px}
+.trust a{color:var(--paille);font-weight:700;text-decoration:none}
+.trust a:hover{text-decoration:underline}
+
+/* Services */
+.grid-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.card{background:var(--blanc);border:3px solid var(--encre);border-radius:var(--r-l);padding:26px 24px 24px;box-shadow:0 8px 0 var(--encre);transition:transform .35s cubic-bezier(.34,1.8,.5,1),box-shadow .3s}
+.card:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 14px 0 var(--encre)}
+.card .ico{width:74px;height:74px;border-radius:44% 56% 50% 50%/55% 45% 55% 45%;display:grid;place-items:center;margin-bottom:16px;border:3px solid var(--encre);transition:border-radius .6s}
+.card:hover .ico{border-radius:58% 42% 40% 60%/45% 58% 42% 55%}
+.card .ico svg{width:44px;height:44px}
+.card h3{margin-bottom:.3em}
+.card p{margin:0;color:var(--encre-2);font-size:.96rem}
+.bg-a{background:var(--abricot)}.bg-t{background:var(--turquoise)}.bg-l{background:var(--lilas)}.bg-p{background:var(--paille)}
+
+/* Pourquoi */
+.why{background:var(--turquoise-soft)}
+.blobtop,.blobbot{position:absolute;left:0;width:100%;height:60px;display:block}
+.blobtop{top:-59px}.blobbot{bottom:-59px;transform:scaleY(-1)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+.why-item{background:var(--creme);border-radius:var(--r-l);padding:28px 22px;text-align:center;border:3px dashed rgba(34,38,75,.35);transition:transform .35s cubic-bezier(.34,1.8,.5,1),border-color .3s}
+.why-item:hover{transform:translateY(-6px) scale(1.02);border-color:var(--encre)}
+.why-item .em{width:84px;height:84px;margin:0 auto 14px}
+.why-item h3{font-size:1.4rem}
+.why-item p{font-size:.95rem;color:var(--encre-2);margin:0}
+
+/* Étapes */
+.steps{position:relative;margin-top:56px}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;position:relative;z-index:1}
+.steps .path{position:absolute;left:0;right:0;top:4px;width:100%;height:130px;z-index:0}
+.steps .path path{stroke-dasharray:4 14;stroke-linecap:round;animation:dash 2.4s linear infinite}
+.step{text-align:center;padding:0 6px}
+.step .num{width:92px;height:92px;margin:0 auto 18px;display:grid;place-items:center;font-family:var(--titre);font-size:2.6rem;border:3px solid var(--encre);box-shadow:0 6px 0 var(--encre);border-radius:50% 46% 54% 50%/52% 50% 50% 48%;transition:transform .4s cubic-bezier(.34,1.8,.5,1)}
+.step:hover .num{transform:translateY(-8px) rotate(8deg)}
+.step:nth-child(even){margin-top:46px}
+.step h3{font-size:1.45rem;margin-bottom:.3em}
+.step p{font-size:.95rem;color:var(--encre-2);margin:0}
+
+/* À propos */
+.about{background:var(--lilas-soft)}
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:center}
+.about-card{background:var(--creme);border:3px solid var(--encre);border-radius:var(--r-xl);padding:34px;box-shadow:var(--ombre-2)}
+.about-card p{color:var(--encre-2)}
+.about-card p:last-child{margin:0}
+.about-list{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.about-list li{background:var(--blanc);border:2px solid var(--encre);border-radius:99px;padding:6px 14px;font-weight:600;font-size:.9rem}
+
+/* Énergies */
+.bubbles{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
+.bubble{position:relative;padding:44px 38px 64px;border:3px solid var(--encre);box-shadow:0 8px 0 var(--encre);transition:transform .4s cubic-bezier(.34,1.8,.5,1),border-radius .8s}
+.bubble:nth-child(1){background:var(--abricot);border-radius:58% 42% 50% 50%/34% 38% 30% 36%}
+.bubble:nth-child(2){background:var(--paille);border-radius:44% 56% 46% 54%/38% 32% 36% 30%}
+.bubble:nth-child(3){background:var(--lilas);border-radius:52% 48% 56% 44%/32% 38% 30% 36%}
+.bubble:hover{transform:translateY(-10px) rotate(1.5deg);border-radius:50% 50% 50% 50%/34% 34% 34% 34%}
+.bubble .b-ico{width:70px;height:70px;margin:0 auto 10px;background:var(--creme);border:3px solid var(--encre);border-radius:50%;display:grid;place-items:center}
+.bubble .b-ico svg{width:40px;height:40px}
+.bubble h3{text-align:center;font-size:1.9rem;margin-bottom:.1em}
+.bubble .tag{text-align:center;font-weight:600;font-size:.88rem;margin-bottom:14px}
+.bubble ul{list-style:none;margin:0 auto;padding:0;max-width:280px}
+.bubble li{position:relative;padding-left:28px;margin-bottom:8px;font-size:.94rem}
+.bubble li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--creme);border:2px solid var(--encre)}
+.bubble li::after{content:"";position:absolute;left:5px;top:10px;width:6px;height:4px;border-left:2px solid var(--encre);border-bottom:2px solid var(--encre);transform:rotate(-45deg)}
+.gal-head{margin-top:90px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:30px}
+.shot{margin:0;background:var(--blanc);border:3px solid var(--encre);border-radius:var(--r-l);overflow:hidden;transition:transform .35s cubic-bezier(.34,1.8,.5,1)}
+.shot:hover{transform:translateY(-6px) rotate(1deg)}
+.shot svg{width:100%;height:auto;aspect-ratio:4/3.4}
+.shot figcaption{padding:14px 16px 16px;border-top:3px solid var(--encre)}
+.shot figcaption b{display:block;font-size:.98rem}
+.shot figcaption span{display:inline-block;margin-top:6px;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--paille);border-radius:99px;padding:3px 10px}
+.prices{margin-top:60px;display:grid;grid-template-columns:1fr 1.4fr;gap:34px;align-items:center;background:var(--paille);border:3px solid var(--encre);border-radius:var(--r-xl);padding:clamp(24px,4vw,44px)}
+.prices h3{font-size:2.1rem}
+.prices p{color:var(--encre-2);margin:0 0 1.2em}
+.ptable{width:100%;border-collapse:separate;border-spacing:0 8px}
+.ptable th{text-align:left;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;padding:0 16px}
+.ptable td{background:var(--creme);padding:12px 16px;font-weight:500}
+.ptable td:first-child{border-radius:99px 0 0 99px}
+.ptable td:last-child{border-radius:0 99px 99px 0;text-align:right;white-space:nowrap}
+.ptable td:last-child span{background:var(--turquoise);border-radius:99px;padding:3px 12px;font-weight:700;font-size:.88rem}
+
+/* Avis */
+.reviews{background:var(--abricot-soft)}
+.rev-box{max-width:780px;margin:0 auto;text-align:center;background:var(--creme);border:3px dashed var(--encre);border-radius:var(--r-xl);padding:clamp(30px,5vw,54px)}
+.rev-box svg.bub{width:120px;height:auto;margin:0 auto 10px}
+.rev-box p{color:var(--encre-2);max-width:52ch;margin-inline:auto}
+.rev-box .btn{margin-top:8px}
+
+/* FAQ */
+.faq-list{max-width:860px;margin:40px auto 0;display:grid;gap:14px}
+.faq-item{background:var(--blanc);border:3px solid var(--encre);border-radius:30px;overflow:hidden;transition:box-shadow .3s}
+.faq-item.open{box-shadow:0 6px 0 var(--encre)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;padding:18px 22px;font:600 1.02rem/1.4 var(--texte);color:var(--encre);text-align:left;cursor:pointer}
+.faq-q .pm{flex:none;width:34px;height:34px;border-radius:50%;background:var(--turquoise);border:2px solid var(--encre);position:relative;transition:transform .4s cubic-bezier(.34,1.8,.5,1),background .3s}
+.faq-q .pm::before,.faq-q .pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:3px;background:var(--encre);border-radius:2px;transform:translate(-50%,-50%)}
+.faq-q .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq-item.open .pm{transform:rotate(135deg);background:var(--abricot)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden}
+.faq-a p{padding:0 22px 20px;margin:0;color:var(--encre-2)}
+
+/* Horaires + contact */
+.contact{background:var(--turquoise-soft)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;margin-top:40px;align-items:start}
+.panel{background:var(--creme);border:3px solid var(--encre);border-radius:var(--r-xl);padding:clamp(22px,3.5vw,36px)}
+.panel h3{font-size:1.8rem}
+.hours{width:100%;border-collapse:collapse;margin:6px 0 10px}
+.hours td{padding:9px 14px;border-bottom:2px dotted rgba(34,38,75,.25)}
+.hours td:last-child{text-align:right;white-space:nowrap}
+.hours tr.today td{background:var(--paille);font-weight:700;border-bottom-color:transparent}
+.hours tr.today td:first-child{border-radius:99px 0 0 99px}
+.hours tr.today td:last-child{border-radius:0 99px 99px 0}
+.hours tr.today td:first-child::after{content:"aujourd’hui";margin-left:8px;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;background:var(--orange);border-radius:99px;padding:2px 8px;vertical-align:2px}
+.note{font-size:.85rem;color:var(--encre-2);background:var(--lilas-soft);border-radius:16px;padding:8px 14px;display:inline-block}
+.coord{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.coord li{display:flex;align-items:center;gap:12px}
+.coord li span{width:40px;height:40px;border-radius:50%;border:2px solid var(--encre);display:grid;place-items:center;flex:none}
+.coord li span svg{width:20px;height:20px}
+.coord a{font-weight:600;text-decoration:none;word-break:break-word}
+.coord a:hover{text-decoration:underline}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+input,textarea{width:100%;font:inherit;color:var(--encre);background:var(--blanc);border:3px solid var(--encre);border-radius:22px;padding:12px 18px;transition:box-shadow .2s,transform .2s}
+input:focus,textarea:focus{box-shadow:0 4px 0 var(--turquoise);outline:none}
+textarea{min-height:130px;resize:vertical;border-radius:26px}
+.field{margin-bottom:14px}
+.form-msg{display:none;margin-top:16px;padding:14px 18px;border-radius:22px;background:var(--paille);border:2px solid var(--encre);font-weight:600}
+.form-msg.show{display:block;animation:pop .5s cubic-bezier(.34,1.8,.5,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* Footer */
+footer{background:var(--encre);color:var(--creme);padding:70px 0 0;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px}
+footer h4{font-family:var(--titre);font-weight:400;font-size:1.4rem;margin:0 0 12px;color:var(--paille)}
+footer p,footer li{color:#e7e6f3;font-size:.93rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--abricot);text-decoration:underline}
+footer .logo{color:var(--creme);margin-bottom:14px}
+footer .logo small{color:#c9c8de}
+.demo{margin-top:50px;border-top:1px solid rgba(255,250,242,.18);padding:16px 0 20px;text-align:center;font-size:.8rem;color:#c9c8de}
+
+/* Appel flottant */
+.fab{position:fixed;right:16px;bottom:16px;z-index:60;display:none;width:62px;height:62px;border-radius:50%;background:var(--orange);border:3px solid var(--encre);box-shadow:0 5px 0 var(--encre);place-items:center;animation:bob 2.4s ease-in-out infinite}
+.fab svg{width:28px;height:28px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(34px) scale(.97);transition:opacity .6s ease,transform .7s cubic-bezier(.34,1.56,.5,1)}
+.rv.visible{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:1060px){
+  .menu a{padding:8px 9px;font-size:.9rem}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:940px){
+  .burger{display:block}
+  .menu{position:fixed;top:78px;left:16px;right:16px;flex-direction:column;align-items:stretch;gap:4px;background:var(--creme);border:3px solid var(--encre);border-radius:30px;padding:14px;box-shadow:0 8px 0 var(--encre);transform:translateY(-16px) scale(.96);opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.34,1.8,.5,1),opacity .2s,visibility .2s}
+  .menu.open{transform:none;opacity:1;visibility:visible}
+  .menu a{padding:12px 16px;font-size:1.05rem}
+  .menu .btn{margin:6px 0 0}
+  .hero{padding-top:110px}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-text{order:-1}
+  .hero-art{max-width:540px;margin:0 auto;width:100%}
+  .grid-cards{grid-template-columns:repeat(2,1fr)}
+  .bubbles{grid-template-columns:1fr;max-width:520px;margin-inline:auto}
+  .steps ol{grid-template-columns:1fr 1fr;row-gap:40px}
+  .steps .path{display:none}
+  .step:nth-child(even){margin-top:0}
+  .about-grid,.contact-grid,.prices{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:15.5px}
+  .grid-cards,.why-grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+  .steps ol{grid-template-columns:1fr;row-gap:0;padding-left:0}
+  .step{display:grid;grid-template-columns:76px 1fr;gap:0 18px;text-align:left;padding:0 0 34px;position:relative}
+  .step::before{content:"";position:absolute;left:36px;top:80px;bottom:6px;border-left:4px dotted var(--orange)}
+  .step:last-child::before{display:none}
+  .step .num{width:76px;height:76px;font-size:2.1rem;margin:0;grid-row:span 2}
+  .step h3{margin-top:10px}
+  form .row{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .fab{display:grid}
+  .trust{margin:0 12px}
+  .trust ul{flex-direction:column;align-items:flex-start;gap:12px;padding:0 6px}
+  .hero-ctas .btn{flex:1 1 100%}
+  .ptable td{padding:10px 12px;font-size:.92rem}
+  .ptable th{padding:0 12px}
+  .hours td{padding:8px 10px;font-size:.92rem}
+  .hours tr.today td:first-child::after{display:block;width:max-content;margin:4px 0 0}
+  .logo{font-size:1.45rem}
+  .kicker{font-size:.72rem;letter-spacing:.08em;padding:5px 12px 4px}
+  .chips{gap:6px}
+  .chip{font-size:.85rem;padding:5px 12px 5px 6px}
+  .chip-sep{display:none}
+  .shot svg{aspect-ratio:4/2.8}
+  .logo svg{width:38px;height:38px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Gourbeau SARL, accueil">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3c10 2 21 9 21 21S35 45 24 45 3 37 3 24 13 1 24 3z" fill="#ffc08a" stroke="#22264b" stroke-width="3"/><path d="M24 12c4 6 9 9 9 16a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 5 3 5-1-5 0-9 2-13z" fill="#ff7b45" stroke="#22264b" stroke-width="2.5" stroke-linejoin="round"/><circle cx="21" cy="30" r="1.8" fill="#22264b"/><circle cx="27" cy="30" r="1.8" fill="#22264b"/></svg>
+      <span>Gourbeau<small>Chauffagiste · SARL</small></span>
+    </a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#energies">Énergies</a></li>
+      <li><a href="#etapes">Étapes</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="btn" href="tel:+33549623623"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>05 49 62 36 23</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-art rv">
+      <svg viewBox="0 0 540 500" role="img" aria-label="Illustration : une chaudière gaz souriante et un radiateur électrique qui se balancent sur un grand blob abricot">
+        <path fill="#ffc08a" stroke="#22264b" stroke-width="4">
+          <animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" keyTimes="0;.33;.66;1"
+            values="M270,30 C400,30 510,115 510,250 C510,385 405,470 270,470 C135,470 30,390 30,250 C30,110 140,30 270,30 Z;
+                    M282,40 C420,22 520,135 500,262 C482,395 380,468 260,462 C122,456 38,372 44,238 C50,112 156,54 282,40 Z;
+                    M258,24 C385,38 488,104 512,238 C534,372 418,482 280,466 C146,452 22,380 34,254 C42,118 132,14 258,24 Z;
+                    M270,30 C400,30 510,115 510,250 C510,385 405,470 270,470 C135,470 30,390 30,250 C30,110 140,30 270,30 Z"/>
+        </path>
+        <!-- décor -->
+        <g class="float"><circle cx="70" cy="90" r="16" fill="#8fe3d6" stroke="#22264b" stroke-width="3"/></g>
+        <g class="float d2"><circle cx="488" cy="96" r="11" fill="#cdb8ff" stroke="#22264b" stroke-width="3"/></g>
+        <g class="float d2"><path d="M470 400l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#fff0a6" stroke="#22264b" stroke-width="2.5" stroke-linejoin="round"/></g>
+        <g class="float"><path d="M48 330l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fffaf2" stroke="#22264b" stroke-width="2.5" stroke-linejoin="round"/></g>
+        <!-- sol -->
+        <ellipse cx="190" cy="430" rx="88" ry="12" fill="#22264b" opacity=".14"/>
+        <ellipse cx="380" cy="430" rx="92" ry="12" fill="#22264b" opacity=".14"/>
+
+        <!-- CHAUDIERE GAZ -->
+        <g transform="translate(110 120)">
+          <g class="sway-a">
+            <!-- tuyaux -->
+            <rect x="48" y="262" width="14" height="44" rx="7" fill="#8fe3d6" stroke="#22264b" stroke-width="4"/>
+            <rect x="98" y="262" width="14" height="44" rx="7" fill="#ff7b45" stroke="#22264b" stroke-width="4"/>
+            <!-- corps -->
+            <rect x="0" y="0" width="160" height="270" rx="34" fill="#fffaf2" stroke="#22264b" stroke-width="5"/>
+            <rect x="0" y="0" width="160" height="54" rx="27" fill="#8fe3d6" stroke="#22264b" stroke-width="5"/>
+            <rect x="3" y="30" width="154" height="22" fill="#8fe3d6"/>
+            <line x1="2" y1="54" x2="158" y2="54" stroke="#22264b" stroke-width="5"/>
+            <circle cx="36" cy="27" r="7" fill="#ff7b45" stroke="#22264b" stroke-width="3"/>
+            <circle cx="60" cy="27" r="7" fill="#fff0a6" stroke="#22264b" stroke-width="3"/>
+            <rect x="88" y="20" width="48" height="14" rx="7" fill="#fffaf2" stroke="#22264b" stroke-width="3"/>
+            <!-- visage -->
+            <g class="blink"><ellipse cx="54" cy="96" rx="9" ry="11" fill="#22264b"/><circle cx="57" cy="92" r="3" fill="#fff"/></g>
+            <g class="blink"><ellipse cx="106" cy="96" rx="9" ry="11" fill="#22264b"/><circle cx="109" cy="92" r="3" fill="#fff"/></g>
+            <ellipse cx="34" cy="120" rx="12" ry="7" fill="#ff7b45" opacity=".45"/>
+            <ellipse cx="126" cy="120" rx="12" ry="7" fill="#ff7b45" opacity=".45"/>
+            <path d="M62 118 Q80 138 98 118" fill="#ff7b45" stroke="#22264b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- hublot flamme -->
+            <circle cx="80" cy="198" r="38" fill="#22264b"/>
+            <circle cx="80" cy="198" r="38" fill="none" stroke="#cdb8ff" stroke-width="6"/>
+            <g class="flick">
+              <path d="M80 168c10 12 20 20 20 34a20 20 0 0 1-40 0c0-8 5-13 9-17 0 6 3 9 6 9-2-10 1-18 5-26z" fill="#ff7b45"/>
+              <path d="M80 190c5 6 9 10 9 16a9 9 0 0 1-18 0c0-5 4-9 9-16z" fill="#fff0a6"/>
+            </g>
+            <!-- bras -->
+            <path d="M0 150 Q-28 140 -30 112" fill="none" stroke="#22264b" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="-30" cy="108" r="9" fill="#fffaf2" stroke="#22264b" stroke-width="4"/>
+          </g>
+        </g>
+
+        <!-- RADIATEUR ELECTRIQUE -->
+        <g transform="translate(298 232)">
+          <g class="sway-b">
+            <!-- vagues de chaleur -->
+            <path class="wave-line" d="M40 -14 q8 -10 0 -20 q-8 -10 0 -20" fill="none" stroke="#ff7b45" stroke-width="4" stroke-linecap="round"/>
+            <path class="wave-line" d="M82 -18 q8 -10 0 -20 q-8 -10 0 -20" fill="none" stroke="#ff7b45" stroke-width="4" stroke-linecap="round"/>
+            <path class="wave-line" d="M124 -14 q8 -10 0 -20 q-8 -10 0 -20" fill="none" stroke="#ff7b45" stroke-width="4" stroke-linecap="round"/>
+            <!-- pieds -->
+            <rect x="14" y="176" width="16" height="22" rx="6" fill="#22264b"/>
+            <rect x="134" y="176" width="16" height="22" rx="6" fill="#22264b"/>
+            <!-- ailettes -->
+            <rect x="0" y="0" width="164" height="182" rx="30" fill="#cdb8ff" stroke="#22264b" stroke-width="5"/>
+            <g fill="#b9a0ff" stroke="#22264b" stroke-width="3">
+              <rect x="16" y="16" width="22" height="150" rx="11"/>
+              <rect x="126" y="16" width="22" height="150" rx="11"/>
+            </g>
+            <!-- écran -->
+            <rect x="48" y="18" width="68" height="24" rx="12" fill="#fffaf2" stroke="#22264b" stroke-width="3"/>
+            <text x="82" y="36" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="15" fill="#22264b">20°</text>
+            <!-- visage -->
+            <g class="blink late"><ellipse cx="64" cy="82" rx="8" ry="10" fill="#22264b"/><circle cx="67" cy="78" r="3" fill="#fff"/></g>
+            <g class="blink late"><ellipse cx="100" cy="82" rx="8" ry="10" fill="#22264b"/><circle cx="103" cy="78" r="3" fill="#fff"/></g>
+            <ellipse cx="50" cy="104" rx="9" ry="6" fill="#ff7b45" opacity=".45"/>
+            <ellipse cx="114" cy="104" rx="9" ry="6" fill="#ff7b45" opacity=".45"/>
+            <path d="M68 104 Q82 120 96 104" fill="none" stroke="#22264b" stroke-width="4" stroke-linecap="round"/>
+            <!-- bouton -->
+            <circle cx="82" cy="146" r="10" fill="#fff0a6" stroke="#22264b" stroke-width="3"/>
+            <!-- câble + éclair -->
+            <path d="M164 120 q30 10 26 44 q-3 22 20 30" fill="none" stroke="#22264b" stroke-width="4" stroke-linecap="round"/>
+            <rect x="204" y="186" width="22" height="16" rx="5" fill="#fff0a6" stroke="#22264b" stroke-width="3"/>
+          </g>
+        </g>
+        <g class="float"><path d="M486 214 l-16 26 h12 l-6 22 20-30 h-12 z" fill="#fff0a6" stroke="#22264b" stroke-width="3" stroke-linejoin="round"/></g>
+      </svg>
+    </div>
+
+    <div class="hero-text rv">
+      <span class="kicker"><i></i>Chauffagiste à Chasseneuil-du-Poitou</span>
+      <h1>Gourbeau, la chaleur qui <span class="hl">vous sourit</span></h1>
+      <p class="lead">Chaudière gaz ou fioul, chaudière et radiateurs électriques : Gourbeau SARL s’occupe du chauffage des maisons de Chasseneuil-du-Poitou et des environs, à deux pas de Poitiers et du Futuroscope. Un interlocuteur proche, des conseils clairs, un intérieur bien au chaud.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="tel:+33549623623"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Appeler</a>
+        <a class="btn alt" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Demander un devis</a>
+      </div>
+      <ul class="chips" aria-label="Énergies prises en charge">
+        <li class="chip g"><b><svg viewBox="0 0 16 16"><path d="M8 1c3 3 5 5 5 9a5 5 0 0 1-10 0c0-3 2-5 3-6 0 2 1 3 2 3-1-3 0-5 0-6z" fill="#22264b"/></svg></b>Gaz</li>
+        <li class="chip-sep" aria-hidden="true">·</li>
+        <li class="chip f"><b><svg viewBox="0 0 16 16"><path d="M8 1.5C10 5 12.5 7.5 12.5 10.5a4.5 4.5 0 0 1-9 0C3.5 7.5 6 5 8 1.5z" fill="#22264b"/></svg></b>Fioul</li>
+        <li class="chip-sep" aria-hidden="true">·</li>
+        <li class="chip e"><b><svg viewBox="0 0 16 16"><path d="M9.5 1 3 9h4l-1 6 7-8.5H9z" fill="#22264b"/></svg></b>Électrique</li>
+      </ul>
+      <p class="where"><svg viewBox="0 0 24 24" fill="none" stroke="#22264b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Chasseneuil-du-Poitou (86360) et environs</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIANCE -->
+<div class="trust rv" aria-label="En bref">
+  <ul>
+    <li><span class="bg-a"><svg viewBox="0 0 24 24" fill="none" stroke="#22264b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>Basés à Chasseneuil-du-Poitou (86360)</li>
+    <li><span class="bg-t"><svg viewBox="0 0 24 24" fill="none" stroke="#22264b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>Près de Poitiers et du Futuroscope</li>
+    <li><span class="bg-l"><svg viewBox="0 0 24 24" fill="none" stroke="#22264b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 4 6 7 6 11a6 6 0 0 1-12 0c0-4 2-7 6-11z"/></svg></span>Gaz, fioul et électrique</li>
+    <li><span class="bg-p"><svg viewBox="0 0 24 24" fill="none" stroke="#22264b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span><a href="tel:+33549623623">05 49 62 36 23</a></li>
+  </ul>
+</div>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker"><i></i>Nos services</span>
+      <h2>Tout pour un chauffage qui ronronne</h2>
+      <p class="lead">Que votre maison chauffe au gaz, au fioul ou à l’électricité, Gourbeau SARL vous accompagne du conseil jusqu’à la mise en route.</p>
+    </div>
+    <div class="grid-cards">
+      <article class="card rv">
+        <div class="ico bg-a"><svg viewBox="0 0 48 48" fill="none" stroke="#22264b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="5" width="28" height="34" rx="8" fill="#fffaf2"/><circle cx="24" cy="26" r="6" fill="#ff7b45"/><path d="M16 13h16"/><path d="M18 39v5M30 39v5"/></svg></div>
+        <h3>Chaudière gaz</h3>
+        <p>Installation, remplacement et mise en service de votre chaudière gaz, dimensionnée pour votre logement et vos besoins en eau chaude.</p>
+      </article>
+      <article class="card rv">
+        <div class="ico bg-p"><svg viewBox="0 0 48 48" fill="none" stroke="#22264b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="22" height="30" rx="6" fill="#fffaf2"/><path d="M12 20h10M12 26h10"/><path d="M28 30h6a4 4 0 0 0 4-4V16"/><path d="M38 6c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z" fill="#ff7b45"/></svg></div>
+        <h3>Chaudière fioul</h3>
+        <p>Entretien, dépannage et suivi de votre chaudière fioul, avec des conseils honnêtes si vous envisagez de changer d’énergie.</p>
+      </article>
+      <article class="card rv">
+        <div class="ico bg-l"><svg viewBox="0 0 48 48" fill="none" stroke="#22264b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="5" width="28" height="38" rx="8" fill="#fffaf2"/><path d="M26 13l-6 10h7l-5 10" stroke="#ff7b45" stroke-width="3.5"/></svg></div>
+        <h3>Chaudière électrique</h3>
+        <p>Une solution compacte, sans conduit de fumée ni combustible à stocker : nous l’installons et la raccordons à votre circuit de chauffage.</p>
+      </article>
+      <article class="card rv">
+        <div class="ico bg-t"><svg viewBox="0 0 48 48" fill="none" stroke="#22264b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="14" width="38" height="24" rx="7" fill="#fffaf2"/><path d="M13 19v14M20 19v14M28 19v14M35 19v14"/><path d="M12 38v4M36 38v4"/><path d="M18 4q3 3 0 6M26 4q3 3 0 6" stroke="#ff7b45"/></svg></div>
+        <h3>Radiateurs électriques</h3>
+        <p>Pose et remplacement de radiateurs électriques pièce par pièce, pour un confort réglable et un intérieur agréable toute l’année.</p>
+      </article>
+      <article class="card rv">
+        <div class="ico bg-a"><svg viewBox="0 0 48 48" fill="none" stroke="#22264b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M30 6a9 9 0 0 0-8 12L7 33a4 4 0 0 0 6 6l15-15a9 9 0 0 0 12-8l-6 2-4-4z" fill="#fffaf2"/></svg></div>
+        <h3>Entretien &amp; dépannage</h3>
+        <p>Visite d’entretien de votre chaudière et intervention en cas de panne, pour garder une installation sûre et performante.</p>
+      </article>
+      <article class="card rv">
+        <div class="ico bg-p"><svg viewBox="0 0 48 48" fill="none" stroke="#22264b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h32a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H22l-9 8v-8H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#fffaf2"/><path d="M14 20h20M14 26h12"/></svg></div>
+        <h3>Conseil énergie</h3>
+        <p>Gaz, fioul ou électrique ? Nous étudions votre logement avec vous pour choisir la solution de chauffage la plus adaptée.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI -->
+<section class="sec why">
+  <svg class="blobtop" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C240 0 420 50 720 30 C1010 10 1200 56 1440 18 V60 Z" fill="#d6f6f0"/></svg>
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker"><i></i>Pourquoi nous choisir</span>
+      <h2>Un chauffagiste tout près de chez vous</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item rv">
+        <svg class="em" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="#ffc08a" stroke="#22264b" stroke-width="3"/><path d="M42 20s14 12 14 24a14 14 0 0 1-28 0c0-12 14-24 14-24z" fill="#fffaf2" stroke="#22264b" stroke-width="3"/><circle cx="42" cy="44" r="5" fill="#ff7b45" stroke="#22264b" stroke-width="2.5"/></svg>
+        <h3>Ancrage local</h3>
+        <p>Installés à Chasseneuil-du-Poitou, nous connaissons les maisons du secteur de Poitiers et du Futuroscope.</p>
+      </div>
+      <div class="why-item rv">
+        <svg class="em" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="#cdb8ff" stroke="#22264b" stroke-width="3"/><path d="M26 30l10-8 6 8 6-8 10 8-6 26H32z" fill="#fff0a6" stroke="#22264b" stroke-width="3" stroke-linejoin="round"/></svg>
+        <h3>Trois énergies</h3>
+        <p>Gaz, fioul, électrique : un seul interlocuteur pour comparer et décider sereinement.</p>
+      </div>
+      <div class="why-item rv">
+        <svg class="em" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="#8fe3d6" stroke="#22264b" stroke-width="3"/><path d="M22 28h40a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H40l-10 8v-8h-8a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4z" fill="#fffaf2" stroke="#22264b" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="40" r="3" fill="#22264b"/><circle cx="42" cy="40" r="3" fill="#22264b"/><circle cx="52" cy="40" r="3" fill="#22264b"/></svg>
+        <h3>Des mots simples</h3>
+        <p>Nous vous expliquons chaque option sans jargon, avec ses avantages et ses limites.</p>
+      </div>
+      <div class="why-item rv">
+        <svg class="em" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="#fff0a6" stroke="#22264b" stroke-width="3"/><rect x="24" y="20" width="36" height="44" rx="6" fill="#fffaf2" stroke="#22264b" stroke-width="3"/><path d="M32 34h20M32 42h20M32 50h12" stroke="#22264b" stroke-width="3" stroke-linecap="round"/><circle cx="58" cy="58" r="9" fill="#ff7b45" stroke="#22264b" stroke-width="3"/><path d="M54 58l3 3 5-6" fill="none" stroke="#22264b" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h3>Devis détaillé</h3>
+        <p>Chaque projet fait l’objet d’un devis clair, établi après échange sur vos besoins.</p>
+      </div>
+    </div>
+  </div>
+  <svg class="blobbot" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C300 10 520 54 760 26 C1020 0 1220 50 1440 24 V60 Z" fill="#d6f6f0"/></svg>
+</section>
+
+<!-- ETAPES -->
+<section class="sec" id="etapes">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker"><i></i>Comment ça se passe</span>
+      <h2>Quatre petits pas vers le confort</h2>
+      <p class="lead">Un parcours simple, de votre premier appel jusqu’à la remise en chauffe.</p>
+    </div>
+    <div class="steps">
+      <svg class="path" viewBox="0 0 1180 130" preserveAspectRatio="none" aria-hidden="true"><path d="M140 46 C260 -10 340 120 440 92 C540 64 600 0 735 46 C860 90 930 120 1040 92" fill="none" stroke="#ff7b45" stroke-width="5"/></svg>
+      <ol>
+        <li class="step rv"><div class="num bg-a">1</div><h3>On s’appelle</h3><p>Vous nous décrivez votre installation et votre besoin, par téléphone ou via le formulaire.</p></li>
+        <li class="step rv"><div class="num bg-t">2</div><h3>On regarde</h3><p>Nous faisons le point sur votre logement et l’énergie la plus adaptée.</p></li>
+        <li class="step rv"><div class="num bg-l">3</div><h3>On chiffre</h3><p>Vous recevez un devis détaillé, à valider à votre rythme.</p></li>
+        <li class="step rv"><div class="num bg-p">4</div><h3>On chauffe !</h3><p>Intervention, mise en service et explications pour bien utiliser votre équipement.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- A PROPOS -->
+<section class="sec about" id="apropos">
+  <div class="wrap about-grid">
+    <div class="rv">
+      <svg viewBox="0 0 460 340" role="img" aria-label="Illustration d’une maison au chaud avec cheminée fumante" style="width:100%;max-width:460px;margin:0 auto">
+        <path d="M60 300 C20 230 40 120 140 90 C250 55 380 70 420 160 C455 240 420 300 360 312 Z" fill="#cdb8ff" opacity=".55"/>
+        <rect x="120" y="150" width="220" height="150" rx="22" fill="#fffaf2" stroke="#22264b" stroke-width="5"/>
+        <path d="M100 160 L230 64 L360 160" fill="#ffc08a" stroke="#22264b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <rect x="290" y="70" width="30" height="60" rx="6" fill="#8fe3d6" stroke="#22264b" stroke-width="4"/>
+        <g class="float"><circle cx="305" cy="52" r="10" fill="#fffaf2" stroke="#22264b" stroke-width="3"/><circle cx="322" cy="30" r="13" fill="#fffaf2" stroke="#22264b" stroke-width="3"/></g>
+        <rect x="150" y="188" width="56" height="46" rx="12" fill="#fff0a6" stroke="#22264b" stroke-width="4"/>
+        <rect x="254" y="188" width="56" height="46" rx="12" fill="#fff0a6" stroke="#22264b" stroke-width="4"/>
+        <rect x="204" y="240" width="52" height="60" rx="14" fill="#ff7b45" stroke="#22264b" stroke-width="4"/>
+        <g class="blink"><circle cx="170" cy="210" r="5" fill="#22264b"/></g>
+        <g class="blink"><circle cx="188" cy="210" r="5" fill="#22264b"/></g>
+        <path d="M268 214 q12 10 24 0" fill="none" stroke="#22264b" stroke-width="4" stroke-linecap="round"/>
+        <line x1="40" y1="300" x2="420" y2="300" stroke="#22264b" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="about-card rv">
+      <span class="kicker"><i></i>À propos</span>
+      <h2>Gourbeau SARL, votre chauffagiste du coin</h2>
+      <p>Gourbeau SARL est une entreprise de chauffage installée à Chasseneuil-du-Poitou, dans la Vienne, tout près de Poitiers et du Futuroscope.</p>
+      <p>Nous intervenons sur les chaudières gaz et fioul, ainsi que sur les chaudières et radiateurs électriques. Notre rôle : vous aider à garder une maison confortable avec une installation adaptée à votre logement.</p>
+      <p>Pour une question, un projet ou un rendez-vous, il suffit d’appeler le 05 49 62 36 23 ou d’écrire à gourbeau@wanadoo.fr.</p>
+      <ul class="about-list"><li>Chasseneuil-du-Poitou</li><li>Poitiers &amp; alentours</li><li>Secteur Futuroscope</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ENERGIES (section métier) -->
+<section class="sec" id="energies">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker"><i></i>Le bon choix</span>
+      <h2>Gaz, fioul ou électrique ?</h2>
+      <p class="lead">Chaque énergie a sa logique. Voici quelques repères généraux ; nous affinons ensuite avec vous selon votre maison.</p>
+    </div>
+    <div class="bubbles">
+      <div class="bubble rv">
+        <div class="b-ico"><svg viewBox="0 0 40 40"><path d="M20 4c7 7 11 12 11 19a11 11 0 0 1-22 0c0-6 4-10 6-12 0 4 2 6 4 6-2-6 0-10 1-13z" fill="#ff7b45" stroke="#22264b" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+        <h3>Gaz</h3>
+        <p class="tag">Le classique raccordé</p>
+        <ul>
+          <li>Idéal si votre logement est desservi par le réseau de gaz</li>
+          <li>Chaudière murale compacte, souvent en cuisine ou cellier</li>
+          <li>Chauffage et eau chaude réunis</li>
+        </ul>
+      </div>
+      <div class="bubble rv">
+        <div class="b-ico"><svg viewBox="0 0 40 40"><path d="M20 5c5 8 11 13 11 20a11 11 0 0 1-22 0c0-7 6-12 11-20z" fill="#22264b"/><path d="M15 25a5 5 0 0 0 5 5" fill="none" stroke="#fff0a6" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+        <h3>Fioul</h3>
+        <p class="tag">Pour les maisons hors réseau</p>
+        <ul>
+          <li>Entretien et dépannage de votre chaudière fioul existante</li>
+          <li>Pour les maisons non raccordées au gaz</li>
+          <li>Conseils si vous envisagez de remplacer votre chaudière</li>
+        </ul>
+      </div>
+      <div class="bubble rv">
+        <div class="b-ico"><svg viewBox="0 0 40 40"><path d="M23 3 9 22h9l-3 15 15-20h-9z" fill="#fff0a6" stroke="#22264b" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+        <h3>Électrique</h3>
+        <p class="tag">Simple et sans combustible</p>
+        <ul>
+          <li>Pas de conduit de fumée ni de cuve à prévoir</li>
+          <li>Radiateurs réglables pièce par pièce</li>
+          <li>Chaudière électrique pour garder vos radiateurs à eau</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gal-head rv">
+      <div>
+        <span class="kicker"><i></i>Réalisations types</span>
+        <h2 style="margin:0">Le genre de chantiers qu’on aime</h2>
+      </div>
+      <p class="lead" style="margin:0;max-width:44ch">Illustrations d’exemples de prestations, pour vous donner une idée de nos interventions.</p>
+    </div>
+    <div class="gallery">
+      <figure class="shot rv">
+        <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="340" fill="#ffe3c9"/>
+          <rect x="0" y="250" width="400" height="90" fill="#ffc08a"/>
+          <rect x="40" y="70" width="110" height="150" rx="10" fill="#fffaf2" stroke="#22264b" stroke-width="4"/>
+          <path d="M40 120h110M40 170h110" stroke="#22264b" stroke-width="3" opacity=".25"/>
+          <rect x="200" y="50" width="130" height="180" rx="26" fill="#fffaf2" stroke="#22264b" stroke-width="5"/>
+          <rect x="200" y="50" width="130" height="40" rx="20" fill="#8fe3d6" stroke="#22264b" stroke-width="5"/>
+          <circle cx="265" cy="160" r="30" fill="#22264b"/>
+          <path d="M265 136c8 10 15 16 15 26a15 15 0 0 1-30 0c0-6 4-10 7-13 0 4 2 7 5 7-2-8 0-14 3-20z" fill="#ff7b45"/>
+          <path d="M235 230v30M295 230v30" stroke="#22264b" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+        <figcaption><b>Chaudière murale gaz en cuisine</b><span>Exemple de prestation</span></figcaption>
+      </figure>
+      <figure class="shot rv">
+        <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="340" fill="#fffbe0"/>
+          <rect x="0" y="262" width="400" height="78" fill="#fff0a6"/>
+          <rect x="60" y="80" width="120" height="186" rx="22" fill="#fffaf2" stroke="#22264b" stroke-width="5"/>
+          <rect x="80" y="110" width="80" height="34" rx="10" fill="#cdb8ff" stroke="#22264b" stroke-width="3"/>
+          <circle cx="120" cy="200" r="22" fill="#ff7b45" stroke="#22264b" stroke-width="4"/>
+          <path d="M120 80V40h70" fill="none" stroke="#22264b" stroke-width="8" stroke-linecap="round"/>
+          <rect x="215" y="150" width="140" height="110" rx="40" fill="#8fe3d6" stroke="#22264b" stroke-width="5"/>
+          <path d="M240 190h90M240 220h90" stroke="#22264b" stroke-width="3" opacity=".3"/>
+          <path d="M180 230h35" stroke="#22264b" stroke-width="6"/>
+          <text x="285" y="212" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="18" fill="#22264b">FIOUL</text>
+        </svg>
+        <figcaption><b>Entretien d’une chaudière fioul au sol</b><span>Exemple de prestation</span></figcaption>
+      </figure>
+      <figure class="shot rv">
+        <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="340" fill="#ece4ff"/>
+          <rect x="0" y="258" width="400" height="82" fill="#cdb8ff"/>
+          <rect x="250" y="50" width="100" height="90" rx="12" fill="#d6f6f0" stroke="#22264b" stroke-width="4"/>
+          <path d="M300 50v90M250 95h100" stroke="#22264b" stroke-width="3"/>
+          <rect x="60" y="150" width="200" height="96" rx="20" fill="#fffaf2" stroke="#22264b" stroke-width="5"/>
+          <path d="M92 168v60M124 168v60M156 168v60M188 168v60M220 168v60" stroke="#22264b" stroke-width="3" opacity=".35"/>
+          <path d="M80 246v14M240 246v14" stroke="#22264b" stroke-width="6" stroke-linecap="round"/>
+          <path class="wave-line" d="M110 134q8-10 0-20t0-20M160 134q8-10 0-20t0-20M210 134q8-10 0-20t0-20" fill="none" stroke="#ff7b45" stroke-width="4" stroke-linecap="round"/>
+          <path d="M290 200c0-16 30-16 30 0v58h-30z" fill="#8fe3d6" stroke="#22264b" stroke-width="4"/>
+        </svg>
+        <figcaption><b>Radiateur électrique dans un salon</b><span>Exemple de prestation</span></figcaption>
+      </figure>
+      <figure class="shot rv">
+        <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="340" fill="#d6f6f0"/>
+          <rect x="0" y="258" width="400" height="82" fill="#8fe3d6"/>
+          <rect x="140" y="50" width="120" height="160" rx="24" fill="#fffaf2" stroke="#22264b" stroke-width="5"/>
+          <rect x="160" y="74" width="80" height="28" rx="14" fill="#22264b"/>
+          <text x="200" y="94" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="16" fill="#8fe3d6">55°C</text>
+          <path d="M206 120l-14 26h12l-8 26 22-32h-12l8-20z" fill="#fff0a6" stroke="#22264b" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M170 210v20q0 14 -30 14H40M230 210v20q0 14 30 14h100" fill="none" stroke="#22264b" stroke-width="6" stroke-linecap="round"/>
+          <path d="M170 210v20q0 14 -30 14H40" fill="none" stroke="#ff7b45" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M230 210v20q0 14 30 14h100" fill="none" stroke="#cdb8ff" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <figcaption><b>Chaudière électrique sur radiateurs à eau</b><span>Exemple de prestation</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="prices rv">
+      <div>
+        <h3>Tarifs : sur devis</h3>
+        <p>Chaque maison est différente : le prix dépend de votre installation, de l’équipement choisi et de l’accès. Nous établissons un devis détaillé avant toute intervention.</p>
+        <a class="btn tq" href="#contact">Demander un devis</a>
+      </div>
+      <table class="ptable">
+        <thead><tr><th>Prestation</th><th style="text-align:right">Tarif</th></tr></thead>
+        <tbody>
+          <tr><td>Chaudière gaz (pose ou remplacement)</td><td><span>Sur devis</span></td></tr>
+          <tr><td>Chaudière fioul (entretien, dépannage)</td><td><span>Sur devis</span></td></tr>
+          <tr><td>Chaudière électrique</td><td><span>Sur devis</span></td></tr>
+          <tr><td>Radiateurs électriques</td><td><span>Sur devis</span></td></tr>
+          <tr><td>Entretien annuel de chaudière</td><td><span>Sur devis</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section class="sec reviews" id="avis">
+  <div class="wrap">
+    <div class="rev-box rv">
+      <svg class="bub" viewBox="0 0 120 96" aria-hidden="true"><path d="M20 8h80a14 14 0 0 1 14 14v36a14 14 0 0 1-14 14H52L30 90V72H20A14 14 0 0 1 6 58V22A14 14 0 0 1 20 8z" fill="#fff0a6" stroke="#22264b" stroke-width="4" stroke-linejoin="round"/><g class="blink"><circle cx="46" cy="38" r="5" fill="#22264b"/></g><g class="blink"><circle cx="74" cy="38" r="5" fill="#22264b"/></g><path d="M48 52q12 10 24 0" fill="none" stroke="#22264b" stroke-width="4" stroke-linecap="round"/></svg>
+      <span class="kicker"><i></i>Avis clients</span>
+      <h2>Les avis clients apparaîtront ici</h2>
+      <p>Vous avez fait appel à Gourbeau SARL pour votre chaudière ou vos radiateurs ? Votre retour aidera vos voisins de Chasseneuil-du-Poitou et des environs à trouver le bon chauffagiste.</p>
+      <a class="btn alt" href="https://www.google.com/maps/search/?api=1&amp;query=Gourbeau%20Chasseneuil-du-Poitou" target="_blank" rel="noopener">Laisser un avis sur Google</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker"><i></i>Questions fréquentes</span>
+      <h2>Vos questions, nos réponses</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item rv"><button class="faq-q" aria-expanded="false">L’entretien annuel de ma chaudière est-il obligatoire ?<span class="pm" aria-hidden="true"></span></button><div class="faq-a"><div><p>Oui, pour la plupart des chaudières (gaz, fioul, bois) d’une puissance comprise entre 4 et 400 kW, un entretien annuel par un professionnel est obligatoire. Il permet de vérifier la sécurité de l’appareil et d’optimiser son fonctionnement. Une attestation d’entretien vous est remise à l’issue de la visite.</p></div></div></div>
+      <div class="faq-item rv"><button class="faq-q" aria-expanded="false">Quel est votre délai d’intervention ?<span class="pm" aria-hidden="true"></span></button><div class="faq-a"><div><p>Il dépend de la période de l’année et de la nature de la demande. Le plus simple est de nous appeler au 05 49 62 36 23 : nous vous indiquerons rapidement nos disponibilités.</p></div></div></div>
+      <div class="faq-item rv"><button class="faq-q" aria-expanded="false">Puis-je bénéficier d’aides comme MaPrimeRénov’ ?<span class="pm" aria-hidden="true"></span></button><div class="faq-a"><div><p>Cela dépend de votre situation (revenus, logement, type de travaux) et des règles en vigueur, qui évoluent régulièrement. Selon votre situation, renseignez-vous sur france-renov.gouv.fr ou auprès d’un conseiller France Rénov’ avant de vous engager.</p></div></div></div>
+      <div class="faq-item rv"><button class="faq-q" aria-expanded="false">Une pompe à chaleur est-elle adaptée à ma maison ?<span class="pm" aria-hidden="true"></span></button><div class="faq-a"><div><p>Tout dépend de l’isolation, de la surface, des émetteurs de chaleur existants et de votre usage. Nos interventions portent sur les chaudières gaz, fioul et électriques et les radiateurs électriques : parlons-en pour comparer les solutions possibles dans votre cas.</p></div></div></div>
+      <div class="faq-item rv"><button class="faq-q" aria-expanded="false">Comment obtenir un devis ?<span class="pm" aria-hidden="true"></span></button><div class="faq-a"><div><p>Appelez-nous ou remplissez le formulaire de contact en décrivant votre projet. Nous revenons vers vous pour préciser vos besoins et vous transmettre un devis détaillé. N’hésitez pas à nous interroger sur les conditions du devis lors de votre premier contact.</p></div></div></div>
+      <div class="faq-item rv"><button class="faq-q" aria-expanded="false">Dans quelle zone intervenez-vous ?<span class="pm" aria-hidden="true"></span></button><div class="faq-a"><div><p>Nous sommes basés à Chasseneuil-du-Poitou (86360) et intervenons dans les environs, notamment autour de Poitiers et du Futuroscope. Pour une commune plus éloignée, contactez-nous pour vérifier.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec contact" id="contact">
+  <svg class="blobtop" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C260 8 480 52 740 28 C1000 4 1220 50 1440 20 V60 Z" fill="#d6f6f0"/></svg>
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker"><i></i>Contact</span>
+      <h2>On en parle autour d’un radiateur ?</h2>
+      <p class="lead">Une question, un devis, une panne : appelez-nous ou laissez un message, nous vous répondons.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="panel rv">
+        <h3>Horaires</h3>
+        <table class="hours" id="hours">
+          <tbody>
+            <tr data-d="1"><td>Lundi</td><td>8h–12h · 14h–18h</td></tr>
+            <tr data-d="2"><td>Mardi</td><td>8h–12h · 14h–18h</td></tr>
+            <tr data-d="3"><td>Mercredi</td><td>8h–12h · 14h–18h</td></tr>
+            <tr data-d="4"><td>Jeudi</td><td>8h–12h · 14h–18h</td></tr>
+            <tr data-d="5"><td>Vendredi</td><td>8h–12h · 14h–18h</td></tr>
+            <tr data-d="6"><td>Samedi</td><td>Fermé</td></tr>
+            <tr data-d="0"><td>Dimanche</td><td>Fermé</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Horaires indicatifs, à confirmer par téléphone</p>
+        <ul class="coord">
+          <li><span class="bg-a"><svg viewBox="0 0 24 24" fill="none" stroke="#22264b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span><a href="tel:+33549623623">05 49 62 36 23</a></li>
+          <li><span class="bg-l"><svg viewBox="0 0 24 24" fill="none" stroke="#22264b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg></span><a href="mailto:gourbeau@wanadoo.fr">gourbeau@wanadoo.fr</a></li>
+          <li><span class="bg-t"><svg viewBox="0 0 24 24" fill="none" stroke="#22264b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>Chasseneuil-du-Poitou et environs</li>
+        </ul>
+        <a class="btn tq" href="https://www.google.com/maps/search/?api=1&amp;query=Gourbeau%20Chasseneuil-du-Poitou" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-8-8 18-2-8z"/></svg>Itinéraire</a>
+      </div>
+      <div class="panel rv">
+        <h3>Écrivez-nous</h3>
+        <form id="form" novalidate>
+          <div class="row">
+            <div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="name" required></div>
+            <div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel"></div>
+          </div>
+          <div class="field"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email"></div>
+          <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Votre équipement (gaz, fioul, électrique), votre besoin, votre commune…"></textarea></div>
+          <button class="btn" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>Envoyer ma demande</button>
+          <p class="form-msg" id="form-msg" role="status">Maquette de démonstration : le formulaire sera actif sur le site définitif.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <a href="#top" class="logo" aria-label="Gourbeau SARL, retour en haut">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3c10 2 21 9 21 21S35 45 24 45 3 37 3 24 13 1 24 3z" fill="#ffc08a" stroke="#fffaf2" stroke-width="3"/><path d="M24 12c4 6 9 9 9 16a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 5 3 5-1-5 0-9 2-13z" fill="#ff7b45" stroke="#22264b" stroke-width="2.5" stroke-linejoin="round"/><circle cx="21" cy="30" r="1.8" fill="#22264b"/><circle cx="27" cy="30" r="1.8" fill="#22264b"/></svg>
+        <span>Gourbeau<small>Chauffagiste · SARL</small></span>
+      </a>
+      <p>Chaudière gaz ou fioul, chaudière et radiateurs électriques à Chasseneuil-du-Poitou, près de Poitiers et du Futuroscope.</p>
+    </div>
+    <div>
+      <h4>Coordonnées</h4>
+      <ul>
+        <li><a href="tel:+33549623623">05 49 62 36 23</a></li>
+        <li><a href="mailto:gourbeau@wanadoo.fr">gourbeau@wanadoo.fr</a></li>
+        <li>Chasseneuil-du-Poitou (86360) et environs</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Horaires</h4>
+      <ul>
+        <li>Lun – Ven : 8h–12h · 14h–18h</li>
+        <li>Sam – Dim : fermé</li>
+        <li><em>Indicatifs, à confirmer par téléphone</em></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Liens</h4>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#energies">Gaz, fioul ou électrique ?</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Demander un devis</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n’est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="fab" href="tel:+33549623623" aria-label="Appeler Gourbeau SARL au 05 49 62 36 23"><svg viewBox="0 0 24 24" fill="none" stroke="#22264b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Nav
+  var nav=document.querySelector('.nav'), burger=document.querySelector('.burger'), menu=document.getElementById('menu');
+  function onScroll(){nav.classList.toggle('scrolled', window.scrollY>20);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  function setMenu(open){menu.classList.toggle('open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');}
+  burger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'));});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+  // FAQ
+  document.querySelectorAll('.faq-item').forEach(function(it){
+    var b=it.querySelector('.faq-q');
+    b.addEventListener('click',function(){var o=!it.classList.contains('open');it.classList.toggle('open',o);b.setAttribute('aria-expanded',o);});
+  });
+  // Jour actuel
+  var d=new Date().getDay(), row=document.querySelector('#hours tr[data-d="'+d+'"]'); if(row) row.classList.add('today');
+  // Formulaire
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('form-msg');m.classList.remove('show');void m.offsetWidth;m.classList.add('show');});
+  // Reveal
+  var els=document.querySelectorAll('.rv');
+  if(reduce || !('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('visible');});}
+  else{
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el,i){el.style.transitionDelay=(i%4)*70+'ms';io.observe(el);});
+  }
+  if(reduce){document.querySelectorAll('svg').forEach(function(s){if(s.pauseAnimations)s.pauseAnimations();});}
+})();
+</script>
+</body>
+</html>
