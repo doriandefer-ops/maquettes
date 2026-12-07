@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ets Michel Cordier – Chauffagiste à Amiens</title>
+<meta name="description" content="Ets Michel Cordier, 245-247 rue de Paris à Amiens : plomberie, chauffage (chaudières gaz et fioul), entretien, dépannage et climatisation. Devis sur demande au 03 22 95 30 26.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e1a16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --nuit:#0e1a16;
+  --bouteille:#1c3028;
+  --bouteille-2:#162720;
+  --or:#c8a24a;
+  --or-pale:#e8d5a0;
+  --ivoire:#f3eee2;
+  --sauge:#9aa89f;
+  --ligne:rgba(200,162,74,.32);
+  --ligne-douce:rgba(200,162,74,.16);
+  --serif:"Cormorant Garamond", "Garamond", Georgia, serif;
+  --sans:"Lato", "Helvetica Neue", Arial, sans-serif;
+  --max:1180px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;background:var(--nuit);color:var(--ivoire);
+  font-family:var(--sans);font-weight:400;font-size:17px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0}
+p{margin:0 0 1em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Petites capitales & ornements ---------- */
+.caps{font-family:var(--sans);font-size:12px;letter-spacing:.32em;text-transform:uppercase;font-weight:700;color:var(--or)}
+.ornement{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--or);margin:18px auto 0}
+.ornement::before,.ornement::after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--or))}
+.ornement::after{background:linear-gradient(90deg,var(--or),transparent)}
+.ornement svg{width:18px;height:18px}
+
+.sec-head{text-align:center;max-width:720px;margin:0 auto 56px}
+.sec-head h2{font-size:clamp(36px,5vw,54px);margin-top:14px;color:var(--ivoire)}
+.sec-head h2 em{font-style:italic;color:var(--or-pale);font-weight:400}
+.sec-head p{color:var(--sauge);margin-top:18px;font-size:17px}
+
+/* Cadre orné à coins */
+.orne{position:relative;border:1px solid var(--ligne-douce)}
+.orne::before{content:"";position:absolute;inset:7px;border:1px solid var(--ligne-douce);pointer-events:none;transition:border-color .5s var(--ease)}
+.orne::after{
+  content:"";position:absolute;inset:-1px;pointer-events:none;
+  background:
+    linear-gradient(var(--or),var(--or)) top left/26px 1.5px,
+    linear-gradient(var(--or),var(--or)) top left/1.5px 26px,
+    linear-gradient(var(--or),var(--or)) top right/26px 1.5px,
+    linear-gradient(var(--or),var(--or)) top right/1.5px 26px,
+    linear-gradient(var(--or),var(--or)) bottom left/26px 1.5px,
+    linear-gradient(var(--or),var(--or)) bottom left/1.5px 26px,
+    linear-gradient(var(--or),var(--or)) bottom right/26px 1.5px,
+    linear-gradient(var(--or),var(--or)) bottom right/1.5px 26px;
+  background-repeat:no-repeat;transition:background-size .5s var(--ease)
+}
+
+/* ---------- Boutons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px 30px;font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  text-decoration:none;border:1px solid var(--or);cursor:pointer;transition:all .35s var(--ease);position:relative
+}
+.btn svg{width:17px;height:17px}
+.btn--or{background:linear-gradient(135deg,#d9b45c,var(--or) 55%,#a8842f);color:var(--nuit);box-shadow:0 10px 30px -12px rgba(200,162,74,.6)}
+.btn--or:hover{transform:translateY(-2px);box-shadow:0 16px 38px -12px rgba(200,162,74,.8);filter:brightness(1.06)}
+.btn--ligne{background:transparent;color:var(--or-pale)}
+.btn--ligne:hover{background:rgba(200,162,74,.1);color:var(--ivoire);transform:translateY(-2px)}
+
+/* ---------- Navigation ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,box-shadow .4s,padding .4s;padding:18px 0}
+.nav.scrolled{background:rgba(14,26,22,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--ligne-douce);padding:10px 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand__mono{width:42px;height:42px;border:1px solid var(--or);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--or-pale);position:relative}
+.brand__mono::after{content:"";position:absolute;inset:3px;border:1px solid var(--ligne);border-radius:50%}
+.brand__txt{font-family:var(--serif);font-size:21px;line-height:1;color:var(--ivoire)}
+.brand__txt small{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--or);margin-top:5px}
+.menu{display:flex;align-items:center;gap:28px}
+.menu a{text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ivoire);opacity:.82;position:relative;padding:6px 0;transition:opacity .3s,color .3s}
+.menu a:not(.btn)::after{content:"";position:absolute;left:50%;right:50%;bottom:0;height:1px;background:var(--or);transition:all .35s var(--ease)}
+.menu a:not(.btn):hover{opacity:1;color:var(--or-pale)}
+.menu a:not(.btn):hover::after{left:0;right:0}
+.menu .btn{padding:11px 18px;opacity:1}
+.burger{display:none;width:46px;height:46px;border:1px solid var(--ligne);background:transparent;cursor:pointer;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:1px;background:var(--or-pale);transition:all .35s var(--ease)}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded="true"] span:nth-child(1){top:22px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){top:22px;transform:rotate(-45deg)}
+
+/* ---------- En-tête ---------- */
+.hero{
+  min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;
+  position:relative;overflow:hidden;padding:120px 0 70px;
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 42%,rgba(200,162,74,.17),transparent 70%),
+    radial-gradient(ellipse 80% 60% at 50% 110%,rgba(28,48,40,.95),transparent 70%),
+    var(--nuit);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:repeating-linear-gradient(90deg,rgba(200,162,74,.035) 0 1px,transparent 1px 90px);
+}
+.hero::after{content:"";position:absolute;inset:28px;border:1px solid var(--ligne-douce);pointer-events:none}
+.hero__in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:0 24px}
+.medaillon{width:104px;height:104px;margin-bottom:-30px;position:relative;z-index:3}
+.medaillon text{font-family:var(--serif);font-style:italic}
+.hero__art{width:min(600px,92vw);height:auto;filter:drop-shadow(0 0 10px rgba(200,162,74,.28));margin-top:4px}
+.hero h1{font-size:clamp(46px,8vw,96px);font-weight:500;color:var(--ivoire);letter-spacing:.01em;margin-top:6px}
+.hero h1 span{display:block;font-family:var(--sans);font-size:clamp(11px,1.4vw,13px);letter-spacing:.5em;font-weight:700;color:var(--or);text-transform:uppercase;margin-bottom:12px;padding-left:.5em}
+.hero__lead{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.4vw,26px);color:var(--or-pale);max-width:700px;margin:18px auto 34px;line-height:1.45}
+.hero__btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.hero__adr{margin-top:34px;display:flex;align-items:center;gap:16px;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--sauge)}
+.hero__adr::before,.hero__adr::after{content:"";width:40px;height:1px;background:var(--or);opacity:.6}
+
+.trace .t{fill:none;stroke:var(--or);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.trace .t2{fill:none;stroke:var(--or-pale);stroke-width:.9;stroke-linecap:round;opacity:.75}
+.trace .eau{fill:none;stroke:var(--sauge);stroke-width:1;opacity:.45;stroke-linecap:round}
+.js .trace.anim .t,.js .trace.anim .t2{stroke-dasharray:1;stroke-dashoffset:1;animation:dessin 2.6s var(--ease) forwards}
+.js .trace.anim .t2{animation-delay:.6s}
+@keyframes dessin{to{stroke-dashoffset:0}}
+.flamme{animation:flamme 2.4s ease-in-out infinite;transform-origin:425px 276px}
+@keyframes flamme{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.12)}}
+.chaleur{animation:chaleur 3.2s ease-in-out infinite}
+.chaleur:nth-of-type(2){animation-delay:.5s}
+@keyframes chaleur{0%,100%{opacity:.25;transform:translateY(2px)}50%{opacity:.9;transform:translateY(-3px)}}
+
+/* ---------- Bandeau de confiance ---------- */
+.confiance{background:var(--bouteille);border-top:1px solid var(--ligne-douce);border-bottom:1px solid var(--ligne-douce)}
+.confiance ul{list-style:none;margin:0;padding:26px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.confiance li{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left;font-size:13px;letter-spacing:.08em;color:var(--ivoire);padding:6px 10px;position:relative}
+.confiance li+li::before{content:"";position:absolute;left:-5px;top:20%;bottom:20%;width:1px;background:var(--ligne)}
+.confiance svg{width:26px;height:26px;flex:none;color:var(--or)}
+.confiance b{display:block;font-weight:700;color:var(--or-pale);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+
+/* ---------- Sections ---------- */
+section{position:relative}
+.sec{padding:110px 0}
+.sec--vert{background:var(--bouteille)}
+.sec--nuit{background:var(--nuit)}
+.sec--motif{
+  background:
+    radial-gradient(circle at 1px 1px,rgba(200,162,74,.10) 1px,transparent 1.5px) 0 0/26px 26px,
+    var(--bouteille-2);
+}
+
+/* Services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.service{padding:44px 34px 38px;background:linear-gradient(180deg,rgba(28,48,40,.55),rgba(14,26,22,.6));transition:transform .5s var(--ease),background .5s}
+.service:hover{transform:translateY(-6px);background:linear-gradient(180deg,rgba(40,66,55,.7),rgba(14,26,22,.7))}
+.service:hover::after{background-size:48px 1.5px,1.5px 48px,48px 1.5px,1.5px 48px,48px 1.5px,1.5px 48px,48px 1.5px,1.5px 48px}
+.service:hover::before{border-color:var(--ligne)}
+.service__ico{width:62px;height:62px;border:1px solid var(--ligne);border-radius:50%;display:grid;place-items:center;color:var(--or);margin-bottom:24px;position:relative}
+.service__ico svg{width:30px;height:30px}
+.service__num{position:absolute;top:22px;right:26px;font-family:var(--serif);font-style:italic;color:var(--or);opacity:.55;font-size:18px}
+.service h3{font-size:27px;color:var(--ivoire);margin-bottom:12px}
+.service p{color:var(--sauge);font-size:15.5px;margin:0}
+
+/* Pourquoi */
+.atouts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ligne-douce);border-bottom:1px solid var(--ligne-douce)}
+.atout{padding:44px 30px;text-align:center;position:relative}
+.atout+.atout{border-left:1px solid var(--ligne-douce)}
+.atout__ico{width:54px;height:54px;margin:0 auto 20px;color:var(--or)}
+.atout h3{font-size:25px;margin-bottom:12px;color:var(--or-pale)}
+.atout p{color:var(--sauge);font-size:15.5px;margin:0}
+
+/* Étapes */
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;counter-reset:e;position:relative}
+.etapes::before{content:"";position:absolute;top:44px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--or),var(--or),transparent);opacity:.5}
+.etape{text-align:center;position:relative}
+.etape__num{width:88px;height:88px;margin:0 auto 26px;border-radius:50%;background:var(--nuit);border:1px solid var(--or);display:grid;place-items:center;font-family:var(--serif);font-size:34px;font-style:italic;color:var(--or-pale);position:relative;box-shadow:0 0 0 8px var(--bouteille),0 0 40px -6px rgba(200,162,74,.4)}
+.etape__num::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid var(--ligne)}
+.etape h3{font-size:24px;margin-bottom:10px}
+.etape p{color:var(--sauge);font-size:15.5px;max-width:250px;margin:0 auto}
+
+/* À propos (section ivoire) */
+.apropos{background:var(--ivoire);color:#1d2a24;padding:120px 0;position:relative;overflow:hidden}
+.apropos::before{content:"";position:absolute;inset:24px;border:1px solid rgba(28,48,40,.18);pointer-events:none}
+.apropos__grid{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:center}
+.apropos .caps{color:#8a6b22}
+.apropos h2{font-size:clamp(36px,4.6vw,52px);color:var(--bouteille);margin:14px 0 26px}
+.apropos h2 em{color:#8a6b22;font-weight:400}
+.apropos__txt p{font-size:17.5px;color:#33433b}
+.apropos__txt p:first-of-type::first-letter{font-family:var(--serif);float:left;font-size:78px;line-height:.82;padding:6px 10px 0 0;color:#8a6b22}
+.facade{background:var(--bouteille);padding:34px;position:relative;box-shadow:0 30px 60px -30px rgba(14,26,22,.6)}
+.facade svg{width:100%;height:auto}
+.apropos .facade__leg{margin-bottom:0;text-align:center;margin-top:14px;font-family:var(--serif);font-style:italic;color:var(--or-pale);font-size:18px}
+.signature{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px}
+.signature div{border-left:1px solid #b59443;padding:2px 0 2px 14px}
+.signature small{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#7b6420;font-weight:700}
+.signature span{font-family:var(--serif);font-size:21px;color:var(--bouteille)}
+
+/* Réalisations */
+.galerie{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.planche{padding:22px 22px 24px;background:rgba(14,26,22,.55);text-align:center;transition:transform .5s var(--ease)}
+.planche:hover{transform:translateY(-6px)}
+.planche:hover svg{filter:drop-shadow(0 0 8px rgba(200,162,74,.45))}
+.planche svg{width:100%;height:auto;aspect-ratio:1/1;transition:filter .5s;background:radial-gradient(circle at 50% 55%,rgba(200,162,74,.12),transparent 65%)}
+.planche .num{display:block;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--or);margin-top:14px;font-weight:700}
+.planche h3{font-size:22px;margin-top:6px}
+.planche p{font-size:14.5px;color:var(--sauge);margin:8px 0 0}
+.tarifs{margin-top:70px;padding:50px 56px;background:var(--nuit);display:grid;grid-template-columns:1fr 1.3fr;gap:50px;align-items:center}
+.tarifs h3{font-size:36px}
+.tarifs h3 em{color:var(--or-pale);font-weight:400}
+.tarifs > div > p{color:var(--sauge);margin-top:16px}
+.tarifs ul{list-style:none;margin:0;padding:0}
+.tarifs li{display:flex;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px solid var(--ligne-douce);font-family:var(--serif);font-size:20px}
+.tarifs li:last-child{border-bottom:0}
+.tarifs li .pts{flex:1;border-bottom:1px dotted rgba(200,162,74,.45);transform:translateY(-5px)}
+.tarifs li em{font-family:var(--sans);font-style:normal;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--or);font-weight:700;white-space:nowrap}
+
+/* Avis */
+.avis{max-width:860px;margin:0 auto;text-align:center;padding:64px 56px;background:linear-gradient(180deg,rgba(28,48,40,.7),rgba(14,26,22,.7))}
+.avis__ico{width:60px;height:60px;margin:0 auto 18px;color:var(--or)}
+.avis h2{font-size:clamp(34px,4.4vw,48px)}
+.avis h2 em{color:var(--or-pale);font-weight:400}
+.avis p{color:var(--sauge);max-width:600px;margin:18px auto 30px}
+
+/* FAQ */
+.faq{max-width:860px;margin:0 auto}
+.faq__item{border-bottom:1px solid var(--ligne-douce)}
+.faq__item:first-child{border-top:1px solid var(--ligne-douce)}
+.faq__q{width:100%;background:none;border:0;color:var(--ivoire);text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 4px;font-family:var(--serif);font-size:23px;transition:color .3s}
+.faq__q:hover{color:var(--or-pale)}
+.faq__q .plus{flex:none;width:34px;height:34px;border:1px solid var(--ligne);border-radius:50%;position:relative;transition:transform .4s var(--ease),border-color .3s}
+.faq__q .plus::before,.faq__q .plus::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1px;background:var(--or);transform:translate(-50%,-50%)}
+.faq__q .plus::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s var(--ease)}
+.faq__q[aria-expanded="true"] .plus{border-color:var(--or)}
+.faq__q[aria-expanded="true"] .plus::after{transform:translate(-50%,-50%) rotate(0)}
+.faq__r{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.faq__r > div{overflow:hidden}
+.faq__r p{color:var(--sauge);padding:0 60px 24px 4px;margin:0}
+.faq__item.open .faq__r{grid-template-rows:1fr}
+
+/* Horaires & adresse */
+.infos{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.carte-info{padding:46px 44px;background:rgba(14,26,22,.55)}
+.carte-info h3{font-size:32px;margin-bottom:6px}
+.carte-info .sous{color:var(--sauge);font-size:14px;margin-bottom:24px}
+.statut{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;padding:7px 14px;border:1px solid var(--ligne);margin-bottom:18px;color:var(--or-pale)}
+.statut i{width:8px;height:8px;border-radius:50%;background:var(--sauge)}
+.statut.ouvert i{background:#7fd1a1;box-shadow:0 0 10px #7fd1a1}
+.horaires{width:100%;border-collapse:collapse}
+.horaires td{padding:12px 10px;border-bottom:1px solid var(--ligne-douce);font-size:16px}
+.horaires td:last-child{text-align:right;font-family:var(--serif);font-size:19px;color:var(--or-pale)}
+.horaires tr.ferme td:last-child{color:var(--sauge);font-style:italic}
+.horaires tr.today td{background:rgba(200,162,74,.12);color:var(--ivoire)}
+.horaires tr.today td:first-child{box-shadow:inset 2px 0 0 var(--or);font-weight:700}
+.horaires tr.today td:first-child::after{content:"aujourd'hui";margin-left:10px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--or);font-weight:700}
+.adresse{font-family:var(--serif);font-size:27px;line-height:1.3;margin:6px 0 20px;color:var(--ivoire)}
+.coord{list-style:none;padding:0;margin:0 0 28px}
+.coord li{display:flex;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--ligne-douce);font-size:16px}
+.coord svg{width:20px;height:20px;color:var(--or);flex:none}
+.coord a{text-decoration:none;word-break:break-word}
+.coord a:hover{color:var(--or-pale)}
+.plan{margin-bottom:26px}
+.plan svg{width:100%;height:auto;border:1px solid var(--ligne-douce)}
+
+/* Contact */
+.contact__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+.contact__intro h2{font-size:clamp(36px,4.6vw,52px);margin:14px 0 22px}
+.contact__intro h2 em{color:var(--or-pale);font-weight:400}
+.contact__intro p{color:var(--sauge)}
+.contact__tel{display:block;font-family:var(--serif);font-size:40px;color:var(--or-pale);text-decoration:none;margin:24px 0 6px}
+.contact__tel:hover{color:var(--ivoire)}
+form{padding:46px 44px;background:rgba(14,26,22,.6)}
+.champ{margin-bottom:20px}
+.champs2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--or);margin-bottom:8px}
+input,select,textarea{width:100%;background:rgba(243,238,226,.04);border:0;border-bottom:1px solid var(--ligne);color:var(--ivoire);font-family:var(--sans);font-size:16px;padding:12px 4px;transition:border-color .3s,background .3s;border-radius:0}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--or) 50%),linear-gradient(135deg,var(--or) 50%,transparent 50%);background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+select option{background:var(--bouteille);color:var(--ivoire)}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--or);background:rgba(200,162,74,.07)}
+input::placeholder,textarea::placeholder{color:rgba(154,168,159,.7)}
+.form__note{font-size:13px;color:var(--sauge);margin:16px 0 0}
+.form__msg{display:none;margin-top:18px;padding:14px 18px;border:1px solid var(--or);color:var(--or-pale);font-size:15px}
+.form__msg.show{display:block}
+
+/* Pied de page */
+footer{background:#0a1310;border-top:1px solid var(--ligne-douce);padding:80px 0 0}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;padding-bottom:60px}
+.foot h4{font-family:var(--sans);font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--or);margin:0 0 20px}
+.foot p,.foot li{color:var(--sauge);font-size:15px}
+.foot ul{list-style:none;padding:0;margin:0}
+.foot li{padding:5px 0}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--or-pale)}
+.foot .brand{margin-bottom:20px}
+.foot__bas{border-top:1px solid var(--ligne-douce);padding:22px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--sauge)}
+.demo{background:#050b09;color:#7f8c84;text-align:center;font-size:12.5px;padding:12px 16px;letter-spacing:.04em}
+
+/* Appel flottant */
+.appel-flottant{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;display:none;place-items:center;background:linear-gradient(135deg,#d9b45c,var(--or));color:var(--nuit);box-shadow:0 10px 30px -6px rgba(0,0,0,.6),0 0 0 6px rgba(200,162,74,.18);text-decoration:none;opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .4s,transform .4s var(--ease)}
+.appel-flottant.show{opacity:1;transform:none;pointer-events:auto}
+.appel-flottant svg{width:26px;height:26px}
+
+/* Apparition au défilement */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .reveal.visible{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.1s}.js .reveal.d2{transition-delay:.2s}.js .reveal.d3{transition-delay:.3s}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .js .trace.anim .t,.js .trace.anim .t2{stroke-dasharray:none;stroke-dashoffset:0}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  .services{grid-template-columns:repeat(2,1fr)}
+  .galerie{grid-template-columns:repeat(2,1fr)}
+  .atouts{grid-template-columns:repeat(2,1fr)}
+  .atout:nth-child(3){border-left:0}
+  .atout:nth-child(n+3){border-top:1px solid var(--ligne-douce)}
+  .confiance ul{grid-template-columns:repeat(3,1fr);row-gap:16px}
+  .confiance li:nth-child(4)::before{display:none}
+}
+@media (max-width:960px){
+  .burger{display:block}
+  .menu{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;flex-direction:column;justify-content:center;gap:26px;background:var(--nuit);transform:translateY(-100%);transition:transform .5s var(--ease);z-index:-1;padding:80px 24px}
+  .menu.open{transform:none}
+  .menu a{font-size:15px}
+  .menu .btn{margin-top:10px}
+  .etapes{grid-template-columns:repeat(2,1fr);row-gap:50px}
+  .etapes::before{display:none}
+  .apropos__grid,.contact__grid,.infos,.tarifs{grid-template-columns:1fr}
+  .apropos__grid{gap:50px}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot > div:first-child{grid-column:1/-1}
+  .appel-flottant{display:grid}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .sec{padding:80px 0}
+  .hero{padding:104px 0 60px}
+  .hero::after{inset:12px}
+  .hero h1 span{letter-spacing:.26em;font-size:10.5px}
+  .hero__adr{letter-spacing:.18em;font-size:11px;gap:10px}
+  .hero__adr::before,.hero__adr::after{width:18px}
+  .btn{width:100%}
+  .hero__btns{width:100%;flex-direction:column}
+  .brand__txt{font-size:18px}
+  .services,.atouts,.etapes{grid-template-columns:1fr}
+  .galerie{grid-template-columns:1fr 1fr;gap:12px}
+  .planche{padding:14px 10px 16px}
+  .planche h3{font-size:18px}
+  .planche p{font-size:13px}
+  .planche .num{letter-spacing:.2em}
+  .atout+.atout{border-left:0;border-top:1px solid var(--ligne-douce)}
+  .confiance ul{grid-template-columns:1fr 1fr}
+  .confiance li{justify-content:flex-start}
+  .confiance li::before{display:none}
+  .confiance li:last-child{grid-column:1/-1}
+  .service{padding:38px 26px 32px}
+  .tarifs{padding:36px 22px}
+  .tarifs li{font-size:17px;justify-content:space-between;line-height:1.3}
+  .tarifs li .pts{display:none}
+  .tarifs li em{font-size:10.5px;letter-spacing:.14em}
+  .avis{padding:48px 22px}
+  .carte-info,form{padding:34px 22px}
+  .champs2{grid-template-columns:1fr;gap:0}
+  .faq__q{font-size:20px}
+  .faq__r p{padding-right:10px}
+  .apropos{padding:90px 0}
+  .apropos::before{inset:10px}
+  .facade{padding:20px}
+  .foot{grid-template-columns:1fr}
+  .contact__tel{font-size:34px}
+  .horaires td{padding:11px 6px;font-size:15px}
+  .horaires tr.today td:first-child::after{display:block;margin:2px 0 0}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#accueil" class="brand" aria-label="Ets Michel Cordier, retour à l'accueil">
+      <span class="brand__mono">MC</span>
+      <span class="brand__txt">Ets Michel Cordier<small>Amiens · rue de Paris</small></span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <a href="#services">Savoir-faire</a>
+      <a href="#maison">La maison</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#faq">Questions</a>
+      <a href="#horaires">Horaires</a>
+      <a href="#contact" class="btn btn--ligne">Devis</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- ================= EN-TÊTE ================= -->
+<section class="hero" id="accueil">
+  <div class="hero__in">
+    <svg class="medaillon" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <radialGradient id="medFond" cx="50%" cy="40%" r="60%">
+          <stop offset="0" stop-color="#24392f"/><stop offset="1" stop-color="#0e1a16"/>
+        </radialGradient>
+      </defs>
+      <circle cx="60" cy="60" r="56" fill="url(#medFond)" stroke="#c8a24a" stroke-width="1.5"/>
+      <circle cx="60" cy="60" r="49" fill="none" stroke="#c8a24a" stroke-width=".7" stroke-dasharray="1.5 3.5"/>
+      <circle cx="60" cy="60" r="44" fill="none" stroke="#c8a24a" stroke-width=".8" opacity=".6"/>
+      <text x="60" y="73" text-anchor="middle" font-size="40" fill="#e8d5a0">MC</text>
+      <path d="M44 84 H76" stroke="#c8a24a" stroke-width=".8"/>
+      <path d="M60 18 l3 3 -3 3 -3 -3z M60 96 l3 3 -3 3 -3 -3z" fill="#c8a24a"/>
+    </svg>
+
+    <svg class="hero__art trace anim" viewBox="0 0 560 380" role="img" aria-label="Façade de la cathédrale Notre-Dame d'Amiens et chaudière, dessinées au trait doré">
+      <!-- flèche -->
+      <path class="t2" d="M210 108 V66 M202 74 L210 22 L218 74 Z M210 22 V10 M205 15 H215"/>
+      <!-- tours -->
+      <path class="t" d="M110 340 V50 H170 V340 M106 50 H174 M110 58 H170"/>
+      <path class="t" d="M250 340 V64 H310 V340 M246 64 H314 M250 72 H310"/>
+      <path class="t2" d="M110 50 V42 H118 V50 M126 50 V42 H134 V50 M142 50 V42 H150 V50 M158 50 V42 H166 V50"/>
+      <path class="t2" d="M250 64 V56 H258 V64 M266 64 V56 H274 V64 M282 64 V56 H290 V64 M298 64 V56 H306 V64"/>
+      <path class="t2" d="M122 130 V94 Q128 82 134 94 V130 M146 130 V94 Q152 82 158 94 V130"/>
+      <path class="t2" d="M262 138 V104 Q268 92 274 104 V138 M286 138 V104 Q292 92 298 104 V138"/>
+      <!-- corps central et pignon -->
+      <path class="t" d="M170 108 H250 M170 108 L210 80 L250 108"/>
+      <path class="t2" d="M164 112 L170 92 L176 112 M244 112 L250 92 L256 112"/>
+      <!-- rosace -->
+      <circle class="t" cx="210" cy="156" r="34"/>
+      <circle class="t2" cx="210" cy="156" r="29"/>
+      <circle class="t" cx="210" cy="156" r="9"/>
+      <path class="t2" d="M210 127 V147 M210 165 V185 M181 156 H201 M219 156 H239 M189.5 135.5 L203.6 149.6 M216.4 162.4 L230.5 176.5 M230.5 135.5 L216.4 149.6 M203.6 162.4 L189.5 176.5"/>
+      <!-- galerie des sonneurs -->
+      <path class="t" d="M110 198 H310 M110 224 H310"/>
+      <path class="t2" d="M116 224 V210 Q124 200 132 210 V224 M136 224 V210 Q144 200 152 210 V224 M156 224 V210 Q164 200 172 210 V224 M176 224 V210 Q184 200 192 210 V224 M196 224 V210 Q204 200 212 210 V224 M216 224 V210 Q224 200 232 210 V224 M236 224 V210 Q244 200 252 210 V224 M256 224 V210 Q264 200 272 210 V224 M276 224 V210 Q284 200 292 210 V224 M296 224 V210 Q302 202 306 210 V224"/>
+      <!-- galerie des rois -->
+      <path class="t" d="M110 232 H310 M110 250 H310"/>
+      <path class="t2" d="M118 248 V236 M126 248 V236 M134 248 V236 M142 248 V236 M150 248 V236 M158 248 V236 M166 248 V236 M174 248 V236 M182 248 V236 M190 248 V236 M198 248 V236 M206 248 V236 M214 248 V236 M222 248 V236 M230 248 V236 M238 248 V236 M246 248 V236 M254 248 V236 M262 248 V236 M270 248 V236 M278 248 V236 M286 248 V236 M294 248 V236 M302 248 V236"/>
+      <!-- portails -->
+      <path class="t" d="M184 340 V294 Q184 266 210 254 Q236 266 236 294 V340"/>
+      <path class="t2" d="M193 340 V296 Q193 274 210 264 Q227 274 227 296 V340 M193 302 H227 M210 302 V340"/>
+      <path class="t" d="M176 300 L210 238 L244 300"/>
+      <path class="t" d="M122 340 V304 Q122 282 140 274 Q158 282 158 304 V340"/>
+      <path class="t2" d="M129 340 V306 Q129 290 140 283 Q151 290 151 306 V340 M140 310 V340"/>
+      <path class="t" d="M116 308 L140 262 L164 308"/>
+      <path class="t" d="M262 340 V304 Q262 282 280 274 Q298 282 298 304 V340"/>
+      <path class="t2" d="M269 340 V306 Q269 290 280 283 Q291 290 291 306 V340 M280 310 V340"/>
+      <path class="t" d="M256 308 L280 262 L304 308"/>
+      <!-- sol & la Somme -->
+      <path class="t" d="M36 340 H524"/>
+      <path class="eau" d="M60 352 Q80 348 100 352 T140 352 T180 352 T220 352 T260 352 T300 352 T340 352 T380 352 T420 352 T460 352 T500 352"/>
+      <path class="eau" d="M100 362 Q120 358 140 362 T180 362 T220 362 T260 362 T300 362 T340 362 T380 362 T420 362 T460 362"/>
+      <!-- chaudière -->
+      <path class="t" d="M418 168 V128 H434 V168 M414 128 H438"/>
+      <rect class="t" x="378" y="168" width="96" height="134" rx="8"/>
+      <rect class="t2" x="384" y="174" width="84" height="122" rx="5"/>
+      <rect class="t" x="396" y="186" width="60" height="22" rx="3"/>
+      <path class="t2" d="M404 197 H424 M432 197 H446"/>
+      <circle class="t2" cx="404" cy="226" r="5"/><circle class="t2" cx="426" cy="226" r="5"/><circle class="t2" cx="448" cy="226" r="5"/>
+      <rect class="t" x="404" y="242" width="44" height="40" rx="4"/>
+      <path class="flamme" d="M426 278 C414 272 414 258 423 249 C422 258 429 259 429 252 C438 261 438 274 426 278 Z" fill="rgba(232,213,160,.85)" stroke="#c8a24a" stroke-width=".8"/>
+      <path class="t" d="M392 302 V340 M410 302 V340 M442 302 V340 M460 302 V340"/>
+      <path class="t2" d="M386 320 H398 M404 324 H416 M436 320 H448 M454 324 H466"/>
+      <path class="t2 chaleur" d="M492 200 q6 -8 0 -16 q-6 -8 0 -16"/>
+      <path class="t2 chaleur" d="M504 210 q6 -8 0 -16 q-6 -8 0 -16 q6 -8 0 -16"/>
+      <!-- étoiles -->
+      <path d="M64 90 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z M500 80 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z M350 40 l1 3 3 1 -3 1 -1 3 -1 -3 -3 -1 3 -1z" fill="#c8a24a" opacity=".8"/>
+    </svg>
+
+    <h1><span>Plomberie · Chauffage · Climatisation</span>Ets Michel Cordier</h1>
+    <p class="hero__lead">Votre chauffagiste du faubourg de la rue de Paris : chaudières gaz et fioul entretenues avec soin, plomberie exécutée proprement, et la fraîcheur d'une climatisation bien posée quand l'été s'installe sur Amiens.</p>
+    <div class="hero__btns">
+      <a class="btn btn--or" href="tel:+33322953026"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Appeler le 03 22 95 30 26</a>
+      <a class="btn btn--ligne" href="#contact">Demander un devis</a>
+    </div>
+    <p class="hero__adr">245-247 rue de Paris · Amiens</p>
+  </div>
+</section>
+
+<!-- ================= BANDEAU DE CONFIANCE ================= -->
+<div class="confiance" aria-label="L'essentiel en bref">
+  <ul class="wrap">
+    <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M16 4 C10 12 9 16 9 19 a7 7 0 0 0 14 0 c0 -3 -1 -7 -7 -15z"/><path d="M13 20 a3 3 0 0 0 3 3"/></svg><span><b>Chauffage</b>Chaudières gaz &amp; fioul</span></li>
+    <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 10 H18 a4 4 0 0 1 4 4 V18"/><path d="M6 6 V14"/><path d="M19 22 l3 4 3 -4"/><path d="M22 18 v2"/></svg><span><b>Plomberie</b>Eau, sanitaires, réseaux</span></li>
+    <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M16 4 V28 M5.6 10 L26.4 22 M5.6 22 L26.4 10"/><path d="M13 6 l3 3 3 -3 M13 26 l3 -3 3 3"/></svg><span><b>Climatisation</b>Confort d'été</span></li>
+    <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M16 29 C16 29 7 19 7 13 a9 9 0 0 1 18 0 c0 6 -9 16 -9 16z"/><circle cx="16" cy="13" r="3.2"/></svg><span><b>Établissement</b>Rue de Paris, Amiens</span></li>
+    <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="16" cy="16" r="11"/><path d="M5 16 H27 M16 5 c-4 4 -4 18 0 22 M16 5 c4 4 4 18 0 22"/></svg><span><b>Intervention</b>Amiens &amp; environs</span></li>
+  </ul>
+</div>
+
+<!-- ================= SERVICES ================= -->
+<section class="sec sec--nuit" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="caps">Le savoir-faire de la maison</span>
+      <h2>Trois métiers, <em>une même exigence</em></h2>
+      <div class="ornement"><svg viewBox="0 0 20 20"><path d="M10 2 L13 10 L10 18 L7 10z" fill="currentColor"/></svg></div>
+      <p>De la chaudière qui ronronne au robinet qui goutte, Ets Michel Cordier prend en charge l'ensemble de vos installations de chauffage, de plomberie et de climatisation.</p>
+    </div>
+    <div class="services">
+      <article class="service orne reveal">
+        <span class="service__num">i.</span>
+        <div class="service__ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="7" y="4" width="18" height="24" rx="2"/><rect x="11" y="8" width="10" height="4"/><path d="M16 24 c-3 -1.5 -3 -5 0 -7.5 c0 2 2 2.2 2 .5 c2 2.5 1.5 6 -2 7z"/></svg></div>
+        <h3>Chaudières gaz</h3>
+        <p>Installation et remplacement de chaudières murales ou au sol, réglages soignés et mise en service dans les règles de l'art.</p>
+      </article>
+      <article class="service orne reveal d1">
+        <span class="service__num">ii.</span>
+        <div class="service__ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="6" y="8" width="20" height="20" rx="2"/><path d="M13 8 V4 H19 V8"/><path d="M10 14 H22 M10 18 H22"/><circle cx="16" cy="23.5" r="2"/></svg></div>
+        <h3>Chaudières fioul</h3>
+        <p>Suivi, réparation et réglage de votre chaudière fioul existante, avec un conseil honnête lorsque son remplacement devient pertinent.</p>
+      </article>
+      <article class="service orne reveal d2">
+        <span class="service__num">iii.</span>
+        <div class="service__ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="5" y="7" width="22" height="20" rx="2"/><path d="M5 12 H27 M11 4 V9 M21 4 V9"/><path d="M11 19 l3 3 7 -7"/></svg></div>
+        <h3>Entretien annuel</h3>
+        <p>Nettoyage, contrôle de combustion et vérifications de sécurité, puis remise de l'attestation d'entretien à conserver.</p>
+      </article>
+      <article class="service orne reveal">
+        <span class="service__num">iv.</span>
+        <div class="service__ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M20 4 a6 6 0 0 0 -5 8.5 L5 22.5 a2.5 2.5 0 0 0 3.5 3.5 L18.5 16 A6 6 0 0 0 27 11 l-3.5 3.5 -3.5 -1 -1 -3.5z"/></svg></div>
+        <h3>Dépannage chauffage</h3>
+        <p>Panne, mise en sécurité, pression qui chute ou radiateurs froids : nous recherchons la cause et vous proposons la réparation adaptée.</p>
+      </article>
+      <article class="service orne reveal d1">
+        <span class="service__num">v.</span>
+        <div class="service__ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6 8 H17 a4 4 0 0 1 4 4 V15"/><path d="M6 5 V11 M12 5 H6"/><path d="M21 19 c-2 3 -2 4.5 0 5.5 c2 -1 2 -2.5 0 -5.5z"/><path d="M4 27 H28"/></svg></div>
+        <h3>Plomberie &amp; sanitaires</h3>
+        <p>Fuites, robinetterie, alimentation et évacuation, remplacement d'équipements sanitaires : des travaux nets, sans mauvaise surprise.</p>
+      </article>
+      <article class="service orne reveal d2">
+        <span class="service__num">vi.</span>
+        <div class="service__ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="4" y="7" width="24" height="10" rx="2"/><path d="M8 13 H24"/><path d="M10 21 q2 2 0 4 M16 21 q2 2 0 4 M22 21 q2 2 0 4"/></svg></div>
+        <h3>Climatisation</h3>
+        <p>Étude de vos pièces, conseil sur l'emplacement des unités, pose et entretien pour un été frais sans bruit ni courant d'air désagréable.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POURQUOI NOUS CHOISIR ================= -->
+<section class="sec sec--vert" id="atouts">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="caps">Pourquoi nous confier vos installations</span>
+      <h2>Le sérieux d'une <em>maison établie</em></h2>
+      <div class="ornement"><svg viewBox="0 0 20 20"><path d="M10 2 L13 10 L10 18 L7 10z" fill="currentColor"/></svg></div>
+    </div>
+    <div class="atouts">
+      <div class="atout reveal">
+        <svg class="atout__ico" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 46 V22 L27 9 L45 22 V46 Z"/><path d="M21 46 V32 H33 V46"/><path d="M5 46 H49"/></svg>
+        <h3>Une adresse à Amiens</h3>
+        <p>Un établissement bien réel, au 245-247 rue de Paris : vous savez où nous trouver et à qui vous adresser.</p>
+      </div>
+      <div class="atout reveal d1">
+        <svg class="atout__ico" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="18" cy="20" r="9"/><circle cx="36" cy="20" r="9"/><circle cx="27" cy="35" r="9"/></svg>
+        <h3>Trois métiers réunis</h3>
+        <p>Chauffage, plomberie et climatisation sous un même toit : un seul interlocuteur pour l'ensemble de votre confort.</p>
+      </div>
+      <div class="atout reveal d2">
+        <svg class="atout__ico" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M10 12 H44 V36 H24 L14 44 V36 H10 Z"/><path d="M18 22 H36 M18 28 H30"/></svg>
+        <h3>Un conseil franc</h3>
+        <p>Réparer ou remplacer ? Gaz, fioul ou autre solution ? Nous vous exposons les options avec clarté, sans pression.</p>
+      </div>
+      <div class="atout reveal d3">
+        <svg class="atout__ico" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M14 6 H34 L42 14 V48 H14 Z"/><path d="M34 6 V14 H42"/><path d="M20 24 H36 M20 31 H36 M20 38 H30"/></svg>
+        <h3>Des devis lisibles</h3>
+        <p>Chaque prestation est détaillée par écrit avant les travaux : vous décidez en connaissance de cause.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMMENT ÇA SE PASSE ================= -->
+<section class="sec sec--nuit" id="deroulement">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="caps">Comment ça se passe</span>
+      <h2>Quatre temps, <em>sans détour</em></h2>
+      <div class="ornement"><svg viewBox="0 0 20 20"><path d="M10 2 L13 10 L10 18 L7 10z" fill="currentColor"/></svg></div>
+    </div>
+    <div class="etapes">
+      <div class="etape reveal"><div class="etape__num">I</div><h3>Votre appel</h3><p>Vous nous joignez par téléphone ou via le formulaire en décrivant votre besoin ou votre panne.</p></div>
+      <div class="etape reveal d1"><div class="etape__num">II</div><h3>La visite</h3><p>Nous venons voir l'installation chez vous, à Amiens ou aux alentours, pour un diagnostic précis.</p></div>
+      <div class="etape reveal d2"><div class="etape__num">III</div><h3>Le devis</h3><p>Vous recevez une proposition écrite et détaillée, que vous prenez le temps d'étudier.</p></div>
+      <div class="etape reveal d3"><div class="etape__num">IV</div><h3>L'intervention</h3><p>Travaux réalisés proprement, explications à la mise en service et conseils d'utilisation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= À PROPOS ================= -->
+<section class="apropos" id="maison">
+  <div class="wrap apropos__grid">
+    <div class="facade orne reveal">
+      <svg class="trace" viewBox="0 0 400 300" role="img" aria-label="Façade d'un atelier de briques picardes, rue de Paris">
+        <path class="t" d="M30 260 H370"/>
+        <path class="t" d="M60 260 V110 L120 60 L180 110 V260"/>
+        <path class="t" d="M180 260 V90 H340 V260"/>
+        <path class="t" d="M176 90 H344 M180 98 H340"/>
+        <path class="t2" d="M60 130 H180 M60 150 H180 M60 170 H180 M60 190 H180 M60 210 H180 M60 230 H180 M60 250 H180"/>
+        <path class="t2" d="M80 130 V150 M110 150 V170 M140 130 V150 M95 170 V190 M150 190 V210 M80 210 V230 M125 230 V250 M165 170 V190"/>
+        <rect class="t" x="96" y="96" width="48" height="44" rx="2"/>
+        <path class="t2" d="M120 96 V140 M96 118 H144"/>
+        <rect class="t" x="200" y="120" width="54" height="64"/>
+        <rect class="t" x="266" y="120" width="54" height="64"/>
+        <path class="t2" d="M227 120 V184 M200 152 H254 M293 120 V184 M266 152 H320"/>
+        <path class="t" d="M226 260 V206 Q260 186 294 206 V260"/>
+        <path class="t2" d="M260 196 V260"/>
+        <path class="t" d="M196 104 H324"/>
+        <text x="260" y="112" text-anchor="middle" fill="#e8d5a0" font-family="Cormorant Garamond, serif" font-size="9" letter-spacing="1.6">ETS MICHEL CORDIER</text>
+        <path class="t2" d="M300 90 V70 H312 V90"/>
+        <path class="eau" d="M40 274 H360 M70 284 H330"/>
+      </svg>
+      <p class="facade__leg">245-247, rue de Paris — Amiens</p>
+    </div>
+    <div class="apropos__txt reveal d1">
+      <span class="caps">La maison</span>
+      <h2>Une enseigne du <em>quartier de la rue de Paris</em></h2>
+      <p>Les Établissements Michel Cordier — Cordier Michel Ets, société à responsabilité limitée — sont installés au 245-247 rue de Paris, l'une des grandes artères du sud d'Amiens. La maison réunit trois savoir-faire complémentaires : la plomberie, le chauffage au gaz et au fioul, et la climatisation.</p>
+      <p>Particuliers comme professionnels y trouvent un interlocuteur unique pour entretenir une chaudière, remettre en état une installation sanitaire ou rafraîchir un logement. Chaque intervention commence par l'écoute et se termine par des explications claires, pour que vous restiez maître de votre installation.</p>
+      <div class="signature">
+        <div><small>Raison sociale</small><span>Cordier Michel Ets (S.A.R.L.)</span></div>
+        <div><small>Adresse</small><span>245-247 rue de Paris</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RÉALISATIONS & TARIFS ================= -->
+<section class="sec sec--motif" id="realisations">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="caps">Types d'installations</span>
+      <h2>Le cabinet <em>des réalisations</em></h2>
+      <div class="ornement"><svg viewBox="0 0 20 20"><path d="M10 2 L13 10 L10 18 L7 10z" fill="currentColor"/></svg></div>
+      <p>Quelques planches illustrant les installations sur lesquelles nous intervenons couramment.</p>
+    </div>
+    <div class="galerie">
+      <figure class="planche orne reveal" style="margin:0">
+        <svg class="trace" viewBox="0 0 200 200" aria-hidden="true">
+          <path class="t" d="M92 40 V22 H108 V40"/>
+          <rect class="t" x="62" y="40" width="76" height="104" rx="6"/>
+          <rect class="t2" x="74" y="54" width="52" height="16" rx="2"/>
+          <circle class="t2" cx="82" cy="84" r="4"/><circle class="t2" cx="100" cy="84" r="4"/><circle class="t2" cx="118" cy="84" r="4"/>
+          <path d="M100 128 c-9 -4 -9 -15 -1 -22 c0 6 5 6 5 1 c6 6 6 16 -4 21z" fill="rgba(232,213,160,.85)" stroke="#c8a24a" stroke-width=".8"/>
+          <path class="t" d="M72 144 V176 M88 144 V176 M112 144 V176 M128 144 V176 M50 176 H150"/>
+          <path class="t2" d="M66 160 H78 M82 164 H94 M106 160 H118 M122 164 H134"/>
+        </svg>
+        <figcaption><span class="num">Planche I</span><h3>Chaudière murale gaz</h3><p>Pose, remplacement et mise en service.</p></figcaption>
+      </figure>
+      <figure class="planche orne reveal d1" style="margin:0">
+        <svg class="trace" viewBox="0 0 200 200" aria-hidden="true">
+          <path class="t" d="M88 50 V24 H104 V50"/>
+          <rect class="t" x="52" y="50" width="96" height="118" rx="4"/>
+          <path class="t2" d="M52 74 H148 M66 88 H134 M66 98 H134 M66 108 H134"/>
+          <rect class="t2" x="80" y="124" width="40" height="26" rx="2"/>
+          <circle class="t" cx="100" cy="137" r="7"/>
+          <path class="t" d="M40 168 H160"/>
+          <path class="t" d="M148 110 H170 V168"/>
+          <path class="t2" d="M164 130 H176"/>
+          <path class="t2" d="M60 62 H80"/>
+        </svg>
+        <figcaption><span class="num">Planche II</span><h3>Chaudière fioul au sol</h3><p>Entretien, réglage et dépannage.</p></figcaption>
+      </figure>
+      <figure class="planche orne reveal d2" style="margin:0">
+        <svg class="trace" viewBox="0 0 200 200" aria-hidden="true">
+          <path class="t" d="M40 120 H160 V134 Q160 160 130 160 H70 Q40 160 40 134 Z"/>
+          <path class="t" d="M66 160 L62 172 M134 160 L138 172"/>
+          <path class="t" d="M140 120 V66 Q140 52 128 52 Q116 52 116 64"/>
+          <path class="t2" d="M110 64 H122"/>
+          <path class="t2" d="M116 72 v6 M112 80 v6 M120 80 v6"/>
+          <path class="t" d="M150 82 H166 M158 82 V74"/>
+          <rect class="t2" x="44" y="40" width="44" height="56" rx="20"/>
+          <path class="eau" d="M50 132 Q70 128 90 132 T130 132 T154 132"/>
+        </svg>
+        <figcaption><span class="num">Planche III</span><h3>Salle d'eau &amp; sanitaires</h3><p>Robinetterie, alimentation, évacuation.</p></figcaption>
+      </figure>
+      <figure class="planche orne reveal d3" style="margin:0">
+        <svg class="trace" viewBox="0 0 200 200" aria-hidden="true">
+          <rect class="t" x="34" y="42" width="132" height="40" rx="8"/>
+          <path class="t2" d="M44 70 H156 M44 76 H156"/>
+          <circle class="t2" cx="152" cy="54" r="3"/>
+          <path class="t2 chaleur" d="M60 96 q6 8 0 16 q-6 8 0 16"/>
+          <path class="t2 chaleur" d="M100 96 q6 8 0 16 q-6 8 0 16"/>
+          <path class="t2 chaleur" d="M140 96 q6 8 0 16 q-6 8 0 16"/>
+          <rect class="t" x="56" y="144" width="88" height="40" rx="3"/>
+          <circle class="t" cx="84" cy="164" r="14"/>
+          <path class="t2" d="M84 150 V178 M70 164 H98 M74 154 L94 174 M94 154 L74 174"/>
+          <path class="t2" d="M110 154 H134 M110 162 H134 M110 170 H134"/>
+        </svg>
+        <figcaption><span class="num">Planche IV</span><h3>Climatisation</h3><p>Unités intérieure et extérieure.</p></figcaption>
+      </figure>
+    </div>
+
+    <div class="tarifs orne reveal">
+      <div>
+        <span class="caps">Tarifs</span>
+        <h3 style="margin-top:12px">Des prix <em>établis sur devis</em></h3>
+        <p>Chaque logement est différent : nous préférons voir votre installation avant de chiffrer. Le devis détaillé vous est remis avant tout engagement.</p>
+        <a class="btn btn--ligne" href="#contact" style="margin-top:10px">Demander mon devis</a>
+      </div>
+      <ul>
+        <li>Entretien annuel de chaudière<span class="pts"></span><em>Sur devis</em></li>
+        <li>Remplacement de chaudière gaz<span class="pts"></span><em>Sur devis</em></li>
+        <li>Dépannage chauffage<span class="pts"></span><em>Sur devis</em></li>
+        <li>Travaux de plomberie<span class="pts"></span><em>Sur devis</em></li>
+        <li>Pose de climatisation<span class="pts"></span><em>Sur devis</em></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AVIS ================= -->
+<section class="sec sec--nuit" id="avis">
+  <div class="wrap">
+    <div class="avis orne reveal">
+      <svg class="avis__ico" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M30 8 l6.2 12.6 13.8 2 -10 9.8 2.4 13.8 L30 39.7 17.6 46.2 20 32.4 10 22.6 l13.8 -2z"/></svg>
+      <span class="caps">Vos avis comptent</span>
+      <h2 style="margin-top:12px">Vous avez fait appel <em>à la maison Cordier ?</em></h2>
+      <p>Votre retour aide d'autres Amiénois à choisir leur artisan en confiance. Quelques mots sur la qualité de l'intervention, l'accueil ou le respect des délais suffisent.</p>
+      <a class="btn btn--or" href="https://www.hellowatt.fr/chauffage/chauffagistes/somme/amiens" target="_blank" rel="noopener">Laisser un avis sur HelloWatt</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec sec--vert" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="caps">Questions fréquentes</span>
+      <h2>Ce que l'on <em>nous demande souvent</em></h2>
+      <div class="ornement"><svg viewBox="0 0 20 20"><path d="M10 2 L13 10 L10 18 L7 10z" fill="currentColor"/></svg></div>
+    </div>
+    <div class="faq reveal">
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false">L'entretien de ma chaudière est-il obligatoire ?<span class="plus" aria-hidden="true"></span></button>
+        <div class="faq__r"><div><p>Oui : en France, les chaudières gaz et fioul d'une puissance comprise entre 4 et 400 kW doivent être entretenues chaque année par un professionnel, qui vous remet ensuite une attestation. Au-delà de l'obligation, un entretien régulier aide à garder un appareil sûr et performant.</p></div></div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false">Ma chaudière fioul doit-elle être remplacée ?<span class="plus" aria-hidden="true"></span></button>
+        <div class="faq__r"><div><p>Pas nécessairement. L'installation de chaudières fioul neuves est encadrée depuis 2022, mais une chaudière existante peut continuer d'être entretenue et réparée. Lors de notre visite, nous faisons le point avec vous sur son état et sur les alternatives possibles, sans vous imposer de choix.</p></div></div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false">Que faire si je sens une odeur de gaz ?<span class="plus" aria-hidden="true"></span></button>
+        <div class="faq__r"><div><p>Fermez le robinet de gaz, aérez, n'actionnez aucun interrupteur ni appareil électrique et quittez le logement. Appelez ensuite le numéro Urgence Sécurité Gaz (0 800 47 33 33) ou les pompiers (18 ou 112). Une fois la situation sécurisée, nous pouvons intervenir sur l'installation.</p></div></div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false">Peut-on installer une climatisation en appartement ?<span class="plus" aria-hidden="true"></span></button>
+        <div class="faq__r"><div><p>Souvent, oui, mais cela dépend de la configuration et, en copropriété, du règlement et de l'accord éventuel nécessaire pour l'unité extérieure. Nous étudions votre logement et vous indiquons les démarches à prévoir avant toute pose.</p></div></div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false">Intervenez-vous en dehors d'Amiens ?<span class="plus" aria-hidden="true"></span></button>
+        <div class="faq__r"><div><p>Nous intervenons à Amiens et dans les communes environnantes. Le plus simple est de nous appeler en précisant votre adresse : nous vous dirons rapidement si nous pouvons nous déplacer.</p></div></div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false">Comment obtenir un devis ?<span class="plus" aria-hidden="true"></span></button>
+        <div class="faq__r"><div><p>Par téléphone au 03 22 95 30 26, par e-mail ou via le formulaire ci-dessous. Décrivez votre besoin et, si possible, la marque et l'âge approximatif de votre appareil : nous convenons ensuite d'une visite pour établir un devis précis.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HORAIRES & ADRESSE ================= -->
+<section class="sec sec--nuit" id="horaires">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="caps">Nous trouver</span>
+      <h2>Horaires <em>&amp; adresse</em></h2>
+      <div class="ornement"><svg viewBox="0 0 20 20"><path d="M10 2 L13 10 L10 18 L7 10z" fill="currentColor"/></svg></div>
+    </div>
+    <div class="infos">
+      <div class="carte-info orne reveal">
+        <h3>Heures d'ouverture</h3>
+        <p class="sous">Horaires indiqués à titre indicatif — interventions sur rendez-vous.</p>
+        <span class="statut" id="statut"><i></i><span>Horaires</span></span>
+        <table class="horaires">
+          <tbody>
+            <tr data-day="1"><td>Lundi</td><td>08h00 – 17h00</td></tr>
+            <tr data-day="2"><td>Mardi</td><td>08h00 – 17h00</td></tr>
+            <tr data-day="3"><td>Mercredi</td><td>08h00 – 17h00</td></tr>
+            <tr data-day="4"><td>Jeudi</td><td>08h00 – 17h00</td></tr>
+            <tr data-day="5"><td>Vendredi</td><td>08h00 – 17h00</td></tr>
+            <tr data-day="6" class="ferme"><td>Samedi</td><td>Fermé</td></tr>
+            <tr data-day="0" class="ferme"><td>Dimanche</td><td>Fermé</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="carte-info orne reveal d1">
+        <h3>L'établissement</h3>
+        <p class="adresse">245-247 rue de Paris<br>80000 Amiens</p>
+        <div class="plan" aria-hidden="true">
+          <svg viewBox="0 0 400 150">
+            <rect width="400" height="150" fill="#13241e"/>
+            <path d="M0 40 Q120 60 200 50 T400 30" stroke="#2c4639" stroke-width="10" fill="none"/>
+            <path d="M40 150 L180 0" stroke="#2c4639" stroke-width="7" fill="none"/>
+            <path d="M260 150 L330 0" stroke="#2c4639" stroke-width="5" fill="none"/>
+            <path d="M0 105 L400 120" stroke="#c8a24a" stroke-width="3" stroke-dasharray="1 0" fill="none" opacity=".8"/>
+            <text x="16" y="98" fill="#9aa89f" font-family="Lato, sans-serif" font-size="10" letter-spacing="2">RUE DE PARIS</text>
+            <circle cx="232" cy="114" r="16" fill="rgba(200,162,74,.2)"/>
+            <circle cx="232" cy="114" r="7" fill="#c8a24a"/>
+            <text x="252" y="100" fill="#e8d5a0" font-family="Cormorant Garamond, serif" font-size="15" font-style="italic">Ets Michel Cordier</text>
+          </svg>
+        </div>
+        <ul class="coord">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:+33322953026">03 22 95 30 26</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:roger.cordier2@wanadoo.fr">roger.cordier2@wanadoo.fr</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>Amiens et communes environnantes</li>
+        </ul>
+        <a class="btn btn--or" href="https://www.google.com/maps/search/?api=1&amp;query=245-247+rue+de+Paris+80000+Amiens" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l18-8-8 18-2-8z"/></svg>Itinéraire</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="sec sec--motif" id="contact">
+  <div class="wrap contact__grid">
+    <div class="contact__intro reveal">
+      <span class="caps">Contact &amp; devis</span>
+      <h2>Parlons de <em>votre installation</em></h2>
+      <p>Une chaudière à entretenir, une fuite à reprendre, un projet de climatisation ? Laissez-nous quelques lignes : nous revenons vers vous pour convenir d'un rendez-vous.</p>
+      <a class="contact__tel" href="tel:+33322953026">03 22 95 30 26</a>
+      <p style="font-size:14px">Du lundi au vendredi, de 8h00 à 17h00.</p>
+    </div>
+    <form class="orne reveal d1" id="form" novalidate>
+      <div class="champs2">
+        <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" placeholder="Votre nom" required></div>
+        <div class="champ"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" placeholder="06 00 00 00 00"></div>
+      </div>
+      <div class="champ"><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="vous@exemple.fr"></div>
+      <div class="champ"><label for="objet">Votre demande</label>
+        <select id="objet" name="objet">
+          <option>Entretien de chaudière</option>
+          <option>Remplacement / installation de chaudière</option>
+          <option>Dépannage chauffage</option>
+          <option>Plomberie / sanitaires</option>
+          <option>Climatisation</option>
+          <option>Autre demande</option>
+        </select>
+      </div>
+      <div class="champ"><label for="message">Message</label><textarea id="message" name="message" placeholder="Décrivez votre besoin, votre adresse et vos disponibilités…"></textarea></div>
+      <button class="btn btn--or" type="submit">Envoyer ma demande</button>
+      <p class="form__note">L'envoi ouvre votre messagerie avec un e-mail prérempli à destination de l'entreprise.</p>
+      <p class="form__msg" id="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ================= PIED DE PAGE ================= -->
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a href="#accueil" class="brand"><span class="brand__mono">MC</span><span class="brand__txt">Ets Michel Cordier<small>Amiens · rue de Paris</small></span></a>
+      <p>Plomberie, chauffage au gaz et au fioul, climatisation. Entretien, dépannage, installation et conseil à Amiens et dans ses environs.</p>
+      <p style="font-size:13px">Cordier Michel Ets — S.A.R.L.</p>
+    </div>
+    <div>
+      <h4>Coordonnées</h4>
+      <ul>
+        <li>245-247 rue de Paris<br>80000 Amiens</li>
+        <li><a href="tel:+33322953026">03 22 95 30 26</a></li>
+        <li><a href="mailto:roger.cordier2@wanadoo.fr">roger.cordier2@wanadoo.fr</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Horaires</h4>
+      <ul>
+        <li>Lundi – vendredi : 8h00 – 17h00</li>
+        <li>Samedi &amp; dimanche : fermé</li>
+        <li style="font-size:13px">Horaires indicatifs, sur rendez-vous</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot__bas">
+    <span>© Ets Michel Cordier — Chauffagiste à Amiens</span>
+    <span><a href="#services" style="text-decoration:none">Savoir-faire</a> · <a href="#faq" style="text-decoration:none">FAQ</a> · <a href="#contact" style="text-decoration:none">Contact</a></span>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="appel-flottant" href="tel:+33322953026" aria-label="Appeler Ets Michel Cordier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+
+<script>
+(function(){
+  // Tracé animé : longueur normalisée
+  document.querySelectorAll('.trace.anim .t, .trace.anim .t2').forEach(function(el){el.setAttribute('pathLength','1');});
+
+  // Navigation
+  var nav=document.getElementById('nav');
+  var fab=document.querySelector('.appel-flottant');
+  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>30);fab.classList.toggle('show',window.scrollY>window.innerHeight*.7);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  function fermer(){menu.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Ouvrir le menu');document.body.style.overflow='';}
+  burger.addEventListener('click',function(){
+    var o=menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded',o?'true':'false');
+    burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');
+    document.body.style.overflow=o?'hidden':'';
+  });
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',fermer);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fermer();});
+
+  // Apparitions
+  var els=document.querySelectorAll('.reveal');
+  var reduit=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduit||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('visible');});}
+  else{
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(e){io.observe(e);});
+  }
+
+  // Horaires : jour courant + statut
+  var now=new Date(),jour=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  document.querySelectorAll('.horaires tr[data-day]').forEach(function(tr){if(+tr.dataset.day===jour)tr.classList.add('today');});
+  var statut=document.getElementById('statut');
+  var ouvert=jour>=1&&jour<=5&&h>=8&&h<17;
+  statut.classList.toggle('ouvert',ouvert);
+  statut.querySelector('span').textContent=ouvert?'Ouvert en ce moment':'Fermé actuellement';
+
+  // FAQ
+  document.querySelectorAll('.faq__q').forEach(function(b){
+    b.addEventListener('click',function(){
+      var item=b.parentNode,o=!item.classList.contains('open');
+      document.querySelectorAll('.faq__item.open').forEach(function(i){i.classList.remove('open');i.querySelector('.faq__q').setAttribute('aria-expanded','false');});
+      if(o){item.classList.add('open');b.setAttribute('aria-expanded','true');}
+    });
+  });
+
+  // Formulaire -> mailto
+  var form=document.getElementById('form'),msg=document.getElementById('form-msg');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=form.elements;
+    if(!f.nom.value.trim()){msg.textContent='Merci d\'indiquer votre nom.';msg.classList.add('show');f.nom.focus();return;}
+    var corps='Nom : '+f.nom.value+'\nTéléphone : '+f.tel.value+'\nE-mail : '+f.email.value+'\nDemande : '+f.objet.value+'\n\n'+f.message.value;
+    window.location.href='mailto:roger.cordier2@wanadoo.fr?subject='+encodeURIComponent('Demande de devis – '+f.objet.value)+'&body='+encodeURIComponent(corps);
+    msg.textContent='Maquette de démonstration : votre messagerie s\'ouvre avec la demande préremplie.';
+    msg.classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>

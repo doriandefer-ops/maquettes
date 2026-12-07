@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duday Fils – Chauffagiste à Amiens</title>
+<meta name="description" content="Duday Fils, entreprise familiale du bâtiment tous corps d'état au 20 rue Saint-Fuscien à Amiens : chaudières gaz et fioul, fenêtres, volets, portes extérieures et isolation. Qualifications QUALIBAT. Devis au 03 22 91 61 58.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700;800;900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#20262e;
+  --acier:#46505c;
+  --beton:#eceeef;
+  --jaune:#f5b800;
+  --plan:#2f6fb3;
+  --blanc:#ffffff;
+  --texte:#2b323b;
+  --texte-doux:#56606c;
+  --trait:#c9ced3;
+  --titre:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --corps:"Inter Tight",system-ui,-apple-system,sans-serif;
+  --larg:1280px;
+  --hachures:repeating-linear-gradient(-45deg,var(--jaune) 0 14px,var(--nuit) 14px 28px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--beton);color:var(--texte);font-family:var(--corps);font-size:1.02rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--titre);margin:0;line-height:.95;text-transform:uppercase;letter-spacing:.01em}
+p{margin:0 0 1em}
+.wrap{max-width:var(--larg);margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:2px}
+.mono{font-family:var(--corps);font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.hachure{height:12px;background:var(--hachures)}
+
+/* ===== Nav ===== */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--nuit);color:var(--blanc);border-bottom:3px solid var(--jaune)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .bloc{width:34px;height:34px;background:var(--jaune);color:var(--nuit);display:grid;place-items:center;font-family:var(--titre);font-weight:900;font-size:1.3rem;clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
+.logo b{font-family:var(--titre);font-size:1.6rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.logo small{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#aeb6c0;font-weight:600}
+.menu{display:flex;list-style:none;margin:0;padding:0;gap:2px}
+.menu a{display:block;text-decoration:none;padding:8px 12px;font-family:var(--titre);font-weight:700;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:#dfe3e8;transition:background .2s,color .2s}
+.menu a:hover{background:var(--jaune);color:var(--nuit)}
+.nav-tel{font-family:var(--titre);font-weight:800;font-size:1.15rem;letter-spacing:.04em;text-decoration:none;background:var(--jaune);color:var(--nuit);padding:7px 14px;white-space:nowrap}
+.burger{display:none;width:46px;height:42px;background:var(--acier);border:0;cursor:pointer;position:relative;padding:0}
+.burger i{position:absolute;left:12px;right:12px;height:3px;background:var(--jaune);transition:transform .3s,opacity .3s}
+.burger i:nth-child(1){top:12px}.burger i:nth-child(2){top:19.5px}.burger i:nth-child(3){top:27px}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+/* ===== En-tête mosaïque ===== */
+.tete{padding:84px 0 24px}
+.mosaique{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(150px,auto);gap:12px}
+.tuile{position:relative;padding:26px;overflow:hidden}
+.tuile .ref{position:absolute;top:12px;right:14px;font-family:var(--corps);font-size:.66rem;font-weight:700;letter-spacing:.16em;opacity:.75}
+.t-titre{grid-column:span 7;grid-row:span 2;background:var(--nuit);color:var(--blanc);padding:44px 40px 36px;display:flex;flex-direction:column;justify-content:flex-end}
+.t-titre::before{content:"";position:absolute;inset:0 0 auto 0;height:14px;background:var(--hachures)}
+.t-titre::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.t-titre>*{position:relative;z-index:1}
+.t-titre .ref{top:28px;color:var(--jaune);opacity:1}
+.t-titre .eyebrow{color:var(--jaune);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.t-titre .eyebrow::before{content:"";width:28px;height:3px;background:var(--jaune)}
+.t-titre h1{font-size:clamp(4rem,10vw,9.6rem);font-weight:900;line-height:.82;letter-spacing:-.005em}
+.t-titre h1 span{color:var(--jaune)}
+.t-titre .accroche{font-size:1.18rem;max-width:40ch;color:#d5dae0;margin:20px 0 26px}
+.t-titre .accroche b{color:var(--blanc)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--titre);font-weight:800;font-size:1.2rem;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;padding:13px 22px;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s,box-shadow .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-jaune{background:var(--jaune);color:var(--nuit)}
+.btn-jaune:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--blanc)}
+.btn-contour{border-color:var(--blanc);color:var(--blanc);background:transparent}
+.btn-contour:hover{background:var(--blanc);color:var(--nuit)}
+.btn-nuit{background:var(--nuit);color:var(--blanc)}
+.btn-nuit:hover{background:var(--plan)}
+.btn-ligne{border-color:var(--nuit);color:var(--nuit);background:transparent}
+.btn-ligne:hover{background:var(--nuit);color:var(--jaune)}
+
+.t-coupe{grid-column:span 5;grid-row:span 2;background:var(--plan);color:var(--blanc);padding:20px;
+  background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:60px 60px,60px 60px,12px 12px,12px 12px}
+.t-coupe .ref{color:var(--blanc);opacity:.9}
+.t-coupe h2{font-size:1.3rem;letter-spacing:.08em;margin-bottom:6px}
+.t-coupe svg{width:100%;height:auto}
+.cartouche{display:grid;grid-template-columns:1fr auto;border:1px solid rgba(255,255,255,.7);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;margin-top:8px}
+.cartouche span{padding:5px 8px}
+.cartouche span+span{border-left:1px solid rgba(255,255,255,.7)}
+
+.t-labels{grid-column:span 5;background:var(--blanc);border-top:6px solid var(--nuit)}
+.t-labels h2{font-size:1.5rem;margin-bottom:14px;color:var(--nuit)}
+.t-labels .ref{color:var(--acier)}
+.labels{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.labels li{display:grid;grid-template-columns:42px 1fr;align-items:center;gap:12px;border:1px solid var(--trait);padding:8px 10px;transition:border-color .2s,transform .2s}
+.labels li:hover{border-color:var(--nuit);transform:translateX(4px)}
+.labels svg{width:42px;height:42px}
+.labels b{font-family:var(--titre);font-size:1.1rem;letter-spacing:.05em;display:block;line-height:1;color:var(--nuit)}
+.labels small{font-size:.86rem;color:var(--texte-doux)}
+
+.t-adresse{grid-column:span 4;background:var(--acier);color:var(--blanc);display:flex;flex-direction:column;justify-content:space-between}
+.t-adresse .ref{color:var(--jaune);opacity:1}
+.t-adresse .num{font-family:var(--titre);font-weight:900;font-size:5rem;line-height:.8;color:var(--jaune)}
+.t-adresse p{margin:6px 0 12px;font-size:1.05rem}
+.t-adresse p b{font-family:var(--titre);font-size:1.6rem;letter-spacing:.03em;text-transform:uppercase;display:block;line-height:1}
+.t-adresse a{font-family:var(--titre);font-weight:700;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;display:inline-flex;gap:8px;align-items:center;border-bottom:2px solid var(--jaune);align-self:flex-start}
+.t-appel{grid-column:span 3;background:var(--jaune);color:var(--nuit);text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;transition:background .2s}
+.t-appel:hover{background:#ffc928}
+.t-appel svg{width:44px;height:44px;transition:transform .3s}
+.t-appel:hover svg{transform:rotate(-14deg) scale(1.08)}
+.t-appel b{font-family:var(--titre);font-weight:900;font-size:2rem;line-height:1;display:block}
+.t-appel small{font-weight:600}
+
+/* ===== Bandeau confiance ===== */
+.confiance{background:var(--nuit);color:var(--blanc)}
+.confiance ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.confiance li{padding:18px 18px;display:flex;gap:12px;align-items:center;font-size:.9rem;line-height:1.3}
+.confiance li+li{border-left:1px solid rgba(255,255,255,.14)}
+.confiance li b{font-family:var(--titre);font-size:1.2rem;letter-spacing:.04em;text-transform:uppercase;display:block;color:var(--jaune);font-weight:800}
+.confiance svg{width:30px;height:30px;flex:none}
+
+/* ===== Sections ===== */
+section.bloc{padding:88px 0 10px}
+.s-tete{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:end;margin-bottom:38px}
+.plaque{background:var(--nuit);color:var(--jaune);font-family:var(--titre);font-weight:900;font-size:3.4rem;line-height:1;padding:12px 16px 8px;position:relative;min-width:96px;text-align:center}
+.plaque::before,.plaque::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:#7f8994;top:6px}
+.plaque::before{left:6px}.plaque::after{right:6px}
+.plaque small{display:block;font-family:var(--corps);font-size:.56rem;letter-spacing:.2em;color:#aeb6c0;font-weight:600;margin-top:4px}
+.s-tete .mono{color:var(--plan);display:block;margin-bottom:8px}
+.s-tete h2{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:800;color:var(--nuit)}
+.s-tete h2 span{color:var(--acier);font-weight:600}
+.s-tete p{grid-column:2;max-width:64ch;color:var(--texte-doux);margin:10px 0 0}
+
+/* Lots / services */
+.lots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.lot{background:var(--blanc);padding:24px 22px 26px;position:relative;border-bottom:4px solid var(--trait);transition:transform .25s,border-color .25s,box-shadow .25s}
+.lot:hover{transform:translateY(-5px);border-color:var(--jaune);box-shadow:0 16px 30px -20px rgba(32,38,46,.55)}
+.lot .lot-n{position:absolute;top:16px;right:16px;font-family:var(--titre);font-weight:800;font-size:1rem;letter-spacing:.06em;color:var(--plan)}
+.lot svg{width:56px;height:56px;margin-bottom:16px}
+.lot h3{font-size:1.65rem;font-weight:800;color:var(--nuit);margin-bottom:8px}
+.lot p{font-size:.95rem;color:var(--texte-doux);margin:0}
+.lot .tag{display:inline-block;margin-top:14px;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:3px 7px;background:var(--beton);color:var(--acier)}
+.lot.cle{background:var(--nuit);border-bottom-color:var(--jaune)}
+.lot.cle h3{color:var(--blanc)}
+.lot.cle p{color:#c7cdd4}
+.lot.cle .lot-n{color:var(--jaune)}
+.lot.cle .tag{background:var(--jaune);color:var(--nuit)}
+
+/* Atouts */
+.atouts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--blanc);border:2px solid var(--nuit)}
+.atout{padding:30px 26px;position:relative}
+.atout+.atout{border-left:2px solid var(--nuit)}
+.atout .ico{width:52px;height:52px;background:var(--jaune);display:grid;place-items:center;margin-bottom:18px;clip-path:polygon(0 0,100% 0,100% 75%,75% 100%,0 100%)}
+.atout .ico svg{width:30px;height:30px}
+.atout h3{font-size:1.6rem;line-height:1.02;color:var(--nuit);margin-bottom:10px;font-weight:800}
+.atout p{font-size:.96rem;color:var(--texte-doux);margin:0}
+
+/* Étapes */
+.etapes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:e}
+.etape{background:var(--nuit);color:var(--blanc);padding:26px 24px 28px;position:relative;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
+.etape:last-child{clip-path:none}
+.etape .n{font-family:var(--titre);font-weight:900;font-size:4.2rem;line-height:.8;color:var(--jaune);display:block;margin-bottom:14px}
+.etape .n small{font-family:var(--corps);font-size:.62rem;letter-spacing:.2em;color:#aeb6c0;margin-left:6px;vertical-align:top;font-weight:600}
+.etape h3{font-size:1.55rem;margin-bottom:8px}
+.etape p{font-size:.93rem;color:#c7cdd4;margin:0;padding-right:18px}
+
+/* À propos */
+.apropos{display:grid;grid-template-columns:1.1fr 1fr;gap:12px}
+.apropos .texte{background:var(--blanc);padding:38px 40px;border-left:8px solid var(--jaune)}
+.apropos .texte p{font-size:1.08rem}
+.apropos .texte p:first-child{font-size:1.32rem;color:var(--nuit);font-weight:500;line-height:1.45}
+.fiche{background:var(--nuit);color:var(--blanc);padding:30px}
+.fiche h3{font-size:1.5rem;color:var(--jaune);margin-bottom:14px}
+.fiche dl{display:grid;grid-template-columns:auto 1fr;margin:0;font-size:.95rem}
+.fiche dt,.fiche dd{padding:10px 0;border-top:1px dashed rgba(255,255,255,.22);margin:0}
+.fiche dt{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#aeb6c0;font-weight:700;padding-right:16px;padding-top:13px}
+.fiche a{color:var(--jaune);text-decoration:none}
+
+/* Réalisations */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.plan-c{margin:0;background:var(--blanc);border:1px solid var(--trait);transition:transform .25s,box-shadow .25s}
+.plan-c:hover{transform:translateY(-4px);box-shadow:0 18px 30px -22px rgba(32,38,46,.7)}
+.plan-c svg{width:100%;height:auto;background:var(--plan)}
+.plan-c figcaption{padding:16px 18px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start}
+.plan-c .pl{grid-row:span 2;font-family:var(--titre);font-weight:900;font-size:1.9rem;line-height:1;background:var(--jaune);color:var(--nuit);padding:6px 8px}
+.plan-c h3{font-size:1.3rem;color:var(--nuit)}
+.plan-c p{font-size:.9rem;color:var(--texte-doux);margin:0}
+.devis{margin-top:12px;display:grid;grid-template-columns:1fr 1.3fr;gap:12px}
+.devis .panneau{background:var(--jaune);color:var(--nuit);padding:34px;position:relative}
+.devis .panneau::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--hachures)}
+.devis .panneau h3{font-size:2.6rem;font-weight:900;margin-bottom:12px}
+.devis .panneau p{font-weight:500;max-width:46ch}
+.bordereau{background:var(--blanc);padding:26px 30px}
+.bordereau table{width:100%;border-collapse:collapse;font-size:.95rem}
+.bordereau caption{text-align:left;font-family:var(--titre);font-weight:800;font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase;color:var(--nuit);padding-bottom:8px}
+.bordereau th,.bordereau td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--trait)}
+.bordereau thead th{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--texte-doux);border-bottom:2px solid var(--nuit)}
+.bordereau td:first-child{font-family:var(--titre);font-weight:800;color:var(--plan);width:56px}
+.bordereau td:last-child,.bordereau th:last-child{text-align:right;white-space:nowrap}
+.bordereau td:last-child span{background:var(--beton);padding:3px 8px;font-weight:600;font-size:.82rem}
+
+/* Avis */
+.avis{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;background:var(--blanc);padding:30px 34px;border:2px dashed var(--acier)}
+.avis svg{width:72px;height:72px}
+.avis h3{font-size:2.2rem;color:var(--nuit);margin-bottom:6px}
+.avis p{margin:0;color:var(--texte-doux);max-width:62ch}
+
+/* FAQ */
+.faq{display:grid;gap:8px;max-width:960px}
+.q{background:var(--blanc);border-left:6px solid var(--trait);transition:border-color .2s}
+.q.ouvert{border-left-color:var(--jaune)}
+.q button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:auto 1fr 32px;gap:16px;align-items:center;padding:18px 20px;font-family:var(--titre);font-weight:700;font-size:1.35rem;letter-spacing:.02em;text-transform:uppercase;color:var(--nuit);line-height:1.1}
+.q button:focus-visible{outline:3px solid var(--jaune);outline-offset:-3px}
+.q button .qn{font-size:1rem;color:var(--plan)}
+.q button .pm{width:32px;height:32px;background:var(--nuit);position:relative;transition:background .2s}
+.q button .pm::before,.q button .pm::after{content:"";position:absolute;left:9px;right:9px;top:15px;height:2px;background:var(--jaune);transition:transform .3s}
+.q button .pm::after{transform:rotate(90deg)}
+.q button[aria-expanded="true"] .pm::after{transform:rotate(0)}
+.q button:hover .pm{background:var(--plan)}
+.rep{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.rep>div{overflow:hidden}
+.rep p{margin:0;padding:0 20px 20px 62px;color:var(--texte-doux)}
+.q.ouvert .rep{grid-template-rows:1fr}
+
+/* Horaires & accès */
+.acces{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:12px}
+.acces>div{background:var(--blanc);padding:28px}
+.acces h3{font-size:1.7rem;color:var(--nuit);margin-bottom:12px}
+.acces .mono{color:var(--plan);display:block;margin-bottom:6px}
+.horaires{width:100%;border-collapse:collapse;font-size:.95rem}
+.horaires td{padding:8px 10px;border-bottom:1px solid var(--beton)}
+.horaires td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.horaires tr.auj{background:var(--jaune);color:var(--nuit);font-weight:700}
+.horaires tr.auj td:first-child::after{content:"Aujourd'hui";margin-left:8px;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;background:var(--nuit);color:var(--jaune);padding:2px 5px;vertical-align:middle}
+.mention{font-size:.86rem;color:var(--texte-doux);margin:12px 0 0}
+.acces .plan-situ{background:var(--nuit);color:var(--blanc);padding:0;display:flex;flex-direction:column}
+.plan-situ>svg{width:100%;height:auto}
+.plan-situ .bas{padding:20px 24px 24px}
+.plan-situ .bas p{margin:0 0 14px;color:#d5dae0}
+.plan-situ .bas b{font-family:var(--titre);font-size:1.6rem;text-transform:uppercase;letter-spacing:.03em;color:var(--blanc);display:block;line-height:1}
+.coord{list-style:none;padding:0;margin:0}
+.coord li{padding:12px 0;border-top:1px solid var(--beton);display:grid;gap:2px}
+.coord li span{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--texte-doux)}
+.coord a{font-weight:600;text-decoration:none;color:var(--nuit);word-break:break-word}
+.coord a:hover{color:var(--plan)}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1.5fr;gap:12px}
+.contact .intro{background:var(--nuit);color:var(--blanc);padding:34px;position:relative}
+.contact .intro::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:var(--hachures)}
+.contact .intro h3{font-size:2.4rem;margin:12px 0 14px}
+.contact .intro p{color:#c7cdd4}
+.contact .intro .coord li{border-top-color:rgba(255,255,255,.16)}
+.contact .intro .coord a{color:var(--jaune)}
+.contact .intro .coord span{color:#aeb6c0}
+form.bon{background:var(--blanc);padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;border-top:6px solid var(--plan)}
+form.bon .entete{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid var(--nuit);padding-bottom:10px}
+form.bon .entete b{font-family:var(--titre);font-size:1.5rem;letter-spacing:.05em;text-transform:uppercase;color:var(--nuit)}
+form.bon .entete span{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--texte-doux);align-self:end}
+.champ{display:flex;flex-direction:column;gap:6px}
+.champ.large{grid-column:1/-1}
+.champ label{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:var(--acier)}
+.champ input,.champ select,.champ textarea{font:inherit;padding:12px;border:1.5px solid var(--trait);background:var(--beton);color:var(--nuit);border-radius:0}
+.champ textarea{min-height:120px;resize:vertical}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-color:var(--plan);background:var(--blanc)}
+.cases{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
+.cases legend{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:var(--acier);margin-bottom:6px;padding:0}
+.cases label{cursor:pointer}
+.cases input{position:absolute;opacity:0}
+.cases span{display:inline-block;padding:8px 12px;border:1.5px solid var(--trait);font-weight:600;font-size:.88rem;transition:all .2s}
+.cases input:checked+span{background:var(--nuit);color:var(--jaune);border-color:var(--nuit)}
+.cases input:focus-visible+span{outline:3px solid var(--jaune)}
+form.bon .btn{justify-self:start}
+.form-msg{grid-column:1/-1;margin:0;font-weight:600;color:var(--plan);min-height:1.3em}
+
+/* Footer */
+footer{margin-top:96px;background:var(--nuit);color:#d5dae0}
+footer .geant{font-family:var(--titre);font-weight:900;font-size:clamp(3.4rem,13vw,12rem);line-height:.8;color:transparent;-webkit-text-stroke:1.5px #5b6673;text-transform:uppercase;padding:40px 0 22px;margin:0;letter-spacing:.01em;white-space:nowrap;overflow:hidden}
+.pied{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding:30px 0 34px;border-top:1px solid rgba(255,255,255,.14)}
+.pied h4{font-size:1.15rem;color:var(--jaune);letter-spacing:.08em;margin-bottom:12px;font-weight:800}
+.pied ul{list-style:none;margin:0;padding:0}
+.pied li{padding:3px 0;font-size:.94rem}
+.pied p{font-size:.94rem}
+.pied a{text-decoration:none;border-bottom:1px solid rgba(245,184,0,.5)}
+.pied a:hover{color:var(--jaune)}
+.colophon{border-top:1px solid rgba(255,255,255,.14);padding:14px 0;font-size:.78rem;color:#aeb6c0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.demo{background:#161a20;color:#9ba4ae;text-align:center;font-size:.76rem;padding:12px 16px}
+
+.appel-flottant{display:none;position:fixed;right:16px;bottom:16px;z-index:60;background:var(--jaune);color:var(--nuit);text-decoration:none;font-family:var(--titre);font-weight:900;font-size:1.2rem;letter-spacing:.06em;text-transform:uppercase;padding:12px 18px;align-items:center;gap:10px;box-shadow:0 0 0 3px var(--nuit),0 10px 24px -8px rgba(0,0,0,.5)}
+.appel-flottant svg{width:20px;height:20px}
+
+/* Animations */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+@keyframes flamme{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.82)}}
+.flamme{transform-origin:center bottom;transform-box:fill-box;animation:flamme 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation:none!important;transition:none!important}
+}
+
+/* Responsive */
+@media (max-width:1120px){
+  .menu{display:none}
+  .burger{display:block}
+  .menu.ouvert{display:flex;flex-direction:column;position:absolute;top:63px;left:0;right:0;background:var(--nuit);padding:8px 24px 20px;border-bottom:3px solid var(--jaune)}
+  .menu.ouvert a{padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.12);font-size:1.3rem}
+  .t-titre{grid-column:span 12}
+  .t-coupe{grid-column:span 7}
+  .t-labels{grid-column:span 5;grid-row:span 2}
+  .t-adresse{grid-column:span 4}
+  .t-appel{grid-column:span 3}
+  .lots{grid-template-columns:repeat(2,1fr)}
+  .atouts{grid-template-columns:1fr 1fr}
+  .atout:nth-child(3){border-left:0}
+  .atout:nth-child(n+3){border-top:2px solid var(--nuit)}
+  .etapes{grid-template-columns:1fr 1fr}
+  .etape:nth-child(2){clip-path:none}
+  .confiance ul{grid-template-columns:repeat(3,1fr)}
+  .confiance li:nth-child(4){border-left:0}
+  .confiance li:nth-child(n+4){border-top:1px solid rgba(255,255,255,.14)}
+  .pied{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .t-coupe,.t-labels{grid-column:span 12;grid-row:auto}
+  .t-adresse{grid-column:span 7}
+  .t-appel{grid-column:span 5}
+  .apropos,.devis,.contact{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr 1fr}
+  .acces{grid-template-columns:1fr}
+  .avis{grid-template-columns:1fr;gap:16px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .nav-tel{display:none}
+  .logo small{display:none}
+  .tete{padding-top:72px}
+  .mosaique{gap:8px}
+  .t-titre{padding:40px 20px 26px}
+  .t-titre h1{font-size:6rem}
+  .t-titre .ref{top:26px;left:20px;right:auto}
+  .t-titre .eyebrow{margin-top:18px}
+  .t-titre .accroche{font-size:1.05rem}
+  .btn{width:100%;justify-content:center}
+  .t-adresse,.t-appel{grid-column:span 12}
+  .tuile{padding:22px 18px}
+  .t-coupe{padding:16px}
+  .confiance ul{grid-template-columns:1fr}
+  .confiance li{border-left:0!important;padding:12px 4px}
+  .confiance li+li{border-top:1px solid rgba(255,255,255,.14)}
+  section.bloc{padding-top:64px}
+  .s-tete{grid-template-columns:1fr;gap:12px}
+  .s-tete p{grid-column:1}
+  .plaque{justify-self:start;font-size:2.6rem;min-width:78px}
+  .lots{grid-template-columns:1fr}
+  .atouts{grid-template-columns:1fr}
+  .atout+.atout{border-left:0;border-top:2px solid var(--nuit)}
+  .etapes{grid-template-columns:1fr}
+  .etape{clip-path:none}
+  .etape p{padding-right:0}
+  .apropos .texte{padding:26px 22px}
+  .plans{grid-template-columns:1fr}
+  .devis .panneau{padding:26px 22px 34px}
+  .devis .panneau h3{font-size:2.1rem}
+  .bordereau{padding:20px 16px}
+  .acces>div{padding:22px 18px}
+  .contact .intro{padding:30px 22px}
+  form.bon{grid-template-columns:1fr;padding:22px 18px}
+  .q button{font-size:1.12rem;padding:16px 14px;gap:12px}
+  .rep p{padding:0 14px 18px 14px}
+  .pied{grid-template-columns:1fr}
+  .avis{padding:24px 20px}
+  .appel-flottant{display:flex}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="isol" width="16" height="10" patternUnits="userSpaceOnUse"><path d="M0 5 Q4 0 8 5 T16 5" fill="none" stroke="#f5b800" stroke-width="1.2"/></pattern>
+    <pattern id="mur" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#ffffff" stroke-width="1" opacity=".55"/></pattern>
+    <pattern id="sol" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#ffffff" stroke-width=".8" opacity=".5"/></pattern>
+    <marker id="fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffffff"/></marker>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#haut" class="logo" aria-label="Duday Fils, retour en haut"><span class="bloc">D</span><span><b>Duday Fils</b><br><small>Bâtiment · Chauffage · Amiens</small></span></a>
+    <nav aria-label="Navigation principale">
+      <ul class="menu" id="menu">
+        <li><a href="#lots">Prestations</a></li>
+        <li><a href="#atouts">Atouts</a></li>
+        <li><a href="#methode">Méthode</a></li>
+        <li><a href="#entreprise">Entreprise</a></li>
+        <li><a href="#chantiers">Réalisations</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#acces">Accès</a></li>
+        <li><a href="#contact">Devis</a></li>
+      </ul>
+    </nav>
+    <a class="nav-tel" href="tel:+33322916158">03 22 91 61 58</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="haut">
+<section class="tete">
+  <div class="wrap">
+    <div class="mosaique">
+      <div class="tuile t-titre">
+        <span class="ref">PL-00 · AMIENS 80000</span>
+        <p class="eyebrow mono">Entreprise générale du bâtiment · tous corps d'état</p>
+        <h1>Duday<br><span>Fils</span></h1>
+        <p class="accroche">De la chaudière à la fenêtre, de l'isolant au volet&nbsp;: <b>un seul interlocuteur pour remettre votre maison au chaud</b>, depuis la rue Saint-Fuscien.</p>
+        <div class="btns">
+          <a class="btn btn-jaune" href="tel:+33322916158"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Appeler</a>
+          <a class="btn btn-contour" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Demander un devis</a>
+        </div>
+      </div>
+
+      <div class="tuile t-coupe">
+        <span class="ref">PL-01 · COUPE A-A</span>
+        <h2>Coupe de principe</h2>
+        <svg viewBox="0 0 420 330" role="img" aria-labelledby="coupe-t">
+          <title id="coupe-t">Coupe technique cotée d'une maison : toiture et combles isolés, fenêtre en façade, chaudière au rez-de-chaussée reliée aux radiateurs, plancher isolé</title>
+          <g fill="none" stroke="#ffffff" stroke-width="1.6">
+            <!-- sol -->
+            <path d="M10 270 H410"/>
+            <rect x="10" y="270" width="400" height="22" fill="url(#sol)" stroke="none"/>
+            <!-- murs -->
+            <rect x="60" y="120" width="14" height="150" fill="url(#mur)"/>
+            <rect x="326" y="120" width="14" height="150" fill="url(#mur)"/>
+            <!-- isolation murs -->
+            <rect x="74" y="120" width="8" height="150" fill="url(#isol)" stroke="#f5b800" stroke-width="1"/>
+            <rect x="318" y="120" width="8" height="150" fill="url(#isol)" stroke="#f5b800" stroke-width="1"/>
+            <!-- plancher étage -->
+            <rect x="74" y="190" width="252" height="10" fill="url(#mur)"/>
+            <!-- plancher bas isolé -->
+            <rect x="74" y="258" width="252" height="10" fill="url(#isol)" stroke="#f5b800" stroke-width="1"/>
+            <!-- toiture -->
+            <path d="M40 124 L200 30 L360 124" stroke-width="2.4"/>
+            <path d="M82 120 L200 50 L318 120" />
+            <path d="M88 116 L200 52 L312 116" stroke="#f5b800" stroke-width="7" opacity=".85"/>
+            <path d="M74 120 H326"/>
+            <!-- fenêtre étage gauche -->
+            <rect x="56" y="140" width="22" height="34" fill="#2f6fb3" stroke="#f5b800" stroke-width="2"/>
+            <path d="M67 140 v34" stroke="#f5b800" stroke-width="1.2"/>
+            <!-- fenêtre rdc droite -->
+            <rect x="322" y="212" width="22" height="34" fill="#2f6fb3" stroke="#f5b800" stroke-width="2"/>
+            <!-- chaudière -->
+            <rect x="94" y="208" width="34" height="46" rx="2" fill="#2f6fb3" stroke-width="2"/>
+            <rect x="100" y="214" width="22" height="8" fill="#ffffff" stroke="none"/>
+            <path class="flamme" d="M106 246 q5-14 10 0 q-5 4-10 0z" fill="#f5b800" stroke="none"/>
+            <!-- conduit -->
+            <path d="M111 208 V160 M111 160 h-6 V40" stroke-dasharray="4 3" opacity=".8"/>
+            <!-- réseau -->
+            <path d="M128 240 H262 V228 M128 248 H270 V228" stroke="#f5b800" stroke-width="1.8"/>
+            <path d="M120 208 V182 H230 V170 M126 208 V186 H238 V170" stroke="#f5b800" stroke-width="1.8"/>
+            <!-- radiateurs -->
+            <rect x="250" y="212" width="34" height="18" fill="#2f6fb3"/>
+            <path d="M256 212v18M262 212v18M268 212v18M274 212v18M280 212v18" stroke-width="1"/>
+            <rect x="220" y="152" width="34" height="18" fill="#2f6fb3"/>
+            <path d="M226 152v18M232 152v18M238 152v18M244 152v18M250 152v18" stroke-width="1"/>
+          </g>
+          <!-- cotes -->
+          <g stroke="#ffffff" stroke-width="1" fill="none">
+            <path d="M60 306 H340" marker-start="url(#fl)" marker-end="url(#fl)"/>
+            <path d="M60 296 v16 M340 296 v16"/>
+            <path d="M384 124 V270" marker-start="url(#fl)" marker-end="url(#fl)"/>
+            <path d="M376 124 h16 M376 270 h16"/>
+            <path d="M384 30 V118" marker-start="url(#fl)" marker-end="url(#fl)" stroke-dasharray="3 3"/>
+          </g>
+          <g font-family="Inter Tight, sans-serif" font-size="10" fill="#ffffff" font-weight="600" letter-spacing=".5">
+            <text x="200" y="322" text-anchor="middle">FAÇADE · ISOLATION · CHAUFFAGE</text>
+            <text x="398" y="200" transform="rotate(90 398 200)" text-anchor="middle">NIVEAUX R+1</text>
+          </g>
+          <!-- repères -->
+          <g font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="12">
+            <g><circle cx="150" cy="96" r="11" fill="#f5b800"/><text x="150" y="100" text-anchor="middle" fill="#20262e">1</text><text x="166" y="100" fill="#ffffff" font-size="13">ISOLATION COMBLES</text></g>
+            <g><circle cx="30" cy="157" r="11" fill="#f5b800"/><text x="30" y="161" text-anchor="middle" fill="#20262e">2</text></g>
+            <g><circle cx="111" cy="282" r="11" fill="#f5b800"/><text x="111" y="286" text-anchor="middle" fill="#20262e">3</text></g>
+            <g><circle cx="200" cy="282" r="11" fill="#f5b800"/><text x="200" y="286" text-anchor="middle" fill="#20262e">4</text></g>
+          </g>
+        </svg>
+        <div class="cartouche"><span>① Isolation · ② Menuiserie · ③ Chaudière · ④ Plancher</span><span>Éch. 1:100</span></div>
+      </div>
+
+      <div class="tuile t-labels">
+        <span class="ref">PL-02</span>
+        <h2>Qualifications QUALIBAT</h2>
+        <ul class="labels">
+          <li><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" fill="#20262e"/><rect x="13" y="8" width="16" height="24" rx="2" fill="none" stroke="#f5b800" stroke-width="2"/><path d="M18 26q3-8 6 0z" fill="#f5b800"/><path d="M17 32v4M25 32v4" stroke="#f5b800" stroke-width="2"/></svg><div><b>Remplacement chaudière</b><small>Qualification QUALIBAT</small></div></li>
+          <li><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" fill="#20262e"/><rect x="10" y="8" width="22" height="26" fill="none" stroke="#f5b800" stroke-width="2"/><path d="M21 8v26M10 21h22" stroke="#f5b800" stroke-width="1.5"/></svg><div><b>Ouvrants et fermetures</b><small>Qualification QUALIBAT</small></div></li>
+          <li><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" fill="#20262e"/><path d="M6 14q4-6 8 0t8 0 8 0 8 0M6 22q4-6 8 0t8 0 8 0 8 0M6 30q4-6 8 0t8 0 8 0 8 0" fill="none" stroke="#f5b800" stroke-width="2"/></svg><div><b>Isolation parois et planchers</b><small>Qualification QUALIBAT</small></div></li>
+        </ul>
+      </div>
+
+      <div class="tuile t-adresse">
+        <span class="ref">PL-03 · ADRESSE</span>
+        <span class="num">20</span>
+        <p><b>Rue Saint-Fuscien</b>80000 Amiens</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=20%20rue%20Saint-Fuscien%2080000%20Amiens" target="_blank" rel="noopener">Itinéraire →</a>
+      </div>
+
+      <a class="tuile t-appel" href="tel:+33322916158">
+        <span class="ref">PL-04 · APPEL</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#20262e" stroke-width="2.2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+        <span><small>Demandez Stéphane</small><b>03 22 91 61 58</b></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="hachure" aria-hidden="true"></div>
+<div class="confiance" aria-label="Faits clés">
+  <ul class="wrap">
+    <li><svg viewBox="0 0 30 30" fill="none" stroke="#f5b800" stroke-width="2" aria-hidden="true"><path d="M15 3l10 4v8c0 6-4 10-10 12C9 25 5 21 5 15V7z"/><path d="M10 15l4 4 6-8"/></svg><span><b>3 qualifications</b>QUALIBAT</span></li>
+    <li><svg viewBox="0 0 30 30" fill="none" stroke="#f5b800" stroke-width="2" aria-hidden="true"><path d="M4 26V12l11-8 11 8v14z"/><path d="M11 26v-8h8v8"/></svg><span><b>Tous corps d'état</b>Entreprise générale</span></li>
+    <li><svg viewBox="0 0 30 30" fill="none" stroke="#f5b800" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="12" height="20" rx="2"/><path d="M13 23v4M17 23v4"/></svg><span><b>Gaz &amp; fioul</b>Chaudières</span></li>
+    <li><svg viewBox="0 0 30 30" fill="none" stroke="#f5b800" stroke-width="2" aria-hidden="true"><rect x="5" y="4" width="20" height="22"/><path d="M15 4v22M5 15h20"/></svg><span><b>Menuiseries</b>Fenêtres, volets, portes</span></li>
+    <li><svg viewBox="0 0 30 30" fill="none" stroke="#f5b800" stroke-width="2" aria-hidden="true"><path d="M15 27s-8-7-8-13a8 8 0 0 1 16 0c0 6-8 13-8 13z"/><circle cx="15" cy="14" r="3"/></svg><span><b>Amiens</b>20 rue Saint-Fuscien</span></li>
+  </ul>
+</div>
+
+<!-- Lots -->
+<section class="bloc" id="lots">
+  <div class="wrap">
+    <div class="s-tete reveal">
+      <div class="plaque">01<small>LOTS</small></div>
+      <div><span class="mono">Prestations</span><h2>Les lots <span>du chantier</span></h2></div>
+      <p>Chauffage, menuiseries extérieures, isolation&nbsp;: Duday Fils coordonne les corps de métier qui font une maison confortable et économe.</p>
+    </div>
+    <div class="lots">
+      <article class="lot cle reveal"><span class="lot-n">LOT 01</span>
+        <svg viewBox="0 0 56 56" fill="none" stroke="#f5b800" stroke-width="2" aria-hidden="true"><rect x="14" y="4" width="28" height="40" rx="2"/><rect x="19" y="9" width="18" height="7"/><circle cx="23" cy="25" r="2.5"/><circle cx="33" cy="25" r="2.5"/><path d="M20 44v8M28 44v8M36 44v8"/><path d="M24 38q4-9 8 0z" fill="#f5b800"/></svg>
+        <h3>Chaudière gaz</h3><p>Remplacement et installation de chaudières gaz, raccordement, mise en service et réglage.</p><span class="tag">QUALIBAT</span></article>
+      <article class="lot cle reveal"><span class="lot-n">LOT 02</span>
+        <svg viewBox="0 0 56 56" fill="none" stroke="#f5b800" stroke-width="2" aria-hidden="true"><rect x="4" y="14" width="24" height="38" rx="2"/><rect x="9" y="20" width="14" height="7"/><path d="M9 34h14M9 40h14"/><rect x="34" y="28" width="18" height="24" rx="6"/><path d="M28 46h6"/></svg>
+        <h3>Chaudière fioul</h3><p>Pose et remplacement de chaudières fioul, contrôle du brûleur et de l'alimentation.</p><span class="tag">QUALIBAT</span></article>
+      <article class="lot reveal"><span class="lot-n">LOT 03</span>
+        <svg viewBox="0 0 56 56" fill="none" stroke="#20262e" stroke-width="2" aria-hidden="true"><rect x="8" y="4" width="40" height="48"/><rect x="12" y="8" width="32" height="40" stroke="#2f6fb3"/><path d="M28 8v40M12 28h32" stroke="#2f6fb3"/><path d="M4 52h48" stroke-width="3"/></svg>
+        <h3>Fenêtres</h3><p>Remplacement de fenêtres pour gagner en isolation et en confort, avec des finitions soignées.</p><span class="tag">QUALIBAT</span></article>
+      <article class="lot reveal"><span class="lot-n">LOT 04</span>
+        <svg viewBox="0 0 56 56" fill="none" stroke="#20262e" stroke-width="2" aria-hidden="true"><rect x="8" y="4" width="40" height="10"/><path d="M10 14v34h36V14"/><path d="M10 20h36M10 26h36M10 32h36M10 38h36" stroke="#2f6fb3"/><path d="M44 14v6" stroke="#f5b800" stroke-width="3"/></svg>
+        <h3>Volets</h3><p>Volets roulants ou battants&nbsp;: protection, occultation et isolation nocturne des ouvertures.</p><span class="tag">QUALIBAT</span></article>
+      <article class="lot reveal"><span class="lot-n">LOT 05</span>
+        <svg viewBox="0 0 56 56" fill="none" stroke="#20262e" stroke-width="2" aria-hidden="true"><path d="M12 52V6h32v46"/><path d="M18 52V12h20v40" stroke="#2f6fb3"/><circle cx="33" cy="32" r="2" fill="#20262e"/><path d="M4 52h48" stroke-width="3"/></svg>
+        <h3>Portes extérieures</h3><p>Portes d'entrée et de service&nbsp;: étanchéité à l'air, sécurité et aspect de la façade.</p><span class="tag">QUALIBAT</span></article>
+      <article class="lot reveal"><span class="lot-n">LOT 06</span>
+        <svg viewBox="0 0 56 56" fill="none" stroke="#20262e" stroke-width="2" aria-hidden="true"><path d="M4 26L28 6l24 20"/><path d="M8 50h40"/><path d="M8 34q5-6 10 0t10 0 10 0 10 0M8 42q5-6 10 0t10 0 10 0 10 0" stroke="#f5b800" stroke-width="2.6"/></svg>
+        <h3>Isolation</h3><p>Isolation des parois et des planchers pour limiter les pertes de chaleur, là où elles coûtent le plus.</p><span class="tag">QUALIBAT</span></article>
+      <article class="lot reveal"><span class="lot-n">LOT 07</span>
+        <svg viewBox="0 0 56 56" fill="none" stroke="#20262e" stroke-width="2" aria-hidden="true"><path d="M36 6a10 10 0 0 0-9 14L8 39a5 5 0 0 0 7 7l19-19a10 10 0 0 0 14-9l-6 4-6-2-2-6 6-6a10 10 0 0 0-4-2z"/><path d="M38 38l12 12" stroke="#2f6fb3" stroke-width="3"/></svg>
+        <h3>Entretien &amp; dépannage</h3><p>Entretien annuel des chaudières gaz et fioul, diagnostic de panne et remise en service.</p><span class="tag">Chauffage</span></article>
+      <article class="lot reveal"><span class="lot-n">LOT 08</span>
+        <svg viewBox="0 0 56 56" fill="none" stroke="#20262e" stroke-width="2" aria-hidden="true"><rect x="6" y="8" width="44" height="40"/><path d="M6 18h44"/><path d="M14 28h12M14 36h20" stroke="#2f6fb3"/><path d="M36 30l4 4 8-10" stroke="#f5b800" stroke-width="3"/></svg>
+        <h3>Conseil &amp; coordination</h3><p>Un projet de rénovation mené de bout en bout, avec un ordre des travaux pensé et un seul contact.</p><span class="tag">Tous corps d'état</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- Atouts -->
+<section class="bloc" id="atouts">
+  <div class="wrap">
+    <div class="s-tete reveal">
+      <div class="plaque">02<small>ATOUTS</small></div>
+      <div><span class="mono">Pourquoi nous choisir</span><h2>Une entreprise, <span>tout le chantier</span></h2></div>
+    </div>
+    <div class="atouts reveal">
+      <div class="atout"><div class="ico"><svg viewBox="0 0 30 30" fill="none" stroke="#20262e" stroke-width="2.4" aria-hidden="true"><circle cx="15" cy="10" r="5"/><path d="M5 27c1-6 5-9 10-9s9 3 10 9"/></svg></div><h3>Un seul interlocuteur</h3><p>Chauffage, menuiseries et isolation suivis par la même entreprise&nbsp;: moins d'allers-retours, des corps de métier qui se parlent.</p></div>
+      <div class="atout"><div class="ico"><svg viewBox="0 0 30 30" fill="none" stroke="#20262e" stroke-width="2.4" aria-hidden="true"><path d="M15 3l10 4v8c0 6-4 10-10 12C9 25 5 21 5 15V7z"/><path d="M10 15l4 4 6-8"/></svg></div><h3>Des qualifications réelles</h3><p>Trois qualifications QUALIBAT couvrent nos trois grands domaines&nbsp;: chaudière, ouvrants et fermetures, isolation.</p></div>
+      <div class="atout"><div class="ico"><svg viewBox="0 0 30 30" fill="none" stroke="#20262e" stroke-width="2.4" aria-hidden="true"><path d="M4 26V12l11-8 11 8v14z"/><path d="M11 26v-8h8v8"/></svg></div><h3>Une logique globale</h3><p>Isoler avant de dimensionner, changer les fenêtres avant de régler la chaudière&nbsp;: l'ordre des travaux compte.</p></div>
+      <div class="atout"><div class="ico"><svg viewBox="0 0 30 30" fill="none" stroke="#20262e" stroke-width="2.4" aria-hidden="true"><path d="M15 27s-8-7-8-13a8 8 0 0 1 16 0c0 6-8 13-8 13z"/><circle cx="15" cy="14" r="3"/></svg></div><h3>Ancrage amiénois</h3><p>Une entreprise familiale installée rue Saint-Fuscien, qui connaît le bâti local, des maisons de briques aux pavillons.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Méthode -->
+<section class="bloc" id="methode">
+  <div class="wrap">
+    <div class="s-tete reveal">
+      <div class="plaque">03<small>PHASES</small></div>
+      <div><span class="mono">Comment ça se passe</span><h2>Le planning <span>en 4 phases</span></h2></div>
+    </div>
+    <ol class="etapes">
+      <li class="etape reveal"><span class="n">01<small>CONTACT</small></span><h3>Premier appel</h3><p>Vous appelez et demandez Stéphane, ou vous remplissez le bon de demande en ligne.</p></li>
+      <li class="etape reveal"><span class="n">02<small>RELEVÉ</small></span><h3>Visite technique</h3><p>Relevé sur place&nbsp;: installation de chauffage, ouvertures, parois et planchers.</p></li>
+      <li class="etape reveal"><span class="n">03<small>DEVIS</small></span><h3>Devis par lots</h3><p>Une proposition détaillée poste par poste, pour arbitrer en connaissance de cause.</p></li>
+      <li class="etape reveal"><span class="n">04<small>CHANTIER</small></span><h3>Réalisation</h3><p>Travaux coordonnés, mise en service, réception avec vous et chantier laissé propre.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Entreprise -->
+<section class="bloc" id="entreprise">
+  <div class="wrap">
+    <div class="s-tete reveal">
+      <div class="plaque">04<small>FICHE</small></div>
+      <div><span class="mono">À propos</span><h2>Duday Fils, <span>l'entreprise</span></h2></div>
+    </div>
+    <div class="apropos">
+      <div class="texte reveal">
+        <p>Duday Fils S.A.R.L. est une entreprise familiale du bâtiment installée au 20 rue Saint-Fuscien, à Amiens.</p>
+        <p>Entreprise générale tous corps d'état, elle réunit sous un même toit les chaudières gaz et fioul, les fenêtres, volets et portes extérieures, et l'isolation des parois et des planchers. Ses trois qualifications QUALIBAT en témoignent.</p>
+        <p>Pour vous, c'est l'assurance d'un projet de rénovation pensé dans son ensemble&nbsp;: Stéphane est votre interlocuteur du premier appel jusqu'à la fin du chantier.</p>
+      </div>
+      <aside class="fiche reveal" aria-label="Fiche d'identité">
+        <h3>Fiche d'identité</h3>
+        <dl>
+          <dt>Raison sociale</dt><dd>Duday Fils S.A.R.L.</dd>
+          <dt>Activité</dt><dd>Entreprise générale du bâtiment, tous corps d'état</dd>
+          <dt>Adresse</dt><dd>20 rue Saint-Fuscien, 80000 Amiens</dd>
+          <dt>Contact</dt><dd>Stéphane · <a href="tel:+33322916158">03 22 91 61 58</a></dd>
+          <dt>Qualifications</dt><dd>QUALIBAT Remplacement chaudière · Ouvrants et fermetures · Isolation parois et planchers</dd>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Réalisations -->
+<section class="bloc" id="chantiers">
+  <div class="wrap">
+    <div class="s-tete reveal">
+      <div class="plaque">05<small>PLANS</small></div>
+      <div><span class="mono">Réalisations types</span><h2>Le carnet <span>de plans</span></h2></div>
+      <p>Six types d'interventions que nous réalisons, présentés comme sur nos plans de chantier.</p>
+    </div>
+    <div class="plans">
+      <figure class="plan-c reveal">
+        <svg viewBox="0 0 300 200" aria-hidden="true">
+          <g fill="none" stroke="#fff" stroke-width="1.6"><path d="M20 180H280" /><rect x="110" y="30" width="80" height="110" rx="3"/><rect x="122" y="42" width="56" height="18" fill="#fff" fill-opacity=".2"/><path d="M122 74h56"/><circle cx="128" cy="128" r="3" fill="#fff"/><path d="M140 128h38"/><path d="M125 140v40M150 140v40M175 140v40" stroke="#f5b800" stroke-width="2.4"/><path d="M150 30V10"/><path d="M100 30H40M100 140H40" stroke-dasharray="3 3"/><path d="M50 30V140" marker-start="url(#fl)" marker-end="url(#fl)"/></g>
+          <path class="flamme" d="M150 116c-10 0-14-8-11-15c2-5 7-8 7-15c6 4 8 9 7 14c2-1 4-4 4-7c5 5 7 10 6 15c-1 5-6 8-13 8z" fill="#f5b800"/>
+          <text x="40" y="90" font-family="Inter Tight" font-size="10" fill="#fff" transform="rotate(-90 40 90)" text-anchor="middle">H. APPAREIL</text>
+        </svg>
+        <figcaption><span class="pl">P1</span><h3>Remplacement chaudière gaz</h3><p>Dépose de l'ancien appareil, pose, raccords et mise en service.</p></figcaption>
+      </figure>
+      <figure class="plan-c reveal">
+        <svg viewBox="0 0 300 200" aria-hidden="true">
+          <g fill="none" stroke="#fff" stroke-width="1.6"><path d="M20 180H280"/><rect x="40" y="60" width="70" height="120" rx="3"/><rect x="50" y="72" width="50" height="16"/><path d="M50 104h50M50 118h50"/><rect x="170" y="110" width="100" height="70" rx="20" fill="#fff" fill-opacity=".12"/><path d="M110 160H170" stroke="#f5b800" stroke-width="2.4"/><path d="M75 60V20h40"/></g>
+          <text x="220" y="150" font-family="Big Shoulders Display" font-weight="800" font-size="16" fill="#fff" text-anchor="middle">CUVE</text>
+        </svg>
+        <figcaption><span class="pl">P2</span><h3>Chaufferie fioul</h3><p>Chaudière au sol, alimentation depuis la cuve, contrôle du brûleur.</p></figcaption>
+      </figure>
+      <figure class="plan-c reveal">
+        <svg viewBox="0 0 300 200" aria-hidden="true">
+          <g fill="none" stroke="#fff" stroke-width="1.6"><rect x="60" y="20" width="16" height="160" fill="url(#mur)"/><rect x="224" y="20" width="16" height="160" fill="url(#mur)"/><rect x="90" y="36" width="120" height="128" stroke="#f5b800" stroke-width="3"/><path d="M150 36v128" stroke="#f5b800" stroke-width="2"/><rect x="98" y="44" width="44" height="112" fill="#fff" fill-opacity=".12"/><rect x="158" y="44" width="44" height="112" fill="#fff" fill-opacity=".12"/><path d="M90 186H210" marker-start="url(#fl)" marker-end="url(#fl)"/></g>
+          <text x="150" y="198" font-family="Inter Tight" font-size="9" fill="#fff" text-anchor="middle">LARGEUR TABLEAU</text>
+        </svg>
+        <figcaption><span class="pl">P3</span><h3>Pose de fenêtres</h3><p>Remplacement en rénovation, calfeutrement et finitions intérieures.</p></figcaption>
+      </figure>
+      <figure class="plan-c reveal">
+        <svg viewBox="0 0 300 200" aria-hidden="true">
+          <g fill="none" stroke="#fff" stroke-width="1.6"><rect x="80" y="20" width="140" height="26" fill="#fff" fill-opacity=".15"/><path d="M86 46v134h128V46"/><path d="M86 58h128M86 70h128M86 82h128M86 94h128M86 106h128M86 118h128" stroke="#f5b800" stroke-width="1.8"/><path d="M240 46v72" marker-start="url(#fl)" marker-end="url(#fl)"/></g>
+          <text x="254" y="86" font-family="Inter Tight" font-size="9" fill="#fff">COURSE</text>
+        </svg>
+        <figcaption><span class="pl">P4</span><h3>Volets roulants</h3><p>Coffre, tablier et commande&nbsp;: occultation et isolation renforcées.</p></figcaption>
+      </figure>
+      <figure class="plan-c reveal">
+        <svg viewBox="0 0 300 200" aria-hidden="true">
+          <g fill="none" stroke="#fff" stroke-width="1.6"><path d="M30 60L150 10l120 50"/><path d="M50 52v128h200V52"/><path d="M60 64l90-38 90 38" stroke="#f5b800" stroke-width="8" opacity=".9"/><path d="M50 120h200"/><rect x="50" y="112" width="200" height="8" fill="url(#isol)" stroke="#f5b800"/><rect x="50" y="172" width="200" height="8" fill="url(#isol)" stroke="#f5b800"/></g>
+          <g font-family="Big Shoulders Display" font-weight="800" font-size="13" fill="#20262e"><circle cx="150" cy="44" r="10" fill="#fff"/><text x="150" y="49" text-anchor="middle">A</text><circle cx="270" cy="116" r="10" fill="#fff"/><text x="270" y="121" text-anchor="middle">B</text><circle cx="270" cy="176" r="10" fill="#fff"/><text x="270" y="181" text-anchor="middle">C</text></g>
+        </svg>
+        <figcaption><span class="pl">P5</span><h3>Isolation parois &amp; planchers</h3><p>Repérage des déperditions et traitement des parois et planchers.</p></figcaption>
+      </figure>
+      <figure class="plan-c reveal">
+        <svg viewBox="0 0 300 200" aria-hidden="true">
+          <g fill="none" stroke="#fff" stroke-width="1.6"><path d="M20 180H280"/><path d="M100 180V30h100v150"/><rect x="112" y="42" width="76" height="60" fill="#fff" fill-opacity=".12"/><rect x="112" y="112" width="76" height="60" fill="#fff" fill-opacity=".12"/><circle cx="182" cy="112" r="4" fill="#f5b800" stroke="none"/><path d="M80 30v150" marker-start="url(#fl)" marker-end="url(#fl)"/><path d="M100 18h100" marker-start="url(#fl)" marker-end="url(#fl)"/></g>
+          <text x="70" y="105" font-family="Inter Tight" font-size="9" fill="#fff" transform="rotate(-90 70 105)" text-anchor="middle">HAUTEUR</text>
+        </svg>
+        <figcaption><span class="pl">P6</span><h3>Porte d'entrée</h3><p>Remplacement d'une porte extérieure&nbsp;: seuil, étanchéité et quincaillerie.</p></figcaption>
+      </figure>
+    </div>
+
+    <div class="devis">
+      <div class="panneau reveal">
+        <span class="mono">Tarifs</span>
+        <h3>Tous nos prix sur devis</h3>
+        <p>Une chaudière, une baie ou un plancher ne se chiffrent pas au hasard. Après visite et relevé, vous recevez un devis détaillé lot par lot.</p>
+        <a class="btn btn-nuit" href="#contact">Demander un devis</a>
+      </div>
+      <div class="bordereau reveal">
+        <table>
+          <caption>Bordereau des prestations</caption>
+          <thead><tr><th scope="col">Lot</th><th scope="col">Désignation</th><th scope="col">Prix</th></tr></thead>
+          <tbody>
+            <tr><td>01</td><td>Remplacement de chaudière gaz</td><td><span>Sur devis</span></td></tr>
+            <tr><td>02</td><td>Remplacement de chaudière fioul</td><td><span>Sur devis</span></td></tr>
+            <tr><td>03</td><td>Fenêtres, volets, portes extérieures</td><td><span>Sur devis</span></td></tr>
+            <tr><td>04</td><td>Isolation des parois et des planchers</td><td><span>Sur devis</span></td></tr>
+            <tr><td>05</td><td>Entretien et dépannage chaudière</td><td><span>Sur devis</span></td></tr>
+            <tr><td>06</td><td>Rénovation coordonnée tous corps d'état</td><td><span>Sur devis</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Avis -->
+<section class="bloc" id="avis" aria-labelledby="avis-t">
+  <div class="wrap">
+    <div class="avis reveal">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" fill="#f5b800"/><path d="M14 18h44v28H32l-10 10V46h-8z" fill="none" stroke="#20262e" stroke-width="3"/><path d="M24 30h24M24 37h16" stroke="#20262e" stroke-width="3"/></svg>
+      <div>
+        <span class="mono" style="color:var(--plan)">Retour d'expérience</span>
+        <h3 id="avis-t">Vos avis comptent</h3>
+        <p>Nous avons travaillé chez vous&nbsp;? Votre retour sur le chantier aide d'autres propriétaires amiénois à choisir leur entreprise. Déposez votre avis sur notre fiche.</p>
+      </div>
+      <a class="btn btn-ligne" href="https://www.hellowatt.fr/chauffage/chauffagistes/somme/amiens" target="_blank" rel="noopener">Laisser un avis →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="bloc" id="faq">
+  <div class="wrap">
+    <div class="s-tete reveal">
+      <div class="plaque">06<small>FAQ</small></div>
+      <div><span class="mono">Questions fréquentes</span><h2>Points <span>techniques</span></h2></div>
+    </div>
+    <div class="faq reveal">
+      <div class="q"><button aria-expanded="false"><span class="qn">Q1</span><span>Faut-il isoler avant de changer la chaudière&nbsp;?</span><span class="pm" aria-hidden="true"></span></button><div class="rep"><div><p>C'est souvent pertinent&nbsp;: une maison mieux isolée a besoin d'une puissance de chauffage moindre. Nous regardons votre situation globale pour proposer un ordre de travaux cohérent, sans imposer de tout faire d'un coup.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span class="qn">Q2</span><span>L'entretien de la chaudière est-il obligatoire&nbsp;?</span><span class="pm" aria-hidden="true"></span></button><div class="rep"><div><p>Oui, pour les chaudières gaz et fioul courantes, un entretien annuel par un professionnel est obligatoire. Une attestation vous est remise à l'issue de la visite.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span class="qn">Q3</span><span>À quoi servent les qualifications QUALIBAT&nbsp;?</span><span class="pm" aria-hidden="true"></span></button><div class="rep"><div><p>Elles attestent de la compétence d'une entreprise dans un domaine donné. Certaines aides à la rénovation énergétique exigent de faire appel à une entreprise qualifiée&nbsp;: renseignez-vous sur les conditions en vigueur au moment de votre projet.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span class="qn">Q4</span><span>Pouvez-vous gérer plusieurs travaux en même temps&nbsp;?</span><span class="pm" aria-hidden="true"></span></button><div class="rep"><div><p>C'est le principe d'une entreprise tous corps d'état&nbsp;: chauffage, menuiseries et isolation peuvent être planifiés ensemble, avec un interlocuteur unique pour le suivi.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span class="qn">Q5</span><span>Mes fenêtres laissent passer l'air&nbsp;: réparer ou remplacer&nbsp;?</span><span class="pm" aria-hidden="true"></span></button><div class="rep"><div><p>Un réglage ou de nouveaux joints suffisent parfois. Si le cadre est abîmé ou le vitrage ancien, le remplacement apporte un vrai gain de confort. Nous vous donnons un avis honnête après visite.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span class="qn">Q6</span><span>Comment obtenir un devis&nbsp;?</span><span class="pm" aria-hidden="true"></span></button><div class="rep"><div><p>Appelez le 03 22 91 61 58 et demandez Stéphane, ou remplissez le formulaire ci-dessous. Une visite permet ensuite d'établir un devis précis, lot par lot.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Accès -->
+<section class="bloc" id="acces">
+  <div class="wrap">
+    <div class="s-tete reveal">
+      <div class="plaque">07<small>ACCÈS</small></div>
+      <div><span class="mono">Horaires &amp; adresse</span><h2>Où nous <span>trouver</span></h2></div>
+    </div>
+    <div class="acces reveal">
+      <div>
+        <span class="mono">Horaires indicatifs</span>
+        <h3>Sur rendez-vous</h3>
+        <table class="horaires" aria-label="Horaires indicatifs">
+          <tbody>
+            <tr data-j="1"><td>Lundi</td><td>08h00 – 21h00</td></tr>
+            <tr data-j="2"><td>Mardi</td><td>08h00 – 21h00</td></tr>
+            <tr data-j="3"><td>Mercredi</td><td>08h00 – 21h00</td></tr>
+            <tr data-j="4"><td>Jeudi</td><td>08h00 – 21h00</td></tr>
+            <tr data-j="5"><td>Vendredi</td><td>08h00 – 21h00</td></tr>
+            <tr data-j="6"><td>Samedi</td><td>09h00 – 19h00</td></tr>
+            <tr data-j="0"><td>Dimanche</td><td>Fermé</td></tr>
+          </tbody>
+        </table>
+        <p class="mention">Horaires donnés à titre indicatif&nbsp;: un appel avant de passer est conseillé.</p>
+      </div>
+      <div class="plan-situ">
+        <svg viewBox="0 0 400 220" role="img" aria-label="Plan de situation stylisé : la rue Saint-Fuscien au sud du centre d'Amiens, avec un repère au numéro 20">
+          <rect width="400" height="220" fill="#2f6fb3"/>
+          <g stroke="rgba(255,255,255,.12)"><path d="M0 40H400M0 80H400M0 120H400M0 160H400M0 200H400M40 0V220M80 0V220M120 0V220M160 0V220M200 0V220M240 0V220M280 0V220M320 0V220M360 0V220"/></g>
+          <path d="M0 50 C80 40 140 64 220 48 S340 30 400 40" fill="none" stroke="#9cc3ea" stroke-width="10"/>
+          <path d="M150 0 L190 220" stroke="#fff" stroke-width="9"/>
+          <path d="M0 120 H400" stroke="#fff" stroke-width="5" opacity=".7"/>
+          <path d="M290 0 L250 220" stroke="#fff" stroke-width="4" opacity=".55"/>
+          <text x="196" y="190" font-family="Big Shoulders Display" font-weight="800" font-size="14" fill="#fff" transform="rotate(-79 196 190)">RUE SAINT-FUSCIEN</text>
+          <text x="300" y="30" font-family="Inter Tight" font-size="9" fill="#fff" letter-spacing="1.5">LA SOMME</text>
+          <text x="20" y="112" font-family="Inter Tight" font-size="9" fill="#fff" letter-spacing="1.5">↑ CENTRE-VILLE</text>
+          <circle cx="172" cy="150" r="16" fill="#f5b800" stroke="#20262e" stroke-width="3"/>
+          <text x="172" y="156" text-anchor="middle" font-family="Big Shoulders Display" font-weight="900" font-size="16" fill="#20262e">20</text>
+        </svg>
+        <div class="bas">
+          <p><b>20 rue Saint-Fuscien</b>80000 Amiens</p>
+          <a class="btn btn-jaune" href="https://www.google.com/maps/search/?api=1&amp;query=20%20rue%20Saint-Fuscien%2080000%20Amiens" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>Itinéraire</a>
+        </div>
+      </div>
+      <div>
+        <span class="mono">Coordonnées</span>
+        <h3>Nous joindre</h3>
+        <ul class="coord">
+          <li><span>Téléphone</span><a href="tel:+33322916158">03 22 91 61 58</a></li>
+          <li><span>Courriel</span><a href="mailto:stephane.dudayfils@free.fr">stephane.dudayfils@free.fr</a></li>
+          <li><span>Interlocuteur</span><b>Stéphane</b></li>
+          <li><span>Secteur</span>Amiens et environs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="bloc" id="contact">
+  <div class="wrap">
+    <div class="s-tete reveal">
+      <div class="plaque">08<small>DEVIS</small></div>
+      <div><span class="mono">Contact</span><h2>Bon de <span>demande</span></h2></div>
+    </div>
+    <div class="contact">
+      <div class="intro reveal">
+        <span class="mono" style="color:var(--jaune)">Votre projet</span>
+        <h3>Parlons de votre maison</h3>
+        <p>Une chaudière en fin de vie, des fenêtres qui laissent passer l'air, un plancher froid&nbsp;? Décrivez-nous votre projet&nbsp;: Stéphane vous recontacte pour organiser une visite.</p>
+        <ul class="coord">
+          <li><span>Téléphone</span><a href="tel:+33322916158">03 22 91 61 58</a></li>
+          <li><span>Courriel</span><a href="mailto:stephane.dudayfils@free.fr">stephane.dudayfils@free.fr</a></li>
+        </ul>
+      </div>
+      <form class="bon reveal" id="form" novalidate>
+        <div class="entete"><b>Demande de devis</b><span>Réf. DF-Web</span></div>
+        <div class="champ"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="name" required></div>
+        <div class="champ"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel"></div>
+        <div class="champ large"><label for="f-adr">Adresse du chantier</label><input id="f-adr" name="adresse" placeholder="Rue, commune"></div>
+        <fieldset class="cases">
+          <legend>Lots concernés</legend>
+          <label><input type="checkbox" name="lot" value="Chaudière"><span>Chaudière</span></label>
+          <label><input type="checkbox" name="lot" value="Fenêtres"><span>Fenêtres</span></label>
+          <label><input type="checkbox" name="lot" value="Volets"><span>Volets</span></label>
+          <label><input type="checkbox" name="lot" value="Portes"><span>Portes</span></label>
+          <label><input type="checkbox" name="lot" value="Isolation"><span>Isolation</span></label>
+          <label><input type="checkbox" name="lot" value="Entretien / dépannage"><span>Entretien / dépannage</span></label>
+        </fieldset>
+        <div class="champ large"><label for="f-msg">Description</label><textarea id="f-msg" name="message" placeholder="Type de logement, état actuel, ce que vous souhaitez…"></textarea></div>
+        <button class="btn btn-jaune" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>Envoyer la demande</button>
+        <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="hachure" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="geant" aria-hidden="true">Duday Fils</p>
+    <div class="pied">
+      <div>
+        <h4>Duday Fils S.A.R.L.</h4>
+        <p>Entreprise générale du bâtiment tous corps d'état à Amiens&nbsp;: chaudières gaz et fioul, fenêtres, volets, portes extérieures, isolation.</p>
+      </div>
+      <div>
+        <h4>Coordonnées</h4>
+        <ul>
+          <li>20 rue Saint-Fuscien</li>
+          <li>80000 Amiens</li>
+          <li><a href="tel:+33322916158">03 22 91 61 58</a></li>
+          <li><a href="mailto:stephane.dudayfils@free.fr">stephane.dudayfils@free.fr</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Horaires indicatifs</h4>
+        <ul>
+          <li>Lun.–ven. : 8h – 21h</li>
+          <li>Samedi : 9h – 19h</li>
+          <li>Dimanche : fermé</li>
+          <li>Sur rendez-vous</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Qualifications</h4>
+        <ul>
+          <li>QUALIBAT Remplacement chaudière</li>
+          <li>QUALIBAT Ouvrants et fermetures</li>
+          <li>QUALIBAT Isolation parois et planchers</li>
+        </ul>
+      </div>
+    </div>
+    <div class="colophon"><span>© Duday Fils S.A.R.L. · Chauffagiste à Amiens</span><span><a href="#haut" style="text-decoration:none">↑ Haut de page</a></span></div>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="appel-flottant" href="tel:+33322916158" aria-label="Appeler Duday Fils"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Appeler</a>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  function fermer(){menu.classList.remove('ouvert');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Ouvrir le menu');}
+  burger.addEventListener('click',function(){
+    var o=menu.classList.toggle('ouvert');
+    burger.setAttribute('aria-expanded',o);
+    burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');
+  });
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',fermer);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fermer();});
+
+  var els=document.querySelectorAll('.reveal');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('visible');});
+  }else{
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(e){io.observe(e);});
+  }
+
+  document.querySelectorAll('.q button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var q=b.parentElement,o=!q.classList.contains('ouvert');
+      q.classList.toggle('ouvert',o);b.setAttribute('aria-expanded',o);
+    });
+  });
+
+  var tr=document.querySelector('.horaires tr[data-j="'+new Date().getDay()+'"]');
+  if(tr)tr.classList.add('auj');
+
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=e.target,msg=document.getElementById('form-msg');
+    if(!f.nom.value.trim()){msg.textContent='Merci d’indiquer votre nom.';f.nom.focus();return;}
+    var lots=[].slice.call(f.querySelectorAll('input[name="lot"]:checked')).map(function(c){return c.value;}).join(', ')||'non précisé';
+    var corps='Nom : '+f.nom.value+'\nTéléphone : '+f.tel.value+'\nAdresse du chantier : '+f.adresse.value+'\nLots : '+lots+'\n\n'+f.message.value;
+    window.location.href='mailto:stephane.dudayfils@free.fr?subject='+encodeURIComponent('Demande de devis – '+lots)+'&body='+encodeURIComponent(corps);
+    msg.textContent='Votre messagerie s’ouvre avec la demande pré-remplie. (Maquette de démonstration)';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boitel Pierre et Fils – Chauffagiste à Amiens</title>
+<meta name="description" content="Boitel Pierre et Fils, entreprise familiale de chauffage à Amiens (80000) et environs : chaudières gaz et fioul, chaudières et radiateurs électriques, entretien, dépannage et conseil. Devis sur demande au 03 22 95 44 97.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#f2f0eb;
+  --papier-2:#e9e6df;
+  --encre:#1a1c22;
+  --brique:#b03a2e;
+  --somme:#2c4a63;
+  --gris:#7a7670;
+  --gris-texte:#5f5b55; /* gris assombri pour le texte courant (contraste AA) */
+  --filet:rgba(26,28,34,.22);
+  --filet-fort:#1a1c22;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Instrument Sans",system-ui,-apple-system,sans-serif;
+  --larg:1240px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--papier);color:var(--encre);font-family:var(--serif);font-size:1.12rem;line-height:1.62;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(26,28,34,.035) 1px,transparent 1px);background-size:5px 5px}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;margin:0;line-height:1.05;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.wrap{max-width:var(--larg);margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kicker{font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.rouge{color:var(--brique)}
+:focus-visible{outline:2px solid var(--brique);outline-offset:3px}
+
+/* ===== Navigation ===== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(242,240,235,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--filet-fort);transition:box-shadow .3s}
+.nav.ombre{box-shadow:0 6px 18px -12px rgba(26,28,34,.45)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none;white-space:nowrap}
+.logo b{font-family:var(--serif);font-weight:600;font-size:1.32rem;letter-spacing:-.01em}
+.logo i{font-family:var(--serif);font-style:italic;color:var(--brique);font-size:1.32rem}
+.logo small{font-family:var(--sans);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gris-texte);border-left:1px solid var(--filet);padding-left:10px}
+.menu{display:flex;gap:4px;list-style:none;margin:0;padding:0;font-family:var(--sans);font-size:.8rem;font-weight:500}
+.menu a{display:block;text-decoration:none;padding:8px 9px;position:relative;white-space:nowrap}
+.menu a span{color:var(--brique);font-size:.66rem;margin-right:4px;font-weight:600}
+.menu a::after{content:"";position:absolute;left:10px;right:10px;bottom:3px;height:1px;background:var(--brique);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.menu a:hover::after{transform:scaleX(1)}
+.nav-tel{font-family:var(--sans);font-weight:600;font-size:.82rem;text-decoration:none;border:1px solid var(--encre);padding:8px 14px;white-space:nowrap;transition:background .25s,color .25s}
+.nav-tel:hover{background:var(--encre);color:var(--papier)}
+.burger{display:none;background:none;border:1px solid var(--encre);width:44px;height:40px;cursor:pointer;padding:0;position:relative}
+.burger i{position:absolute;left:11px;right:11px;height:1.5px;background:var(--encre);transition:transform .3s,opacity .3s}
+.burger i:nth-child(1){top:13px}.burger i:nth-child(2){top:19px}.burger i:nth-child(3){top:25px}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ===== Manchette ===== */
+.une{padding-top:64px}
+.bandeau-haut{border-bottom:1px solid var(--filet-fort)}
+.bandeau-haut .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:10px;font-family:var(--sans);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gris-texte)}
+.manchette{text-align:center;padding:26px 0 16px;border-bottom:4px double var(--encre)}
+.manchette .surtitre{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--gris-texte);margin-bottom:6px}
+.manchette h1{font-size:clamp(2.7rem,9.2vw,8.6rem);font-weight:500;letter-spacing:-.035em;line-height:.92}
+.manchette h1 em{font-style:italic;font-weight:400;color:var(--brique)}
+.manchette .soustitre{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px;font-family:var(--sans);font-size:.74rem;letter-spacing:.22em;text-transform:uppercase}
+.manchette .soustitre::before,.manchette .soustitre::after{content:"";height:1px;width:60px;background:var(--encre)}
+.grille-une{display:grid;grid-template-columns:1fr 1.55fr 1fr;border-bottom:1px solid var(--filet-fort)}
+.grille-une>*{padding:28px 26px}
+.grille-une>*+*{border-left:1px solid var(--filet)}
+.chapeau .kicker{color:var(--brique);margin-bottom:14px;display:block}
+.chapeau h2{font-size:clamp(1.8rem,2.6vw,2.45rem);font-weight:500;margin-bottom:16px}
+.chapeau h2 em{color:var(--somme)}
+.chapeau p{font-size:1.1rem;color:#33353b}
+.chapeau .signature{font-family:var(--sans);font-size:.78rem;color:var(--gris-texte);border-top:1px solid var(--filet);padding-top:10px;margin-top:18px}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--sans);font-weight:600;font-size:.92rem;text-decoration:none;padding:14px 18px;border:1px solid var(--encre);cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-plein{background:var(--brique);border-color:var(--brique);color:#fff}
+.btn-plein:hover{background:var(--encre);border-color:var(--encre)}
+.btn-ligne{background:transparent;color:var(--encre)}
+.btn-ligne:hover{background:var(--encre);color:var(--papier)}
+.btn:hover{transform:translateY(-2px)}
+.gravure{display:flex;flex-direction:column;justify-content:space-between}
+.gravure figure{margin:0}
+.gravure figcaption{font-family:var(--sans);font-size:.74rem;color:var(--gris-texte);margin-top:12px;display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--filet);padding-top:8px}
+.gravure figcaption i{font-family:var(--serif);font-size:.92rem}
+.enbref{background:var(--papier)}
+.encadre{border:1px solid var(--encre);padding:20px 20px 10px;position:relative;background:#f7f5f1}
+.encadre h3{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;background:var(--encre);color:var(--papier);display:inline-block;padding:5px 10px;position:absolute;top:-13px;left:16px}
+.encadre dl{margin:8px 0 0}
+.encadre dt{font-family:var(--sans);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brique);font-weight:600;margin-top:12px}
+.encadre dd{margin:2px 0 0;padding-bottom:12px;border-bottom:1px dotted var(--filet);font-size:1.02rem;line-height:1.4}
+.encadre dd:last-child{border-bottom:0}
+.encadre a{text-decoration:none;border-bottom:1px solid var(--brique)}
+.citation-une{margin-top:22px;font-style:italic;font-size:1.18rem;line-height:1.4;border-left:3px solid var(--brique);padding-left:14px;color:var(--somme)}
+
+/* ===== Bandeau confiance ===== */
+.confiance{border-bottom:1px solid var(--filet-fort);background:var(--encre);color:var(--papier)}
+.confiance ul{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center}
+.confiance li{font-family:var(--sans);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:14px 20px;display:flex;align-items:center;gap:10px}
+.confiance li+li{border-left:1px solid rgba(242,240,235,.2)}
+.confiance li::before{content:"";width:7px;height:7px;background:var(--brique);transform:rotate(45deg);flex:none}
+
+/* ===== Rubriques ===== */
+section.rub{padding:84px 0 20px}
+.rub-tete{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:22px;border-bottom:1px solid var(--encre);padding-bottom:14px;margin-bottom:38px}
+.rub-num{font-family:var(--serif);font-size:4.4rem;line-height:.8;font-weight:300;color:var(--brique);font-style:italic}
+.rub-tete h2{font-size:clamp(2rem,4.2vw,3.4rem)}
+.rub-tete h2 em{font-weight:400;color:var(--somme)}
+.rub-tete .kicker{display:block;color:var(--gris-texte);margin-bottom:6px}
+.folio{font-family:var(--sans);font-size:.72rem;color:var(--gris-texte);letter-spacing:.1em;text-align:right;white-space:nowrap}
+.intro-rub{font-size:1.22rem;max-width:62ch;color:#33353b;margin:-12px 0 36px;font-style:italic}
+
+/* Services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--filet)}
+.service{padding:28px 26px 30px;border-bottom:1px solid var(--filet);position:relative;transition:background .3s}
+.service:not(:nth-child(3n+1)){border-left:1px solid var(--filet)}
+.service:hover{background:#ebe8e1}
+.service svg{width:58px;height:58px;margin-bottom:16px;transition:transform .4s}
+.service:hover svg{transform:rotate(-4deg) scale(1.06)}
+.service .no{position:absolute;top:24px;right:24px;font-family:var(--sans);font-size:.7rem;color:var(--gris-texte);letter-spacing:.12em}
+.service h3{font-size:1.55rem;margin-bottom:8px}
+.service p{font-size:1.02rem;color:#3b3d43;margin:0}
+
+/* Pourquoi */
+.atouts{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.atout{padding:0 24px;border-left:1px solid var(--filet)}
+.atout:first-child{border-left:0;padding-left:0}
+.atout .lettre{font-family:var(--serif);font-size:3.4rem;font-style:italic;color:var(--somme);line-height:1;display:block;margin-bottom:12px}
+.atout h3{font-size:1.4rem;margin-bottom:10px}
+.atout p{font-size:1rem;color:#3b3d43}
+
+/* Étapes */
+.etapes{counter-reset:e;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--encre)}
+.etape{padding:28px 24px;position:relative;background:#f7f5f1;transition:background .3s}
+.etape+.etape{border-left:1px solid var(--encre)}
+.etape:hover{background:#fff}
+.etape .num{font-family:var(--serif);font-size:3rem;font-weight:300;line-height:1;color:var(--brique);display:block;margin-bottom:6px}
+.etape .num small{font-family:var(--sans);font-size:.7rem;letter-spacing:.18em;color:var(--gris-texte);vertical-align:middle;margin-left:8px}
+.etape h3{font-size:1.35rem;margin-bottom:8px}
+.etape p{font-size:.99rem;margin:0;color:#3b3d43}
+
+/* À propos */
+.apropos{display:grid;grid-template-columns:1.6fr 1fr;gap:48px}
+.colonnes{column-count:2;column-gap:40px;column-rule:1px solid var(--filet);font-size:1.12rem;text-align:justify;hyphens:auto}
+.colonnes p:first-child::first-letter{font-family:var(--serif);float:left;font-size:5.6rem;line-height:.78;padding:6px 10px 0 0;color:var(--brique);font-weight:500}
+.colonnes p{margin-bottom:.9em}
+.aside-apropos{border-top:4px double var(--encre);padding-top:18px}
+.aside-apropos blockquote{margin:0 0 22px;font-size:1.65rem;line-height:1.22;font-style:italic;color:var(--somme)}
+.aside-apropos blockquote::before{content:"«\00a0";color:var(--brique)}
+.aside-apropos blockquote::after{content:"\00a0»";color:var(--brique)}
+.aside-apropos svg{width:100%;height:auto;border:1px solid var(--filet);background:#f7f5f1}
+
+/* Galerie */
+.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.planche{margin:0;border:1px solid var(--encre);background:#f7f5f1;padding:14px;transition:transform .35s,box-shadow .35s}
+.planche:hover{transform:translateY(-4px);box-shadow:8px 8px 0 var(--encre)}
+.planche svg{width:100%;height:auto;aspect-ratio:4/3;border-bottom:1px solid var(--filet)}
+.planche figcaption{padding-top:12px}
+.planche .pl{font-family:var(--sans);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brique);font-weight:600}
+.planche h3{font-size:1.3rem;margin:4px 0 4px}
+.planche p{font-size:.95rem;margin:0;color:#4a4c52}
+.tarifs{margin-top:56px;display:grid;grid-template-columns:1fr 1.6fr;gap:40px;align-items:start}
+.tarifs h3{font-size:2rem;margin-bottom:10px}
+.tarifs h3 em{color:var(--brique)}
+.tarifs .note{font-size:1rem;color:#3b3d43}
+table.bareme{width:100%;border-collapse:collapse;font-size:1.02rem}
+.bareme caption{text-align:left;font-family:var(--sans);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gris-texte);padding-bottom:8px}
+.bareme th,.bareme td{text-align:left;padding:14px 0;border-bottom:1px solid var(--filet);vertical-align:top}
+.bareme thead th{font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--encre);padding-bottom:8px}
+.bareme td:last-child,.bareme th:last-child{text-align:right;white-space:nowrap;font-style:italic;color:var(--brique);padding-left:16px}
+.bareme td small{display:block;color:var(--gris-texte);font-size:.88rem}
+
+/* Avis */
+.avis{display:grid;grid-template-columns:auto 1fr auto;gap:36px;align-items:center;border-top:4px double var(--encre);border-bottom:4px double var(--encre);padding:34px 0}
+.avis .plume{width:96px;height:96px}
+.avis h3{font-size:2rem;margin-bottom:8px}
+.avis p{margin:0;max-width:60ch;color:#3b3d43}
+
+/* FAQ */
+.faq{max-width:900px}
+.q{border-bottom:1px solid var(--filet)}
+.q:first-child{border-top:1px solid var(--encre)}
+.q button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:44px 1fr 28px;align-items:baseline;gap:8px;padding:20px 0;font-family:var(--serif);font-size:1.3rem;line-height:1.3}
+.q button:focus-visible{outline:2px solid var(--brique);outline-offset:2px}
+.q button .qn{font-family:var(--sans);font-size:.72rem;color:var(--brique);font-weight:600;letter-spacing:.1em}
+.q button .plus{justify-self:end;width:18px;height:18px;position:relative}
+.q button .plus::before,.q button .plus::after{content:"";position:absolute;left:0;right:0;top:8px;height:1.5px;background:var(--encre);transition:transform .3s}
+.q button .plus::after{transform:rotate(90deg)}
+.q button[aria-expanded="true"] .plus::after{transform:rotate(0)}
+.q button:hover{color:var(--brique)}
+.rep{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.rep>div{overflow:hidden}
+.rep p{padding:0 36px 20px 52px;margin:0;color:#3b3d43;font-size:1.05rem}
+.q.ouvert .rep{grid-template-rows:1fr}
+
+/* Horaires & accès */
+.acces{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--encre)}
+.acces>div{padding:30px 28px}
+.acces>div+div{border-left:1px solid var(--encre)}
+.acces h3{font-size:1.6rem;margin-bottom:6px}
+.acces .kicker{color:var(--brique);display:block;margin-bottom:10px}
+.horaires{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.92rem}
+.horaires td{padding:8px 6px;border-bottom:1px dotted var(--filet)}
+.horaires td:last-child{text-align:right}
+.horaires tr.auj{background:var(--encre);color:var(--papier)}
+.horaires tr.auj td:first-child::after{content:" · aujourd'hui";color:#e9a59c;font-size:.78rem}
+.mention{font-size:.92rem;color:var(--gris-texte);font-style:italic;margin-top:12px}
+.acces .carte>svg{width:100%;height:auto;margin:12px 0 18px;border:1px solid var(--filet)}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1.5fr;gap:48px}
+.contact .lettre-intro h3{font-size:2.2rem;margin-bottom:14px}
+.contact .lettre-intro p{color:#3b3d43}
+.coord{list-style:none;padding:0;margin:22px 0 0;font-family:var(--sans);font-size:.95rem}
+.coord li{padding:12px 0;border-top:1px solid var(--filet);display:flex;gap:14px;align-items:baseline}
+.coord li b{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brique);min-width:86px}
+.coord a{text-decoration:none;border-bottom:1px solid var(--brique);word-break:break-word}
+form.courrier{border:1px solid var(--encre);padding:30px;background:#f7f5f1;display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+.champ{display:flex;flex-direction:column;gap:6px}
+.champ.large{grid-column:1/-1}
+.champ label{font-family:var(--sans);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.champ input,.champ select,.champ textarea{font:inherit;font-size:1.05rem;background:transparent;border:0;border-bottom:1px solid var(--encre);padding:8px 2px;color:var(--encre);border-radius:0}
+.champ textarea{min-height:120px;resize:vertical;border:1px solid var(--filet);padding:10px}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-color:var(--brique);background:#fff}
+form.courrier .btn{justify-self:start}
+.form-msg{grid-column:1/-1;font-family:var(--sans);font-size:.9rem;color:var(--somme);min-height:1.2em;margin:0}
+
+/* Pied de page */
+footer{margin-top:90px;background:var(--encre);color:var(--papier)}
+footer .manch{font-family:var(--serif);font-size:clamp(2.2rem,6vw,4.6rem);letter-spacing:-.03em;padding:44px 0 26px;border-bottom:1px solid rgba(242,240,235,.25);line-height:1}
+footer .manch em{color:#e07a6d;font-weight:400}
+.pied{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px;padding:34px 0}
+.pied h4{font-family:var(--sans);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#c9c5bd;margin-bottom:12px;font-weight:600}
+.pied p,.pied li{font-size:.98rem;color:#e4e1da}
+.pied ul{list-style:none;padding:0;margin:0}
+.pied li{padding:3px 0}
+.pied a{text-decoration:none;border-bottom:1px solid rgba(224,122,109,.6)}
+.pied a:hover{color:#fff;border-color:#fff}
+.colophon{border-top:1px solid rgba(242,240,235,.2);padding:16px 0;font-family:var(--sans);font-size:.75rem;color:#bdb9b1;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.demo{background:#101115;color:#a9a59d;text-align:center;font-family:var(--sans);font-size:.74rem;padding:12px 16px;letter-spacing:.04em}
+
+/* Appel flottant */
+.appel-flottant{display:none;position:fixed;right:16px;bottom:16px;z-index:60;background:var(--brique);color:#fff;text-decoration:none;font-family:var(--sans);font-weight:600;font-size:.9rem;padding:14px 18px;align-items:center;gap:10px;box-shadow:4px 4px 0 var(--encre);border:1px solid var(--encre)}
+.appel-flottant svg{width:18px;height:18px}
+
+/* Animations */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition:none!important;animation:none!important}
+}
+
+/* ===== Responsive ===== */
+@media (max-width:1380px){.logo small{display:none}}
+@media (max-width:1180px){
+  .menu{display:none}
+  .burger{display:block}
+  .menu.ouvert{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--papier);border-bottom:1px solid var(--encre);padding:10px 24px 20px;box-shadow:0 14px 24px -16px rgba(0,0,0,.4)}
+  .menu.ouvert a{padding:13px 0;border-bottom:1px solid var(--filet);font-size:1rem}
+  .menu.ouvert a::after{display:none}
+  .grille-une{grid-template-columns:1fr 1fr}
+  .grille-une .gravure{grid-column:1/-1;order:-1;border-left:0;border-bottom:1px solid var(--filet)}
+  .grille-une .chapeau{border-left:0}
+  .atouts{grid-template-columns:1fr 1fr;gap:32px 0}
+  .atout:nth-child(3){border-left:0;padding-left:0}
+  .etapes{grid-template-columns:1fr 1fr}
+  .etape:nth-child(3){border-left:0}
+  .etape:nth-child(n+3){border-top:1px solid var(--encre)}
+  .pied{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .services{grid-template-columns:1fr 1fr}
+  .service:not(:nth-child(3n+1)){border-left:0}
+  .service:nth-child(2n){border-left:1px solid var(--filet)}
+  .apropos{grid-template-columns:1fr}
+  .galerie{grid-template-columns:1fr 1fr}
+  .tarifs{grid-template-columns:1fr}
+  .acces{grid-template-columns:1fr}
+  .acces>div+div{border-left:0;border-top:1px solid var(--encre)}
+  .contact{grid-template-columns:1fr}
+  .avis{grid-template-columns:1fr;gap:18px}
+}
+@media (max-width:640px){
+  body{font-size:1.06rem}
+  .wrap{padding:0 16px}
+  .nav-tel{display:none}
+  .logo small{display:none}
+  .bandeau-haut .wrap span:nth-child(2){display:none}
+  .manchette h1{font-size:3.6rem}
+  .manchette h1 em{display:block}
+  .manchette .soustitre{font-size:.62rem;letter-spacing:.14em;gap:8px}
+  .manchette .soustitre::before,.manchette .soustitre::after{width:20px}
+  .grille-une{grid-template-columns:1fr}
+  .grille-une>*{padding:24px 16px}
+  .grille-une>*+*{border-left:0;border-top:1px solid var(--filet)}
+  .grille-une .gravure{border-top:0}
+  .confiance ul{flex-direction:column;align-items:stretch}
+  .confiance li{padding:10px 16px}
+  .confiance li+li{border-left:0;border-top:1px solid rgba(242,240,235,.15)}
+  section.rub{padding-top:60px}
+  .rub-tete{grid-template-columns:auto 1fr;gap:14px}
+  .rub-num{font-size:3.2rem}
+  .folio{display:none}
+  .services{grid-template-columns:1fr}
+  .service:nth-child(2n){border-left:0}
+  .service{padding:24px 4px}
+  .atouts{grid-template-columns:1fr}
+  .atout{border-left:0;padding:0 0 22px;border-bottom:1px solid var(--filet)}
+  .etapes{grid-template-columns:1fr}
+  .etape+.etape{border-left:0;border-top:1px solid var(--encre)}
+  .colonnes{column-count:1;text-align:left}
+  .galerie{grid-template-columns:1fr}
+  form.courrier{grid-template-columns:1fr;padding:22px 18px}
+  .pied{grid-template-columns:1fr}
+  .appel-flottant{display:flex}
+  .q button{grid-template-columns:34px 1fr 22px;font-size:1.15rem}
+  .rep p{padding:0 8px 18px 42px}
+  .acces>div{padding:24px 18px}
+}
+</style>
+</head>
+<body>
+
+<!-- Motifs de gravure partagés -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="hach" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#1a1c22" stroke-width="0.9"/></pattern>
+    <pattern id="hach-fin" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#1a1c22" stroke-width="0.5"/></pattern>
+    <pattern id="hach-somme" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><line x1="0" y1="0" x2="0" y2="5" stroke="#2c4a63" stroke-width="0.7"/></pattern>
+    <pattern id="croise" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5M0 0H5" stroke="#1a1c22" stroke-width="0.6"/></pattern>
+    <pattern id="ciel" width="8" height="5" patternUnits="userSpaceOnUse"><line x1="0" y1="2.5" x2="8" y2="2.5" stroke="#2c4a63" stroke-width="0.4"/></pattern>
+    <pattern id="eau" width="18" height="6" patternUnits="userSpaceOnUse"><path d="M0 3 Q4.5 0 9 3 T18 3" fill="none" stroke="#2c4a63" stroke-width="0.8"/></pattern>
+    <pattern id="briques" width="16" height="8" patternUnits="userSpaceOnUse"><rect width="16" height="8" fill="#c9675b"/><path d="M0 0H16M0 4H16M4 0V4M12 4V8" stroke="#7d2219" stroke-width="0.8"/></pattern>
+    <pattern id="tuiles" width="10" height="6" patternUnits="userSpaceOnUse"><rect width="10" height="6" fill="#3d3f47"/><path d="M0 6 Q2.5 2 5 6 Q7.5 2 10 6" fill="none" stroke="#1a1c22" stroke-width="0.8"/></pattern>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#une" class="logo" aria-label="Boitel Pierre et Fils, retour en haut"><b>Boitel</b><i>Pierre &amp; Fils</i><small>Chauffage · Amiens</small></a>
+    <nav aria-label="Navigation principale">
+      <ul class="menu" id="menu">
+        <li><a href="#metier"><span>I</span>Le métier</a></li>
+        <li><a href="#pourquoi"><span>II</span>Pourquoi nous</a></li>
+        <li><a href="#methode"><span>III</span>Méthode</a></li>
+        <li><a href="#maison"><span>IV</span>La maison</a></li>
+        <li><a href="#carnet"><span>V</span>Réalisations</a></li>
+        <li><a href="#questions"><span>VI</span>Questions</a></li>
+        <li><a href="#acces"><span>VII</span>Horaires</a></li>
+        <li><a href="#contact"><span>VIII</span>Contact</a></li>
+      </ul>
+    </nav>
+    <a class="nav-tel" href="tel:+33322954497">03 22 95 44 97</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+<!-- ===== LA UNE ===== -->
+<section class="une" id="une">
+  <div class="bandeau-haut">
+    <div class="wrap"><span>Amiens (80000) &amp; environs</span><span>Chronique d'une maison familiale</span><span>Chauffage · gaz · fioul · électrique</span></div>
+  </div>
+  <div class="wrap">
+    <div class="manchette">
+      <p class="surtitre">Le Picard du chauffage présente</p>
+      <h1>Boitel <em>Pierre &amp; Fils</em></h1>
+      <p class="soustitre">Chauffagistes à Amiens, de père en fils</p>
+    </div>
+    <div class="grille-une">
+      <div class="chapeau">
+        <span class="kicker">À la une</span>
+        <h2>Quand le froid tombe sur la Somme, <em>la chaudière n'a pas le droit de faiblir.</em></h2>
+        <p>Gaz, fioul ou tout électrique&nbsp;: chez Boitel Pierre et Fils, on installe, on entretient et on remet en route les chauffages des maisons amiénoises avec le soin d'une entreprise qui porte son nom de famille sur chaque intervention.</p>
+        <div class="btns">
+          <a class="btn btn-plein" href="tel:+33322954497">Appeler le 03 22 95 44 97 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>
+          <a class="btn btn-ligne" href="#contact">Demander un devis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <p class="signature">Entreprise familiale · Amiens (80000) et environs</p>
+      </div>
+
+      <div class="gravure">
+        <figure>
+          <svg viewBox="0 0 600 470" role="img" aria-labelledby="grav-t">
+            <title id="grav-t">Gravure : la cathédrale Notre-Dame d'Amiens au loin, et au premier plan une maison de briques picarde dont la fenêtre laisse voir une chaudière murale</title>
+            <rect width="600" height="470" fill="#f7f5f1"/>
+            <!-- ciel hachuré -->
+            <rect x="0" y="0" width="600" height="320" fill="url(#ciel)" opacity=".55"/>
+            <circle cx="96" cy="78" r="34" fill="#f7f5f1" stroke="#2c4a63" stroke-width=".8"/>
+            <!-- nuages -->
+            <path d="M380 70 q20-22 44-6 q18-16 38 2 q22-4 24 16 h-118 q-4-10 12-12z" fill="#f7f5f1" stroke="#2c4a63" stroke-width=".8"/>
+            <!-- Cathédrale : nef et flèche -->
+            <g stroke="#2c4a63" stroke-width="1" fill="#f7f5f1">
+              <path d="M250 200 L420 200 L420 300 L250 300 Z" fill="url(#hach-fin)"/>
+              <path d="M250 200 L335 158 L420 200 Z" fill="#f7f5f1"/>
+              <path d="M335 158 L420 200" />
+              <!-- flèche de la croisée -->
+              <path d="M372 186 L384 40 L396 186 Z" fill="url(#hach-somme)"/>
+              <path d="M368 186 h32 v-14 h-32z" fill="#f7f5f1"/>
+              <line x1="384" y1="40" x2="384" y2="26"/><line x1="379" y1="32" x2="389" y2="32"/>
+              <!-- contreforts de la nef -->
+              <path d="M270 300 v-80 l8-12 v92 M300 300 v-80 l8-12 v92 M330 300 v-80 l8-12 v92 M360 300 v-80 l8-12 v92 M390 300 v-80 l8-12 v92"/>
+            </g>
+            <!-- façade occidentale, deux tours inégales -->
+            <g stroke="#1a1c22" stroke-width="1.1">
+              <rect x="120" y="150" width="140" height="170" fill="#f7f5f1"/>
+              <rect x="120" y="96" width="42" height="64" fill="url(#hach-fin)"/>
+              <rect x="218" y="108" width="42" height="52" fill="url(#hach-fin)"/>
+              <path d="M120 96 h42 M218 108 h42" stroke-width="2"/>
+              <path d="M124 96 v-8 h6 v8 M136 96 v-8 h6 v8 M148 96 v-8 h6 v8 M222 108 v-8 h6 v8 M234 108 v-8 h6 v8 M246 108 v-8 h6 v8" fill="none"/>
+              <!-- galerie des rois -->
+              <path d="M120 160 h140 M120 172 h140" />
+              <path d="M128 172 v-12 M138 172 v-12 M148 172 v-12 M158 172 v-12 M168 172 v-12 M178 172 v-12 M188 172 v-12 M198 172 v-12 M208 172 v-12 M218 172 v-12 M228 172 v-12 M238 172 v-12 M248 172 v-12"/>
+              <!-- rosace -->
+              <circle cx="190" cy="208" r="26" fill="#f7f5f1"/>
+              <circle cx="190" cy="208" r="18" fill="url(#croise)"/>
+              <circle cx="190" cy="208" r="6" fill="#f7f5f1"/>
+              <path d="M190 182 v52 M164 208 h52 M172 190 l36 36 M208 190 l-36 36"/>
+              <!-- baies des tours -->
+              <path d="M132 150 v-36 q9-12 18 0 v36z M230 150 v-30 q9-12 18 0 v30z" fill="url(#hach)"/>
+              <!-- trois portails -->
+              <path d="M130 320 v-58 q15-30 30 0 v58z" fill="url(#hach)"/>
+              <path d="M170 320 v-74 q20-38 40 0 v74z" fill="url(#hach)"/>
+              <path d="M220 320 v-58 q15-30 30 0 v58z" fill="url(#hach)"/>
+              <path d="M126 320 v-62 q19-38 38 0 v62 M166 320 v-78 q24-46 48 0 v78 M216 320 v-62 q19-38 38 0 v62" fill="none"/>
+              <!-- pinacles -->
+              <path d="M120 150 l4-14 l4 14 M256 150 l4-14 l4 14 M162 150 l4-12 l4 12 M210 150 l4-12 l4 12" fill="none"/>
+            </g>
+            <!-- toits de Saint-Leu -->
+            <g stroke="#1a1c22" stroke-width="1" fill="url(#hach-fin)">
+              <path d="M0 318 v-34 l22-18 l22 18 v34z"/>
+              <path d="M44 318 v-26 l18-14 l18 14 v26z" fill="#f7f5f1"/>
+              <path d="M80 318 v-40 l20-16 l20 16 v40z"/>
+            </g>
+            <!-- maison de briques au premier plan -->
+            <g stroke="#1a1c22" stroke-width="1.3">
+              <path d="M318 410 V262 L430 196 L542 262 V410 Z" fill="url(#briques)"/>
+              <path d="M300 268 L430 186 L560 268 L548 274 L430 200 L312 274 Z" fill="url(#tuiles)"/>
+              <rect x="470" y="190" width="22" height="46" fill="url(#briques)"/>
+              <rect x="466" y="184" width="30" height="8" fill="#1a1c22"/>
+              <!-- fumée -->
+              <path d="M482 178 q-10-14 4-24 q14-10 2-26 q-8-12 6-22" fill="none" stroke="#7a7670" stroke-width="1.2" stroke-dasharray="2 3"/>
+              <!-- cordon de pierre -->
+              <rect x="318" y="318" width="224" height="6" fill="#e9e6df"/>
+              <!-- œil-de-bœuf -->
+              <circle cx="430" cy="250" r="14" fill="#f7f5f1"/><circle cx="430" cy="250" r="9" fill="url(#hach-somme)"/>
+              <!-- porte -->
+              <path d="M342 410 v-66 q20-20 40 0 v66z" fill="#2c4a63"/>
+              <circle cx="374" cy="380" r="2.2" fill="#f2f0eb" stroke="none"/>
+              <rect x="336" y="404" width="52" height="6" fill="#e9e6df"/>
+              <!-- fenêtre-coupe : la chaudière -->
+              <rect x="410" y="338" width="110" height="72" fill="#f7f5f1" stroke-width="1.6"/>
+              <rect x="404" y="332" width="122" height="6" fill="#e9e6df"/>
+              <rect x="404" y="410" width="122" height="5" fill="#e9e6df"/>
+              <!-- chaudière murale -->
+              <rect x="424" y="346" width="34" height="46" rx="3" fill="#f2f0eb"/>
+              <rect x="430" y="352" width="22" height="9" fill="#1a1c22"/>
+              <circle cx="436" cy="372" r="3" fill="none"/><circle cx="446" cy="372" r="3" fill="none"/>
+              <path d="M432 392 v10 M441 392 v10 M450 392 v10" stroke="#b03a2e" stroke-width="1.6"/>
+              <path d="M432 402 h-8" stroke="#b03a2e" stroke-width="1.6" fill="none"/>
+              <!-- radiateur -->
+              <path d="M468 372 h42 v26 h-42z" fill="#f2f0eb"/>
+              <path d="M474 372 v26 M480 372 v26 M486 372 v26 M492 372 v26 M498 372 v26 M504 372 v26"/>
+              <path d="M450 402 h14 v-10 h4" stroke="#b03a2e" stroke-width="1.6" fill="none"/>
+              <!-- chaleur -->
+              <path d="M478 364 q-4-6 0-12 M490 364 q-4-6 0-12 M502 364 q-4-6 0-12" fill="none" stroke="#b03a2e" stroke-width="1.2"/>
+            </g>
+            <!-- berge et Somme -->
+            <rect x="0" y="318" width="318" height="92" fill="url(#hach-fin)" opacity=".35"/>
+            <path d="M0 318 H318" stroke="#1a1c22" stroke-width="1.2"/>
+            <rect x="0" y="410" width="600" height="60" fill="url(#eau)"/>
+            <path d="M0 410 H600" stroke="#1a1c22" stroke-width="1.6"/>
+            <!-- barque à cornet -->
+            <g stroke="#1a1c22" stroke-width="1.2">
+              <path d="M70 428 L210 428 L230 414 L222 412 L208 420 L84 420 Z" fill="url(#hach)"/>
+              <path d="M150 420 L144 352" />
+              <path d="M144 352 L146 360" />
+            </g>
+            <!-- reflets -->
+            <path d="M330 432 h40 M390 444 h60 M470 430 h50 M250 452 h50" stroke="#2c4a63" stroke-width="1.4"/>
+            <rect x="1" y="1" width="598" height="468" fill="none" stroke="#1a1c22" stroke-width="1"/>
+          </svg>
+          <figcaption><i>Planche de couverture</i><span>La cathédrale, la Somme et une maison picarde bien chauffée</span></figcaption>
+        </figure>
+      </div>
+
+      <aside class="enbref" aria-labelledby="enbref-t">
+        <div class="encadre">
+          <h3 id="enbref-t">En bref</h3>
+          <dl>
+            <dt>Le métier</dt><dd>Chaudières gaz et fioul, chaudières et radiateurs électriques</dd>
+            <dt>Où&nbsp;?</dt><dd>Amiens (80000) et environs</dd>
+            <dt>La maison</dt><dd>Une entreprise familiale&nbsp;: Pierre, et les fils</dd>
+            <dt>Téléphone</dt><dd><a href="tel:+33322954497">03 22 95 44 97</a></dd>
+            <dt>Courriel</dt><dd><a href="mailto:boitelpierreetfils@gmail.com">boitelpierreetfils@gmail.com</a></dd>
+            <dt>Horaires indicatifs</dt><dd>Lun.–ven. 8h–21h · sam. 9h–19h<br><small>sur rendez-vous</small></dd>
+          </dl>
+        </div>
+        <p class="citation-une">«&nbsp;Un chauffage bien réglé, c'est une maison où l'on n'y pense plus.&nbsp;»</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Bandeau de confiance -->
+<div class="confiance" aria-label="En quelques faits">
+  <ul class="wrap">
+    <li>Entreprise familiale</li>
+    <li>Chaudières gaz &amp; fioul</li>
+    <li>Chaudières électriques</li>
+    <li>Radiateurs électriques</li>
+    <li>Amiens (80000) et environs</li>
+  </ul>
+</div>
+
+<!-- I. Le métier -->
+<section class="rub" id="metier">
+  <div class="wrap">
+    <div class="rub-tete reveal">
+      <span class="rub-num">I.</span>
+      <div><span class="kicker">Rubrique · Le métier</span><h2>Ce que nous faisons <em>pour votre chaleur</em></h2></div>
+      <span class="folio">Page 2</span>
+    </div>
+    <p class="intro-rub reveal">Du brûleur au thermostat, de la cuve de fioul au radiateur du dernier étage&nbsp;: six chapitres d'un même savoir-faire.</p>
+    <div class="services">
+      <article class="service reveal">
+        <span class="no">01</span>
+        <svg viewBox="0 0 64 64" fill="none" stroke="#1a1c22" stroke-width="1.6" aria-hidden="true"><rect x="16" y="6" width="32" height="44" rx="3"/><rect x="22" y="12" width="20" height="8" fill="url(#hach)"/><circle cx="26" cy="30" r="3"/><circle cx="38" cy="30" r="3"/><path d="M24 50v8M32 50v8M40 50v8" stroke="#b03a2e"/><path d="M28 42q4-8 8 0q-4 4-8 0z" fill="#b03a2e" stroke="#b03a2e"/></svg>
+        <h3>Chaudières gaz</h3>
+        <p>Installation et remplacement de chaudières murales ou au sol, raccordement, mise en service et réglages adaptés à votre logement.</p>
+      </article>
+      <article class="service reveal">
+        <span class="no">02</span>
+        <svg viewBox="0 0 64 64" fill="none" stroke="#1a1c22" stroke-width="1.6" aria-hidden="true"><rect x="6" y="18" width="26" height="38" rx="2"/><rect x="11" y="24" width="16" height="8" fill="url(#hach)"/><path d="M11 40h16M11 46h16"/><path d="M38 30h20v26H38z"/><path d="M38 36h20" stroke-dasharray="2 2"/><path d="M32 50h6" stroke="#b03a2e"/><path d="M48 18q-4 6 0 8q4-2 0-8z" fill="#1a1c22"/></svg>
+        <h3>Chaudières fioul</h3>
+        <p>Pose, remplacement et entretien des chaudières fioul, contrôle du brûleur et du circuit d'alimentation depuis la cuve.</p>
+      </article>
+      <article class="service reveal">
+        <span class="no">03</span>
+        <svg viewBox="0 0 64 64" fill="none" stroke="#1a1c22" stroke-width="1.6" aria-hidden="true"><rect x="16" y="6" width="32" height="48" rx="3"/><path d="M34 16l-6 12h8l-6 12" stroke="#b03a2e" stroke-width="2"/><path d="M22 48h20"/><path d="M26 54v6M38 54v6"/></svg>
+        <h3>Chaudières électriques</h3>
+        <p>Une solution compacte, sans conduit ni combustible&nbsp;: nous étudions la puissance utile et posons l'appareil dans les règles.</p>
+      </article>
+      <article class="service reveal">
+        <span class="no">04</span>
+        <svg viewBox="0 0 64 64" fill="none" stroke="#1a1c22" stroke-width="1.6" aria-hidden="true"><rect x="6" y="18" width="52" height="30" rx="3"/><path d="M14 18v30M22 18v30M30 18v30M38 18v30M46 18v30"/><path d="M12 48v6M52 48v6"/><path d="M20 12q-3-4 0-8M32 12q-3-4 0-8M44 12q-3-4 0-8" stroke="#b03a2e"/></svg>
+        <h3>Radiateurs électriques</h3>
+        <p>Remplacement des vieux convecteurs par des radiateurs plus confortables, pièce par pièce, avec une régulation simple à utiliser.</p>
+      </article>
+      <article class="service reveal">
+        <span class="no">05</span>
+        <svg viewBox="0 0 64 64" fill="none" stroke="#1a1c22" stroke-width="1.6" aria-hidden="true"><path d="M40 8a10 10 0 0 0-9 14L10 43a5 5 0 0 0 7 7l21-21a10 10 0 0 0 14-9l-6 4-6-2-2-6 6-6a10 10 0 0 0-4-2z"/><circle cx="14" cy="46" r="1.5" fill="#1a1c22"/><path d="M44 40l12 12M50 40l6 6" stroke="#b03a2e"/></svg>
+        <h3>Entretien annuel</h3>
+        <p>Nettoyage, contrôle de combustion et vérifications de sécurité&nbsp;: l'entretien obligatoire, fait sérieusement, attestation à la clé.</p>
+      </article>
+      <article class="service reveal">
+        <span class="no">06</span>
+        <svg viewBox="0 0 64 64" fill="none" stroke="#1a1c22" stroke-width="1.6" aria-hidden="true"><circle cx="32" cy="34" r="22"/><path d="M32 34V18M32 34l10 6" stroke="#b03a2e" stroke-width="2"/><path d="M24 6h16M32 6v6"/><path d="M50 14l4-4"/></svg>
+        <h3>Dépannage &amp; conseil</h3>
+        <p>Panne, pression qui chute, radiateur froid&nbsp;: nous diagnostiquons, réparons et vous conseillons honnêtement sur la suite.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- II. Pourquoi nous -->
+<section class="rub" id="pourquoi">
+  <div class="wrap">
+    <div class="rub-tete reveal">
+      <span class="rub-num">II.</span>
+      <div><span class="kicker">Rubrique · Éditorial</span><h2>Pourquoi nous <em>faire confiance</em></h2></div>
+      <span class="folio">Page 3</span>
+    </div>
+    <div class="atouts">
+      <div class="atout reveal"><span class="lettre">a.</span><h3>Un nom sur la porte</h3><p>«&nbsp;Pierre et Fils&nbsp;»&nbsp;: une entreprise familiale où l'on répond de son travail, parce que c'est la réputation de la famille qui est en jeu.</p></div>
+      <div class="atout reveal"><span class="lettre">b.</span><h3>Toutes les énergies</h3><p>Gaz, fioul ou électricité&nbsp;: nous ne poussons pas une technologie plutôt qu'une autre, nous regardons ce qui convient à votre maison.</p></div>
+      <div class="atout reveal"><span class="lettre">c.</span><h3>Des gens du coin</h3><p>Installés à Amiens, nous connaissons les maisons de briques, les longères et les appartements du secteur, et leurs installations parfois anciennes.</p></div>
+      <div class="atout reveal"><span class="lettre">d.</span><h3>Un devis lisible</h3><p>Chaque proposition détaille le matériel et la main-d'œuvre. Pas de jargon inutile&nbsp;: vous savez ce que vous payez, et pourquoi.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- III. Méthode -->
+<section class="rub" id="methode">
+  <div class="wrap">
+    <div class="rub-tete reveal">
+      <span class="rub-num">III.</span>
+      <div><span class="kicker">Rubrique · Mode d'emploi</span><h2>Comment <em>ça se passe</em></h2></div>
+      <span class="folio">Page 4</span>
+    </div>
+    <ol class="etapes" style="list-style:none;margin:0;padding:0">
+      <li class="etape reveal"><span class="num">1<small>APPEL</small></span><h3>Vous nous appelez</h3><p>Par téléphone ou via le formulaire, vous décrivez votre besoin&nbsp;: panne, entretien, remplacement ou simple question.</p></li>
+      <li class="etape reveal"><span class="num">2<small>VISITE</small></span><h3>Nous venons voir</h3><p>Sur rendez-vous, nous examinons l'installation, la configuration des pièces et vos habitudes de chauffage.</p></li>
+      <li class="etape reveal"><span class="num">3<small>DEVIS</small></span><h3>Vous recevez le devis</h3><p>Une proposition claire et détaillée, avec les options possibles. Vous prenez le temps de décider.</p></li>
+      <li class="etape reveal"><span class="num">4<small>CHANTIER</small></span><h3>Nous intervenons</h3><p>Pose ou réparation, mise en service, explications sur le réglage&nbsp;: et nous laissons les lieux propres.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- IV. La maison -->
+<section class="rub" id="maison">
+  <div class="wrap">
+    <div class="rub-tete reveal">
+      <span class="rub-num">IV.</span>
+      <div><span class="kicker">Rubrique · Portrait</span><h2>La maison <em>Boitel</em></h2></div>
+      <span class="folio">Page 5</span>
+    </div>
+    <div class="apropos">
+      <div class="colonnes reveal">
+        <p>Boitel Pierre et Fils est une entreprise familiale de chauffage installée à Amiens. Le nom dit tout de son fonctionnement&nbsp;: un père, des fils, et un métier qui se transmet sur le terrain, d'une chaufferie à l'autre.</p>
+        <p>Son domaine, ce sont les chaudières à gaz et au fioul, mais aussi les chaudières et radiateurs électriques&nbsp;: de quoi accompagner aussi bien la maison de briques chauffée au fioul depuis toujours que l'appartement passé au tout électrique.</p>
+        <p>L'entreprise intervient à Amiens et dans les communes alentour, pour l'installation, le remplacement, l'entretien et le dépannage. À chaque visite, le même principe&nbsp;: expliquer ce que l'on fait, et laisser une installation sûre, réglée, et dont vous comprenez le fonctionnement.</p>
+      </div>
+      <aside class="aside-apropos reveal">
+        <blockquote>Le bon chauffage est celui qui convient à la maison, pas au catalogue.</blockquote>
+        <svg viewBox="0 0 320 180" role="img" aria-label="Vignette gravée : trois silhouettes d'outils, une clé, un niveau et une pince">
+          <rect width="320" height="180" fill="url(#hach-fin)" opacity=".25"/>
+          <g stroke="#1a1c22" stroke-width="1.4" fill="#f7f5f1">
+            <path d="M40 140 L120 60 a16 16 0 1 1 14 14 L54 154 a10 10 0 0 1-14-14z"/>
+            <circle cx="132" cy="58" r="6" fill="url(#hach)"/>
+            <rect x="150" y="96" width="130" height="22" rx="2"/>
+            <rect x="200" y="100" width="30" height="14" fill="url(#hach-somme)"/>
+            <circle cx="215" cy="107" r="3" fill="#b03a2e" stroke="none"/>
+            <path d="M190 30 l30 40 l-8 6 l-30-40z M250 30 l-30 40 l8 6 l30-40z" fill="url(#hach)"/>
+            <circle cx="220" cy="76" r="5"/>
+          </g>
+          <text x="160" y="170" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="9" letter-spacing="2" fill="#5f5b55">LES OUTILS DE LA MAISON</text>
+        </svg>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- V. Réalisations -->
+<section class="rub" id="carnet">
+  <div class="wrap">
+    <div class="rub-tete reveal">
+      <span class="rub-num">V.</span>
+      <div><span class="kicker">Rubrique · Carnet d'installations</span><h2>Les planches <em>de l'atelier</em></h2></div>
+      <span class="folio">Pages 6–7</span>
+    </div>
+    <p class="intro-rub reveal">Six types d'installations que nous posons et entretenons couramment, illustrés comme dans un vieux traité de chauffage.</p>
+    <div class="galerie">
+      <figure class="planche reveal">
+        <svg viewBox="0 0 240 180" aria-hidden="true">
+          <rect width="240" height="180" fill="#f7f5f1"/>
+          <rect x="0" y="0" width="240" height="150" fill="url(#hach-fin)" opacity=".18"/>
+          <path d="M0 150h240" stroke="#1a1c22"/>
+          <g stroke="#1a1c22" stroke-width="1.4"><rect x="86" y="24" width="68" height="96" rx="4" fill="#f2f0eb"/><rect x="98" y="36" width="44" height="16" fill="#1a1c22"/><text x="120" y="48" font-size="9" fill="#f2f0eb" text-anchor="middle" stroke="none" font-family="Instrument Sans">55°</text><path d="M98 66h44"/><circle cx="104" cy="112" r="2.5" fill="#1a1c22"/><circle cx="112" cy="112" r="2.5" fill="none"/><path d="M128 112h12"/><path d="M100 120v30M112 120v30M128 120v30M140 120v30" stroke="#b03a2e" stroke-width="2"/><path d="M120 24v-16h40" fill="none"/></g>
+          <path d="M120 100c-9 0-13-7-10-14c2-5 6-7 6-13c5 3 7 8 6 12c2-1 3-3 3-6c4 4 6 9 5 13c-1 5-5 8-10 8z" fill="#b03a2e"/>
+        </svg>
+        <figcaption><span class="pl">Planche I</span><h3>Chaudière gaz murale</h3><p>Remplacement d'un ancien modèle, ventouse et raccords repris.</p></figcaption>
+      </figure>
+      <figure class="planche reveal">
+        <svg viewBox="0 0 240 180" aria-hidden="true">
+          <rect width="240" height="180" fill="#f7f5f1"/>
+          <path d="M0 150h240" stroke="#1a1c22"/>
+          <rect x="0" y="150" width="240" height="30" fill="url(#croise)" opacity=".3"/>
+          <g stroke="#1a1c22" stroke-width="1.4"><rect x="30" y="40" width="70" height="110" rx="3" fill="#f2f0eb"/><rect x="40" y="52" width="50" height="16" fill="url(#hach)"/><path d="M40 84h50M40 96h50M40 108h50"/><rect x="140" y="76" width="80" height="74" rx="18" fill="url(#hach-somme)"/><path d="M100 136h40" stroke="#b03a2e" stroke-width="2"/><path d="M65 40V16h30" fill="none"/></g>
+          <text x="180" y="120" font-size="10" text-anchor="middle" font-family="Newsreader" font-style="italic" fill="#1a1c22">cuve</text>
+        </svg>
+        <figcaption><span class="pl">Planche II</span><h3>Chaudière fioul au sol</h3><p>Chaufferie de maison individuelle, alimentée depuis la cuve.</p></figcaption>
+      </figure>
+      <figure class="planche reveal">
+        <svg viewBox="0 0 240 180" aria-hidden="true">
+          <rect width="240" height="180" fill="#f7f5f1"/>
+          <rect x="0" y="0" width="240" height="150" fill="url(#briques)" opacity=".18"/>
+          <path d="M0 150h240" stroke="#1a1c22"/>
+          <g stroke="#1a1c22" stroke-width="1.4"><rect x="40" y="80" width="160" height="56" rx="5" fill="#f2f0eb"/><path d="M60 80v56M80 80v56M100 80v56M120 80v56M140 80v56M160 80v56M180 80v56"/><path d="M52 136v14M188 136v14"/><rect x="176" y="86" width="16" height="10" fill="#1a1c22"/></g>
+          <path d="M70 70q-6-10 0-20M110 70q-6-10 0-20M150 70q-6-10 0-20" fill="none" stroke="#b03a2e" stroke-width="1.6"/>
+        </svg>
+        <figcaption><span class="pl">Planche III</span><h3>Radiateur électrique</h3><p>Remplacement de convecteurs dans un séjour, régulation pièce par pièce.</p></figcaption>
+      </figure>
+      <figure class="planche reveal">
+        <svg viewBox="0 0 240 180" aria-hidden="true">
+          <rect width="240" height="180" fill="#f7f5f1"/>
+          <path d="M0 150h240" stroke="#1a1c22"/>
+          <g stroke="#1a1c22" stroke-width="1.4"><rect x="92" y="26" width="56" height="88" rx="4" fill="#f2f0eb"/><path d="M124 46l-10 18h12l-10 18" stroke="#b03a2e" stroke-width="2.4" fill="none"/><path d="M104 100h32"/><path d="M106 114v36M134 114v36" stroke="#2c4a63" stroke-width="2"/><path d="M148 60h40v-30" fill="none" stroke-dasharray="3 3"/><rect x="180" y="16" width="20" height="16" fill="url(#hach)"/></g>
+        </svg>
+        <figcaption><span class="pl">Planche IV</span><h3>Chaudière électrique</h3><p>Pose sans conduit d'évacuation, raccordée au tableau électrique.</p></figcaption>
+      </figure>
+      <figure class="planche reveal">
+        <svg viewBox="0 0 240 180" aria-hidden="true">
+          <rect width="240" height="180" fill="#f7f5f1"/>
+          <g stroke="#1a1c22" stroke-width="1.2" fill="none">
+            <path d="M20 160V60l100-44 100 44v100z" fill="url(#hach-fin)" opacity=".5"/>
+            <path d="M20 160V60l100-44 100 44v100z"/>
+            <path d="M20 110h200"/>
+            <rect x="40" y="128" width="40" height="18" fill="#f2f0eb"/><rect x="160" y="128" width="40" height="18" fill="#f2f0eb"/><rect x="40" y="80" width="40" height="18" fill="#f2f0eb"/><rect x="160" y="80" width="40" height="18" fill="#f2f0eb"/>
+            <rect x="108" y="124" width="24" height="30" fill="#f2f0eb"/>
+            <path d="M120 124V89H80M120 89h40M132 137h28M108 137H80" stroke="#b03a2e" stroke-width="2"/>
+          </g>
+        </svg>
+        <figcaption><span class="pl">Planche V</span><h3>Circuit de radiateurs</h3><p>Équilibrage, purge et remise en eau d'un réseau sur deux niveaux.</p></figcaption>
+      </figure>
+      <figure class="planche reveal">
+        <svg viewBox="0 0 240 180" aria-hidden="true">
+          <rect width="240" height="180" fill="#f7f5f1"/>
+          <g stroke="#1a1c22" stroke-width="1.4"><rect x="40" y="30" width="110" height="130" fill="#f2f0eb"/><path d="M56 56h78M56 72h78M56 88h60M56 104h70M56 120h50" stroke-width="1"/><path d="M60 140l10 8 20-22" stroke="#b03a2e" stroke-width="2.4" fill="none"/></g>
+          <g stroke="#1a1c22" stroke-width="1.4"><path d="M196 34a14 14 0 0 0-13 20l-34 34a6 6 0 0 0 8 8l34-34a14 14 0 0 0 19-13l-8 5-7-3-3-7 8-6a14 14 0 0 0-4-4z" fill="url(#hach)"/></g>
+        </svg>
+        <figcaption><span class="pl">Planche VI</span><h3>Entretien &amp; attestation</h3><p>Visite annuelle, contrôle de sécurité et attestation remise sur place.</p></figcaption>
+      </figure>
+    </div>
+
+    <div class="tarifs">
+      <div class="reveal">
+        <span class="kicker rouge">Le barème</span>
+        <h3>Nos tarifs&nbsp;? <em>Sur devis.</em></h3>
+        <p class="note">Chaque logement est différent&nbsp;: accès, état de l'installation, énergie disponible. Plutôt qu'un prix affiché qui ne correspondrait pas à votre situation, nous établissons un devis détaillé après échange ou visite.</p>
+        <a class="btn btn-ligne" href="#contact" style="margin-top:8px">Demander mon devis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <table class="bareme reveal">
+        <caption>Prestations courantes</caption>
+        <thead><tr><th scope="col">Prestation</th><th scope="col">Tarif</th></tr></thead>
+        <tbody>
+          <tr><td>Entretien annuel de chaudière<small>gaz ou fioul, avec attestation</small></td><td>sur devis</td></tr>
+          <tr><td>Dépannage<small>diagnostic et réparation</small></td><td>sur devis</td></tr>
+          <tr><td>Remplacement de chaudière<small>gaz, fioul ou électrique</small></td><td>sur devis</td></tr>
+          <tr><td>Radiateurs électriques<small>fourniture et pose, pièce par pièce</small></td><td>sur devis</td></tr>
+          <tr><td>Conseil &amp; étude<small>choix de l'énergie, dimensionnement</small></td><td>sur devis</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Avis -->
+<section class="rub" id="avis" aria-labelledby="avis-t">
+  <div class="wrap">
+    <div class="avis reveal">
+      <svg class="plume" viewBox="0 0 96 96" fill="none" stroke="#1a1c22" stroke-width="1.4" aria-hidden="true"><path d="M80 8C50 14 30 36 22 70l6 2C38 44 56 26 80 8z" fill="url(#hach)"/><path d="M22 70l-6 18"/><path d="M10 90h40" stroke="#b03a2e" stroke-width="2"/></svg>
+      <div>
+        <span class="kicker rouge">Courrier des lecteurs</span>
+        <h3 id="avis-t">Vos avis comptent</h3>
+        <p>Vous avez fait appel à nous pour votre chauffage&nbsp;? Votre retour aide d'autres familles amiénoises à choisir leur chauffagiste. Prenez une minute pour laisser votre avis sur notre fiche.</p>
+      </div>
+      <a class="btn btn-ligne" href="https://www.hellowatt.fr/chauffage/chauffagistes/somme/amiens" target="_blank" rel="noopener">Laisser un avis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- VI. Questions -->
+<section class="rub" id="questions">
+  <div class="wrap">
+    <div class="rub-tete reveal">
+      <span class="rub-num">VI.</span>
+      <div><span class="kicker">Rubrique · Vos questions</span><h2>Questions <em>fréquentes</em></h2></div>
+      <span class="folio">Page 8</span>
+    </div>
+    <div class="faq reveal">
+      <div class="q"><button aria-expanded="false"><span class="qn">Q.1</span><span>L'entretien de ma chaudière est-il obligatoire&nbsp;?</span><span class="plus" aria-hidden="true"></span></button><div class="rep"><div><p>Oui&nbsp;: les chaudières gaz et fioul d'une puissance courante doivent être entretenues chaque année par un professionnel, qui vous remet une attestation. C'est aussi la meilleure façon de garder un appareil sûr et économe.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span class="qn">Q.2</span><span>Ma chaudière est ancienne&nbsp;: faut-il la réparer ou la remplacer&nbsp;?</span><span class="plus" aria-hidden="true"></span></button><div class="rep"><div><p>Cela dépend de son état, de la disponibilité des pièces et du coût de la réparation. Nous faisons le point avec vous après diagnostic, sans vous pousser au remplacement s'il n'est pas justifié.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span class="qn">Q.3</span><span>Gaz, fioul ou électrique&nbsp;: que choisir&nbsp;?</span><span class="plus" aria-hidden="true"></span></button><div class="rep"><div><p>Il n'existe pas de réponse unique. Le raccordement au gaz, la place disponible, l'isolation du logement et vos usages entrent en compte. Nous vous présentons les options adaptées à votre maison lors de la visite.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span class="qn">Q.4</span><span>Mes radiateurs chauffent mal en haut&nbsp;: que faire&nbsp;?</span><span class="plus" aria-hidden="true"></span></button><div class="rep"><div><p>Souvent, de l'air est présent dans le circuit ou la pression est trop basse. Une purge peut suffire, mais si le problème revient, un contrôle de l'installation et un équilibrage sont conseillés.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span class="qn">Q.5</span><span>Intervenez-vous en dehors d'Amiens&nbsp;?</span><span class="plus" aria-hidden="true"></span></button><div class="rep"><div><p>Nous intervenons à Amiens et dans les environs. Appelez-nous en indiquant votre commune&nbsp;: nous vous dirons rapidement si nous pouvons nous déplacer.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span class="qn">Q.6</span><span>Comment obtenir un devis&nbsp;?</span><span class="plus" aria-hidden="true"></span></button><div class="rep"><div><p>Par téléphone au 03 22 95 44 97, par courriel ou via le formulaire ci-dessous. Selon les travaux, une visite sur place permet d'établir un devis précis.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VII. Horaires & accès -->
+<section class="rub" id="acces">
+  <div class="wrap">
+    <div class="rub-tete reveal">
+      <span class="rub-num">VII.</span>
+      <div><span class="kicker">Rubrique · Pratique</span><h2>Horaires <em>&amp; secteur</em></h2></div>
+      <span class="folio">Page 9</span>
+    </div>
+    <div class="acces reveal">
+      <div>
+        <span class="kicker">Horaires indicatifs</span>
+        <h3>Sur rendez-vous</h3>
+        <table class="horaires" aria-label="Horaires indicatifs">
+          <tbody>
+            <tr data-j="1"><td>Lundi</td><td>08h00 – 21h00</td></tr>
+            <tr data-j="2"><td>Mardi</td><td>08h00 – 21h00</td></tr>
+            <tr data-j="3"><td>Mercredi</td><td>08h00 – 21h00</td></tr>
+            <tr data-j="4"><td>Jeudi</td><td>08h00 – 21h00</td></tr>
+            <tr data-j="5"><td>Vendredi</td><td>08h00 – 21h00</td></tr>
+            <tr data-j="6"><td>Samedi</td><td>09h00 – 19h00</td></tr>
+            <tr data-j="0"><td>Dimanche</td><td>Fermé</td></tr>
+          </tbody>
+        </table>
+        <p class="mention">Horaires donnés à titre indicatif&nbsp;: appelez avant de vous déplacer.</p>
+      </div>
+      <div class="carte">
+        <span class="kicker">Secteur d'intervention</span>
+        <h3>Amiens (80000) et environs</h3>
+        <svg viewBox="0 0 300 180" role="img" aria-label="Carte stylisée : Amiens au centre, traversée par la Somme, et un cercle figurant les environs">
+          <rect width="300" height="180" fill="#f7f5f1"/>
+          <circle cx="150" cy="92" r="72" fill="url(#hach-fin)" opacity=".3" stroke="#1a1c22" stroke-dasharray="3 4"/>
+          <path d="M0 110 C60 96 90 120 150 100 S240 70 300 84" fill="none" stroke="#2c4a63" stroke-width="5"/>
+          <path d="M0 110 C60 96 90 120 150 100 S240 70 300 84" fill="none" stroke="#f7f5f1" stroke-width="1.2" stroke-dasharray="4 6"/>
+          <circle cx="150" cy="92" r="6" fill="#b03a2e"/>
+          <text x="150" y="78" text-anchor="middle" font-family="Newsreader" font-size="16" font-style="italic" fill="#1a1c22">Amiens</text>
+          <text x="214" y="122" font-family="Instrument Sans" font-size="8" letter-spacing="1.5" fill="#2c4a63">LA SOMME</text>
+        </svg>
+        <a class="btn btn-plein" href="https://www.google.com/maps/search/?api=1&amp;query=Amiens%2080000" target="_blank" rel="noopener">Itinéraire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></a>
+      </div>
+      <div>
+        <span class="kicker">Nous joindre</span>
+        <h3>Un appel suffit</h3>
+        <p style="font-size:1.02rem;color:#3b3d43">Le plus simple reste le téléphone&nbsp;: décrivez-nous votre installation et votre souci, nous vous proposons un créneau.</p>
+        <ul class="coord">
+          <li><b>Téléphone</b><a href="tel:+33322954497">03 22 95 44 97</a></li>
+          <li><b>Courriel</b><a href="mailto:boitelpierreetfils@gmail.com">boitelpierreetfils@gmail.com</a></li>
+          <li><b>Secteur</b><span>Amiens et environs</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIII. Contact -->
+<section class="rub" id="contact">
+  <div class="wrap">
+    <div class="rub-tete reveal">
+      <span class="rub-num">VIII.</span>
+      <div><span class="kicker">Rubrique · Écrire à la maison</span><h2>Demander <em>un devis</em></h2></div>
+      <span class="folio">Page 10</span>
+    </div>
+    <div class="contact">
+      <div class="lettre-intro reveal">
+        <h3>Écrivez-nous, comme on écrit au journal.</h3>
+        <p>Quelques lignes suffisent&nbsp;: le type de chauffage, ce qui ne va pas ou ce que vous envisagez, et la commune. Nous revenons vers vous pour en parler ou fixer une visite.</p>
+        <ul class="coord">
+          <li><b>Téléphone</b><a href="tel:+33322954497">03 22 95 44 97</a></li>
+          <li><b>Courriel</b><a href="mailto:boitelpierreetfils@gmail.com">boitelpierreetfils@gmail.com</a></li>
+        </ul>
+      </div>
+      <form class="courrier reveal" id="form" novalidate>
+        <div class="champ"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="name" required></div>
+        <div class="champ"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel"></div>
+        <div class="champ"><label for="f-commune">Commune</label><input id="f-commune" name="commune" placeholder="Amiens, …"></div>
+        <div class="champ"><label for="f-objet">Objet</label>
+          <select id="f-objet" name="objet">
+            <option>Entretien de chaudière</option>
+            <option>Dépannage</option>
+            <option>Remplacement de chaudière</option>
+            <option>Radiateurs électriques</option>
+            <option>Autre demande</option>
+          </select>
+        </div>
+        <div class="champ large"><label for="f-msg">Votre message</label><textarea id="f-msg" name="message" placeholder="Type de chauffage, problème constaté, projet…"></textarea></div>
+        <button class="btn btn-plein" type="submit">Envoyer ma demande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg></button>
+        <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="manch">Boitel <em>Pierre &amp; Fils</em></p>
+    <div class="pied">
+      <div>
+        <h4>La maison</h4>
+        <p>Entreprise familiale de chauffage&nbsp;: chaudières gaz et fioul, chaudières et radiateurs électriques. Installation, entretien, dépannage et conseil.</p>
+      </div>
+      <div>
+        <h4>Coordonnées</h4>
+        <ul>
+          <li><a href="tel:+33322954497">03 22 95 44 97</a></li>
+          <li><a href="mailto:boitelpierreetfils@gmail.com">boitelpierreetfils@gmail.com</a></li>
+          <li>Amiens (80000) et environs</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Horaires indicatifs</h4>
+        <ul>
+          <li>Lun.–ven. : 8h – 21h</li>
+          <li>Samedi : 9h – 19h</li>
+          <li>Dimanche : fermé</li>
+          <li><i>Sur rendez-vous</i></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sommaire</h4>
+        <ul>
+          <li><a href="#metier">Le métier</a></li>
+          <li><a href="#carnet">Réalisations</a></li>
+          <li><a href="#questions">Questions</a></li>
+          <li><a href="#contact">Devis</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="colophon"><span>© Boitel Pierre et Fils · Chauffagiste à Amiens</span><span>Composé en Newsreader &amp; Instrument Sans</span></div>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="appel-flottant" href="tel:+33322954497" aria-label="Appeler Boitel Pierre et Fils"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Appeler</a>
+
+<script>
+(function(){
+  // Menu burger
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',function(){
+    var o=menu.classList.toggle('ouvert');
+    burger.setAttribute('aria-expanded',o);
+    burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');
+  });
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){
+    menu.classList.remove('ouvert');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Ouvrir le menu');
+  });});
+  // Ombre de la nav
+  var nav=document.getElementById('nav');
+  window.addEventListener('scroll',function(){nav.classList.toggle('ombre',window.scrollY>10);},{passive:true});
+  // Apparitions au défilement
+  var els=document.querySelectorAll('.reveal');
+  var reduit=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduit||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('visible');});}
+  else{
+    var io=new IntersectionObserver(function(entrees){entrees.forEach(function(en){if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(e){io.observe(e);});
+  }
+  // FAQ accordéon
+  document.querySelectorAll('.q button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var q=b.parentElement,o=!q.classList.contains('ouvert');
+      document.querySelectorAll('.q.ouvert').forEach(function(x){x.classList.remove('ouvert');x.querySelector('button').setAttribute('aria-expanded','false');});
+      if(o){q.classList.add('ouvert');b.setAttribute('aria-expanded','true');}
+    });
+  });
+  // Jour actuel
+  var j=new Date().getDay();
+  var tr=document.querySelector('.horaires tr[data-j="'+j+'"]');
+  if(tr)tr.classList.add('auj');
+  // Formulaire
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=e.target,msg=document.getElementById('form-msg');
+    if(!f.nom.value.trim()){msg.textContent='Merci d’indiquer votre nom.';f.nom.focus();return;}
+    var corps='Nom : '+f.nom.value+'\nTéléphone : '+f.tel.value+'\nCommune : '+f.commune.value+'\n\n'+f.message.value;
+    window.location.href='mailto:boitelpierreetfils@gmail.com?subject='+encodeURIComponent('Demande de devis – '+f.objet.value)+'&body='+encodeURIComponent(corps);
+    msg.textContent='Votre messagerie s’ouvre avec la demande pré-remplie. (Maquette de démonstration)';
+  });
+})();
+</script>
+</body>
+</html>

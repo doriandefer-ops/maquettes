@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jérôme Lecut – Chauffagiste à Camon</title>
+<meta name="description" content="Jérôme Lecut, artisan chauffagiste RGE à Camon (80450), aux portes d'Amiens : chaudière gaz ou fioul, pompe à chaleur, climatisation, chauffe-eau thermodynamique et chauffage bois. QUALIBAT et QualiPAC.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  --jonc:#2f5d3a; --jonc-d:#224a2c; --tendre:#9cc58a; --tendre-l:#dcebd2;
+  --eau:#4f8f9a; --eau-d:#3a6f78; --lin:#f3efe3; --lin-d:#e7e0cc;
+  --encre:#17261c; --soleil:#f0b342; --blanc:#fffdf7;
+  --serif:"Young Serif", Georgia, serif; --sans:"Figtree", system-ui, sans-serif;
+  --r:28px; --shadow:0 18px 40px -22px rgba(23,38,28,.45);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--sans);color:var(--encre);background:var(--lin);line-height:1.6;font-size:17px;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15;margin:0 0 .5em}
+h2{font-size:clamp(1.9rem,4vw,2.9rem)}
+h3{font-size:1.3rem}
+p{margin:0 0 1em}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:.5em;font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--eau-d);margin-bottom:.8rem}
+.eyebrow svg{width:22px;height:22px}
+.lead{font-size:1.12rem;max-width:62ch;color:#33443a}
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:.95em 1.5em;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:var(--sans);font-size:1rem;transition:transform .25s ease,box-shadow .25s ease,background .25s}
+.btn svg{width:20px;height:20px}
+.btn--sun{background:var(--soleil);color:var(--encre);box-shadow:0 8px 0 -2px #c98d1f}
+.btn--sun:hover{transform:translateY(-3px);box-shadow:0 11px 0 -2px #c98d1f}
+.btn--ghost{border-color:currentColor;color:var(--blanc)}
+.btn--ghost:hover{background:rgba(255,253,247,.14);transform:translateY(-3px)}
+.btn--jonc{background:var(--jonc);color:var(--blanc)}
+.btn--jonc:hover{background:var(--jonc-d);transform:translateY(-3px)}
+.btn--line{border-color:var(--jonc);color:var(--jonc)}
+.btn--line:hover{background:var(--jonc);color:var(--blanc)}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.scrolled{background:rgba(243,239,227,.95);backdrop-filter:blur(8px);box-shadow:0 6px 24px -16px rgba(23,38,28,.5)}
+.nav__in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--blanc);transition:color .3s}
+.nav.scrolled .logo,.nav.open .logo{color:var(--encre)}
+.logo svg{width:42px;height:42px;flex:none}
+.logo b{font-family:var(--serif);font-weight:400;font-size:1.3rem;display:block;line-height:1}
+.logo small{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.menu{display:flex;gap:1.6rem;align-items:center;list-style:none;margin:0;padding:0}
+.menu a{text-decoration:none;font-weight:600;color:var(--blanc);font-size:.95rem;position:relative}
+.nav.scrolled .menu a{color:var(--encre)}
+.menu a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 6'%3E%3Cpath d='M0 3q5-4 10 0t10 0' fill='none' stroke='%239cc58a' stroke-width='2'/%3E%3C/svg%3E") repeat-x;background-size:20px 6px;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.menu a:not(.btn):hover::after{transform:scaleX(1)}
+.menu .btn{padding:.6em 1.1em;font-size:.9rem}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--soleil);cursor:pointer;position:relative}
+.burger span{position:absolute;left:13px;right:13px;height:2.5px;background:var(--encre);border-radius:2px;transition:.3s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:28px}
+.nav.open .burger span:nth-child(1){top:22px;transform:rotate(45deg)}
+.nav.open .burger span:nth-child(2){opacity:0}
+.nav.open .burger span:nth-child(3){top:22px;transform:rotate(-45deg)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#bcd9cf;color:var(--blanc)}
+.hero__art{position:absolute;inset:0;width:100%;height:100%}
+.hero__art svg{width:100%;height:100%}
+.wave1{animation:drift 9s ease-in-out infinite alternate}
+.wave2{animation:drift 7s ease-in-out infinite alternate-reverse}
+.wave3{animation:drift 11s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+.boat{animation:bob 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{0%,100%{transform:translate(0,0) rotate(-1deg)}50%{transform:translate(14px,4px) rotate(1.5deg)}}
+.reed{transform-box:fill-box;transform-origin:bottom center;animation:sway 5s ease-in-out infinite}
+.reed:nth-child(2n){animation-duration:6.5s}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+.fan{transform-box:fill-box;transform-origin:center;animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero__row{position:relative;z-index:2;width:min(1180px,100% - 40px);margin:0 auto 5.5rem;display:flex;align-items:flex-end;justify-content:space-between;gap:2rem}
+.veil{max-width:640px;padding:2.2rem 2.4rem;border-radius:38px 38px 38px 8px;background:linear-gradient(135deg,rgba(23,38,28,.82),rgba(34,74,44,.72));backdrop-filter:blur(6px);box-shadow:var(--shadow)}
+.veil .eyebrow{color:var(--tendre)}
+.hero h1{font-size:clamp(2.3rem,5.4vw,4.1rem);margin-bottom:.35em}
+.hero h1 em{font-style:normal;color:var(--soleil)}
+.hero p{font-size:1.1rem;color:#e9efe4;max-width:52ch}
+.hero__btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.medals{display:flex;flex-direction:column;gap:1rem;align-items:flex-end}
+.medal{width:150px;height:150px;border-radius:50%;background:var(--lin);color:var(--jonc);display:grid;place-items:center;text-align:center;box-shadow:var(--shadow);position:relative;border:3px solid var(--tendre);padding:14px}
+.medal::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px dashed var(--jonc);opacity:.55}
+.medal b{font-family:var(--serif);font-weight:400;font-size:1.45rem;display:block;line-height:1}
+.medal small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:.35em;color:var(--encre);line-height:1.3}
+.medal svg{width:28px;height:28px;margin:0 auto 4px}
+.medal:nth-child(2){background:var(--soleil);border-color:var(--lin);transform:translateX(-30px)}
+.wavecut{position:absolute;left:0;right:0;bottom:-1px;z-index:3;height:70px;width:100%}
+
+/* TRUST */
+.trust{background:var(--lin);padding:1.5rem 0 3rem}
+.trust ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
+.trust li{display:flex;align-items:center;gap:.6rem;background:var(--blanc);border:1.5px solid var(--lin-d);border-radius:999px;padding:.55rem 1.1rem .55rem .6rem;font-weight:600;font-size:.95rem}
+.trust li i{width:34px;height:34px;border-radius:50% 0 50% 50%;background:var(--tendre-l);display:grid;place-items:center;flex:none}
+.trust li i svg{width:20px;height:20px}
+
+section{position:relative}
+.sec{padding:5.5rem 0}
+.sec__head{max-width:760px;margin-bottom:3rem}
+.center{text-align:center;margin-inline:auto}
+.center .lead{margin-inline:auto}
+
+/* SERVICES */
+.services{background:var(--lin)}
+.grid-s{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.4rem}
+.card{background:var(--blanc);border-radius:var(--r) var(--r) var(--r) 6px;padding:1.8rem 1.6rem;border:1.5px solid var(--lin-d);transition:transform .35s,box-shadow .35s,border-color .35s;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;right:-40px;bottom:-40px;width:120px;height:120px;border-radius:50%;background:var(--tendre-l);opacity:.6;transition:transform .5s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--tendre)}
+.card:hover::after{transform:scale(1.5)}
+.card>*{position:relative;z-index:1}
+.leaf{width:70px;height:70px;border-radius:0 50% 0 50%;background:var(--jonc);display:grid;place-items:center;margin-bottom:1.2rem;transition:border-radius .4s,background .4s}
+.card:hover .leaf{border-radius:50% 0 50% 0;background:var(--eau)}
+.leaf svg{width:36px;height:36px}
+.card p{color:#3d4d42;font-size:.98rem;margin:0}
+
+/* WHY */
+.why{background:var(--jonc);color:var(--blanc)}
+.why .eyebrow{color:var(--tendre)}
+.why .lead{color:#dfe9d8}
+.why__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem}
+.why__item{background:rgba(255,253,247,.07);border:1.5px solid rgba(156,197,138,.35);border-radius:40px 8px 40px 8px;padding:1.8rem;transition:background .3s,transform .3s}
+.why__item:hover{background:rgba(255,253,247,.13);transform:translateY(-4px)}
+.why__item svg{width:46px;height:46px;margin-bottom:1rem}
+.why__item p{color:#dbe6d4;margin:0;font-size:.98rem}
+.wave-top,.wave-bot{display:block;width:100%;height:60px}
+.wave-top{margin-bottom:-1px}.wave-bot{margin-top:-1px}
+
+/* STEPS */
+.steps{background:var(--lin)}
+.steps__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;position:relative}
+.steps__river{position:absolute;left:5%;right:5%;top:36px;height:30px;z-index:0}
+.step{position:relative;z-index:1;text-align:center;padding:0 .4rem}
+.step__n{width:74px;height:74px;margin:0 auto 1.1rem;border-radius:50%;background:var(--blanc);border:3px solid var(--eau);display:grid;place-items:center;font-family:var(--serif);font-size:1.8rem;color:var(--jonc);transition:background .3s,color .3s}
+.step:hover .step__n{background:var(--eau);color:var(--blanc)}
+.step p{color:#3d4d42;font-size:.97rem}
+
+/* ABOUT */
+.about{background:var(--tendre-l)}
+.about__grid{display:grid;grid-template-columns:1fr 1.1fr;gap:3.5rem;align-items:center}
+.about__art svg{width:100%;height:auto}
+.about__art{background:var(--lin);border-radius:50% 50% 46% 54% / 55% 45% 55% 45%;padding:2rem;box-shadow:var(--shadow)}
+.about ul{list-style:none;padding:0;margin:1.4rem 0 0;display:grid;gap:.6rem}
+.about li{display:flex;gap:.7rem;align-items:flex-start}
+.about li svg{width:22px;height:22px;flex:none;margin-top:3px}
+
+/* GALLERY */
+.gallery{background:var(--lin)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.4rem}
+.gal figure{margin:0;background:var(--blanc);border-radius:var(--r);overflow:hidden;border:1.5px solid var(--lin-d);transition:transform .35s,box-shadow .35s}
+.gal figure:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:var(--shadow)}
+.gal svg{width:100%;height:auto;aspect-ratio:4/3;background:#e8f1e1}
+.gal figcaption{padding:1.1rem 1.3rem 1.3rem}
+.gal figcaption b{font-family:var(--serif);font-weight:400;font-size:1.15rem;display:block}
+.gal figcaption span{font-size:.93rem;color:#4a5a4f}
+.tarifs{margin-top:4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem}
+.tarif{background:var(--blanc);border-radius:22px;padding:1.5rem;border-left:6px solid var(--tendre);display:flex;flex-direction:column;gap:.4rem}
+.tarif h3{font-size:1.1rem;margin:0}
+.tarif p{font-size:.93rem;color:#4a5a4f;margin:0;flex:1}
+.tarif .price{display:inline-block;align-self:flex-start;margin-top:.6rem;background:var(--eau);color:var(--blanc);font-weight:700;padding:.3rem .9rem;border-radius:999px 999px 999px 4px;font-size:.88rem}
+.tarifs-note{font-size:.9rem;color:#4a5a4f;margin-top:1.2rem;text-align:center}
+
+/* REVIEWS */
+.reviews{background:var(--eau);color:var(--blanc);padding:5rem 0}
+.rev{display:grid;grid-template-columns:auto 1fr auto;gap:2.5rem;align-items:center;background:rgba(23,38,28,.18);border-radius:60px 12px 60px 12px;padding:2.6rem}
+.rev svg.rev__ic{width:110px;height:110px}
+.rev h2{margin-bottom:.3em}
+.rev p{margin:0;color:#eaf3f2}
+
+/* FAQ */
+.faq{background:var(--lin)}
+.faq__grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:start}
+.acc{border-bottom:1.5px solid var(--lin-d)}
+.acc button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem 0;cursor:pointer;font-weight:700;font-size:1.05rem}
+.acc button:focus-visible{outline:2px solid var(--eau);outline-offset:4px;border-radius:6px}
+.acc button i{width:34px;height:34px;flex:none;border-radius:50% 0 50% 50%;background:var(--tendre-l);display:grid;place-items:center;transition:transform .35s,background .3s}
+.acc button i svg{width:16px;height:16px}
+.acc.open button i{transform:rotate(45deg);background:var(--soleil)}
+.acc__body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.acc.open .acc__body{grid-template-rows:1fr}
+.acc__body>div{overflow:hidden}
+.acc__body p{padding:0 0 1.2rem;margin:0;color:#3d4d42}
+
+/* INFOS */
+.infos{background:var(--tendre-l)}
+.infos__grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.panel{background:var(--blanc);border-radius:var(--r);padding:2rem;box-shadow:0 10px 30px -24px rgba(23,38,28,.6)}
+.hours{list-style:none;margin:0 0 1rem;padding:0}
+.hours li{display:flex;justify-content:space-between;padding:.6rem .9rem;border-radius:12px;font-weight:500}
+.hours li:nth-child(odd){background:#f7f4ea}
+.hours li.today{background:var(--jonc);color:var(--blanc);font-weight:700}
+.hours li.today::after{content:"aujourd'hui";font-size:.7rem;background:var(--soleil);color:var(--encre);padding:.1rem .5rem;border-radius:999px;margin-left:.6rem;align-self:center}
+.hours li span:last-child{margin-left:auto}
+.small{font-size:.88rem;color:#4a5a4f}
+.zone{display:flex;flex-direction:column;gap:1rem}
+.zone__map{border-radius:20px;overflow:hidden;background:#dfeed6}
+.coord{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.coord li{display:flex;gap:.7rem;align-items:center}
+.coord svg{width:22px;height:22px;flex:none}
+.coord a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--tendre)}
+.coord a:hover{border-color:var(--soleil)}
+
+/* CONTACT */
+.contact{background:var(--lin)}
+.contact__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
+form{background:var(--blanc);border-radius:var(--r);padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;box-shadow:var(--shadow)}
+.f-full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.35rem}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;padding:.8rem 1rem;border-radius:14px;border:1.5px solid var(--lin-d);background:#fbf9f2;color:var(--encre);transition:border-color .25s,box-shadow .25s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--eau);box-shadow:0 0 0 4px rgba(79,143,154,.18)}
+textarea{min-height:130px;resize:vertical}
+.form__msg{grid-column:1/-1;margin:0;font-size:.92rem;color:var(--jonc);font-weight:600;min-height:1.3em}
+
+/* FOOTER */
+footer{background:var(--encre);color:#d5ddd1;padding:4.5rem 0 0}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2.5rem;padding-bottom:3rem}
+footer h3{color:var(--blanc);font-size:1.15rem}
+footer a{color:#d5ddd1;text-decoration:none}
+footer a:hover{color:var(--soleil)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+footer .logo{color:var(--blanc);margin-bottom:1rem}
+.foot__labels{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.foot__labels span{border:1px solid rgba(156,197,138,.5);border-radius:999px;padding:.2rem .7rem;font-size:.78rem;color:var(--tendre)}
+.foot__bottom{border-top:1px solid rgba(255,255,255,.1);padding:1.2rem 0;font-size:.85rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
+.demo{background:#0e1811;color:#9aa89c;text-align:center;font-size:.8rem;padding:.8rem 20px}
+
+.fab{position:fixed;right:16px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50% 50% 8px 50%;background:var(--soleil);display:none;place-items:center;box-shadow:0 10px 24px -8px rgba(23,38,28,.6);animation:pulse 2.6s infinite}
+.fab svg{width:28px;height:28px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(240,179,66,.6)}60%{box-shadow:0 0 0 16px rgba(240,179,66,0)}}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.1s}.rv-d2{transition-delay:.2s}.rv-d3{transition-delay:.3s}
+
+@media (max-width:980px){
+  .about__grid,.faq__grid,.contact__grid,.infos__grid{grid-template-columns:1fr}
+  .steps__list{grid-template-columns:1fr 1fr;row-gap:2.4rem}
+  .steps__river{display:none}
+  .foot{grid-template-columns:1fr 1fr}
+  .rev{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .about__art{width:100%;max-width:460px;margin:auto}
+}
+@media (max-width:860px){
+  .burger{display:block}
+  .menu{position:fixed;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--lin);padding:1rem 20px 1.6rem;border-radius:0 0 32px 32px;box-shadow:0 24px 40px -20px rgba(23,38,28,.5);transform:translateY(-130%);transition:transform .4s ease;visibility:hidden}
+  .nav.open{background:var(--lin)}
+  .nav.open .menu{transform:none;visibility:visible}
+  .menu li{border-bottom:1px solid var(--lin-d)}
+  .menu li:last-child{border:0;padding-top:1rem}
+  .menu a{color:var(--encre)!important;display:block;padding:.85rem 0}
+  .menu .btn{justify-content:center;display:flex}
+  .hero{display:block;min-height:0;padding-top:0}
+  .hero__art{position:relative;height:auto;aspect-ratio:auto}
+  .hero__art svg{height:62vh;min-height:420px}
+  .hero__row{flex-direction:column;align-items:stretch;margin:-120px auto 4rem;gap:1.2rem}
+  .veil{padding:1.7rem 1.4rem;background:linear-gradient(160deg,rgba(23,38,28,.94),rgba(34,74,44,.92))}
+  .medals{flex-direction:row;justify-content:center;align-items:center}
+  .medal{width:132px;height:132px}
+  .medal:nth-child(2){transform:none}
+  .medal b{font-size:1.2rem}
+  .fab{display:grid}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 32px)}
+  .hero__row{width:calc(100% - 32px)}
+  .sec{padding:4rem 0}
+  form{grid-template-columns:1fr;padding:1.4rem}
+  .steps__list{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+  .hero__btns .btn{flex:1 1 100%;justify-content:center}
+  .rev{padding:2rem 1.4rem}
+  .panel{padding:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Symboles réutilisables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z" fill="currentColor"/><path d="M5 19 14 10" stroke="#f3efe3" stroke-width="1.5" fill="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#9cc58a"/><path d="m7 12.5 3.2 3L17 9" stroke="#17261c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="#17261c" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a href="#accueil" class="logo" aria-label="Jérôme Lecut, accueil">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#2f5d3a"/><path d="M10 30q7-5 14 0t14 0" stroke="#4f8f9a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24 9c-6 6-6 12 0 16 6-4 6-10 0-16z" fill="#f0b342"/><path d="M24 14c-2.5 3-2.5 6 0 8 2.5-2 2.5-5 0-8z" fill="#f3efe3"/><path d="M12 36q6-3 12 0t12 0" stroke="#9cc58a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      <span><b>Jérôme Lecut</b><small>Chauffage · Camon</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Prestations</a></li>
+      <li><a href="#pourquoi">Atouts</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#faq">Questions</a></li>
+      <li><a href="#infos">Horaires</a></li>
+      <li><a href="#contact" class="btn btn--sun">Demander un devis</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="accueil">
+  <div class="hero__art" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e3b4"/><stop offset=".45" stop-color="#d9ead3"/><stop offset="1" stop-color="#b6d6cc"/></linearGradient>
+        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aa5ad"/><stop offset="1" stop-color="#2f6670"/></linearGradient>
+        <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#17261c" stop-opacity="0"/><stop offset="1" stop-color="#17261c" stop-opacity=".55"/></linearGradient>
+        <linearGradient id="topG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17261c" stop-opacity=".55"/><stop offset="1" stop-color="#17261c" stop-opacity="0"/></linearGradient>
+        <radialGradient id="sunG"><stop offset="0" stop-color="#ffe3a0"/><stop offset="1" stop-color="#f0b342"/></radialGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#sky)"/>
+      <circle cx="1080" cy="170" r="140" fill="#f8d98a" opacity=".35"/>
+      <circle cx="1080" cy="170" r="72" fill="url(#sunG)"/>
+      <!-- nuages -->
+      <g fill="#fffdf7" opacity=".8"><ellipse cx="300" cy="140" rx="90" ry="22"/><ellipse cx="350" cy="122" rx="55" ry="24"/><ellipse cx="760" cy="90" rx="70" ry="16"/><ellipse cx="800" cy="78" rx="40" ry="16"/></g>
+      <!-- cathédrale au loin -->
+      <g fill="#8fb0a3" opacity=".85">
+        <rect x="560" y="300" width="250" height="120"/>
+        <polygon points="560,300 685,240 810,300"/>
+        <rect x="575" y="230" width="44" height="190"/><rect x="751" y="230" width="44" height="190"/>
+        <polygon points="575,230 597,205 619,230"/><polygon points="751,230 773,205 795,230"/>
+        <rect x="681" y="170" width="8" height="80"/><polygon points="676,180 685,60 694,180"/>
+        <circle cx="685" cy="320" r="22" fill="#a9c6b8"/>
+        <path d="M600 420v-50a10 10 0 0 1 20 0v50M750 420v-50a10 10 0 0 1 20 0v50" fill="#a9c6b8"/>
+      </g>
+      <!-- collines / haies -->
+      <path d="M0 430 Q180 370 360 410 T760 400 T1120 395 T1440 380 V900 H0Z" fill="#a8c99a"/>
+      <path d="M0 470 Q240 420 480 455 T960 440 T1440 450 V900 H0Z" fill="#86b37a"/>
+      <!-- arbres têtards -->
+      <g fill="#4d7d4f">
+        <circle cx="150" cy="420" r="46"/><circle cx="205" cy="410" r="38"/><rect x="168" y="430" width="10" height="50" fill="#3b4e35"/>
+        <circle cx="1300" cy="410" r="50"/><circle cx="1360" cy="425" r="36"/><rect x="1318" y="430" width="10" height="50" fill="#3b4e35"/>
+        <circle cx="430" cy="440" r="30"/><circle cx="1000" cy="440" r="26"/>
+      </g>
+      <!-- maison picarde + PAC -->
+      <g transform="translate(880 330)">
+        <rect x="0" y="80" width="230" height="140" fill="#b5553b"/>
+        <g stroke="#9a4430" stroke-width="2" opacity=".6"><path d="M0 105h230M0 130h230M0 155h230M0 180h230M0 205h230"/></g>
+        <polygon points="-16,84 115,0 246,84" fill="#3d4a4f"/>
+        <rect x="160" y="18" width="22" height="50" fill="#7a3a2a"/>
+        <rect x="30" y="115" width="44" height="50" fill="#f3efe3"/><rect x="34" y="119" width="36" height="42" fill="#9ccbd1"/><path d="M52 119v42M34 140h36" stroke="#f3efe3" stroke-width="3"/>
+        <rect x="150" y="115" width="44" height="50" fill="#f3efe3"/><rect x="154" y="119" width="36" height="42" fill="#f6d98c"/><path d="M172 119v42M154 140h36" stroke="#f3efe3" stroke-width="3"/>
+        <rect x="95" y="150" width="38" height="70" fill="#2f5d3a"/><circle cx="125" cy="188" r="3" fill="#f0b342"/>
+        <!-- PAC -->
+        <g transform="translate(244 160)">
+          <rect width="74" height="58" rx="6" fill="#f3efe3" stroke="#17261c" stroke-width="2"/>
+          <circle cx="30" cy="29" r="20" fill="#dfe6e0" stroke="#17261c" stroke-width="2"/>
+          <g class="fan"><path d="M30 29 L30 12 A17 17 0 0 1 44 22Z M30 29 L44 37 A17 17 0 0 1 22 44Z M30 29 L16 36 A17 17 0 0 1 22 13Z" fill="#4f8f9a"/></g>
+          <circle cx="30" cy="29" r="3.5" fill="#17261c"/>
+          <rect x="56" y="12" width="10" height="34" rx="2" fill="#9cc58a"/>
+        </g>
+      </g>
+      <!-- berge -->
+      <path d="M0 560 Q300 520 620 548 T1240 540 T1440 540 V620 H0Z" fill="#5e9a5b"/>
+      <!-- eau -->
+      <rect x="0" y="580" width="1440" height="320" fill="url(#water)"/>
+      <g class="wave1" opacity=".5"><path d="M-80 640 q40 -12 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#cfe6e4" stroke-width="3" fill="none"/></g>
+      <g class="wave2" opacity=".35"><path d="M-80 700 q50 -14 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" stroke="#e6f2ef" stroke-width="3" fill="none"/></g>
+      <g class="wave3" opacity=".3"><path d="M-80 780 q60 -16 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0" stroke="#e6f2ef" stroke-width="3" fill="none"/></g>
+      <!-- reflet soleil -->
+      <g fill="#f8d98a" opacity=".55"><rect x="1030" y="610" width="90" height="4" rx="2"/><rect x="1050" y="630" width="60" height="4" rx="2"/><rect x="1040" y="652" width="70" height="3" rx="2"/></g>
+      <!-- barque à cornet -->
+      <g transform="translate(770 625) scale(.82)"><g class="boat">
+        <path d="M0 40 L30 62 H300 L360 14 L330 30 H40Z" fill="#3b2a1e"/>
+        <path d="M30 62 H300 L330 30 H40 L0 40Z" fill="#5a3d28"/>
+        <path d="M40 42 H320" stroke="#7b5636" stroke-width="3"/>
+        <path d="M360 14 L372 -4" stroke="#3b2a1e" stroke-width="7" stroke-linecap="round"/>
+        <!-- personnage + perche -->
+        <path d="M90 -110 L60 70" stroke="#6b4a2d" stroke-width="5" stroke-linecap="round"/>
+        <rect x="120" y="-6" width="22" height="38" rx="6" fill="#2f5d3a"/>
+        <circle cx="131" cy="-16" r="11" fill="#e0b48f"/>
+        <path d="M118 -22 q13 -12 26 0z" fill="#f0b342"/>
+        <path d="M126 4 L96 -40" stroke="#2f5d3a" stroke-width="6" stroke-linecap="round"/>
+        <!-- caisses légumes -->
+        <rect x="190" y="12" width="40" height="22" fill="#c98d1f"/><circle cx="200" cy="10" r="7" fill="#c23b2e"/><circle cx="214" cy="9" r="7" fill="#9cc58a"/><circle cx="224" cy="11" r="6" fill="#c23b2e"/>
+        <rect x="240" y="16" width="36" height="18" fill="#c98d1f"/><path d="M246 14 q4-10 8 0 M258 14 q4-10 8 0" stroke="#4d7d4f" stroke-width="4" fill="none"/>
+      </g></g>
+      <!-- reflet barque -->
+      <ellipse cx="920" cy="680" rx="140" ry="8" fill="#17261c" opacity=".18"/>
+      <!-- roseaux premier plan -->
+      <g>
+        <g class="reed"><path d="M60 900 Q50 760 80 640" stroke="#2f5d3a" stroke-width="6" fill="none"/><ellipse cx="80" cy="650" rx="7" ry="26" fill="#6b4a2d"/></g>
+        <g class="reed"><path d="M100 900 Q110 780 95 690" stroke="#3d7247" stroke-width="5" fill="none"/></g>
+        <g class="reed"><path d="M130 900 Q130 800 150 700" stroke="#2f5d3a" stroke-width="6" fill="none"/><ellipse cx="150" cy="708" rx="6" ry="22" fill="#6b4a2d"/></g>
+        <path d="M0 900 Q40 800 20 720 Q70 790 70 900Z" fill="#3d7247"/>
+        <g class="reed"><path d="M1340 900 Q1350 770 1320 660" stroke="#2f5d3a" stroke-width="6" fill="none"/><ellipse cx="1320" cy="668" rx="7" ry="26" fill="#6b4a2d"/></g>
+        <g class="reed"><path d="M1390 900 Q1380 790 1400 700" stroke="#3d7247" stroke-width="5" fill="none"/><ellipse cx="1400" cy="708" rx="6" ry="22" fill="#6b4a2d"/></g>
+        <path d="M1440 900 Q1400 790 1430 700 Q1380 780 1370 900Z" fill="#3d7247"/>
+        <!-- nénuphars -->
+        <ellipse cx="420" cy="820" rx="40" ry="10" fill="#5e9a5b"/><ellipse cx="480" cy="840" rx="28" ry="7" fill="#86b37a"/><circle cx="430" cy="814" r="6" fill="#fffdf7"/>
+        <ellipse cx="1150" cy="760" rx="34" ry="8" fill="#5e9a5b"/>
+      </g>
+      <rect width="1440" height="900" fill="url(#dark)"/>
+      <rect width="1440" height="200" fill="url(#topG)"/>
+    </svg>
+  </div>
+
+  <div class="hero__row">
+    <div class="veil rv in">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Artisan chauffagiste RGE · Camon</span>
+      <h1>Jérôme Lecut, la chaleur <em>au fil de l'eau</em></h1>
+      <p>Du bord des hortillonnages aux rues d'Amiens, je pose, remplace et entretiens chaudières gaz ou fioul, pompes à chaleur, climatisations et chauffe-eau thermodynamiques. Un seul interlocuteur, du conseil jusqu'à la mise en service.</p>
+      <div class="hero__btns">
+        <a href="tel:+33322725162" class="btn btn--sun"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler le 03 22 72 51 62</a>
+        <a href="#contact" class="btn btn--ghost">Demander un devis</a>
+      </div>
+    </div>
+    <div class="medals rv in rv-d2">
+      <div class="medal"><div><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf" fill="#2f5d3a"/></svg><b>RGE</b><small>QUALIBAT<br>Remplacement chaudière</small></div></div>
+      <div class="medal"><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#17261c"/><path d="M12 4v16M4 12h16M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="#f0b342" stroke-width="1.6"/></svg><b>QualiPAC</b><small>Chauffage<br>&amp; CET</small></div></div>
+    </div>
+  </div>
+  <svg class="wavecut" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q180 0 360 30 T720 30 T1080 26 T1440 34 V70 H0Z" fill="#f3efe3"/></svg>
+</section>
+
+<!-- ============ CONFIANCE ============ -->
+<div class="trust">
+  <div class="wrap">
+    <ul>
+      <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></i>Artisan RGE</li>
+      <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></i>QUALIBAT Remplacement chaudière</li>
+      <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></i>QualiPAC Chauffage</li>
+      <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></i>QualiPAC CET</li>
+      <li><i><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#2f5d3a"><use href="#i-pin"/></svg></i>Camon, Amiens et environs</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section class="sec services" id="services">
+  <div class="wrap">
+    <div class="sec__head rv">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Prestations</span>
+      <h2>Toutes les énergies, une même attention</h2>
+      <p class="lead">Gaz, fioul, air, bois : chaque maison de la vallée de la Somme a son histoire. Je vous aide à choisir l'équipement qui lui convient, puis je m'en occupe dans la durée.</p>
+    </div>
+    <div class="grid-s">
+      <article class="card rv">
+        <div class="leaf"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="5" width="22" height="30" rx="3" fill="#f3efe3"/><rect x="13" y="10" width="14" height="6" rx="1.5" fill="#4f8f9a"/><path d="M20 30c-4-2-4-6 0-10 4 4 4 8 0 10z" fill="#f0b342"/></svg></div>
+        <h3>Chaudière gaz ou fioul</h3>
+        <p>Installation et remplacement de chaudières à condensation, dimensionnées au plus juste pour votre logement.</p>
+      </article>
+      <article class="card rv rv-d1">
+        <div class="leaf"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="10" width="32" height="22" rx="3" fill="#f3efe3"/><circle cx="16" cy="21" r="7.5" fill="none" stroke="#2f5d3a" stroke-width="2"/><path d="M16 21v-6M16 21l5 3M16 21l-5 3" stroke="#4f8f9a" stroke-width="2.4" stroke-linecap="round"/><rect x="27" y="14" width="5" height="14" rx="1" fill="#9cc58a"/></svg></div>
+        <h3>Pompe à chaleur</h3>
+        <p>PAC air/eau ou air/air posées par un installateur QualiPAC, pour chauffer en puisant les calories de l'air extérieur.</p>
+      </article>
+      <article class="card rv rv-d2">
+        <div class="leaf"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="9" width="30" height="12" rx="4" fill="#f3efe3"/><path d="M9 17h22" stroke="#2f5d3a" stroke-width="1.6"/><path d="M12 25q2 3 0 6M20 25q2 3 0 6M28 25q2 3 0 6" stroke="#9cc58a" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+        <h3>Climatisation</h3>
+        <p>Splits réversibles discrets pour rester au frais l'été et profiter d'un appoint de chauffage à la mi-saison.</p>
+      </article>
+      <article class="card rv">
+        <div class="leaf"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="4" width="16" height="32" rx="8" fill="#f3efe3"/><circle cx="20" cy="11" r="4" fill="#4f8f9a"/><path d="M15 24h10M15 28h10" stroke="#2f5d3a" stroke-width="2" stroke-linecap="round"/><path d="M20 19c-2 1.5-2 3 0 4" stroke="#f0b342" stroke-width="2" fill="none"/></svg></div>
+        <h3>Chauffe-eau thermodynamique</h3>
+        <p>Ballon CET certifié QualiPAC : votre eau chaude sanitaire produite en grande partie grâce à l'air ambiant.</p>
+      </article>
+      <article class="card rv rv-d1">
+        <div class="leaf"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 33h24" stroke="#f3efe3" stroke-width="3" stroke-linecap="round"/><path d="M11 30l18-6M11 24l18 6" stroke="#c98d1f" stroke-width="4" stroke-linecap="round"/><path d="M20 22c-6-4-3-10 0-15 1 4 6 6 4 11-1 2-2 3-4 4z" fill="#f0b342"/><path d="M20 21c-2-2-1-5 0-7 1 2 3 4 0 7z" fill="#f3efe3"/></svg></div>
+        <h3>Chauffage au bois</h3>
+        <p>Installation de solutions de chauffage bois, une énergie locale et renouvelable, en complément ou en principal.</p>
+      </article>
+      <article class="card rv rv-d2">
+        <div class="leaf"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M26 6a8 8 0 0 0-7.6 10.4L7 27.8a3 3 0 1 0 4.2 4.2l11.4-11.4A8 8 0 0 0 33 13l-5 1.5-2.5-2.5L27 7z" fill="#f3efe3"/><circle cx="9.2" cy="30" r="1.6" fill="#2f5d3a"/></svg></div>
+        <h3>Entretien &amp; dépannage</h3>
+        <p>Visite annuelle, réglages, contrôle de combustion et intervention en cas de panne pour retrouver vite votre confort.</p>
+      </article>
+      <article class="card rv">
+        <div class="leaf"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5a10 10 0 0 0-6 18v5h12v-5a10 10 0 0 0-6-18z" fill="#f3efe3"/><path d="M15 32h10M17 35.5h6" stroke="#f0b342" stroke-width="2.4" stroke-linecap="round"/><path d="M20 12v8M17 17l3 3 3-3" stroke="#2f5d3a" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+        <h3>Conseil en rénovation</h3>
+        <p>Étude de votre installation, choix de l'énergie et informations sur les aides accessibles grâce à la mention RGE.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POURQUOI ============ -->
+<svg class="wave-top" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="background:#f3efe3"><path d="M0 30 Q240 0 480 28 T960 30 T1440 22 V60 H0Z" fill="#2f5d3a"/></svg>
+<section class="sec why" id="pourquoi">
+  <div class="wrap">
+    <div class="sec__head rv">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Pourquoi me confier votre chauffage</span>
+      <h2>Comme une barque bien menée : sans à-coups</h2>
+      <p class="lead">Un artisan qui travaille en direct, qui connaît les maisons du secteur et qui reste joignable après le chantier.</p>
+    </div>
+    <div class="why__grid">
+      <div class="why__item rv">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 8 10v12c0 10 7 18 16 22 9-4 16-12 16-22V10z" fill="#9cc58a"/><path d="m16 24 6 6 11-12" stroke="#17261c" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <h3>Des qualifications vérifiables</h3>
+        <p>QUALIBAT Remplacement chaudière, QualiPAC Chauffage et QualiPAC CET : un travail encadré et la mention RGE pour vos démarches d'aides.</p>
+      </div>
+      <div class="why__item rv rv-d1">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#4f8f9a"/><path d="M14 22c4-8 16-8 20 0M12 30c6 4 18 4 24 0" stroke="#f3efe3" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="24" r="4" fill="#f0b342"/></svg>
+        <h3>Toutes les énergies</h3>
+        <p>Gaz, fioul, pompe à chaleur, thermodynamique ou bois : un conseil neutre, guidé par votre maison et vos usages, pas par une marque.</p>
+      </div>
+      <div class="why__item rv rv-d2">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="18" r="9" fill="#f0b342"/><path d="M8 42c2-10 9-14 16-14s14 4 16 14z" fill="#9cc58a"/></svg>
+        <h3>Un interlocuteur unique</h3>
+        <p>Vous parlez à celui qui vient chez vous : devis, pose, mise en service et entretien, sans intermédiaire ni sous-traitance cachée.</p>
+      </div>
+      <div class="why__item rv rv-d3">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4a14 14 0 0 0-14 14c0 11 14 26 14 26s14-15 14-26A14 14 0 0 0 24 4z" fill="#9cc58a"/><circle cx="24" cy="18" r="5.5" fill="#17261c"/></svg>
+        <h3>Basé à Camon</h3>
+        <p>Aux portes d'Amiens, entre Somme et hortillonnages : des déplacements courts pour Camon, Amiens et les communes voisines.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<svg class="wave-bot" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="background:#f3efe3"><path d="M0 0 H1440 V30 Q1200 60 960 34 T480 32 T0 38Z" fill="#2f5d3a"/></svg>
+
+<!-- ============ ETAPES ============ -->
+<section class="sec steps" id="etapes">
+  <div class="wrap">
+    <div class="sec__head center rv">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Comment ça se passe</span>
+      <h2>Quatre escales, de l'appel à la chaleur</h2>
+    </div>
+    <ol class="steps__list">
+      <svg class="steps__river" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 15 Q60 0 125 15 T250 15 T375 15 T500 15 T625 15 T750 15 T875 15 T1000 15" stroke="#4f8f9a" stroke-width="3" stroke-dasharray="8 8" fill="none"/></svg>
+      <li class="step rv"><div class="step__n">1</div><h3>Prise de contact</h3><p>Vous appelez ou remplissez le formulaire : on fait le point sur votre besoin, votre logement et l'urgence.</p></li>
+      <li class="step rv rv-d1"><div class="step__n">2</div><h3>Visite &amp; conseil</h3><p>Je passe voir l'installation existante, je mesure et je vous présente les solutions adaptées.</p></li>
+      <li class="step rv rv-d2"><div class="step__n">3</div><h3>Devis détaillé</h3><p>Un devis clair, poste par poste, gratuit et sans engagement, avec les informations utiles sur les aides.</p></li>
+      <li class="step rv rv-d3"><div class="step__n">4</div><h3>Pose &amp; suivi</h3><p>Installation soignée, mise en service, explications d'usage, puis entretien régulier si vous le souhaitez.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ A PROPOS ============ -->
+<svg class="wave-top" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="background:#f3efe3"><path d="M0 34 Q360 0 720 30 T1440 26 V60 H0Z" fill="#dcebd2"/></svg>
+<section class="sec about" id="apropos">
+  <div class="wrap about__grid">
+    <div class="about__art rv">
+      <svg viewBox="0 0 400 340" aria-hidden="true">
+        <rect x="0" y="230" width="400" height="110" rx="20" fill="#4f8f9a" opacity=".85"/>
+        <path d="M0 250q25-8 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0" stroke="#cfe6e4" stroke-width="3" fill="none"/>
+        <path d="M30 230 Q100 200 200 222 T380 220 V236 H30Z" fill="#86b37a"/>
+        <!-- maison hortillon -->
+        <rect x="120" y="130" width="160" height="100" fill="#b5553b"/>
+        <polygon points="108,134 200,70 292,134" fill="#2f5d3a"/>
+        <rect x="140" y="160" width="36" height="40" fill="#f6d98c"/><rect x="224" y="160" width="36" height="40" fill="#9ccbd1"/>
+        <rect x="184" y="180" width="32" height="50" fill="#17261c"/>
+        <!-- ponton -->
+        <rect x="280" y="226" width="90" height="8" fill="#6b4a2d"/><rect x="290" y="226" width="6" height="30" fill="#6b4a2d"/><rect x="355" y="226" width="6" height="30" fill="#6b4a2d"/>
+        <!-- saule -->
+        <path d="M60 230V120" stroke="#3b4e35" stroke-width="10"/>
+        <g stroke="#4d7d4f" stroke-width="4" fill="none" stroke-linecap="round"><path d="M60 120q-40 20-45 90"/><path d="M60 118q-20 30-22 100"/><path d="M60 120q20 30 22 90"/><path d="M60 118q45 20 48 80"/><path d="M60 115q-5 40 0 100"/></g>
+        <circle cx="60" cy="112" r="34" fill="#4d7d4f"/>
+        <!-- soleil -->
+        <circle cx="340" cy="60" r="28" fill="#f0b342"/>
+        <!-- feuilles -->
+        <path d="M330 300c0-20 15-32 40-32 0 22-15 32-40 32z" fill="#9cc58a"/><path d="M330 300l24-20" stroke="#2f5d3a" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="rv rv-d1">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#i-leaf"/></svg>À propos</span>
+      <h2>Un artisan de Camon, entre ville et jardins flottants</h2>
+      <p>Jérôme Lecut est artisan chauffagiste installé à Camon, la commune voisine d'Amiens qui borde les hortillonnages. Reconnu RGE, il est qualifié QUALIBAT pour le remplacement de chaudière et QualiPAC pour les pompes à chaleur et les chauffe-eau thermodynamiques.</p>
+      <p>Chaudière gaz ou fioul, pompe à chaleur, climatisation ou chauffage au bois : il accompagne les particuliers de Camon, d'Amiens et des environs, de la première visite jusqu'à l'entretien annuel. Sa ligne de conduite : un conseil honnête, des chantiers propres et des explications claires.</p>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Artisan RGE, qualifications QUALIBAT et QualiPAC</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Chaudière, PAC, clim, CET et bois sous un même toit</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Intervention à Camon, Amiens et communes proches</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<svg class="wave-bot" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="background:#f3efe3"><path d="M0 0 H1440 V26 Q1080 60 720 30 T0 34Z" fill="#dcebd2"/></svg>
+
+<!-- ============ REALISATIONS ============ -->
+<section class="sec gallery" id="realisations">
+  <div class="wrap">
+    <div class="sec__head rv">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Types d'installations</span>
+      <h2>Le carnet des chantiers</h2>
+      <p class="lead">Quelques installations typiques réalisées dans les maisons du secteur, illustrées pour vous donner une idée du résultat.</p>
+    </div>
+    <div class="gal">
+      <figure class="rv">
+        <svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#e8f1e1"/><rect y="190" width="320" height="50" fill="#d7c9a8"/><rect x="40" y="40" width="240" height="150" fill="#f3efe3"/><rect x="120" y="58" width="80" height="110" rx="8" fill="#fffdf7" stroke="#17261c" stroke-width="3"/><rect x="132" y="72" width="56" height="16" rx="3" fill="#4f8f9a"/><circle cx="145" cy="104" r="6" fill="#9cc58a"/><circle cx="175" cy="104" r="6" fill="#f0b342"/><path d="M140 168v22M160 168v22M180 168v22" stroke="#9a9a9a" stroke-width="5"/><path d="M180 58V30h40" stroke="#9a9a9a" stroke-width="6" fill="none"/><path d="M160 150c-6-4-6-10 0-16 6 6 6 12 0 16z" fill="#f0b342"/></svg>
+        <figcaption><b>Chaudière gaz à condensation</b><span>Remplacement d'une ancienne chaudière murale en cuisine.</span></figcaption>
+      </figure>
+      <figure class="rv rv-d1">
+        <svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#e2eeea"/><rect y="180" width="320" height="60" fill="#86b37a"/><rect x="30" y="60" width="160" height="120" fill="#b5553b"/><polygon points="20,64 110,14 200,64" fill="#3d4a4f"/><rect x="60" y="100" width="34" height="40" fill="#9ccbd1"/><rect x="200" y="120" width="96" height="64" rx="6" fill="#fffdf7" stroke="#17261c" stroke-width="3"/><circle cx="236" cy="152" r="22" fill="none" stroke="#17261c" stroke-width="3"/><path d="M236 152v-18M236 152l15 9M236 152l-15 9" stroke="#4f8f9a" stroke-width="4" stroke-linecap="round"/><rect x="270" y="132" width="14" height="40" rx="2" fill="#9cc58a"/><path d="M190 150h10" stroke="#17261c" stroke-width="3"/></svg>
+        <figcaption><b>Pompe à chaleur air/eau</b><span>Unité extérieure posée contre une maison de briques.</span></figcaption>
+      </figure>
+      <figure class="rv rv-d2">
+        <svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#f0ece0"/><rect y="200" width="320" height="40" fill="#d7c9a8"/><rect x="128" y="40" width="64" height="160" rx="30" fill="#fffdf7" stroke="#17261c" stroke-width="3"/><circle cx="160" cy="68" r="14" fill="#4f8f9a"/><path d="M150 68l8-8M160 68h8" stroke="#fffdf7" stroke-width="2.5"/><rect x="142" y="100" width="36" height="8" rx="3" fill="#9cc58a"/><path d="M140 200v-8M180 200v-8" stroke="#9a9a9a" stroke-width="5"/><path d="M192 120h60v80" stroke="#c23b2e" stroke-width="5" fill="none"/><path d="M128 140H70v60" stroke="#4f8f9a" stroke-width="5" fill="none"/></svg>
+        <figcaption><b>Chauffe-eau thermodynamique</b><span>Ballon installé au cellier pour l'eau chaude de la famille.</span></figcaption>
+      </figure>
+      <figure class="rv">
+        <svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#efe6d6"/><rect y="200" width="320" height="40" fill="#b9a88a"/><rect x="100" y="0" width="40" height="80" fill="#3b3b3b"/><rect x="80" y="80" width="80" height="110" rx="10" fill="#2a2a2a"/><rect x="92" y="100" width="56" height="54" rx="6" fill="#4a2b1a"/><path d="M120 148c-14-8-8-26 0-36 2 10 14 14 8 28-2 4-4 6-8 8z" fill="#f0b342"/><path d="M120 146c-6-4-3-12 0-16 2 4 6 8 0 16z" fill="#fff3c8"/><rect x="74" y="190" width="92" height="10" fill="#3b3b3b"/><g fill="#a0612f"><rect x="200" y="160" width="80" height="12" rx="6"/><rect x="206" y="174" width="80" height="12" rx="6"/><rect x="196" y="188" width="80" height="12" rx="6"/></g></svg>
+        <figcaption><b>Chauffage au bois</b><span>Appareil de chauffage bois en appoint dans un séjour.</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="tarifs">
+      <div class="tarif rv"><h3>Entretien annuel</h3><p>Chaudière gaz ou fioul, PAC ou CET : vérification, nettoyage, attestation.</p><span class="price">Sur devis</span></div>
+      <div class="tarif rv rv-d1"><h3>Remplacement de chaudière</h3><p>Dépose de l'ancien appareil, pose, raccordements et mise en service.</p><span class="price">Sur devis</span></div>
+      <div class="tarif rv rv-d2"><h3>Pompe à chaleur &amp; clim</h3><p>Étude de puissance, choix du matériel et installation complète.</p><span class="price">Sur devis</span></div>
+      <div class="tarif rv rv-d3"><h3>Dépannage</h3><p>Diagnostic de la panne et remise en route de votre installation.</p><span class="price">Sur devis</span></div>
+    </div>
+    <p class="tarifs-note">Chaque logement est différent : les prix sont établis après visite, par un devis gratuit et détaillé.</p>
+  </div>
+</section>
+
+<!-- ============ AVIS ============ -->
+<section class="reviews" id="avis">
+  <div class="wrap">
+    <div class="rev rv">
+      <svg class="rev__ic" viewBox="0 0 110 110" aria-hidden="true"><path d="M10 100C10 45 45 10 100 10c0 55-35 90-90 90z" fill="#9cc58a"/><path d="M14 96 80 30" stroke="#2f5d3a" stroke-width="3"/><path d="M48 52l8 2 4-8 4 8 8 1-6 6 2 8-8-4-7 4 1-8z" fill="#f0b342"/></svg>
+      <div>
+        <h2>Vos avis comptent</h2>
+        <p>Vous avez confié votre chauffage à Jérôme Lecut ? Quelques mots sur votre expérience aident vos voisins de Camon et d'Amiens à choisir leur artisan en confiance.</p>
+      </div>
+      <a class="btn btn--sun" href="https://www.hellowatt.fr/chauffage/chauffagistes/somme/camon" target="_blank" rel="noopener">Laisser un avis</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec faq" id="faq">
+  <div class="wrap faq__grid">
+    <div class="rv">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Questions fréquentes</span>
+      <h2>Avant de se lancer</h2>
+      <p class="lead">Les questions que l'on me pose le plus souvent. Pour votre cas précis, le plus simple reste de m'appeler.</p>
+      <a href="tel:+33322725162" class="btn btn--line"><svg aria-hidden="true"><use href="#i-phone"/></svg>03 22 72 51 62</a>
+    </div>
+    <div class="rv rv-d1" id="acc">
+      <div class="acc"><button aria-expanded="false">Faut-il faire entretenir sa chaudière tous les ans ?<i><svg aria-hidden="true"><use href="#i-plus"/></svg></i></button><div class="acc__body"><div><p>Oui, l'entretien annuel des chaudières gaz, fioul ou bois de puissance courante est obligatoire. Il permet de vérifier la sécurité, de garder un bon rendement et vous remet une attestation utile, notamment auprès de votre assureur.</p></div></div></div>
+      <div class="acc"><button aria-expanded="false">Une pompe à chaleur convient-elle à ma maison ?<i><svg aria-hidden="true"><use href="#i-plus"/></svg></i></button><div class="acc__body"><div><p>Cela dépend de l'isolation, des émetteurs (radiateurs, plancher chauffant) et de vos besoins. Une visite permet d'évaluer si une PAC est pertinente, ou s'il vaut mieux garder une chaudière performante.</p></div></div></div>
+      <div class="acc"><button aria-expanded="false">Que m'apporte un artisan RGE ?<i><svg aria-hidden="true"><use href="#i-plus"/></svg></i></button><div class="acc__body"><div><p>Faire appel à un professionnel RGE est en général une condition pour prétendre à certaines aides publiques à la rénovation énergétique. Les conditions évoluent : nous vérifions ensemble ce qui s'applique à votre projet au moment du devis.</p></div></div></div>
+      <div class="acc"><button aria-expanded="false">Qu'est-ce qu'un chauffe-eau thermodynamique ?<i><svg aria-hidden="true"><use href="#i-plus"/></svg></i></button><div class="acc__body"><div><p>C'est un ballon d'eau chaude équipé d'une petite pompe à chaleur qui récupère les calories de l'air. Il consomme généralement moins qu'un cumulus électrique classique, à condition d'être bien placé.</p></div></div></div>
+      <div class="acc"><button aria-expanded="false">Ma chaudière est en panne, que faire ?<i><svg aria-hidden="true"><use href="#i-plus"/></svg></i></button><div class="acc__body"><div><p>Notez le code erreur affiché s'il y en a un, vérifiez la pression et l'alimentation électrique, puis appelez-moi. En cas d'odeur de gaz, coupez l'arrivée, aérez et contactez immédiatement les urgences gaz.</p></div></div></div>
+      <div class="acc"><button aria-expanded="false">Le devis est-il payant ?<i><svg aria-hidden="true"><use href="#i-plus"/></svg></i></button><div class="acc__body"><div><p>Non, le devis pour une installation ou un remplacement est gratuit et sans engagement. Il détaille le matériel, la main-d'œuvre et les délais prévus.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INFOS ============ -->
+<svg class="wave-top" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="background:#f3efe3"><path d="M0 24 Q360 60 720 28 T1440 32 V60 H0Z" fill="#dcebd2"/></svg>
+<section class="sec infos" id="infos">
+  <div class="wrap">
+    <div class="sec__head rv">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Horaires &amp; zone</span>
+      <h2>Quand et où me trouver</h2>
+    </div>
+    <div class="infos__grid">
+      <div class="panel rv">
+        <h3 style="display:flex;gap:.5rem;align-items:center"><svg width="24" height="24" style="color:#4f8f9a" aria-hidden="true"><use href="#i-clock"/></svg>Horaires indicatifs</h3>
+        <ul class="hours" id="hours">
+          <li data-d="1"><span>Lundi</span><span>08h00 – 21h00</span></li>
+          <li data-d="2"><span>Mardi</span><span>08h00 – 21h00</span></li>
+          <li data-d="3"><span>Mercredi</span><span>08h00 – 21h00</span></li>
+          <li data-d="4"><span>Jeudi</span><span>08h00 – 21h00</span></li>
+          <li data-d="5"><span>Vendredi</span><span>08h00 – 21h00</span></li>
+          <li data-d="6"><span>Samedi</span><span>09h00 – 19h00</span></li>
+          <li data-d="0"><span>Dimanche</span><span>Fermé</span></li>
+        </ul>
+        <p class="small">Horaires indicatifs, interventions sur rendez-vous. Un appel la veille permet souvent de caler un créneau.</p>
+      </div>
+      <div class="panel zone rv rv-d1">
+        <h3 style="display:flex;gap:.5rem;align-items:center"><svg width="24" height="24" style="color:#4f8f9a" aria-hidden="true"><use href="#i-pin"/></svg>Zone d'intervention</h3>
+        <div class="zone__map">
+          <svg viewBox="0 0 400 190" aria-hidden="true"><rect width="400" height="190" fill="#dfeed6"/><path d="M-10 120 Q80 90 150 115 T290 100 T410 110" stroke="#4f8f9a" stroke-width="14" fill="none" stroke-linecap="round"/><g fill="#9cc58a"><ellipse cx="200" cy="138" rx="30" ry="10"/><ellipse cx="240" cy="80" rx="26" ry="9"/><ellipse cx="270" cy="140" rx="20" ry="8"/></g><path d="M200 140h60M230 75v60" stroke="#4f8f9a" stroke-width="4"/><circle cx="130" cy="95" r="70" fill="#2f5d3a" opacity=".08"/><circle cx="130" cy="72" r="9" fill="#17261c"/><text x="130" y="55" text-anchor="middle" font-family="Figtree,sans-serif" font-size="14" font-weight="700" fill="#17261c">Amiens</text><circle cx="250" cy="118" r="11" fill="#f0b342" stroke="#17261c" stroke-width="2.5"/><text x="250" y="174" text-anchor="middle" font-family="Figtree,sans-serif" font-size="14" font-weight="700" fill="#2f5d3a">Camon</text><text x="300" y="60" font-family="Figtree,sans-serif" font-size="11" fill="#3a6f78" font-style="italic">hortillonnages</text></svg>
+        </div>
+        <ul class="coord">
+          <li><svg style="color:#2f5d3a" aria-hidden="true"><use href="#i-pin"/></svg>Camon (80450), Amiens et environs</li>
+          <li><svg style="color:#2f5d3a" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+33322725162">03 22 72 51 62</a></li>
+          <li><svg style="color:#2f5d3a" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:lecut.jerome@gmail.com">lecut.jerome@gmail.com</a></li>
+        </ul>
+        <a class="btn btn--jonc" style="align-self:flex-start" href="https://www.google.com/maps/search/?api=1&amp;query=Camon%2080450" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Itinéraire</a>
+      </div>
+    </div>
+  </div>
+</section>
+<svg class="wave-bot" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="background:#f3efe3"><path d="M0 0 H1440 V36 Q1080 0 720 30 T0 26Z" fill="#dcebd2"/></svg>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec contact" id="contact">
+  <div class="wrap contact__grid">
+    <div class="rv">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Contact</span>
+      <h2>Parlons de votre projet</h2>
+      <p class="lead">Installation, remplacement, entretien ou simple question : décrivez votre besoin, je vous réponds rapidement avec une proposition de rendez-vous.</p>
+      <ul class="coord" style="margin-top:1.6rem">
+        <li><svg style="color:#2f5d3a" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+33322725162">03 22 72 51 62</a></li>
+        <li><svg style="color:#2f5d3a" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:lecut.jerome@gmail.com">lecut.jerome@gmail.com</a></li>
+        <li><svg style="color:#2f5d3a" aria-hidden="true"><use href="#i-pin"/></svg>Camon, Amiens et environs</li>
+      </ul>
+    </div>
+    <form id="form" class="rv rv-d1" novalidate>
+      <div><label for="f-nom">Nom</label><input id="f-nom" name="nom" required autocomplete="name"></div>
+      <div><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel"></div>
+      <div class="f-full"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" required autocomplete="email"></div>
+      <div class="f-full"><label for="f-objet">Votre projet</label>
+        <select id="f-objet" name="objet">
+          <option>Remplacement de chaudière gaz ou fioul</option>
+          <option>Pompe à chaleur / climatisation</option>
+          <option>Chauffe-eau thermodynamique</option>
+          <option>Chauffage au bois</option>
+          <option>Entretien ou dépannage</option>
+          <option>Autre demande</option>
+        </select></div>
+      <div class="f-full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Type de logement, équipement actuel, commune…"></textarea></div>
+      <div class="f-full"><button class="btn btn--jonc" type="submit">Envoyer ma demande</button></div>
+      <p class="form__msg" id="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a href="#accueil" class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#2f5d3a"/><path d="M10 30q7-5 14 0t14 0" stroke="#4f8f9a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24 9c-6 6-6 12 0 16 6-4 6-10 0-16z" fill="#f0b342"/><path d="M12 36q6-3 12 0t12 0" stroke="#9cc58a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><span><b>Jérôme Lecut</b><small>Chauffage · Camon</small></span></a>
+      <p>Artisan chauffagiste RGE à Camon : chaudière gaz ou fioul, pompe à chaleur, climatisation, chauffe-eau thermodynamique et chauffage bois.</p>
+      <div class="foot__labels"><span>RGE</span><span>QUALIBAT Remplacement chaudière</span><span>QualiPAC Chauffage</span><span>QualiPAC CET</span></div>
+    </div>
+    <div>
+      <h3>Coordonnées</h3>
+      <ul>
+        <li><a href="tel:+33322725162">03 22 72 51 62</a></li>
+        <li><a href="mailto:lecut.jerome@gmail.com">lecut.jerome@gmail.com</a></li>
+        <li>Camon (80450), Amiens et environs</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Horaires indicatifs</h3>
+      <ul>
+        <li>Lun – Ven : 08h00 – 21h00</li>
+        <li>Samedi : 09h00 – 19h00</li>
+        <li>Dimanche : fermé</li>
+        <li class="small" style="color:#9aa89c">Sur rendez-vous</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot__bottom"><span>© <span id="y">2026</span> Jérôme Lecut – Chauffagiste à Camon</span><span>Prestations · <a href="#faq">FAQ</a> · <a href="#contact">Devis</a></span></div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="fab" href="tel:+33322725162" aria-label="Appeler Jérôme Lecut"><svg style="color:#17261c" aria-hidden="true"><use href="#i-phone"/></svg></a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>40)}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  burger.addEventListener('click',function(){
+    var o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');
+  });
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');burger.setAttribute('aria-expanded','false')})});
+
+  // Jour actuel
+  var d=new Date().getDay();
+  var li=document.querySelector('#hours li[data-d="'+d+'"]'); if(li) li.classList.add('today');
+  document.getElementById('y').textContent=new Date().getFullYear();
+
+  // FAQ
+  document.querySelectorAll('.acc button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var acc=b.parentElement,o=acc.classList.toggle('open');b.setAttribute('aria-expanded',o);
+    });
+  });
+
+  // Reveal
+  var els=document.querySelectorAll('.rv:not(.in)');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')})}
+  else{var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});els.forEach(function(e){io.observe(e)})}
+
+  // Formulaire
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.target,msg=document.getElementById('form-msg');
+    if(!f.nom.value.trim()||!f.email.value.trim()){msg.textContent='Merci d’indiquer au moins votre nom et votre email.';return}
+    var body='Nom : '+f.nom.value+'\nTéléphone : '+f.tel.value+'\nEmail : '+f.email.value+'\nProjet : '+f.objet.value+'\n\n'+f.message.value;
+    window.location.href='mailto:lecut.jerome@gmail.com?subject='+encodeURIComponent('Demande de devis – '+f.objet.value)+'&body='+encodeURIComponent(body);
+    msg.textContent='Votre messagerie va s’ouvrir avec la demande pré-remplie. (Maquette de démonstration)';
+  });
+})();
+</script>
+</body>
+</html>
