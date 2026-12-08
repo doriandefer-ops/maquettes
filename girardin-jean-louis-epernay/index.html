@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jean-Louis Girardin – Chauffagiste à Épernay</title>
+<meta name="description" content="Jean-Louis Girardin, artisan chauffagiste à Épernay et environs : chaudière gaz ou fioul, pompe à chaleur, climatisation et chauffe-eau thermodynamique. Devis gratuit sur demande.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,700;1,400&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#f7efe1;
+  --kraft:#e2cba3;
+  --kraft-fonce:#cfb184;
+  --raisin:#5b2a4a;
+  --raisin-clair:#7a3d63;
+  --vigne:#6d8a3c;
+  --terre:#b8582e;
+  --encre:#2a221c;
+  --encre-2:#5a4c40;
+  --main:'Patrick Hand','Segoe Print','Comic Sans MS',cursive;
+  --texte:'Bitter',Georgia,'Times New Roman',serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .26 0 0 0 0 .16 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--papier) var(--grain);color:var(--encre);font-family:var(--texte);font-size:17px;line-height:1.7;overflow-x:hidden}
+svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--main);font-weight:400;line-height:1.05;margin:0;color:var(--raisin)}
+p{margin:0 0 1em}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:.55em;font-family:var(--main);font-size:1.25rem;padding:.55em 1.3em;border:2px solid var(--encre);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;text-decoration:none;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;background:var(--papier);color:var(--encre);box-shadow:3px 4px 0 var(--encre)}
+.btn svg{width:20px;height:20px}
+.btn:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:5px 6px 0 var(--encre)}
+.btn-raisin{background:var(--raisin);color:var(--papier);border-color:var(--encre)}
+.btn-terre{background:var(--terre);color:#fff8ee}
+.souligne{background:linear-gradient(transparent 62%,rgba(184,88,46,.28) 62%,rgba(184,88,46,.28) 90%,transparent 90%);padding:0 .1em}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(247,239,225,.93);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:2px dashed rgba(42,34,28,.22)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.logo svg{width:44px;height:44px}
+.logo b{font-family:var(--main);font-weight:400;font-size:1.6rem;color:var(--raisin);line-height:1}
+.logo small{display:block;font-size:.72rem;letter-spacing:.08em;color:var(--encre-2)}
+.menu{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0;align-items:center}
+.menu a{font-family:var(--main);font-size:1.25rem;text-decoration:none;color:var(--encre);position:relative}
+.menu a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--vigne);border-radius:3px;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.menu a:not(.btn):hover::after{transform:scaleX(1)}
+.menu .btn{font-size:1.15rem;padding:.3em 1em}
+.burger{display:none;background:none;border:2px solid var(--encre);border-radius:12px 4px 12px 4px;width:48px;height:44px;cursor:pointer;position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:2.5px;background:var(--encre);border-radius:2px;transition:transform .3s,opacity .3s}
+.burger span:nth-child(1){top:12px;transform:rotate(-2deg)}.burger span:nth-child(2){top:19px;right:14px}.burger span:nth-child(3){top:26px;transform:rotate(1.5deg)}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* HERO */
+.hero{padding:118px 0 90px;background:var(--kraft) var(--grain);position:relative;overflow:hidden;border-bottom:3px solid var(--kraft-fonce)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,rgba(109,138,60,.14),transparent 40%),radial-gradient(circle at 90% 85%,rgba(91,42,74,.14),transparent 40%);pointer-events:none}
+.feuille-deco{position:absolute;width:220px;opacity:.55;pointer-events:none}
+.feuille-deco.f1{top:80px;left:-60px;transform:rotate(-25deg)}
+.feuille-deco.f2{bottom:-40px;right:-40px;transform:rotate(150deg);width:260px}
+.carte-postale{position:relative;background:var(--papier) var(--grain);border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.05),0 30px 60px -25px rgba(42,34,28,.55),0 12px 20px -12px rgba(42,34,28,.35);transform:rotate(-1.6deg);display:grid;grid-template-columns:1.1fr 1fr;padding:clamp(18px,2.4vw,30px);gap:0;max-width:1120px;margin:0 auto}
+.carte-postale::before,.carte-postale::after{content:"";position:absolute;width:120px;height:32px;background:rgba(247,239,225,.55);border:1px solid rgba(42,34,28,.08);top:-14px;box-shadow:0 2px 4px rgba(0,0,0,.06)}
+.carte-postale::before{left:40px;transform:rotate(-6deg)}
+.carte-postale::after{right:60px;transform:rotate(5deg)}
+.cp-recto{position:relative;border:2px solid var(--encre);border-radius:3px;background:linear-gradient(180deg,#fbf5ea 0%,#f3e6cf 100%);overflow:hidden;min-height:420px}
+.cp-recto svg{width:100%;height:100%;position:absolute;inset:0}
+.cp-legende{position:absolute;left:14px;bottom:10px;font-family:var(--main);font-size:1.1rem;color:var(--raisin);background:rgba(247,239,225,.85);padding:0 .5em;border-radius:3px}
+.js .trace{stroke-dasharray:var(--l,1400);stroke-dashoffset:var(--l,1400)}
+.js .hero.drawn .trace{animation:dessine 2.8s ease forwards}
+.js .hero.drawn .trace.t2{animation-delay:.5s}.js .hero.drawn .trace.t3{animation-delay:1s}.js .hero.drawn .trace.t4{animation-delay:1.5s}
+@keyframes dessine{to{stroke-dashoffset:0}}
+.cp-verso{position:relative;padding:140px clamp(1rem,3vw,2.4rem) 1.4rem;border-left:2px dashed rgba(42,34,28,.35);margin-left:clamp(14px,2vw,26px)}
+.timbre{position:absolute;top:14px;right:14px;width:92px;height:112px;background:#fffaf1;padding:5px;border:3px dotted var(--kraft-fonce);box-shadow:1px 2px 4px rgba(0,0,0,.18);transform:rotate(4deg)}
+.timbre svg{width:100%;height:100%}
+.cachet{position:absolute;top:20px;right:92px;width:110px;height:110px;transform:rotate(-14deg);opacity:.8;pointer-events:none}
+.cp-verso .kicker{font-family:var(--main);font-size:1.15rem;color:var(--vigne);margin:0 0 .4rem}
+.cp-verso h1{font-size:clamp(2.6rem,5.4vw,4.4rem);margin:.2rem 0 1rem;position:relative;z-index:1}
+.cp-verso h1 span{display:block;color:var(--terre);font-size:.62em;transform:rotate(-2deg);transform-origin:left;margin-top:.2rem}
+.mot{font-family:var(--main);font-size:clamp(1.2rem,1.8vw,1.42rem);line-height:1.55;color:var(--encre);background-image:repeating-linear-gradient(transparent 0 calc(1.55em - 1px),rgba(91,42,74,.22) calc(1.55em - 1px) 1.55em);margin-bottom:1.4rem}
+.mot .sig{display:block;text-align:right;color:var(--raisin)}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+
+/* BANDEAU */
+.etiquettes{display:flex;justify-content:center;gap:clamp(1rem,3vw,2.4rem);flex-wrap:wrap;padding:2.6rem 0 .6rem;margin-top:-1rem}
+.etiq{position:relative;background:var(--kraft) var(--grain);padding:.9rem 1.4rem .9rem 2.4rem;border-radius:4px 14px 14px 4px;font-family:var(--main);font-size:1.25rem;color:var(--encre);box-shadow:2px 3px 0 rgba(42,34,28,.2);transform:rotate(var(--r,-1deg));transition:transform .3s}
+.etiq:hover{transform:rotate(0) translateY(-3px)}
+.etiq::before{content:"";position:absolute;left:12px;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:var(--papier);box-shadow:inset 0 0 0 2px var(--encre-2)}
+.etiq::after{content:"";position:absolute;left:-26px;top:50%;width:40px;height:2px;background:var(--terre);transform:rotate(-14deg)}
+.etiq small{display:block;font-family:var(--texte);font-size:.75rem;color:var(--encre-2);margin-top:-.1rem}
+
+/* SECTIONS */
+.sec{padding:clamp(4.5rem,9vw,7rem) 0;position:relative}
+.sec-kraft{background:rgba(226,203,163,.45)}
+.titre{max-width:680px;margin:0 auto clamp(2.6rem,5vw,3.6rem);text-align:center}
+.titre .pet{font-family:var(--main);font-size:1.3rem;color:var(--terre);display:inline-flex;align-items:center;gap:.5rem}
+.titre .pet svg{width:28px;height:28px}
+.titre h2{font-size:clamp(2.5rem,5.4vw,3.8rem);margin:.3rem 0 .9rem}
+.titre p{color:var(--encre-2)}
+.vrille{width:160px;height:24px;margin:.4rem auto 0;color:var(--vigne)}
+
+/* SERVICES */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem 1.6rem}
+.fiche{background:#fffaf1;border:2px solid var(--encre);border-radius:4px 18px 6px 16px/16px 6px 18px 4px;padding:1.8rem 1.6rem 1.6rem;position:relative;box-shadow:4px 5px 0 rgba(42,34,28,.85);transition:transform .3s,box-shadow .3s}
+.fiche:nth-child(even){transform:rotate(.8deg)}
+.fiche:nth-child(odd){transform:rotate(-.6deg)}
+.fiche:hover{transform:rotate(0) translate(-2px,-4px);box-shadow:7px 9px 0 var(--raisin)}
+.fiche .ico{width:62px;height:62px;color:var(--raisin);margin-bottom:.8rem}
+.fiche h3{font-size:1.75rem;margin-bottom:.4rem}
+.fiche p{font-size:.95rem;color:var(--encre-2);margin:0}
+.punaise{position:absolute;top:-10px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e98a5d,var(--terre) 60%,#7d3515);box-shadow:1px 2px 2px rgba(0,0,0,.3)}
+
+/* POURQUOI */
+.pourquoi{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.atout{text-align:center;padding:1rem .6rem}
+.atout .rond{width:96px;height:96px;margin:0 auto 1rem;display:grid;place-items:center}
+.atout .rond svg{width:96px;height:96px}
+.atout h3{font-size:1.65rem;margin-bottom:.4rem;color:var(--encre)}
+.atout p{font-size:.94rem;color:var(--encre-2)}
+
+/* ETAPES */
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;position:relative}
+.etape{position:relative;background:var(--papier);border:2px dashed var(--encre-2);border-radius:10px;padding:2.6rem 1.3rem 1.4rem;text-align:center;transition:border-color .3s,background .3s}
+.etape:hover{border-color:var(--vigne);background:#fffaf1}
+.etape .n{position:absolute;top:-28px;left:50%;transform:translateX(-50%) rotate(-6deg);width:56px;height:56px;border-radius:50%;background:var(--vigne);color:#fff;font-family:var(--main);font-size:2rem;display:grid;place-items:center;box-shadow:2px 3px 0 var(--encre)}
+.etape:nth-child(2) .n{background:var(--raisin);transform:translateX(-50%) rotate(5deg)}
+.etape:nth-child(3) .n{background:var(--terre)}
+.etape:nth-child(4) .n{background:var(--encre);transform:translateX(-50%) rotate(4deg)}
+.etape h3{font-size:1.6rem;margin-bottom:.4rem}
+.etape p{font-size:.93rem;color:var(--encre-2);margin:0}
+.fleche{position:absolute;top:40%;right:-26px;width:38px;z-index:2;color:var(--terre)}
+.etape:last-child .fleche{display:none}
+
+/* APROPOS */
+.apropos{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.carnet{position:relative;background:#fffaf1;border:2px solid var(--encre);border-radius:6px;padding:2rem 2rem 2rem 3.4rem;box-shadow:6px 7px 0 rgba(42,34,28,.85);transform:rotate(-1deg)}
+.carnet::before{content:"";position:absolute;left:1rem;top:1rem;bottom:1rem;width:14px;background:radial-gradient(circle at 7px 7px,var(--papier) 4px,var(--encre-2) 4.5px,transparent 6px) 0 0/14px 28px repeat-y}
+.carnet::after{content:"";position:absolute;left:2.6rem;top:0;bottom:0;width:2px;background:rgba(184,88,46,.45)}
+.carnet svg{width:100%;height:auto}
+.apropos h2{font-size:clamp(2.4rem,4.8vw,3.4rem);margin:.4rem 0 1.2rem}
+.apropos p{color:var(--encre-2)}
+.apropos .note-main{font-family:var(--main);font-size:1.35rem;color:var(--raisin);transform:rotate(-1.5deg);display:inline-block;margin-top:.4rem}
+
+/* GALERIE */
+.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem 1.8rem}
+.polaroid{background:#fffdf8;padding:14px 14px 0;box-shadow:0 14px 30px -14px rgba(42,34,28,.55),0 2px 4px rgba(0,0,0,.08);transform:rotate(var(--r,0deg));transition:transform .35s,box-shadow .35s;position:relative}
+.polaroid:hover{transform:rotate(0) scale(1.03);box-shadow:0 24px 40px -16px rgba(42,34,28,.6)}
+.polaroid .scotch{position:absolute;top:-12px;left:50%;width:90px;height:26px;margin-left:-45px;background:rgba(226,203,163,.75);transform:rotate(-4deg)}
+.polaroid .img{aspect-ratio:4/3;background:linear-gradient(180deg,#f3e6cf,#ead6b1);border:1px solid rgba(42,34,28,.15);display:grid;place-items:center;overflow:hidden}
+.polaroid .img svg{width:86%;height:86%}
+.polaroid .cap{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.8rem .2rem 1rem}
+.polaroid h3{font-size:1.4rem;color:var(--encre)}
+.tampon{flex-shrink:0;font-family:var(--main);font-size:1rem;color:var(--terre);border:2px solid var(--terre);border-radius:6px;padding:.05em .55em;transform:rotate(-8deg);letter-spacing:.04em;opacity:.9;white-space:nowrap}
+.note-gal{text-align:center;font-family:var(--main);font-size:1.15rem;color:var(--encre-2);margin-top:2.4rem}
+
+/* AVIS */
+.avis{max-width:760px;margin:0 auto;text-align:center;background:#fffaf1;border:2px solid var(--encre);border-radius:8px;padding:clamp(2rem,5vw,3.4rem) clamp(1.2rem,4vw,3rem);position:relative;box-shadow:6px 7px 0 var(--raisin)}
+.avis h2{font-size:clamp(2.3rem,5vw,3.2rem);margin:.6rem 0 1rem}
+.avis p{color:var(--encre-2);max-width:32em;margin:0 auto 1.6rem}
+.grappe{width:70px;margin:0 auto;color:var(--raisin)}
+
+/* FAQ */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:.9rem}
+.faq details{background:#fffaf1;border:2px solid var(--encre);border-radius:10px 4px 10px 4px;transition:box-shadow .3s}
+.faq details[open]{box-shadow:4px 5px 0 var(--vigne)}
+.faq summary{list-style:none;cursor:pointer;padding:1rem 3.4rem 1rem 1.3rem;font-family:var(--main);font-size:1.42rem;color:var(--encre);position:relative;line-height:1.25}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:1rem;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:var(--kraft);display:grid;place-items:center;font-size:1.6rem;line-height:1;transition:transform .3s,background .3s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg);background:var(--vigne);color:#fff}
+.faq .rep{padding:0 1.4rem 1.2rem;color:var(--encre-2);font-size:.96rem}
+.faq .rep p{margin:0}
+
+/* CONTACT */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2rem,5vw,3.6rem);align-items:start}
+.ardoise{background:#2f3330;background-image:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.07),transparent 60%),var(--grain);color:#f1ece2;border:12px solid #8a5a34;border-radius:6px;padding:1.8rem 1.6rem;box-shadow:inset 0 0 30px rgba(0,0,0,.5),5px 7px 0 rgba(42,34,28,.6);position:relative}
+.ardoise::before{content:"";position:absolute;inset:-12px;border:2px solid rgba(0,0,0,.25);border-radius:6px;pointer-events:none}
+.ardoise h3{color:#f6efe1;font-size:2rem;margin-bottom:.6rem}
+.ardoise ul{list-style:none;padding:0;margin:0}
+.ardoise li{display:flex;justify-content:space-between;gap:1rem;font-family:var(--main);font-size:1.25rem;padding:.3rem .5rem;border-bottom:1px dashed rgba(241,236,226,.22)}
+.ardoise li span:last-child{text-align:right;color:#d9d2c3}
+.ardoise li.today{background:rgba(226,203,163,.18);border-radius:6px;color:#fff}
+.ardoise li.today span:first-child::before{content:"➜ ";color:#e8b089}
+.ardoise .indic{font-size:.85rem;color:#cfc7b8;margin:.8rem 0 0;font-style:italic}
+.coord{margin-top:1.8rem;display:grid;gap:.9rem}
+.coord-item{display:flex;gap:.9rem;align-items:flex-start;background:#fffaf1;border:2px solid var(--encre);border-radius:8px;padding:.9rem 1rem;word-break:break-word}
+.coord-item svg{width:26px;height:26px;color:var(--raisin);flex-shrink:0}
+.coord-item b{font-family:var(--main);font-weight:400;font-size:1.2rem;display:block;color:var(--raisin);line-height:1.2}
+.coord-item a{text-decoration-color:var(--terre);text-underline-offset:3px}
+.coord .btn{justify-self:start;margin-top:.4rem}
+form{background:#fffaf1 var(--grain);border:2px solid var(--encre);border-radius:6px;padding:clamp(1.4rem,4vw,2.4rem);box-shadow:7px 8px 0 var(--encre);position:relative}
+form h3{font-size:2.3rem}
+form .sous{color:var(--encre-2);margin:.2rem 0 1.4rem}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.2rem}
+.champ{display:flex;flex-direction:column;gap:.2rem}
+.champ.plein{grid-column:1/-1}
+label{font-family:var(--main);font-size:1.2rem;color:var(--encre)}
+input,select,textarea{font:inherit;font-size:1rem;color:var(--encre);background:var(--papier);border:2px solid var(--encre-2);border-radius:6px 3px 6px 3px;padding:.65rem .8rem;width:100%;transition:border-color .25s,box-shadow .25s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--raisin);box-shadow:3px 3px 0 var(--raisin)}
+textarea{min-height:120px;resize:vertical}
+form .btn{margin-top:1.4rem}
+.msg-demo{display:none;margin-top:1.2rem;font-family:var(--main);font-size:1.25rem;color:var(--raisin);background:var(--kraft);padding:.7rem 1rem;border-radius:6px;transform:rotate(-.5deg)}
+.msg-demo.on{display:block}
+.tampon-devis{position:absolute;top:-22px;right:-14px;width:120px;height:120px;transform:rotate(14deg);pointer-events:none}
+
+/* FOOTER */
+footer{background:var(--raisin);color:#f3e7ef;padding:4rem 0 0;position:relative}
+footer::before{content:"";position:absolute;top:-18px;left:0;right:0;height:20px;background:radial-gradient(circle at 10px 20px,var(--raisin) 12px,transparent 13px) 0 0/20px 20px repeat-x}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.2rem;padding-bottom:3rem}
+.foot h4{font-family:var(--main);font-weight:400;font-size:1.5rem;margin:0 0 .8rem;color:var(--kraft)}
+.foot p,.foot li{font-size:.94rem;color:#ead9e3}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot li{padding:.2rem 0;word-break:break-word}
+.foot a{text-decoration:none}
+.foot a:hover{text-decoration:underline;text-decoration-color:var(--kraft)}
+.foot .logo b{color:#fff6ea}
+.foot .logo small{color:#e1c9d6}
+.copy{border-top:1px dashed rgba(243,231,239,.3);padding:1.2rem 0;font-size:.82rem;color:#dcc7d3;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+.demo{background:#3f1c33;color:#d8c2cf;text-align:center;font-size:.78rem;padding:.8rem 20px}
+
+.flottant{display:none;opacity:0;pointer-events:none;transition:opacity .3s;position:fixed;right:16px;bottom:18px;z-index:60;font-family:var(--main);font-size:1.3rem;text-decoration:none;background:var(--terre);color:#fff8ee;border:2px solid var(--encre);border-radius:30px 10px 30px 10px;padding:.5rem 1.1rem;box-shadow:3px 4px 0 var(--encre);align-items:center;gap:.4rem}
+.flottant svg{width:20px;height:20px}
+
+/* REVEAL */
+.js .rv{opacity:0;transform:translateY(24px) rotate(var(--rr,0deg));transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv.vu{opacity:1;transform:rotate(var(--rr,0deg))}
+.js .d1{transition-delay:.1s}.js .d2{transition-delay:.2s}.js .d3{transition-delay:.3s}
+.js .fiche.rv.vu:nth-child(even){transform:rotate(.8deg)}
+.js .fiche.rv.vu:nth-child(odd){transform:rotate(-.6deg)}
+.js .fiche.rv.vu:hover{transform:rotate(0) translate(-2px,-4px)}
+
+@media (max-width:980px){
+  .menu{position:fixed;inset:70px 0 auto;flex-direction:column;gap:0;background:var(--papier) var(--grain);border-bottom:2px dashed rgba(42,34,28,.3);padding:.6rem 20px 1.6rem;transform:translateY(-130%);visibility:hidden;transition:transform .4s ease}
+  .menu.open{transform:none;visibility:visible}
+  .menu li{width:100%;text-align:center;border-bottom:1px dashed rgba(42,34,28,.18)}
+  .menu li:last-child{border:0;padding-top:1rem}
+  .menu a{display:block;padding:.75rem 0;font-size:1.4rem}
+  .menu a.btn{display:inline-flex}
+  .burger{display:block}
+  .carte-postale{grid-template-columns:1fr;transform:rotate(-1deg)}
+  .cp-verso{border-left:0;border-top:2px dashed rgba(42,34,28,.35);margin:20px 0 0;padding-top:130px}
+  .cp-recto{min-height:320px}
+  .services,.galerie{grid-template-columns:repeat(2,1fr)}
+  .pourquoi,.etapes{grid-template-columns:repeat(2,1fr)}
+  .etapes{row-gap:3rem}
+  .fleche{display:none}
+  .apropos,.contact{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 32px)}
+  .hero{padding:96px 0 60px}
+  .carte-postale{padding:12px;transform:rotate(-.8deg)}
+  .cp-recto{min-height:250px}
+  .timbre{width:70px;height:86px;top:12px;right:4px}
+  .cachet{width:86px;height:86px;top:16px;right:70px}
+  .cp-verso{padding:112px .4rem .6rem}
+  .cp-verso h1{margin-top:.4rem}
+  .hero-btns .btn{flex:1 1 100%;justify-content:center}
+  .services,.galerie,.pourquoi,.etapes,.champs,.foot{grid-template-columns:1fr}
+  .etiq{font-size:1.1rem}
+  .carnet{padding:1.4rem 1.2rem 1.4rem 2.8rem}
+  .flottant{display:inline-flex}
+  .flottant.on{opacity:1;pointer-events:auto}
+  .tampon-devis{width:90px;height:90px;top:-30px;right:-6px}
+  .feuille-deco{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .trace{stroke-dashoffset:0!important}
+  .js .rv{opacity:1;transform:rotate(var(--rr,0deg))}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="tremble"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+    <filter id="aquarelle" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="9" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="9"/><feGaussianBlur stdDeviation=".6"/></filter>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 6.2h17v12h-17z M3.8 6.6l8.2 6.6 8.3-6.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-crayon" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16 4.5l3.5 3.5-11 11zM14 7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="feuille" viewBox="0 0 100 100"><path d="M50 95 C48 80 50 70 50 60 C40 66 26 64 18 56 C26 52 32 46 30 38 C20 38 10 30 8 20 C20 22 30 20 36 14 C40 22 46 24 50 20 C54 24 60 22 64 14 C70 20 80 22 92 20 C90 30 80 38 70 38 C68 46 74 52 82 56 C74 64 60 66 50 60" fill="currentColor"/><path d="M50 92V24M50 60L28 44M50 60l22-16M50 40L36 26M50 40l14-14" fill="none" stroke="#2a221c" stroke-opacity=".35" stroke-width="1.2"/></symbol>
+    <symbol id="vrille" viewBox="0 0 160 24"><path d="M2 12 C20 2 30 22 48 12 S76 2 80 12 S104 22 112 12 S140 2 158 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M80 12c4-8 12-8 12-2s-8 6-8 0" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="grappe" viewBox="0 0 60 70"><path d="M30 4c0 6 4 8 10 8" fill="none" stroke="#6d8a3c" stroke-width="2.4" stroke-linecap="round"/><g fill="currentColor"><circle cx="20" cy="18" r="7"/><circle cx="34" cy="18" r="7"/><circle cx="46" cy="20" r="6"/><circle cx="14" cy="31" r="7"/><circle cx="28" cy="31" r="7"/><circle cx="42" cy="32" r="7"/><circle cx="21" cy="44" r="7"/><circle cx="35" cy="44" r="7"/><circle cx="28" cy="57" r="7"/></g><g fill="#fff" opacity=".35"><circle cx="18" cy="16" r="2"/><circle cx="26" cy="29" r="2"/><circle cx="33" cy="42" r="2"/></g></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#accueil" class="logo" aria-label="Jean-Louis Girardin, accueil">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#e2cba3" stroke="#2a221c" stroke-width="2"/><path d="M12 30V20l10-7 10 7v10z" fill="#f7efe1" stroke="#2a221c" stroke-width="1.8" stroke-linejoin="round"/><path d="M27 15v-4h3v6" fill="none" stroke="#2a221c" stroke-width="1.8"/><path d="M22 28c3-3 3-6 0-9-3 3-3 6 0 9z" fill="#b8582e"/></svg>
+      <span><b>J.-L. Girardin</b><small>Chauffagiste · Épernay</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#artisan">L'artisan</a></li>
+      <li><a href="#chantiers">Chantiers</a></li>
+      <li><a href="#faq">Questions</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="btn btn-terre">Devis gratuit</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <svg class="feuille-deco f1" viewBox="0 0 100 100" style="color:#6d8a3c;filter:url(#aquarelle)" aria-hidden="true"><use href="#feuille"/></svg>
+  <svg class="feuille-deco f2" viewBox="0 0 100 100" style="color:#7a3d63;filter:url(#aquarelle)" aria-hidden="true"><use href="#feuille"/></svg>
+  <div class="wrap">
+    <div class="carte-postale">
+      <div class="cp-recto">
+        <svg viewBox="0 -300 560 720" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Croquis des coteaux d'Épernay avec une maison de vigneron, sa cheminée et sa pompe à chaleur">
+          <!-- ciel -->
+          <rect y="-300" width="560" height="720" fill="#f6ead4"/>
+          <g filter="url(#tremble)" fill="none" stroke="#5a4c40" stroke-width="1.6" stroke-linecap="round">
+            <path class="trace t3" style="--l:300" d="M90 -150c10-24 40-24 50-6 10-14 36-10 38 8 16 0 22 18 8 24H96c-18 0-22-20-6-26z"/>
+            <path class="trace t4" style="--l:200" d="M330 -80q8-8 16 0q8-8 16 0M380 -110q6-6 12 0q6-6 12 0M300 -40q6-6 12 0q6-6 12 0"/>
+          </g>
+          <ellipse cx="170" cy="-120" rx="90" ry="26" fill="#e2cba3" opacity=".45" filter="url(#aquarelle)"/>
+          <text x="280" y="-212" text-anchor="middle" font-family="Patrick Hand,cursive" font-size="46" fill="#5b2a4a" transform="rotate(-3 280 -212)">Épernay</text>
+          <text x="280" y="-172" text-anchor="middle" font-family="Patrick Hand,cursive" font-size="22" fill="#b8582e" transform="rotate(-3 280 -172)">capitale du Champagne</text>
+          <path d="M190 -160 C240 -150 320 -170 370 -158" fill="none" stroke="#6d8a3c" stroke-width="2" stroke-linecap="round" filter="url(#tremble)"/>
+          <circle cx="455" cy="40" r="36" fill="#e9b98a" opacity=".55" filter="url(#aquarelle)"/>
+          <!-- coteaux aquarelle -->
+          <path d="M0 210 C90 150 180 170 260 140 S430 120 560 170 V420 H0z" fill="#9fb26f" opacity=".45" filter="url(#aquarelle)"/>
+          <path d="M0 260 C120 210 230 240 330 205 S480 190 560 225 V420 H0z" fill="#6d8a3c" opacity=".42" filter="url(#aquarelle)"/>
+          <path d="M0 330 C140 300 300 320 560 290 V420 H0z" fill="#c99a64" opacity=".45" filter="url(#aquarelle)"/>
+          <g filter="url(#tremble)" fill="none" stroke="#2a221c" stroke-linecap="round" stroke-linejoin="round">
+            <!-- lignes de coteaux -->
+            <path class="trace" style="--l:700" d="M0 210 C90 150 180 170 260 140 S430 120 560 170" stroke-width="2"/>
+            <path class="trace t2" style="--l:700" d="M0 260 C120 210 230 240 330 205 S480 190 560 225" stroke-width="2"/>
+            <!-- rangs de vigne -->
+            <g class="trace t2" style="--l:600" stroke-width="1.4" stroke="#4d6329">
+              <path d="M20 250 L120 196"/><path d="M50 262 L160 200"/><path d="M90 268 L200 206"/><path d="M130 270 L240 210"/>
+              <path d="M360 218 L470 178"/><path d="M390 228 L510 186"/><path d="M420 240 L548 196"/>
+            </g>
+            <!-- église / clocher au loin -->
+            <path class="trace t3" style="--l:300" d="M300 160v-36l8-16 8 16v36M308 108v-14M304 98h8" stroke-width="1.6"/>
+            <!-- maison de vigneron -->
+            <path class="trace" style="--l:1400" d="M150 360 V268 L240 214 L330 268 V360 Z M138 274 L240 206 L342 274" stroke-width="2.6"/>
+            <path class="trace t2" style="--l:400" d="M190 360 V306 h34 v54 M262 290 h40 v34 h-40z M282 290 v34 M262 307 h40 M168 290 h12 v22 h-12z" stroke-width="2"/>
+            <!-- cheminée -->
+            <path class="trace t3" style="--l:200" d="M282 236 V196 h22 v54" stroke-width="2.4"/>
+            <path class="trace t4" style="--l:300" d="M293 190 C285 176 302 168 292 152 C284 140 300 132 294 118" stroke-width="1.6" stroke="#5a4c40"/>
+            <!-- PAC -->
+            <path class="trace t3" style="--l:400" d="M340 324 h66 v40 h-66 z M344 364 v8 M402 364 v8" stroke-width="2.2"/>
+            <circle class="trace t4" style="--l:120" cx="364" cy="344" r="13" stroke-width="1.8"/>
+            <path class="trace t4" style="--l:80" d="M364 344 l8 -7 M364 344 l-9 -3 M364 344 l2 10" stroke-width="1.6"/>
+            <path class="trace t4" style="--l:80" d="M386 334 h14 M386 342 h14 M386 350 h14" stroke-width="1.4"/>
+            <path class="trace t4" style="--l:80" d="M330 336 h10" stroke-width="2" stroke-dasharray="3 3"/>
+            <!-- sol -->
+            <path class="trace t2" style="--l:600" d="M0 372 C120 366 300 376 560 364" stroke-width="2"/>
+            <!-- piquets de vigne au premier plan -->
+            <path class="trace t3" style="--l:300" d="M440 380 v-60 M470 386 v-64 M500 384 v-60 M530 388 v-62 M430 340 C460 334 500 336 545 340" stroke-width="1.6"/>
+          </g>
+          <!-- grappes aquarelle premier plan -->
+          <use href="#grappe" x="452" y="336" width="20" height="24" style="color:#5b2a4a"/>
+          <use href="#grappe" x="508" y="338" width="20" height="24" style="color:#5b2a4a"/>
+          <use href="#feuille" x="470" y="322" width="26" height="26" style="color:#6d8a3c"/>
+        </svg>
+        <span class="cp-legende">Souvenir des coteaux d'Épernay</span>
+      </div>
+      <div class="cp-verso">
+        <div class="timbre" aria-hidden="true">
+          <svg viewBox="0 0 80 100"><rect x="2" y="2" width="76" height="96" fill="#5b2a4a"/><rect x="7" y="7" width="66" height="86" fill="none" stroke="#e2cba3" stroke-width="1"/><path d="M20 70 C18 54 30 50 40 36 C50 50 62 54 60 70z" fill="#b8582e"/><path d="M40 68 C34 60 38 54 40 48 C42 54 46 60 40 68z" fill="#f2c77d"/><text x="40" y="88" text-anchor="middle" font-family="Patrick Hand,cursive" font-size="11" fill="#f7efe1">Champagne</text><text x="14" y="22" font-family="Patrick Hand,cursive" font-size="13" fill="#f7efe1">0,51</text></svg>
+        </div>
+        <svg class="cachet" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#5b2a4a" stroke-width="2"><circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="34" stroke-width="1"/><path d="M-6 50 q16 -8 32 0 t32 0 t32 0 t32 0 M-6 64 q16 -8 32 0 t32 0 t32 0 t32 0" stroke-width="1.4"/></g><path id="cercle" d="M60 24a36 36 0 1 1 -0.1 0" fill="none"/><text font-family="Patrick Hand,cursive" font-size="13" fill="#5b2a4a" letter-spacing="3"><textPath href="#cercle">ÉPERNAY · 51200 · MARNE ·</textPath></text><text x="60" y="64" text-anchor="middle" font-family="Patrick Hand,cursive" font-size="14" fill="#5b2a4a">8 déc.</text></svg>
+        <p class="kicker">Chauffagiste · Épernay et environs</p>
+        <h1>Jean-Louis Girardin<span>artisan chauffagiste</span></h1>
+        <p class="mot">Chers voisins des coteaux,<br>Quand les vendanges sont rentrées et que l'hiver s'installe sur la Marne, c'est le moment de penser à votre chaudière, gaz ou fioul, à une pompe à chaleur ou à un chauffe-eau thermodynamique. Je vous conseille et j'installe, en artisan.<span class="sig">— Jean-Louis</span></p>
+        <div class="hero-btns">
+          <a class="btn btn-raisin" href="mailto:girardinjeanlouis@orange.fr?subject=Demande%20de%20renseignements"><svg aria-hidden="true"><use href="#i-mail"/></svg>Écrire un email</a>
+          <a class="btn" href="#contact"><svg aria-hidden="true"><use href="#i-crayon"/></svg>Demander un devis</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap etiquettes" aria-label="En bref">
+  <div class="etiq rv" style="--r:-2deg;--rr:-2deg">Artisan chauffagiste<small>un interlocuteur unique</small></div>
+  <div class="etiq rv d1" style="--r:1.5deg;--rr:1.5deg">Épernay et environs<small>Marne (51)</small></div>
+  <div class="etiq rv d2" style="--r:-1deg;--rr:-1deg">Chaudière · PAC · Clim<small>et chauffe-eau thermodynamique</small></div>
+  <div class="etiq rv d3" style="--r:2deg;--rr:2deg">Devis gratuit<small>sans engagement</small></div>
+</div>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="titre rv">
+      <span class="pet"><svg aria-hidden="true" style="color:#6d8a3c"><use href="#feuille"/></svg>Au programme</span>
+      <h2>Ce que je fais pour vous</h2>
+      <p>Du chauffage central à l'eau chaude sanitaire, chaque installation est pensée pour votre maison, pas tirée d'un catalogue.</p>
+      <svg class="vrille" aria-hidden="true"><use href="#vrille"/></svg>
+    </div>
+    <div class="services">
+      <article class="fiche rv"><span class="punaise"></span>
+        <svg class="ico" viewBox="0 0 64 64" aria-hidden="true" filter="url(#tremble)"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="6" width="34" height="42" rx="4"/><rect x="21" y="12" width="22" height="8" rx="1.5"/><path d="M32 42c5-4 5-9 0-14-5 5-5 10 0 14z" fill="#b8582e" fill-opacity=".35"/><path d="M23 48v10M32 48v12M41 48v10"/></g></svg>
+        <h3>Chaudière gaz ou fioul</h3><p>Installation, remplacement et mise en service, avec un réglage soigné pour un bon rendement.</p></article>
+      <article class="fiche rv d1"><span class="punaise"></span>
+        <svg class="ico" viewBox="0 0 64 64" aria-hidden="true" filter="url(#tremble)"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="15" width="54" height="36" rx="4"/><circle cx="26" cy="33" r="12"/><path d="M26 33l7-6M26 33l-9-2M26 33l2 10"/><path d="M46 23h7M46 30h7M46 37h7M46 44h7"/></g></svg>
+        <h3>Pompe à chaleur</h3><p>Étude et pose de PAC, pour chauffer la maison avec les calories de l'air extérieur.</p></article>
+      <article class="fiche rv d2"><span class="punaise"></span>
+        <svg class="ico" viewBox="0 0 64 64" aria-hidden="true" filter="url(#tremble)"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="12" width="54" height="22" rx="5"/><path d="M11 28h42"/><path d="M18 42c-3 4 3 6 0 10M32 42c-3 4 3 6 0 10M46 42c-3 4 3 6 0 10" stroke="#6d8a3c"/></g></svg>
+        <h3>Climatisation</h3><p>Des unités réversibles pour garder la fraîcheur l'été et un appoint de chaleur l'hiver.</p></article>
+      <article class="fiche rv"><span class="punaise"></span>
+        <svg class="ico" viewBox="0 0 64 64" aria-hidden="true" filter="url(#tremble)"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="4" width="24" height="52" rx="12"/><path d="M26 18h12M26 42h12"/><circle cx="32" cy="30" r="4" fill="#b8582e" fill-opacity=".4"/><path d="M26 56v4M38 56v4"/></g></svg>
+        <h3>Chauffe-eau thermo.</h3><p>Remplacer un vieux cumulus par un ballon thermodynamique, plus économe au quotidien.</p></article>
+      <article class="fiche rv d1"><span class="punaise"></span>
+        <svg class="ico" viewBox="0 0 64 64" aria-hidden="true" filter="url(#tremble)"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="34" r="22"/><path d="M32 20v14l9 6"/><path d="M14 8l6 6M50 8l-6 6"/></g></svg>
+        <h3>Entretien annuel</h3><p>La visite obligatoire de votre chaudière, avec attestation remise, pour partir l'hiver serein.</p></article>
+      <article class="fiche rv d2"><span class="punaise"></span>
+        <svg class="ico" viewBox="0 0 64 64" aria-hidden="true" filter="url(#tremble)"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 8l16 16-8 8-6-6-20 20 4 4-6 6-12-12 6-6 4 4 20-20-6-6z"/></g></svg>
+        <h3>Dépannage</h3><p>Plus de chauffage ou d'eau chaude ? Écrivez-moi, je reviens vers vous pour organiser l'intervention.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-kraft" id="pourquoi">
+  <div class="wrap">
+    <div class="titre rv">
+      <span class="pet"><svg aria-hidden="true" style="color:#5b2a4a"><use href="#grappe"/></svg>Bonnes raisons</span>
+      <h2>Pourquoi faire appel à moi</h2>
+    </div>
+    <div class="pourquoi">
+      <div class="atout rv"><div class="rond"><svg viewBox="0 0 96 96" aria-hidden="true" filter="url(#tremble)"><circle cx="48" cy="48" r="42" fill="#f7efe1" stroke="#2a221c" stroke-width="2.4"/><path d="M30 60c4-14 10-22 18-30 8 8 14 16 18 30" fill="none" stroke="#5b2a4a" stroke-width="2.6" stroke-linecap="round"/><circle cx="48" cy="40" r="5" fill="#b8582e"/></svg></div><h3>Un artisan, pas un centre d'appel</h3><p>Vous échangez directement avec celui qui viendra chez vous et fera le travail.</p></div>
+      <div class="atout rv d1"><div class="rond"><svg viewBox="0 0 96 96" aria-hidden="true" filter="url(#tremble)"><circle cx="48" cy="48" r="42" fill="#f7efe1" stroke="#2a221c" stroke-width="2.4"/><path d="M28 50l14 14 26-30" fill="none" stroke="#6d8a3c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Le bon équipement</h3><p>Gaz, fioul, PAC ou thermodynamique : un conseil honnête selon votre maison et vos usages.</p></div>
+      <div class="atout rv d2"><div class="rond"><svg viewBox="0 0 96 96" aria-hidden="true" filter="url(#tremble)"><circle cx="48" cy="48" r="42" fill="#f7efe1" stroke="#2a221c" stroke-width="2.4"/><path d="M48 76s-18-16-18-30a18 18 0 0 1 36 0c0 14-18 30-18 30z" fill="none" stroke="#b8582e" stroke-width="2.6"/><circle cx="48" cy="46" r="6" fill="#5b2a4a"/></svg></div><h3>Du coin</h3><p>Installé à Épernay, il connaît les maisons de la ville et des villages alentour.</p></div>
+      <div class="atout rv d3"><div class="rond"><svg viewBox="0 0 96 96" aria-hidden="true" filter="url(#tremble)"><circle cx="48" cy="48" r="42" fill="#f7efe1" stroke="#2a221c" stroke-width="2.4"/><rect x="30" y="26" width="36" height="46" rx="3" fill="none" stroke="#2a221c" stroke-width="2.4"/><path d="M37 38h22M37 47h22M37 56h14" stroke="#5b2a4a" stroke-width="2.4" stroke-linecap="round"/></svg></div><h3>Des devis clairs</h3><p>Un chiffrage détaillé, gratuit, à lire tranquillement avant de vous décider.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="etapes">
+  <div class="wrap">
+    <div class="titre rv">
+      <span class="pet"><svg aria-hidden="true" style="color:#6d8a3c"><use href="#feuille"/></svg>Pas à pas</span>
+      <h2>Comment ça se passe</h2>
+    </div>
+    <div class="etapes">
+      <div class="etape rv"><span class="n">1</span><h3>Vous m'écrivez</h3><p>Un email ou le formulaire : décrivez votre maison et votre besoin.</p><svg class="fleche" viewBox="0 0 40 20" aria-hidden="true"><path d="M2 12c10-6 22-6 32-2m-6-6l7 6-8 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div class="etape rv d1"><span class="n">2</span><h3>Je passe voir</h3><p>Visite sur place pour examiner l'installation existante.</p><svg class="fleche" viewBox="0 0 40 20" aria-hidden="true"><path d="M2 12c10-6 22-6 32-2m-6-6l7 6-8 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div class="etape rv d2"><span class="n">3</span><h3>Le devis</h3><p>Une proposition détaillée, gratuite et sans engagement.</p><svg class="fleche" viewBox="0 0 40 20" aria-hidden="true"><path d="M2 12c10-6 22-6 32-2m-6-6l7 6-8 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div class="etape rv d3"><span class="n">4</span><h3>L'installation</h3><p>Pose, mise en service et explications pour bien utiliser l'appareil.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-kraft" id="artisan">
+  <div class="wrap apropos">
+    <div class="carnet rv" style="--rr:-1deg">
+      <svg viewBox="0 0 400 300" aria-hidden="true">
+        <g filter="url(#tremble)" fill="none" stroke="#2a221c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <!-- radiateur -->
+          <path d="M40 220V120M70 220V120M100 220V120M130 220V120M160 220V120" stroke-width="10" stroke="#e2cba3"/>
+          <path d="M34 120h132v100H34z M34 140h132 M34 200h132"/>
+          <path d="M40 220v14M160 220v14"/>
+          <!-- outils -->
+          <path d="M220 70l60 60M210 60l20 0 0 20-10 10-20-20z" stroke="#5b2a4a"/>
+          <path d="M300 60c-10 10-10 30 0 40l60 60 10-10-60-60c10-10 10-30 0-40z" stroke="#5b2a4a"/>
+          <!-- flamme -->
+          <path d="M300 250c-24-20-10-50 10-70 4 20 24 26 24 50 0 14-14 26-34 20z" fill="#b8582e" fill-opacity=".3" stroke="#b8582e"/>
+        </g>
+        <text x="40" y="280" font-family="Patrick Hand,cursive" font-size="22" fill="#5b2a4a">notes d'atelier — Épernay</text>
+        <use href="#feuille" x="320" y="10" width="64" height="64" style="color:#6d8a3c" filter="url(#aquarelle)"/>
+      </svg>
+    </div>
+    <div class="rv d1">
+      <span class="titre" style="text-align:left;margin:0"><span class="pet"><svg aria-hidden="true" style="color:#6d8a3c"><use href="#feuille"/></svg>L'artisan</span></span>
+      <h2>Jean-Louis Girardin, chauffagiste à Épernay</h2>
+      <p>Jean-Louis Girardin est artisan chauffagiste à Épernay. Il intervient sur les chaudières gaz et fioul, les pompes à chaleur et la climatisation, ainsi que sur les chauffe-eau thermodynamiques.</p>
+      <p>En artisan, il garde la main sur chaque étape : la visite, le conseil, le chiffrage puis l'installation. Pas d'intermédiaire, un seul nom à retenir.</p>
+      <p>De la maison de ville aux longères des villages viticoles alentour, il adapte la solution à chaque logement, pour que le confort tienne tout l'hiver.</p>
+      <span class="note-main">Une question ? Un petit mot suffit.</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="chantiers">
+  <div class="wrap">
+    <div class="titre rv">
+      <span class="pet"><svg aria-hidden="true" style="color:#5b2a4a"><use href="#grappe"/></svg>L'album</span>
+      <h2>Le genre de chantiers que je mène</h2>
+      <p>Chaque projet est différent : les tarifs sont établis sur devis, après visite.</p>
+    </div>
+    <div class="galerie">
+      <figure class="polaroid rv" style="--r:-2deg;--rr:-2deg"><span class="scotch"></span><div class="img"><svg viewBox="0 0 200 150" aria-hidden="true" filter="url(#tremble)"><g fill="none" stroke="#2a221c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="72" y="14" width="56" height="86" rx="5" fill="#f7efe1"/><rect x="82" y="24" width="36" height="12"/><path d="M100 88c7-6 7-13 0-20-7 7-7 14 0 20z" fill="#b8582e" fill-opacity=".4" stroke="#b8582e"/><path d="M84 100v28M100 100v32M116 100v28"/><path d="M20 136h160" stroke="#5a4c40"/></g><path d="M30 60l18-10M30 60l18 10" stroke="#6d8a3c" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div><figcaption class="cap"><h3>Remplacement de chaudière</h3><span class="tampon">Sur devis</span></figcaption></figure>
+      <figure class="polaroid rv d1" style="--r:1.5deg;--rr:1.5deg"><span class="scotch"></span><div class="img"><svg viewBox="0 0 200 150" aria-hidden="true" filter="url(#tremble)"><g fill="none" stroke="#2a221c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 130V72l50-36 50 36v58z" fill="#f7efe1"/><rect x="56" y="92" width="26" height="38"/><rect x="128" y="94" width="54" height="36" rx="4" fill="#e2cba3"/><circle cx="148" cy="112" r="12"/><path d="M148 112l6-6M148 112l-8-2M148 112l2 8"/><path d="M10 130h182" stroke="#5a4c40"/></g></svg></div><figcaption class="cap"><h3>Installation PAC air/eau</h3><span class="tampon">Sur devis</span></figcaption></figure>
+      <figure class="polaroid rv d2" style="--r:-1deg;--rr:-1deg"><span class="scotch"></span><div class="img"><svg viewBox="0 0 200 150" aria-hidden="true" filter="url(#tremble)"><g fill="none" stroke="#2a221c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="78" y="10" width="44" height="122" rx="22" fill="#f7efe1"/><rect x="88" y="26" width="24" height="12"/><path d="M88 70h24M88 100h24"/><path d="M78 120H48v-30M122 120h28v-24"/><path d="M30 140h140" stroke="#5a4c40"/></g><path d="M150 70c5-5 0-10 5-15M162 70c5-5 0-10 5-15" stroke="#b8582e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div><figcaption class="cap"><h3>Chauffe-eau thermodynamique</h3><span class="tampon">Sur devis</span></figcaption></figure>
+      <figure class="polaroid rv" style="--r:1deg;--rr:1deg"><span class="scotch"></span><div class="img"><svg viewBox="0 0 200 150" aria-hidden="true" filter="url(#tremble)"><g fill="none" stroke="#2a221c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="36" y="30" width="128" height="36" rx="8" fill="#f7efe1"/><path d="M46 56h108"/><circle cx="150" cy="41" r="2.4" fill="#2a221c"/><path d="M30 134h140" stroke="#5a4c40"/></g><path d="M60 80c-4 6 4 8 0 16M100 80c-4 6 4 8 0 16M140 80c-4 6 4 8 0 16" stroke="#6d8a3c" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></div><figcaption class="cap"><h3>Climatisation réversible</h3><span class="tampon">Sur devis</span></figcaption></figure>
+      <figure class="polaroid rv d1" style="--r:-1.5deg;--rr:-1.5deg"><span class="scotch"></span><div class="img"><svg viewBox="0 0 200 150" aria-hidden="true" filter="url(#tremble)"><g fill="none" stroke="#2a221c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="66" y="20" width="68" height="70" rx="4" fill="#f7efe1"/><path d="M80 90v24M120 90v24"/><path d="M60 110h40M100 110h46"/><rect x="76" y="34" width="20" height="10"/><circle cx="114" cy="56" r="8"/><path d="M30 134h140" stroke="#5a4c40"/></g><path d="M150 40l-4 10 6 0-4 10" stroke="#b8582e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></div><figcaption class="cap"><h3>Chaudière fioul : remise en route</h3><span class="tampon">Sur devis</span></figcaption></figure>
+      <figure class="polaroid rv d2" style="--r:2deg;--rr:2deg"><span class="scotch"></span><div class="img"><svg viewBox="0 0 200 150" aria-hidden="true" filter="url(#tremble)"><g fill="none" stroke="#2a221c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="40" width="120" height="70" rx="4" fill="#f7efe1"/><path d="M52 40v70M70 40v70M88 40v70M106 40v70M124 40v70M142 40v70"/><path d="M48 110v14M152 110v14"/><path d="M20 130h160" stroke="#5a4c40"/></g><circle cx="168" cy="30" r="12" fill="none" stroke="#6d8a3c" stroke-width="2.4"/><path d="M168 22v8l5 3" stroke="#6d8a3c" stroke-width="2.4" fill="none"/></svg></div><figcaption class="cap"><h3>Entretien &amp; réglages</h3><span class="tampon">Sur devis</span></figcaption></figure>
+    </div>
+    <p class="note-gal">Croquis illustrant des types d'intervention, et non des chantiers précis.</p>
+  </div>
+</section>
+
+<section class="sec sec-kraft" id="avis">
+  <div class="wrap">
+    <div class="avis rv">
+      <svg class="grappe" viewBox="0 0 60 70" aria-hidden="true"><use href="#grappe"/></svg>
+      <h2>Votre avis compte</h2>
+      <p>Il n'y a pas encore d'avis publiés ici. Après une intervention, quelques mots de votre part aideront vos voisins d'Épernay à choisir leur chauffagiste en confiance.</p>
+      <a class="btn" href="mailto:girardinjeanlouis@orange.fr?subject=Mon%20avis%20sur%20l%27intervention"><svg aria-hidden="true"><use href="#i-crayon"/></svg>Laisser un mot</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="titre rv">
+      <span class="pet"><svg aria-hidden="true" style="color:#6d8a3c"><use href="#feuille"/></svg>On me demande souvent</span>
+      <h2>Questions fréquentes</h2>
+    </div>
+    <div class="faq rv">
+      <details><summary>L'entretien annuel de la chaudière est-il obligatoire ?</summary><div class="rep"><p>Oui, pour les chaudières gaz, fioul ou bois de 4 à 400 kW. Une attestation vous est remise ; elle peut vous être demandée par votre assureur ou votre propriétaire.</p></div></details>
+      <details><summary>Chaudière ou pompe à chaleur, que choisir ?</summary><div class="rep"><p>Cela dépend de l'isolation, de vos radiateurs ou plancher chauffant, de la surface et du budget. La visite sert justement à comparer les options pour votre maison.</p></div></details>
+      <details><summary>Existe-t-il des aides comme MaPrimeRénov' ?</summary><div class="rep"><p>Certains équipements, comme les pompes à chaleur ou les chauffe-eau thermodynamiques, peuvent ouvrir droit à des aides selon votre éligibilité et les règles en vigueur. Renseignez-vous sur les conditions, et parlons-en au moment du devis.</p></div></details>
+      <details><summary>Combien de temps pour une installation ?</summary><div class="rep"><p>Le délai dépend du matériel et de la période de l'année. Il est précisé avec le devis, une fois l'équipement choisi.</p></div></details>
+      <details><summary>Intervenez-vous en cas de panne ?</summary><div class="rep"><p>Oui, pour les pannes de chauffage ou d'eau chaude. Écrivez en décrivant le problème : l'intervention est organisée dès que possible selon le planning.</p></div></details>
+      <details><summary>Le devis est-il gratuit ?</summary><div class="rep"><p>Oui, gratuit et sans engagement, avec le détail du matériel et de la main-d'œuvre.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-kraft" id="contact">
+  <div class="wrap">
+    <div class="titre rv">
+      <span class="pet"><svg aria-hidden="true" style="color:#5b2a4a"><use href="#grappe"/></svg>Un petit mot ?</span>
+      <h2>Contact &amp; devis</h2>
+    </div>
+    <div class="contact">
+      <div class="rv">
+        <div class="ardoise">
+          <h3>Horaires</h3>
+          <ul id="horaires">
+            <li data-j="1"><span>Lundi</span><span>8h–12h · 14h–18h</span></li>
+            <li data-j="2"><span>Mardi</span><span>8h–12h · 14h–18h</span></li>
+            <li data-j="3"><span>Mercredi</span><span>8h–12h · 14h–18h</span></li>
+            <li data-j="4"><span>Jeudi</span><span>8h–12h · 14h–18h</span></li>
+            <li data-j="5"><span>Vendredi</span><span>8h–12h · 14h–18h</span></li>
+            <li data-j="6"><span>Samedi</span><span>Fermé</span></li>
+            <li data-j="0"><span>Dimanche</span><span>Fermé</span></li>
+          </ul>
+          <p class="indic">Horaires indicatifs, à confirmer.</p>
+        </div>
+        <div class="coord">
+          <div class="coord-item"><svg aria-hidden="true"><use href="#i-mail"/></svg><div><b>Email</b><a href="mailto:girardinjeanlouis@orange.fr">girardinjeanlouis@orange.fr</a></div></div>
+          <div class="coord-item"><svg aria-hidden="true"><use href="#i-pin"/></svg><div><b>Zone d'intervention</b>Épernay (51200) et environs</div></div>
+          <a class="btn btn-raisin" href="https://www.google.com/maps/search/?api=1&amp;query=%C3%89pernay%2051200" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Itinéraire</a>
+        </div>
+      </div>
+      <form id="form" class="rv d1" novalidate>
+        <svg class="tampon-devis" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#b8582e" stroke-width="3" opacity=".85"><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="42" stroke-width="1.5"/></g><text x="60" y="56" text-anchor="middle" font-family="Patrick Hand,cursive" font-size="22" fill="#b8582e">SUR</text><text x="60" y="80" text-anchor="middle" font-family="Patrick Hand,cursive" font-size="22" fill="#b8582e">DEVIS</text></svg>
+        <h3>Demande de devis</h3>
+        <p class="sous">Quelques lignes suffisent, je vous réponds par email.</p>
+        <div class="champs">
+          <div class="champ"><label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="name"></div>
+          <div class="champ"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+          <div class="champ plein"><label for="mail">Email</label><input id="mail" name="mail" type="email" autocomplete="email"></div>
+          <div class="champ plein"><label for="besoin">Votre besoin</label><select id="besoin" name="besoin"><option>Chaudière gaz ou fioul</option><option>Pompe à chaleur</option><option>Climatisation</option><option>Chauffe-eau thermodynamique</option><option>Entretien annuel</option><option>Dépannage</option><option>Autre</option></select></div>
+          <div class="champ plein"><label for="message">Message</label><textarea id="message" name="message" placeholder="Type de maison, chauffage actuel, ce que vous aimeriez changer…"></textarea></div>
+        </div>
+        <button class="btn btn-terre" type="submit"><svg aria-hidden="true"><use href="#i-mail"/></svg>Envoyer ma demande</button>
+        <p class="msg-demo" id="msg" role="status">Maquette de démonstration – le formulaire sera activé à la mise en ligne.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a href="#accueil" class="logo"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#e2cba3" stroke="#2a221c" stroke-width="2"/><path d="M12 30V20l10-7 10 7v10z" fill="#f7efe1" stroke="#2a221c" stroke-width="1.8" stroke-linejoin="round"/><path d="M22 28c3-3 3-6 0-9-3 3-3 6 0 9z" fill="#b8582e"/></svg><span><b>J.-L. Girardin</b><small>Chauffagiste · Épernay</small></span></a>
+      <p style="margin-top:1rem">Artisan chauffagiste : chaudière gaz ou fioul, pompe à chaleur, climatisation, chauffe-eau thermodynamique.</p>
+    </div>
+    <div><h4>Contact</h4><ul><li><a href="mailto:girardinjeanlouis@orange.fr">girardinjeanlouis@orange.fr</a></li><li>Épernay et environs</li></ul></div>
+    <div><h4>Horaires</h4><ul><li>Lun–ven : 8h–12h / 14h–18h</li><li>Sam–dim : fermé</li><li><em>Indicatifs, à confirmer</em></li></ul></div>
+    <div><h4>Le site</h4><ul><li><a href="#services">Services</a></li><li><a href="#artisan">L'artisan</a></li><li><a href="#chantiers">Chantiers</a></li><li><a href="#faq">Questions</a></li><li><a href="#contact">Devis</a></li></ul></div>
+  </div>
+  <div class="wrap copy"><span>© <span id="an">2026</span> Jean-Louis Girardin – Épernay</span><span>Chauffage · PAC · Climatisation</span></div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="flottant" href="#contact" aria-label="Demander un devis"><svg aria-hidden="true"><use href="#i-crayon"/></svg>Devis</a>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  function setMenu(o){menu.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false');burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')}
+  burger.addEventListener('click',function(){setMenu(burger.getAttribute('aria-expanded')!=='true')});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  var j=new Date().getDay(),li=document.querySelector('#horaires li[data-j="'+j+'"]');if(li)li.classList.add('today');
+  document.getElementById('an').textContent=new Date().getFullYear();
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('msg').classList.add('on')});
+  var hero=document.querySelector('.hero');
+  requestAnimationFrame(function(){hero.classList.add('drawn')});
+  var fl=document.querySelector('.flottant');
+  function onS(){fl.classList.toggle('on',window.scrollY>hero.offsetHeight*.8)}
+  window.addEventListener('scroll',onS,{passive:true});onS();
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('vu')})}
+})();
+</script>
+</body>
+</html>

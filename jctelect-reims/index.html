@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JCTelect – Électricien et chauffage électrique à Reims</title>
+<meta name="description" content="JCTelect, électricien certifié Qualifelec à Reims (rue de Courlancy) : chauffage électrique, radiateurs, chaudière électrique, VMC, tableaux électriques, mise en conformité et dépannage.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --jaune:#ffe600;
+  --violet:#5b2bff;
+  --noir:#0e0e0e;
+  --blanc:#ffffff;
+  --papier:#f4f1ea;
+  --vert:#19c37d;
+  --display:"Dela Gothic One","Arial Black","Impact",sans-serif;
+  --text:"Atkinson Hyperlegible","Verdana","Segoe UI",system-ui,sans-serif;
+  --b:3px solid var(--noir);
+  --bb:4px solid var(--noir);
+  --sh:6px 6px 0 var(--noir);
+  --sh-l:10px 10px 0 var(--noir);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;font-family:var(--text);color:var(--noir);font-size:17px;line-height:1.6;overflow-x:hidden;
+  background-color:var(--papier);
+  background-image:linear-gradient(rgba(14,14,14,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(14,14,14,.07) 1px,transparent 1px);
+  background-size:28px 28px}
+svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0 0 .5em;letter-spacing:-.01em;word-spacing:.12em}
+h2{font-size:clamp(2rem,5vw,3.4rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 1em}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+.sec{padding:clamp(70px,9vw,120px) 0;position:relative}
+.kicker{display:inline-block;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;background:var(--noir);color:var(--jaune);padding:.35em .8em;margin-bottom:1rem;transform:rotate(-1.5deg)}
+.hl{background:linear-gradient(transparent 55%,var(--jaune) 55%,var(--jaune) 92%,transparent 92%);padding:0 .1em}
+.hl-v{color:var(--violet)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;font-family:var(--text);font-weight:700;font-size:1rem;text-decoration:none;padding:.95em 1.5em;border:var(--b);box-shadow:var(--sh);transition:transform .12s,box-shadow .12s,background .2s;cursor:pointer;color:var(--noir)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--noir)}
+.btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--noir)}
+.btn-y{background:var(--jaune)}
+.btn-v{background:var(--violet);color:var(--blanc)}
+.btn-w{background:var(--blanc)}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--papier);border-bottom:var(--bb)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .mk{width:44px;height:44px;background:var(--jaune);border:var(--b);box-shadow:3px 3px 0 var(--noir);display:grid;place-items:center;transform:rotate(-6deg)}
+.logo .mk svg{width:24px;height:24px}
+.logo b{font-family:var(--display);font-size:1.4rem;font-weight:400;line-height:1}
+.logo small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.menu{display:flex;gap:6px;list-style:none;margin:0;padding:0;align-items:center}
+.menu a{display:block;text-decoration:none;font-weight:700;padding:.45em .8em;border:3px solid transparent;transition:background .15s,border-color .15s,transform .15s}
+.menu a:hover{background:var(--jaune);border-color:var(--noir);transform:rotate(-2deg)}
+.menu .btn{margin-left:8px;padding:.6em 1.1em;box-shadow:4px 4px 0 var(--noir)}
+.menu .btn:hover{transform:translate(-2px,-2px)}
+.burger{display:none;width:52px;height:48px;background:var(--jaune);border:var(--b);box-shadow:4px 4px 0 var(--noir);cursor:pointer;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:4px;background:var(--noir);transition:transform .25s,opacity .25s}
+.burger span:nth-child(1){top:12px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* HERO */
+.hero{padding:120px 0 70px;overflow:hidden;position:relative}
+.giant{position:relative;margin-top:clamp(70px,10vw,140px);font-size:clamp(7.5rem,33vw,30rem)}
+.giant .jct{font-family:var(--display);font-size:1em;line-height:.8;letter-spacing:-.04em;margin:0;text-align:center;color:var(--violet);-webkit-text-stroke:4px var(--noir);text-shadow:12px 12px 0 var(--noir);user-select:none;position:relative;z-index:1;white-space:nowrap}
+.giant .bolt{position:absolute;z-index:2;left:6%;right:6%;top:4%;height:92%;pointer-events:none}
+.giant .bolt svg{width:100%;height:100%}
+.bolt path.zap{animation:zap 3.2s infinite}
+@keyframes zap{0%,86%,100%{opacity:1}88%{opacity:.25}90%{opacity:1}92%{opacity:.4}}
+.on-top{position:absolute;z-index:3;top:.115em;translate:0 -100%}
+.rad{left:16%;width:clamp(90px,17vw,220px);animation:wob 4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.vmc{right:15%;width:clamp(70px,12vw,160px)}
+.vmc .fan{animation:spin 2.4s linear infinite;transform-origin:50% 50%;transform-box:fill-box}
+@keyframes spin{to{transform:rotate(360deg)}}
+.heat{animation:heat 1.6s ease-in-out infinite}
+@keyframes heat{50%{transform:translateY(-6px);opacity:.5}}
+.sticker{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:8px;font-weight:700;border:var(--b);box-shadow:5px 5px 0 var(--noir);padding:.5em .9em;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(.72rem,1.4vw,1rem)}
+.sticker svg{width:1.6em;height:1.6em}
+.st-q{background:var(--vert);right:3%;bottom:-6%;transform:rotate(-8deg)}
+.st-p{background:var(--blanc);left:2%;bottom:6%;transform:rotate(7deg)}
+.st-r{background:var(--jaune);left:39%;top:62%;transform:rotate(-4deg)}
+.hero-copy{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end;margin-top:70px}
+.hero-copy h1{font-size:clamp(2.1rem,5.2vw,4rem);margin-bottom:.35em}
+.hero-copy .pitch{font-size:1.15rem;max-width:56ch}
+.hero-btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:1.2rem}
+.hero-card{background:var(--blanc);border:var(--bb);box-shadow:var(--sh-l);padding:22px 24px;transform:rotate(1.5deg)}
+.hero-card h3{font-size:1rem;margin-bottom:.6em}
+.hero-card ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hero-card li{display:flex;gap:10px;align-items:flex-start;font-weight:700}
+.hero-card li svg{width:22px;height:22px;flex:none;margin-top:2px}
+
+/* MARQUEE */
+.mq-wrap{overflow:hidden;padding:26px 0}
+.marquee{background:var(--noir);color:var(--jaune);border-block:var(--bb);overflow:hidden;transform:rotate(-1.2deg);margin:10px -20px;position:relative;z-index:5}
+.marquee .track{display:flex;width:max-content;animation:mq 26s linear infinite}
+.marquee span{font-family:var(--display);font-size:clamp(1.3rem,3vw,2.1rem);padding:14px 0;white-space:nowrap}
+.marquee i{font-style:normal;color:var(--vert);margin:0 .6em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* TRUST */
+.trust{padding:60px 0 20px}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tb{border:var(--b);box-shadow:var(--sh);padding:20px;background:var(--blanc);display:flex;gap:14px;align-items:center;transition:transform .15s}
+.tb:nth-child(1){background:var(--vert)}
+.tb:nth-child(2){background:var(--jaune);transform:rotate(-1.5deg)}
+.tb:nth-child(3){background:var(--blanc);transform:rotate(1deg)}
+.tb:nth-child(4){background:var(--violet);color:var(--blanc)}
+.tb:hover{transform:rotate(0) translate(-3px,-3px)}
+.tb .ic{width:52px;height:52px;flex:none;border:var(--b);background:var(--blanc);display:grid;place-items:center;color:var(--noir)}
+.tb .ic svg{width:28px;height:28px}
+.tb b{display:block;font-family:var(--display);font-weight:400;font-size:1.02rem;line-height:1.15}
+.tb span{font-size:.9rem}
+
+/* SERVICES */
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.head p{max-width:46ch;margin:0;font-size:1.08rem}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:var(--blanc);border:var(--b);box-shadow:var(--sh);padding:26px;position:relative;transition:transform .18s,box-shadow .18s}
+.card:nth-child(3n+1){transform:rotate(-1.2deg)}
+.card:nth-child(3n+2){transform:rotate(.8deg)}
+.card:nth-child(3n){transform:rotate(-.4deg)}
+.card:hover{transform:rotate(0) translate(-4px,-4px);box-shadow:10px 10px 0 var(--noir)}
+.card .ic{width:68px;height:68px;border:var(--b);display:grid;place-items:center;margin-bottom:18px;background:var(--jaune)}
+.card:nth-child(even) .ic{background:var(--vert)}
+.card:nth-child(3) .ic,.card:nth-child(6) .ic{background:var(--violet)}
+.card .ic svg{width:38px;height:38px}
+.card p{margin:0;font-size:.97rem}
+.card .num{position:absolute;top:14px;right:16px;font-family:var(--display);font-size:1.6rem;color:rgba(14,14,14,.12)}
+
+/* WHY */
+.why{background:var(--violet);color:var(--blanc);border-block:var(--bb)}
+.why .kicker{background:var(--jaune);color:var(--noir)}
+.why h2{color:var(--blanc)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:20px}
+.wb{background:var(--blanc);color:var(--noir);border:var(--b);box-shadow:8px 8px 0 var(--noir);padding:24px;transition:transform .18s}
+.wb:hover{transform:translate(-4px,-4px) rotate(-1deg)}
+.wb .big{font-family:var(--display);font-size:2.6rem;line-height:1;color:var(--violet);-webkit-text-stroke:1.5px var(--noir);display:block;margin-bottom:10px}
+.wb p{margin:0;font-size:.96rem}
+
+/* STEPS */
+.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+.st{position:relative;padding:26px 22px 26px;border:var(--b);background:var(--blanc);margin-left:-3px}
+.st:first-child{margin-left:0}
+.st::before{counter-increment:s;content:"0" counter(s);font-family:var(--display);font-size:3.2rem;line-height:1;display:block;margin-bottom:12px;color:var(--noir)}
+.st:nth-child(odd){background:var(--jaune)}
+.st:nth-child(2)::before,.st:nth-child(4)::before{color:var(--violet)}
+.st .arrow{position:absolute;right:-24px;top:34px;z-index:2;width:44px;height:44px;background:var(--noir);color:var(--jaune);display:grid;place-items:center;border-radius:50%}
+.st:last-child .arrow{display:none}
+.st p{margin:0;font-size:.96rem}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about-box{background:var(--blanc);border:var(--bb);box-shadow:var(--sh-l);padding:clamp(24px,4vw,40px);position:relative}
+.about-box .tape{position:absolute;top:-16px;left:40px;width:120px;height:30px;background:rgba(255,230,0,.85);border:2px solid var(--noir);transform:rotate(-4deg)}
+.about-box p strong{background:var(--jaune);padding:0 .2em}
+.about-art{border:var(--bb);box-shadow:var(--sh-l);background:var(--jaune);transform:rotate(-2deg)}
+.about-art svg{width:100%;height:auto}
+
+/* GALLERY */
+.gallery{background:var(--noir);color:var(--blanc);border-block:var(--bb)}
+.gallery .kicker{background:var(--vert);color:var(--noir)}
+.gallery h2{color:var(--blanc)}
+.gallery .head p{color:#d8d8d8}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.gal figure{margin:0;background:var(--blanc);color:var(--noir);border:var(--b);box-shadow:8px 8px 0 var(--jaune);transition:transform .18s}
+.gal figure:nth-child(even){box-shadow:8px 8px 0 var(--vert)}
+.gal figure:hover{transform:translate(-4px,-4px) rotate(-1deg)}
+.gal .ill{aspect-ratio:4/3;border-bottom:var(--b)}
+.gal .ill svg{width:100%;height:100%}
+.gal figcaption{padding:14px 18px 18px}
+.gal figcaption b{display:block;font-family:var(--display);font-weight:400;font-size:1.05rem;line-height:1.2;margin-bottom:4px}
+.gal figcaption span{font-size:.92rem}
+.devis-bar{margin-top:44px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--jaune);color:var(--noir);border:var(--bb);padding:22px 26px;box-shadow:8px 8px 0 var(--violet)}
+.devis-bar strong{font-family:var(--display);font-weight:400;font-size:1.6rem;display:block;line-height:1.1}
+.devis-bar p{margin:0;max-width:62ch}
+
+/* REVIEWS */
+.rev{display:grid;grid-template-columns:auto 1fr auto;gap:34px;align-items:center;background:var(--vert);border:var(--bb);box-shadow:var(--sh-l);padding:clamp(24px,4vw,44px)}
+.rev .bubble{width:120px;height:120px;background:var(--blanc);border:var(--bb);display:grid;place-items:center;transform:rotate(-6deg);box-shadow:5px 5px 0 var(--noir)}
+.rev .bubble svg{width:70px;height:70px}
+.rev h2{font-size:clamp(1.7rem,3.4vw,2.5rem)}
+.rev p{margin:0}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.acc{border:var(--b);background:var(--blanc);margin-bottom:14px;box-shadow:5px 5px 0 var(--noir);transition:box-shadow .15s,transform .15s}
+.acc.open{box-shadow:5px 5px 0 var(--violet)}
+.acc button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;background:none;border:0;text-align:left;padding:18px 20px;font-family:var(--text);font-weight:700;font-size:1.06rem;cursor:pointer;color:var(--noir)}
+.acc .pm{flex:none;width:36px;height:36px;border:var(--b);background:var(--jaune);display:grid;place-items:center;font-family:var(--display);font-size:1.3rem;transition:transform .25s,background .2s}
+.acc.open .pm{transform:rotate(45deg);background:var(--vert)}
+.acc .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.acc.open .ans{grid-template-rows:1fr}
+.acc .ans>div{overflow:hidden}
+.acc .ans p{margin:0;padding:0 20px 18px;border-top:2px dashed var(--noir);padding-top:14px}
+
+/* HOURS */
+.hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.panel{background:var(--blanc);border:var(--bb);box-shadow:var(--sh-l);padding:clamp(22px,3.5vw,36px)}
+.panel h3{font-size:1.5rem}
+.hl-list{list-style:none;margin:0;padding:0;border:var(--b)}
+.hl-list li{display:flex;justify-content:space-between;padding:12px 16px;font-weight:700;border-bottom:2px solid var(--noir);gap:10px}
+.hl-list li:last-child{border-bottom:0}
+.hl-list li.closed span:last-child{color:#6a6a6a}
+.hl-list li.today{background:var(--jaune)}
+.hl-list li.today span:first-child::after{content:"AUJOURD’HUI";margin-left:10px;font-size:.68rem;background:var(--noir);color:var(--jaune);padding:.2em .5em;vertical-align:middle;letter-spacing:.08em}
+.addr{display:flex;gap:14px;align-items:flex-start;margin:6px 0 20px}
+.addr .ic{width:54px;height:54px;flex:none;background:var(--violet);border:var(--b);display:grid;place-items:center}
+.addr .ic svg{width:28px;height:28px}
+.addr b{font-family:var(--display);font-weight:400;font-size:1.25rem;display:block;line-height:1.2}
+.mini-map{border:var(--b);margin-bottom:20px;background:var(--papier)}
+.mini-map svg{width:100%;height:auto}
+.panel .btns{display:flex;gap:14px;flex-wrap:wrap}
+
+/* CONTACT */
+.contact{background:var(--jaune);border-top:var(--bb)}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}
+.mail-big{display:inline-block;margin-top:10px;font-family:var(--display);font-size:clamp(1.2rem,2.6vw,1.9rem);text-decoration:none;background:var(--blanc);border:var(--b);box-shadow:var(--sh);padding:.4em .7em;transform:rotate(-1.5deg);word-break:break-all;transition:transform .15s}
+.mail-big:hover{transform:rotate(0) translate(-2px,-2px)}
+form{background:var(--blanc);border:var(--bb);box-shadow:var(--sh-l);padding:clamp(20px,3.5vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:.88rem;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+input,select,textarea{width:100%;font:inherit;padding:.75em .9em;border:var(--b);background:var(--papier);color:var(--noir);border-radius:0;transition:box-shadow .15s,background .15s}
+input:focus,select:focus,textarea:focus{outline:none;background:var(--blanc);box-shadow:4px 4px 0 var(--violet)}
+textarea{min-height:120px;resize:vertical}
+.form-msg{grid-column:1/-1;display:none;margin:0;padding:14px 16px;background:var(--vert);border:var(--b);font-weight:700}
+.form-msg.show{display:block}
+
+/* FOOTER */
+footer{background:var(--noir);color:#e9e9e9;padding:70px 0 0;border-top:var(--bb)}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
+footer h4{font-family:var(--display);font-weight:400;color:var(--jaune);font-size:1.05rem;margin:0 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none;color:#e9e9e9}
+footer a:hover{color:var(--jaune);text-decoration:underline}
+footer .logo b{color:var(--blanc)}
+.foot-jct{font-family:var(--display);font-size:clamp(3rem,13.5vw,12.5rem);line-height:.8;color:transparent;-webkit-text-stroke:2px #333;text-align:center;margin:50px 0 -10px;user-select:none;white-space:nowrap;overflow:hidden}
+.legal{border-top:2px solid #2a2a2a;padding:16px 0;font-size:.86rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#bdbdbd}
+.demo{background:var(--jaune);color:var(--noir);text-align:center;font-size:.82rem;padding:10px 16px;font-weight:700}
+
+.fab{position:fixed;right:16px;bottom:16px;z-index:60;display:none;align-items:center;gap:8px;background:var(--jaune);border:var(--b);box-shadow:4px 4px 0 var(--noir);padding:.75em 1.1em;font-weight:700;text-decoration:none;color:var(--noir)}
+.fab svg{width:20px;height:20px}
+.fab:active{transform:translate(4px,4px);box-shadow:none}
+
+.js .rv{opacity:0;translate:0 30px;transition:opacity .6s ease,translate .6s cubic-bezier(.2,1.4,.4,1)}
+.js .rv.in{opacity:1;translate:0 0}
+.js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}
+
+@media (max-width:1000px){
+  .svc,.gal{grid-template-columns:1fr 1fr}
+  .trust-grid,.why-grid{grid-template-columns:1fr 1fr}
+  .steps ol{grid-template-columns:1fr 1fr}
+  .st{margin:0 0 -3px -3px}
+  .st .arrow{display:none}
+  .hero-copy,.about-grid,.faq-grid,.hours-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .foot{grid-template-columns:1fr 1fr}
+  .rev{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .burger{display:block;z-index:2}
+  .menu{position:fixed;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--jaune);border-bottom:var(--bb);padding:10px 16px 20px;transform:translateY(-130%);transition:transform .3s ease;z-index:-1}
+  .menu.open{transform:none}
+  .menu a{font-family:var(--display);font-size:1.4rem;padding:.5em .2em;border:0;border-bottom:2px solid var(--noir)}
+  .menu a:hover{transform:none;background:var(--blanc)}
+  .menu .btn{margin:16px 0 0;font-family:var(--text);font-size:1.05rem;border:var(--b);background:var(--violet);color:var(--blanc)}
+  .fab{display:inline-flex}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .svc,.gal,.trust-grid,.why-grid,.steps ol,.foot{grid-template-columns:1fr}
+  .st{margin:0 0 -3px 0}
+  form{grid-template-columns:1fr}
+  .hero-btns .btn{width:100%}
+  .giant .jct{text-shadow:6px 6px 0 var(--noir);-webkit-text-stroke:3px var(--noir)}
+  .st-r{display:none}
+  .st-p{bottom:-14%}
+  .st-q{bottom:-22%}
+  .hero-copy{margin-top:70px}
+  .hero{padding-top:110px}
+  .giant{margin-top:90px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;translate:0 0}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2 4 14h7l-1.5 8L20 9.5h-7z" fill="currentColor" stroke="#0e0e0e" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M5 2.5h9.5L19 7v14.5H5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8.5 12h7M8.5 16h7M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" fill="#19c37d" stroke="#0e0e0e" stroke-width="2.4"/><path d="m6 12.5 4 4 8-9" fill="none" stroke="#0e0e0e" stroke-width="2.8"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="8" fill="#fff" stroke="#0e0e0e" stroke-width="3"/><circle cx="20" cy="20" r="11" fill="#f4f1ea" stroke="#0e0e0e" stroke-width="3"/><circle cx="15.5" cy="20" r="2.4" fill="#0e0e0e"/><circle cx="24.5" cy="20" r="2.4" fill="#0e0e0e"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="JCTelect – accueil"><span class="mk"><svg viewBox="0 0 24 24" color="#ffe600"><use href="#i-bolt"/></svg></span><span><b>JCTelect</b><small>Électricité · Reims</small></span></a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#methode">Méthode</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#horaires">Horaires</a></li>
+      <li><a class="btn btn-y" href="#contact">Demander un devis</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="giant" aria-hidden="true">
+      <!-- radiateur posé sur les lettres -->
+      <svg class="on-top rad" viewBox="0 0 220 150">
+        <g class="heat" stroke="#5b2bff" stroke-width="6" fill="none" stroke-linecap="round"><path d="M50 30q10-12 0-24"/><path d="M110 30q10-12 0-24"/><path d="M170 30q10-12 0-24"/></g>
+        <rect x="10" y="44" width="200" height="92" fill="#fff" stroke="#0e0e0e" stroke-width="5"/>
+        <g stroke="#0e0e0e" stroke-width="4"><path d="M38 56v70M66 56v70M94 56v70M122 56v70M150 56v70M178 56v70"/></g>
+        <rect x="150" y="50" width="52" height="18" fill="#ffe600" stroke="#0e0e0e" stroke-width="3"/>
+        <circle cx="160" cy="59" r="3.5" fill="#19c37d"/>
+        <path d="M30 136v12M190 136v12" stroke="#0e0e0e" stroke-width="6"/>
+      </svg>
+      <!-- bouche VMC -->
+      <svg class="on-top vmc" viewBox="0 0 160 160">
+        <circle cx="80" cy="80" r="72" fill="#19c37d" stroke="#0e0e0e" stroke-width="5"/>
+        <circle cx="80" cy="80" r="54" fill="#fff" stroke="#0e0e0e" stroke-width="4"/>
+        <g class="fan"><path d="M80 80 C70 50 84 34 96 36 C100 54 92 70 80 80Z M80 80 C110 70 126 84 124 96 C106 100 90 92 80 80Z M80 80 C90 110 76 126 64 124 C60 106 68 90 80 80Z M80 80 C50 90 34 76 36 64 C54 60 70 68 80 80Z" fill="#5b2bff" stroke="#0e0e0e" stroke-width="3" stroke-linejoin="round"/><circle cx="80" cy="80" r="9" fill="#ffe600" stroke="#0e0e0e" stroke-width="3"/></g>
+      </svg>
+      <p class="jct">JCT</p>
+      <div class="bolt"><svg viewBox="0 0 1000 400" preserveAspectRatio="none"><path class="zap" d="M120 30 L470 170 L400 200 L880 370 L540 215 L610 190 L120 30Z" fill="#ffe600" stroke="#0e0e0e" stroke-width="9" stroke-linejoin="round"/></svg></div>
+      <span class="sticker st-q"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Certifié Qualifelec</span>
+      <span class="sticker st-p"><svg viewBox="0 0 40 40"><use href="#i-plug"/></svg>Reims</span>
+      <span class="sticker st-r"><svg viewBox="0 0 24 24" color="#ffe600"><use href="#i-bolt"/></svg>Chauffage électrique</span>
+    </div>
+
+    <div class="hero-copy">
+      <div class="rv">
+        <span class="kicker">Électricien · chauffage · ventilation</span>
+        <h1><span class="hl">JCTelect</span>, le courant passe à Reims.</h1>
+        <p class="pitch">Radiateurs et chaudière électrique, VMC, tableau à remettre aux normes : depuis la rue de Courlancy, JCTelect s’occupe de l’électricité qui chauffe et fait respirer votre logement, avec une certification Qualifelec à la clé.</p>
+        <div class="hero-btns">
+          <a class="btn btn-y" href="mailto:jctelect@orange.fr?subject=Demande%20de%20renseignements"><svg aria-hidden="true"><use href="#i-mail"/></svg>Écrire un email</a>
+          <a class="btn btn-v" href="#contact"><svg aria-hidden="true"><use href="#i-doc"/></svg>Demander un devis</a>
+        </div>
+      </div>
+      <div class="hero-card rv d1">
+        <h3>Au programme</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Chauffage électrique &amp; chaudière électrique</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>VMC : pose et remplacement</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tableaux, mise en conformité, dépannage</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Du lundi au vendredi, 8h–18h</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="mq-wrap"><div class="marquee" aria-hidden="true"><div class="track">
+  <span>RADIATEURS<i>●</i>VMC<i>●</i>TABLEAUX<i>●</i>CONFORMITÉ<i>●</i>CHAUDIÈRE ÉLECTRIQUE<i>●</i>DÉPANNAGE<i>●</i>RADIATEURS<i>●</i>VMC<i>●</i>TABLEAUX<i>●</i>CONFORMITÉ<i>●</i>CHAUDIÈRE ÉLECTRIQUE<i>●</i>DÉPANNAGE<i>●</i></span>
+  <span>RADIATEURS<i>●</i>VMC<i>●</i>TABLEAUX<i>●</i>CONFORMITÉ<i>●</i>CHAUDIÈRE ÉLECTRIQUE<i>●</i>DÉPANNAGE<i>●</i>RADIATEURS<i>●</i>VMC<i>●</i>TABLEAUX<i>●</i>CONFORMITÉ<i>●</i>CHAUDIÈRE ÉLECTRIQUE<i>●</i>DÉPANNAGE<i>●</i></span>
+</div></div></div>
+
+<section class="trust" aria-label="En bref">
+  <div class="wrap trust-grid">
+    <div class="tb rv"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span><b>Qualifelec</b><span>Attestation 2026-2027</span></span></div>
+    <div class="tb rv d1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0e0e0e" stroke-width="2.4"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Rue de Courlancy</b><span>Reims, 51100</span></span></div>
+    <div class="tb rv d2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0e0e0e" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><span><b>Lun – Ven</b><span>8h – 18h</span></span></div>
+    <div class="tb rv d3"><span class="ic"><svg viewBox="0 0 24 24" color="#ffe600"><use href="#i-bolt"/></svg></span><span><b>3 métiers</b><span>Électricité · chauffage · VMC</span></span></div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="kicker">Services</span><h2>Ce qu’on <span class="hl">branche</span>,<br>ce qu’on répare</h2></div>
+      <p>Chauffer, ventiler, sécuriser : trois facettes d’un même métier, celui d’un électricien qui pense à votre confort autant qu’aux normes.</p>
+    </div>
+    <div class="svc">
+      <article class="card rv"><span class="num">01</span><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#0e0e0e" stroke-width="3"><rect x="5" y="14" width="38" height="24" fill="#fff"/><path d="M13 18v16M20 18v16M27 18v16M34 18v16"/><path d="M10 38v5M38 38v5"/><path d="M16 9q3-3 0-6M26 9q3-3 0-6" stroke-linecap="round"/></svg></div><h3>Radiateurs électriques</h3><p>Pose et remplacement de radiateurs à inertie ou rayonnants, choix des puissances pièce par pièce.</p></article>
+      <article class="card rv d1"><span class="num">02</span><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#0e0e0e" stroke-width="3"><rect x="12" y="4" width="24" height="36" fill="#fff"/><path d="m26 11-6 9h6l-4 9" stroke-linejoin="round"/><path d="M17 40v5M31 40v5"/></svg></div><h3>Chaudière électrique</h3><p>Installation d’une chaudière électrique raccordée à vos radiateurs à eau, sans conduit de fumée.</p></article>
+      <article class="card rv d2"><span class="num">03</span><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#0e0e0e" stroke-width="3"><circle cx="24" cy="24" r="18" fill="#fff"/><path d="M24 24c-3-8 1-12 5-12 1 5-1 9-5 12zM24 24c8-3 12 1 12 5-5 1-9-1-12-5zM24 24c3 8-1 12-5 12-1-5 1-9 5-12zM24 24c-8 3-12-1-12-5 5-1 9 1 12 5z" fill="#ffe600" stroke-linejoin="round"/></svg></div><h3>VMC</h3><p>Pose ou remplacement de VMC simple flux, bouches d’extraction : un air sain et moins d’humidité.</p></article>
+      <article class="card rv"><span class="num">04</span><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#0e0e0e" stroke-width="3"><rect x="6" y="5" width="36" height="38" fill="#fff"/><path d="M6 17h36M6 30h36"/><path d="M12 9v5M17 9v5M22 9v5M27 9v5M32 9v5M12 21v5M17 21v5M22 21v5" stroke-width="3.5"/><rect x="30" y="34" width="8" height="5" fill="#19c37d"/></svg></div><h3>Tableau électrique</h3><p>Remplacement de tableau vétuste, disjoncteurs, différentiels : une installation claire et protégée.</p></article>
+      <article class="card rv d1"><span class="num">05</span><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#0e0e0e" stroke-width="3"><path d="M24 4 7 11v11c0 11 7 18 17 22 10-4 17-11 17-22V11z" fill="#fff"/><path d="m16 24 6 6 11-12"/></svg></div><h3>Mise en conformité</h3><p>Diagnostic de l’existant et remise aux normes, utile pour une vente, une location ou votre tranquillité.</p></article>
+      <article class="card rv d2"><span class="num">06</span><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#0e0e0e" stroke-width="3"><path d="M30 6a10 10 0 0 0-9 13L6 34a4.5 4.5 0 0 0 7 7l15-15a10 10 0 0 0 13-9l-7 2-5-5z" fill="#fff" stroke-linejoin="round"/></svg></div><h3>Dépannage électrique</h3><p>Disjoncteur qui saute, radiateur muet, prise grillée : recherche de panne et réparation.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec why" id="pourquoi">
+  <div class="wrap">
+    <span class="kicker rv">Pourquoi JCTelect</span>
+    <h2 class="rv">Quatre bonnes raisons<br>d’appuyer sur l’interrupteur</h2>
+    <div class="why-grid">
+      <div class="wb rv"><span class="big">Q</span><h3>Certifié Qualifelec</h3><p>Une qualification délivrée par l’organisme de référence des électriciens, avec une attestation valable pour 2026-2027.</p></div>
+      <div class="wb rv d1"><span class="big">3×</span><h3>Un seul pro</h3><p>Électricité, chauffage électrique et ventilation : pas besoin de coordonner trois entreprises.</p></div>
+      <div class="wb rv d2"><span class="big">51</span><h3>Basé à Reims</h3><p>Installé rue de Courlancy, au sud de la ville : vous savez à qui vous avez affaire.</p></div>
+      <div class="wb rv d3"><span class="big">€</span><h3>Devis lisible</h3><p>Matériel, main-d’œuvre, délais : tout est écrit avant le début des travaux.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec steps" id="methode">
+  <div class="wrap">
+    <div class="head rv"><div><span class="kicker">Méthode</span><h2>Comment ça se passe</h2></div><p>Un circuit simple, du premier message jusqu’à la remise en route.</p></div>
+    <ol>
+      <li class="st rv"><h3>Vous écrivez</h3><p>Un email ou le formulaire : votre besoin, votre logement, vos questions.</p><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5" stroke="#ffe600" stroke-width="3" fill="none"/></svg></span></li>
+      <li class="st rv d1"><h3>Diagnostic</h3><p>Passage sur place pour voir le tableau, les pièces à chauffer ou à ventiler.</p><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5" stroke="#ffe600" stroke-width="3" fill="none"/></svg></span></li>
+      <li class="st rv d2"><h3>Devis</h3><p>Une proposition détaillée et chiffrée, que vous validez à votre rythme.</p><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5" stroke="#ffe600" stroke-width="3" fill="none"/></svg></span></li>
+      <li class="st rv d3"><h3>Travaux &amp; tests</h3><p>Pose, contrôle et mise sous tension, puis explications sur l’usage.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="apropos" style="padding-top:20px">
+  <div class="wrap about-grid">
+    <div class="about-box rv">
+      <span class="tape" aria-hidden="true"></span>
+      <span class="kicker">À propos</span>
+      <h2>Un électricien rémois, branché chauffage</h2>
+      <p><strong>JCTelect</strong> est une entreprise d’électricité installée <strong>rue de Courlancy, à Reims</strong>.</p>
+      <p>Sa spécialité : le <strong>chauffage électrique</strong> (radiateurs, chaudière électrique) et la <strong>ventilation (VMC)</strong>, en plus de l’électricité générale : tableaux, mise en conformité, dépannage.</p>
+      <p>L’entreprise est <strong>certifiée Qualifelec</strong>, avec une attestation valable pour 2026-2027 : un gage de sérieux pour vos travaux.</p>
+    </div>
+    <div class="about-art rv d1" aria-hidden="true">
+      <svg viewBox="0 0 480 380">
+        <rect width="480" height="380" fill="#ffe600"/>
+        <g stroke="rgba(14,14,14,.12)" stroke-width="1"><path d="M0 40H480M0 80H480M0 120H480M0 160H480M0 200H480M0 240H480M0 280H480M0 320H480M40 0V380M80 0V380M120 0V380M160 0V380M200 0V380M240 0V380M280 0V380M320 0V380M360 0V380M400 0V380M440 0V380"/></g>
+        <!-- cathédrale de Reims stylisée -->
+        <g transform="translate(40 120)" fill="#fff" stroke="#0e0e0e" stroke-width="5" stroke-linejoin="round">
+          <path d="M0 220V70L28 20L56 70V220Z"/>
+          <path d="M120 220V70L148 20L176 70V220Z"/>
+          <path d="M56 220V110L88 60L120 110V220Z"/>
+          <circle cx="88" cy="140" r="20" fill="#5b2bff"/>
+          <path d="M70 220v-40a18 18 0 0 1 36 0v40" fill="#0e0e0e"/>
+          <path d="M14 110h28M134 110h28M14 150h28M134 150h28"/>
+        </g>
+        <!-- câble -->
+        <path d="M216 300 C260 300 260 200 310 200 S360 120 400 120" fill="none" stroke="#0e0e0e" stroke-width="10" stroke-linecap="round"/>
+        <path d="M216 300 C260 300 260 200 310 200 S360 120 400 120" fill="none" stroke="#5b2bff" stroke-width="5" stroke-linecap="round"/>
+        <g transform="translate(380 70)"><use href="#i-plug" width="80" height="80"/></g>
+        <g transform="translate(300 250) rotate(12)"><use href="#i-bolt" width="90" height="90" color="#19c37d"/></g>
+        <rect x="24" y="24" width="250" height="44" fill="#0e0e0e" transform="rotate(-3 120 46)"/>
+        <text x="40" y="55" font-family="Dela Gothic One,Arial Black,sans-serif" font-size="24" fill="#ffe600" transform="rotate(-3 120 46)">REIMS · 51100</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="sec gallery" id="realisations">
+  <div class="wrap">
+    <div class="head rv"><div><span class="kicker">Types de chantiers</span><h2>Ce qu’on installe</h2></div><p>Des exemples de travaux typiques, illustrés pour vous donner une idée de nos interventions.</p></div>
+    <div class="gal">
+      <figure class="rv"><div class="ill"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#f4f1ea"/><rect x="40" y="40" width="130" height="110" fill="#fff" stroke="#0e0e0e" stroke-width="4"/><path d="M105 40v110M40 95h130" stroke="#0e0e0e" stroke-width="4"/><rect x="60" y="180" width="280" height="80" fill="#fff" stroke="#0e0e0e" stroke-width="5"/><path d="M95 190v60M130 190v60M165 190v60M200 190v60M235 190v60M270 190v60M305 190v60" stroke="#0e0e0e" stroke-width="4"/><g stroke="#5b2bff" stroke-width="5" fill="none" stroke-linecap="round"><path d="M120 168q8-10 0-20M200 168q8-10 0-20M280 168q8-10 0-20"/></g><rect x="290" y="50" width="70" height="40" fill="#ffe600" stroke="#0e0e0e" stroke-width="4"/><text x="325" y="77" text-anchor="middle" font-family="Dela Gothic One,Arial Black,sans-serif" font-size="18">19°</text></svg></div><figcaption><b>Remplacement de radiateurs</b><span>Des « grille-pain » aux radiateurs à inertie.</span></figcaption></figure>
+      <figure class="rv d1"><div class="ill"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#5b2bff"/><rect x="140" y="40" width="120" height="200" fill="#fff" stroke="#0e0e0e" stroke-width="5"/><rect x="158" y="60" width="84" height="40" fill="#ffe600" stroke="#0e0e0e" stroke-width="4"/><path d="m206 120-18 30h18l-12 30" stroke="#0e0e0e" stroke-width="7" fill="none" stroke-linejoin="round"/><path d="M60 200h80M260 200h80M60 225h80M260 225h80" stroke="#0e0e0e" stroke-width="10"/><path d="M60 200h80M260 200h80" stroke="#ff5a3c" stroke-width="5"/><path d="M60 225h80M260 225h80" stroke="#19c37d" stroke-width="5"/></svg></div><figcaption><b>Chaudière électrique</b><span>Raccordée au circuit de radiateurs à eau.</span></figcaption></figure>
+      <figure class="rv d2"><div class="ill"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#19c37d"/><path d="M40 70h320" stroke="#0e0e0e" stroke-width="5"/><rect x="40" y="70" width="320" height="30" fill="#f4f1ea" stroke="#0e0e0e" stroke-width="4"/><circle cx="120" cy="170" r="55" fill="#fff" stroke="#0e0e0e" stroke-width="5"/><g transform="translate(120 170)"><path d="M0 0c-6-20 2-30 12-30 2 12-2 22-12 30zM0 0c20-6 30 2 30 12-12 2-22-2-30-12zM0 0c6 20-2 30-12 30-2-12 2-22 12-30zM0 0c-20 6-30-2-30-12 12-2 22 2 30 12z" fill="#5b2bff" stroke="#0e0e0e" stroke-width="3"/></g><path d="M120 115V100" stroke="#0e0e0e" stroke-width="6"/><g stroke="#0e0e0e" stroke-width="5" stroke-linecap="round" fill="none"><path d="M220 150h110M230 175h90M240 200h70"/></g></svg></div><figcaption><b>Installation de VMC</b><span>Extraction en cuisine, salle de bain et WC.</span></figcaption></figure>
+      <figure class="rv"><div class="ill"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#ffe600"/><rect x="100" y="30" width="200" height="240" fill="#fff" stroke="#0e0e0e" stroke-width="5"/><path d="M100 100h200M100 170h200" stroke="#0e0e0e" stroke-width="4"/><g fill="#f4f1ea" stroke="#0e0e0e" stroke-width="3"><rect x="118" y="50" width="20" height="36"/><rect x="144" y="50" width="20" height="36"/><rect x="170" y="50" width="20" height="36"/><rect x="196" y="50" width="20" height="36"/><rect x="222" y="50" width="20" height="36"/><rect x="118" y="120" width="20" height="36"/><rect x="144" y="120" width="20" height="36"/><rect x="170" y="120" width="20" height="36"/></g><rect x="248" y="50" width="34" height="36" fill="#5b2bff" stroke="#0e0e0e" stroke-width="3"/><g fill="#0e0e0e"><rect x="124" y="58" width="8" height="10"/><rect x="150" y="58" width="8" height="10"/><rect x="176" y="58" width="8" height="10"/><rect x="202" y="58" width="8" height="10"/><rect x="228" y="58" width="8" height="10"/></g><rect x="118" y="190" width="164" height="60" fill="#19c37d" stroke="#0e0e0e" stroke-width="3"/><text x="200" y="228" text-anchor="middle" font-family="Dela Gothic One,Arial Black,sans-serif" font-size="18">NF C 15-100</text></svg></div><figcaption><b>Rénovation de tableau</b><span>Protections remises à niveau, circuits repérés.</span></figcaption></figure>
+      <figure class="rv d1"><div class="ill"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#f4f1ea"/><path d="M200 40 90 85v60c0 60 45 95 110 120 65-25 110-60 110-120V85z" fill="#fff" stroke="#0e0e0e" stroke-width="6"/><path d="m150 150 35 35 70-75" stroke="#19c37d" stroke-width="16" fill="none" stroke-linejoin="round"/><path d="m150 150 35 35 70-75" stroke="#0e0e0e" stroke-width="4" fill="none" stroke-linejoin="round"/></svg></div><figcaption><b>Mise en conformité</b><span>Repérage des points à risque et remise aux normes.</span></figcaption></figure>
+      <figure class="rv d2"><div class="ill"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#0e0e0e"/><g transform="translate(110 70)"><use href="#i-plug" width="180" height="180"/></g><g transform="translate(250 40) rotate(16)"><use href="#i-bolt" width="90" height="90" color="#ffe600"/></g><g transform="translate(60 180) rotate(-14)"><use href="#i-bolt" width="70" height="70" color="#19c37d"/></g></svg></div><figcaption><b>Dépannage &amp; prises</b><span>Ajout de prises, circuits spécialisés, recherche de panne.</span></figcaption></figure>
+    </div>
+    <div class="devis-bar rv"><div><strong>Tarifs : sur devis</strong><p>Chaque logement est différent : le prix dépend du matériel choisi et de l’installation existante.</p></div><a class="btn btn-w" href="#contact"><svg aria-hidden="true"><use href="#i-doc"/></svg>Demander un devis</a></div>
+  </div>
+</section>
+
+<section class="sec" id="avis">
+  <div class="wrap">
+    <div class="rev rv">
+      <div class="bubble" aria-hidden="true"><svg viewBox="0 0 70 70"><path d="M8 8h54v40H30L16 62V48H8z" fill="#ffe600" stroke="#0e0e0e" stroke-width="4" stroke-linejoin="round"/><path d="M20 22h30M20 33h20" stroke="#0e0e0e" stroke-width="4"/></svg></div>
+      <div><span class="kicker">Votre avis compte</span><h2>Vous avez fait appel à JCTelect ?</h2><p>Partagez votre expérience après l’intervention : votre retour aide d’autres Rémois à choisir leur électricien en confiance.</p></div>
+      <a class="btn btn-w" href="mailto:jctelect@orange.fr?subject=Mon%20avis%20sur%20l%E2%80%99intervention"><svg aria-hidden="true"><use href="#i-mail"/></svg>Donner mon avis</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:20px">
+  <div class="wrap faq-grid">
+    <div class="rv"><span class="kicker">FAQ</span><h2>Questions <span class="hl">sous tension</span></h2><p>Les réponses aux questions qu’on entend le plus souvent. Pour votre cas précis, écrivez-nous.</p><a class="btn btn-v" href="mailto:jctelect@orange.fr"><svg aria-hidden="true"><use href="#i-mail"/></svg>Poser une question</a></div>
+    <div>
+      <div class="acc rv"><button aria-expanded="false">Faut-il changer mes vieux radiateurs électriques ?<span class="pm">+</span></button><div class="ans"><div><p>Pas forcément tous. Les anciens convecteurs chauffent vite mais de façon inégale ; des radiateurs plus récents, bien dimensionnés et pilotés, offrent souvent plus de confort. Un état des lieux permet de cibler les pièces prioritaires.</p></div></div></div>
+      <div class="acc rv"><button aria-expanded="false">Chaudière électrique : pour quel logement ?<span class="pm">+</span></button><div class="ans"><div><p>Elle convient surtout quand on garde des radiateurs à eau sans pouvoir ou vouloir installer de conduit de fumée. La puissance électrique disponible doit être vérifiée avant toute installation.</p></div></div></div>
+      <div class="acc rv"><button aria-expanded="false">Pourquoi installer ou changer une VMC ?<span class="pm">+</span></button><div class="ans"><div><p>Une VMC évacue l’humidité et l’air vicié : moins de condensation, moins de moisissures et un logement plus sain. Une ventilation fatiguée ou bruyante mérite d’être contrôlée.</p></div></div></div>
+      <div class="acc rv"><button aria-expanded="false">Mon installation est-elle aux normes ?<span class="pm">+</span></button><div class="ans"><div><p>Absence de différentiel 30 mA, tableau ancien, prises sans terre : ce sont des signes à surveiller. Un diagnostic sur place permet de dire précisément ce qui doit être repris.</p></div></div></div>
+      <div class="acc rv"><button aria-expanded="false">Existe-t-il des aides pour ces travaux ?<span class="pm">+</span></button><div class="ans"><div><p>Certains travaux liés au chauffage ou à la ventilation peuvent être aidés, selon votre éligibilité et le type d’équipement. Les règles changent régulièrement : vérifiez sur le site officiel France Rénov’ avant de vous engager.</p></div></div></div>
+      <div class="acc rv"><button aria-expanded="false">Comment obtenir un devis ?<span class="pm">+</span></button><div class="ans"><div><p>Écrivez à jctelect@orange.fr ou remplissez le formulaire en décrivant votre projet. Les modalités du devis vous sont précisées dès le premier échange.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="horaires" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head rv"><div><span class="kicker">Horaires &amp; adresse</span><h2>On est ouverts quand ?</h2></div></div>
+    <div class="hours-grid">
+      <div class="panel rv">
+        <h3>Horaires</h3>
+        <ul class="hl-list" id="hlist">
+          <li data-d="1"><span>Lundi</span><span>8h – 18h</span></li>
+          <li data-d="2"><span>Mardi</span><span>8h – 18h</span></li>
+          <li data-d="3"><span>Mercredi</span><span>8h – 18h</span></li>
+          <li data-d="4"><span>Jeudi</span><span>8h – 18h</span></li>
+          <li data-d="5"><span>Vendredi</span><span>8h – 18h</span></li>
+          <li data-d="6" class="closed"><span>Samedi</span><span>Fermé</span></li>
+          <li data-d="0" class="closed"><span>Dimanche</span><span>Fermé</span></li>
+        </ul>
+      </div>
+      <div class="panel rv d1">
+        <h3>Adresse</h3>
+        <div class="addr"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Rue de Courlancy</b>51100 Reims</span></div>
+        <div class="mini-map" aria-hidden="true"><svg viewBox="0 0 400 160"><rect width="400" height="160" fill="#f4f1ea"/><g stroke="#0e0e0e" stroke-width="2" opacity=".15"><path d="M0 40H400M0 80H400M0 120H400M50 0V160M100 0V160M150 0V160M200 0V160M250 0V160M300 0V160M350 0V160"/></g><path d="M-10 110 L410 60" stroke="#0e0e0e" stroke-width="16"/><path d="M-10 110 L410 60" stroke="#ffe600" stroke-width="9"/><path d="M120 -10 L160 170" stroke="#0e0e0e" stroke-width="10"/><path d="M120 -10 L160 170" stroke="#fff" stroke-width="5"/><g transform="translate(230 20)"><path d="M20 60S0 38 0 20a20 20 0 0 1 40 0C40 38 20 60 20 60z" fill="#5b2bff" stroke="#0e0e0e" stroke-width="4"/><circle cx="20" cy="20" r="7" fill="#ffe600" stroke="#0e0e0e" stroke-width="3"/></g><text x="270" y="140" font-family="Atkinson Hyperlegible,Verdana,sans-serif" font-weight="700" font-size="14">rue de Courlancy</text></svg></div>
+        <div class="btns"><a class="btn btn-y" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Rue%20de%20Courlancy%2051100%20Reims"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 11 21 3l-8 18-2-8z" stroke-linejoin="round"/></svg>Itinéraire</a><a class="btn btn-w" href="mailto:jctelect@orange.fr"><svg aria-hidden="true"><use href="#i-mail"/></svg>Écrire un email</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="rv">
+      <span class="kicker">Contact &amp; devis</span>
+      <h2>Un projet ? Une panne ? On s’en occupe.</h2>
+      <p style="font-size:1.1rem;max-width:44ch">Décrivez votre besoin en quelques lignes : chauffage, VMC, tableau ou dépannage. JCTelect vous répond par email.</p>
+      <a class="mail-big" href="mailto:jctelect@orange.fr">jctelect@orange.fr</a>
+      <p style="margin-top:22px;font-weight:700">Rue de Courlancy, 51100 Reims<br>Lundi – vendredi, 8h – 18h</p>
+    </div>
+    <form id="form" class="rv d1" novalidate>
+      <div><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="name" placeholder="Votre nom"></div>
+      <div><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" placeholder="06 …"></div>
+      <div class="full"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr"></div>
+      <div class="full"><label for="f-type">Votre besoin</label><select id="f-type" name="type"><option>Radiateurs électriques</option><option>Chaudière électrique</option><option>VMC / ventilation</option><option>Tableau / mise en conformité</option><option>Dépannage</option><option>Autre</option></select></div>
+      <div class="full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Type de logement, pièces concernées, problème rencontré…"></textarea></div>
+      <div class="full"><button class="btn btn-v" type="submit" style="width:100%"><svg aria-hidden="true"><use href="#i-doc"/></svg>Envoyer ma demande</button></div>
+      <p class="form-msg" id="form-msg" role="status">Maquette de démonstration – le formulaire sera activé à la mise en ligne.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a href="#top" class="logo"><span class="mk"><svg viewBox="0 0 24 24" color="#ffe600"><use href="#i-bolt"/></svg></span><span><b>JCTelect</b><small style="color:#ffe600">Électricité · Reims</small></span></a><p style="margin-top:14px;max-width:34ch">Électricien certifié Qualifelec : chauffage électrique, VMC, tableaux et dépannage à Reims.</p></div>
+    <div><h4>Contact</h4><ul><li><a href="mailto:jctelect@orange.fr">jctelect@orange.fr</a></li><li>Rue de Courlancy</li><li>51100 Reims</li></ul></div>
+    <div><h4>Horaires</h4><ul><li>Lun – ven : 8h – 18h</li><li>Sam – dim : fermé</li></ul></div>
+    <div><h4>Liens utiles</h4><ul><li><a href="#services">Services</a></li><li><a href="#realisations">Types de chantiers</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Demander un devis</a></li></ul></div>
+  </div>
+  <div class="foot-jct" aria-hidden="true">JCTELECT</div>
+  <div class="wrap legal"><span>© <span id="yr">2026</span> JCTelect – Reims</span><span>Certifié Qualifelec (attestation 2026-2027)</span></div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n’est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="fab" href="#contact"><svg aria-hidden="true"><use href="#i-doc"/></svg>Devis</a>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  function setMenu(o){menu.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false');burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')}
+  burger.addEventListener('click',function(){setMenu(burger.getAttribute('aria-expanded')!=='true')});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+  document.querySelectorAll('.acc button').forEach(function(b){b.addEventListener('click',function(){var a=b.parentNode,o=!a.classList.contains('open');a.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})});
+  var li=document.querySelector('#hlist li[data-d="'+new Date().getDay()+'"]');if(li)li.classList.add('today');
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('form-msg').classList.add('show')});
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else { els.forEach(function(el){el.classList.add('in')}); }
+})();
+</script>
+</body>
+</html>

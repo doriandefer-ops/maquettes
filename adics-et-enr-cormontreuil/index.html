@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adics &amp; ENR – Chauffagiste à Cormontreuil</title>
+<meta name="description" content="Adics & ENR, chauffagiste à Cormontreuil et dans l'agglomération rémoise : remplacement, installation, entretien et dépannage de chaudières gaz et fioul. QUALIBAT Remplacement chaudière. Tél. 06 32 73 38 36.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --anthracite:#1c2127;--anthracite-2:#242a31;--acier:#3e4853;--alu:#cfd5db;--beton:#eef1f3;
+  --vert:#3ccf7a;--vert-f:#1f9d55;--cyan:#33b5e5;--blanc:#ffffff;--texte:#2a3139;--gris:#5b6672;
+  --titre:"Oswald","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+  --mono:"Roboto Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --sans:"Roboto",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --coin:18px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--beton);color:var(--texte);font-family:var(--sans);font-size:1rem;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+svg{max-width:100%}
+h1,h2,h3{font-family:var(--titre);font-weight:600;line-height:1.05;margin:0 0 .45em;text-transform:uppercase;letter-spacing:.01em}
+p{margin:0 0 1em}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+.mono{font-family:var(--mono)}
+.grille-mm{background-image:linear-gradient(rgba(62,72,83,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(62,72,83,.07) 1px,transparent 1px),linear-gradient(rgba(62,72,83,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(62,72,83,.13) 1px,transparent 1px);background-size:10px 10px,10px 10px,50px 50px,50px 50px}
+.grille-sombre{background-image:linear-gradient(rgba(207,213,219,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(207,213,219,.05) 1px,transparent 1px),linear-gradient(rgba(207,213,219,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(207,213,219,.09) 1px,transparent 1px);background-size:12px 12px,12px 12px,60px 60px,60px 60px}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(28,33,39,.96);color:var(--blanc);border-bottom:1px solid var(--acier);backdrop-filter:blur(6px)}
+.nav::after{content:"";position:absolute;left:0;bottom:-3px;height:3px;width:120px;background:var(--vert)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-mark{width:40px;height:40px;flex:none}
+.logo-txt{font-family:var(--titre);font-size:1.35rem;font-weight:700;letter-spacing:.04em;line-height:1}
+.logo-txt span{color:var(--vert)}
+.logo-txt small{display:block;font-family:var(--mono);font-size:.62rem;font-weight:400;letter-spacing:.14em;color:var(--alu);margin-top:4px}
+.menu{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
+.menu a{display:block;padding:8px 12px;text-decoration:none;font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--alu);transition:color .2s}
+.menu a:hover{color:var(--vert)}
+.menu a .n{color:var(--cyan);margin-right:4px}
+.menu .cta{margin-left:10px;background:var(--vert);color:var(--anthracite);font-weight:700;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);padding:10px 16px}
+.menu .cta:hover{background:var(--blanc);color:var(--anthracite)}
+.burger{display:none;width:46px;height:46px;background:var(--acier);border:0;color:var(--blanc);cursor:pointer;position:relative;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.burger span{position:absolute;left:12px;right:12px;height:2px;background:currentColor;transition:transform .3s,opacity .3s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:22px;right:18px}.burger span:nth-child(3){top:29px}
+.burger[aria-expanded="true"]{background:var(--vert);color:var(--anthracite)}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* HERO */
+.hero{position:relative;padding:66px 0 0;background-color:var(--anthracite);color:var(--blanc);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:48px;align-items:center;padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,90px)}
+.repere{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.repere::before{content:"";width:10px;height:10px;border:2px solid var(--cyan);transform:rotate(45deg)}
+.hero h1{font-size:clamp(4.4rem,10.5vw,8.6rem);font-weight:700;line-height:.88;letter-spacing:-.005em;margin-bottom:.22em}
+.hero h1 .amp{color:var(--vert)}
+.hero h1 .l2{display:block;-webkit-text-stroke:2px var(--alu);color:transparent}
+.sous{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--alu);max-width:52ch}
+.sous strong{color:var(--blanc);font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 30px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;font-family:var(--mono);font-weight:700;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:background .2s,color .2s,transform .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-vert{background:var(--vert);color:var(--anthracite)}
+.btn-vert:hover{background:var(--blanc);transform:translateY(-2px)}
+.btn-acier{background:var(--acier);color:var(--blanc);box-shadow:inset 0 0 0 1px var(--alu)}
+.btn-acier:hover{background:var(--cyan);color:var(--anthracite);transform:translateY(-2px)}
+.btn-sombre{background:var(--anthracite);color:var(--blanc)}
+.btn-sombre:hover{background:var(--vert-f)}
+.plaque{display:inline-flex;align-items:center;gap:16px;padding:16px 26px 16px 18px;position:relative;color:var(--anthracite);
+  background:linear-gradient(135deg,#e7ebef 0%,#b9c1c9 45%,#dde2e7 60%,#aab3bc 100%);
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.plaque::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 10px 50%,#6c7782 0 3px,#f4f6f8 3.5px,transparent 5px),radial-gradient(circle at calc(100% - 10px) 50%,#6c7782 0 3px,#f4f6f8 3.5px,transparent 5px);pointer-events:none}
+.plaque .sceau{width:46px;height:46px;flex:none;margin-left:10px}
+.plaque b{display:block;font-family:var(--titre);font-size:1.4rem;letter-spacing:.08em;line-height:1}
+.plaque span{font-family:var(--mono);font-size:.76rem;letter-spacing:.04em;display:block;margin-top:4px}
+.ecran{position:relative;background:#11161b;border:1px solid var(--acier);padding:12px;clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px);box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.ecran-barre{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--alu);padding:4px 6px 10px;border-bottom:1px solid var(--acier);margin-bottom:10px;gap:10px}
+.ecran-barre .ok{color:var(--vert);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ecran-barre .ok::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--vert);box-shadow:0 0 10px var(--vert);animation:clign 1.6s ease-in-out infinite}
+@keyframes clign{50%{opacity:.25}}
+.ecran svg{display:block;width:100%;height:auto}
+.cote{position:absolute;font-family:var(--mono);font-size:.68rem;color:var(--cyan);letter-spacing:.1em}
+.flux{stroke-dasharray:10 12;animation:flux 1.2s linear infinite}
+.flux-r{stroke-dasharray:10 12;animation:flux 1.2s linear infinite reverse}
+@keyframes flux{to{stroke-dashoffset:-22}}
+.aiguille{transform-origin:0 0;animation:mano 4s ease-in-out infinite alternate}
+@keyframes mano{0%{transform:rotate(-40deg)}60%{transform:rotate(18deg)}100%{transform:rotate(6deg)}}
+.courbe{stroke-dasharray:600;stroke-dashoffset:600;animation:trace 3.5s ease-out forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+.flamme{transform-box:fill-box;transform-origin:50% 100%;animation:flam 1.3s ease-in-out infinite alternate}
+@keyframes flam{to{transform:scaleY(1.15) scaleX(.92)}}
+.balayage{animation:balaie 3s linear infinite}
+@keyframes balaie{from{transform:translateX(0)}to{transform:translateX(170px)}}
+
+/* bande confiance */
+.confiance{background:var(--acier);color:var(--blanc);border-top:3px solid var(--vert)}
+.confiance ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.confiance li{display:flex;align-items:center;gap:14px;padding:20px 18px;border-right:1px solid rgba(207,213,219,.18)}
+.confiance li:last-child{border-right:0}
+.confiance svg{width:34px;height:34px;flex:none;stroke:var(--vert);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.confiance small{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;color:var(--alu);text-transform:uppercase}
+.confiance b{font-weight:500}
+.confiance a{text-decoration:none}
+.confiance a:hover{color:var(--vert)}
+
+/* sections */
+.sec{padding:clamp(64px,9vw,112px) 0;position:relative}
+.tete{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;align-items:end;margin-bottom:46px;padding-bottom:22px;border-bottom:1px solid var(--alu);position:relative}
+.tete::after{content:"";position:absolute;left:0;bottom:-2px;width:90px;height:3px;background:var(--vert)}
+.tete .idx{font-family:var(--titre);font-size:clamp(3.4rem,7vw,5.5rem);line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--acier);grid-row:span 2}
+.tete .surt{font-family:var(--mono);font-size:.75rem;letter-spacing:.16em;color:var(--vert-f);text-transform:uppercase}
+.tete h2{font-size:clamp(2rem,4.6vw,3.3rem);color:var(--anthracite);margin:0}
+.tete p{grid-column:2;margin:6px 0 0;color:var(--gris);max-width:62ch}
+.sombre{background-color:var(--anthracite);color:var(--alu)}
+.sombre .tete{border-color:var(--acier)}
+.sombre .tete h2{color:var(--blanc)}
+.sombre .tete .idx{-webkit-text-stroke-color:var(--alu);opacity:.6}
+.sombre .tete .surt{color:var(--vert)}
+.sombre .tete p{color:var(--alu)}
+
+/* services */
+.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.carte{position:relative;background:var(--blanc);padding:26px 24px 24px;clip-path:polygon(0 0,calc(100% - var(--coin)) 0,100% var(--coin),100% 100%,0 100%);border-bottom:3px solid var(--acier);transition:transform .25s,border-color .25s,box-shadow .25s}
+.carte::before{content:"";position:absolute;top:0;right:0;width:var(--coin);height:var(--coin);background:linear-gradient(225deg,transparent 50%,var(--alu) 50%)}
+.carte:hover{transform:translateY(-4px);border-color:var(--vert)}
+.carte .ref{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--gris);display:flex;justify-content:space-between;margin-bottom:18px}
+.carte .ref span:last-child{color:var(--vert-f)}
+.carte .pic{width:58px;height:58px;display:grid;place-items:center;background:var(--anthracite);margin-bottom:16px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:background .25s}
+.carte:hover .pic{background:var(--vert-f)}
+.carte .pic svg{width:32px;height:32px;stroke:var(--blanc);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.carte h3{font-size:1.45rem;color:var(--anthracite)}
+.carte p{margin:0;color:var(--gris);font-size:.96rem}
+
+/* atouts jauges */
+.atouts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--acier);border:1px solid var(--acier)}
+.atout{background:var(--anthracite);padding:30px 24px;transition:background .25s}
+.atout:hover{background:var(--anthracite-2)}
+.jauge{width:110px;height:66px;margin-bottom:16px;display:block}
+.jauge .ai{transform-origin:55px 58px;transform:rotate(-80deg);transition:transform 1.4s cubic-bezier(.3,1.4,.5,1)}
+.vu .jauge .ai{transform:rotate(var(--a,40deg))}
+.atout h3{color:var(--blanc);font-size:1.35rem}
+.atout p{font-size:.95rem;margin:0}
+
+/* étapes */
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:ph}
+.etape{position:relative;padding:26px 22px 22px;background:var(--blanc);border-top:3px solid var(--anthracite)}
+.etape::after{content:"";position:absolute;top:-9px;right:-22px;width:22px;height:15px;background:linear-gradient(90deg,var(--alu) 0 0) center/100% 2px no-repeat}
+.etape:last-child::after{display:none}
+.etape .ph{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--gris)}
+.etape .nb{font-family:var(--titre);font-size:3.4rem;line-height:1;color:var(--vert-f);margin:6px 0 10px;font-weight:700}
+.etape h3{font-size:1.3rem;color:var(--anthracite)}
+.etape p{margin:0;color:var(--gris);font-size:.95rem}
+.etape:hover{border-top-color:var(--vert)}
+
+/* à propos */
+.apropos-g{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.fiche{background:var(--blanc);border:1px solid var(--alu);font-family:var(--mono);font-size:.85rem}
+.fiche .h{background:var(--anthracite);color:var(--blanc);padding:12px 18px;display:flex;justify-content:space-between;letter-spacing:.1em;font-size:.75rem}
+.fiche .h span:last-child{color:var(--vert)}
+.fiche dl{margin:0;display:grid;grid-template-columns:auto 1fr}
+.fiche dt,.fiche dd{margin:0;padding:12px 18px;border-bottom:1px dashed var(--alu)}
+.fiche dt{color:var(--gris);text-transform:uppercase;font-size:.72rem;letter-spacing:.12em;border-right:1px dashed var(--alu)}
+.fiche dd{color:var(--anthracite);font-weight:500}
+.fiche dd a{text-decoration:none;color:var(--vert-f)}
+.fiche svg{display:block;width:100%;height:auto;border-top:1px solid var(--alu)}
+.apropos-txt h2{font-size:clamp(2rem,4vw,3rem);color:var(--anthracite)}
+.apropos-txt .lead{font-size:1.12rem;color:var(--anthracite)}
+.apropos-txt p{color:var(--gris)}
+
+/* ENR */
+.enr{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;margin-top:64px;padding:34px;background:var(--anthracite-2);border-left:4px solid var(--vert)}
+.enr h3{color:var(--blanc);font-size:1.8rem}
+.enr ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.enr li{display:flex;gap:12px;align-items:flex-start}
+.enr li::before{content:"";width:10px;height:10px;margin-top:8px;flex:none;background:var(--vert);clip-path:polygon(0 0,100% 50%,0 100%)}
+.enr .note{font-family:var(--mono);font-size:.75rem;color:#93a0ad;margin:14px 0 0}
+
+/* galerie / fiches chantier */
+.galerie{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.plan{background:var(--blanc);border:1px solid var(--alu);transition:transform .25s,box-shadow .25s}
+.plan:hover{transform:translateY(-4px);box-shadow:0 18px 30px rgba(28,33,39,.14)}
+.plan svg{display:block;width:100%;height:auto;background:#f7f9fa}
+.plan .cart{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--alu)}
+.plan .cart div{padding:12px 14px}
+.plan .cart div+div{border-left:1px solid var(--alu);display:flex;align-items:center}
+.plan .cart small{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;color:var(--gris)}
+.plan h3{font-size:1.1rem;color:var(--anthracite);margin:2px 0 0}
+.tag{font-family:var(--mono);font-size:.72rem;font-weight:700;background:var(--vert);color:var(--anthracite);padding:5px 8px;white-space:nowrap;letter-spacing:.04em}
+.mention{font-family:var(--mono);font-size:.74rem;color:var(--gris);margin:18px 0 0}
+.tableau{margin-top:46px;background:var(--blanc);border:1px solid var(--alu);overflow-x:auto}
+.tableau table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:520px}
+.tableau th,.tableau td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--beton)}
+.tableau th{background:var(--anthracite);color:var(--alu);font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.tableau td:first-child{font-family:var(--mono);color:var(--gris);font-size:.8rem;width:90px}
+.tableau td:last-child{font-family:var(--mono);font-weight:700;color:var(--vert-f);text-align:right;white-space:nowrap}
+.tableau tr:hover td{background:#f5f8f6}
+
+/* avis */
+.avis{display:grid;grid-template-columns:auto 1fr auto;gap:36px;align-items:center;background:var(--blanc);padding:34px;border:1px solid var(--alu);position:relative}
+.avis::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:repeating-linear-gradient(180deg,var(--vert) 0 12px,var(--anthracite) 12px 24px)}
+.avis svg{width:120px;height:120px}
+.avis h2{color:var(--anthracite);font-size:clamp(1.7rem,3.4vw,2.4rem)}
+.avis p{margin:0;color:var(--gris)}
+
+/* FAQ */
+.faq-l{display:grid;gap:10px;max-width:920px}
+.faq details{background:var(--anthracite-2);border:1px solid var(--acier);transition:border-color .2s}
+.faq details[open]{border-color:var(--vert)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 60px 18px 20px;position:relative;color:var(--blanc);font-weight:500;font-size:1.05rem;display:flex;gap:16px;align-items:baseline}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .q{font-family:var(--mono);font-size:.75rem;color:var(--cyan);flex:none}
+.faq summary::after{content:"";position:absolute;right:20px;top:50%;width:14px;height:14px;margin-top:-10px;border-right:2px solid var(--vert);border-bottom:2px solid var(--vert);transform:rotate(45deg);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(225deg);margin-top:-3px}
+.faq details p{padding:0 20px 20px 62px;margin:0;color:var(--alu)}
+
+/* contact */
+.contact-g{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px}
+.bloc{background:var(--blanc);border:1px solid var(--alu);padding:clamp(22px,3.5vw,34px)}
+.bloc h2{font-size:clamp(1.8rem,3.4vw,2.4rem);color:var(--anthracite)}
+.bloc .surt{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;color:var(--vert-f);text-transform:uppercase;display:block;margin-bottom:8px}
+.horaires{width:100%;border-collapse:collapse;font-size:.95rem;margin-bottom:6px}
+.horaires td{padding:10px 12px;border-bottom:1px solid var(--beton)}
+.horaires td:last-child{text-align:right;font-family:var(--mono);font-size:.85rem;white-space:nowrap}
+.horaires tr.auj td{background:var(--anthracite);color:var(--blanc);font-weight:500}
+.horaires tr.auj td:first-child{box-shadow:inset 4px 0 0 var(--vert)}
+.horaires tr.auj td:first-child::after{content:" ● auj.";color:var(--vert);font-family:var(--mono);font-size:.7rem}
+.indic{font-family:var(--mono);font-size:.74rem;color:var(--gris)}
+.coord{display:grid;gap:14px;margin:22px 0;padding-top:20px;border-top:1px solid var(--alu)}
+.coord div{display:flex;gap:14px;align-items:flex-start}
+.coord svg{width:22px;height:22px;flex:none;stroke:var(--vert-f);fill:none;stroke-width:2;margin-top:2px}
+.coord small{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;color:var(--gris);text-transform:uppercase}
+.coord a{text-decoration:none;font-weight:500;word-break:break-all}
+.coord a:hover{color:var(--vert-f)}
+.btns-c{display:flex;flex-wrap:wrap;gap:12px}
+form{display:grid;gap:14px}
+.ch{display:grid;gap:6px}
+.ch label{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.ch input,.ch select,.ch textarea{font:inherit;padding:12px 14px;border:1px solid var(--alu);border-bottom:2px solid var(--acier);background:var(--beton);color:var(--anthracite);width:100%;border-radius:0}
+.ch input:focus,.ch select:focus,.ch textarea:focus{outline:none;border-bottom-color:var(--vert);background:var(--blanc)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.retour{display:none;font-family:var(--mono);font-size:.85rem;background:var(--anthracite);color:var(--vert);padding:14px 16px;margin:0}
+.retour.ok{display:block}
+
+/* footer */
+footer{background:var(--anthracite);color:var(--alu);padding:60px 0 0;border-top:3px solid var(--vert)}
+.pied{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px;padding-bottom:44px}
+footer h3{font-family:var(--mono);font-size:.75rem;letter-spacing:.16em;color:var(--vert);font-weight:500}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.95rem}
+footer a{text-decoration:none}
+footer a:hover{color:var(--blanc)}
+.demo{border-top:1px solid var(--acier);text-align:center;font-family:var(--mono);font-size:.72rem;color:#8a96a3;padding:14px 16px 16px}
+.flottant{display:none;position:fixed;right:16px;bottom:16px;z-index:60;width:60px;height:60px;background:var(--vert);color:var(--anthracite);place-items:center;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);box-shadow:0 10px 20px rgba(0,0,0,.3)}
+.flottant svg{width:28px;height:28px}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .courbe{stroke-dashoffset:0}
+  .js .rv{opacity:1;transform:none}
+  .jauge .ai{transform:rotate(var(--a,40deg))}
+}
+
+@media (max-width:1080px){
+  .cartes{grid-template-columns:repeat(2,1fr)}
+  .atouts,.galerie,.etapes{grid-template-columns:repeat(2,1fr)}
+  .etape::after{display:none}
+  .confiance ul{grid-template-columns:repeat(2,1fr)}
+  .confiance li:nth-child(2){border-right:0}
+  .confiance li:nth-child(-n+2){border-bottom:1px solid rgba(207,213,219,.18)}
+  .pied{grid-template-columns:1fr 1fr}
+}
+@media (max-width:960px){
+  .burger{display:block}
+  .menu{position:fixed;top:66px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--anthracite);border-bottom:3px solid var(--vert);padding:12px 16px 18px;gap:0;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .25s,transform .25s,visibility .25s}
+  .menu.ouvert{visibility:visible;opacity:1;transform:none}
+  .menu a{padding:14px 4px;font-size:.95rem;border-bottom:1px solid var(--acier)}
+  .menu .cta{margin:14px 0 0;text-align:center;border:0}
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .apropos-g,.contact-g,.enr{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .cartes,.atouts,.galerie,.etapes{grid-template-columns:1fr}
+  .confiance ul{grid-template-columns:1fr}
+  .confiance li{border-right:0;border-bottom:1px solid rgba(207,213,219,.18);padding:14px 0}
+  .tete{grid-template-columns:1fr}
+  .tete .idx{grid-row:auto;font-size:3rem}
+  .tete p{grid-column:1}
+  .avis{grid-template-columns:1fr;text-align:left}
+  .duo{grid-template-columns:1fr}
+  .pied{grid-template-columns:1fr}
+  .btns .btn,.btns-c .btn{flex:1 1 100%;justify-content:center}
+  .plaque{width:100%}
+  .flottant{display:grid}
+  .demo{padding-bottom:90px}
+  .faq details p{padding-left:20px}
+  .enr{padding:24px 20px}
+  .hero h1 .l2{-webkit-text-stroke-width:1.5px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="logo" href="#accueil" aria-label="Adics &amp; ENR, accueil">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 0H40V32L32 40H0V8Z" fill="#3e4853"/><circle cx="20" cy="21" r="11" fill="none" stroke="#cfd5db" stroke-width="2"/><path d="M20 21l6-6" stroke="#3ccf7a" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="21" r="2.5" fill="#3ccf7a"/></svg>
+      <span class="logo-txt">ADICS <span>&amp;</span> ENR<small>CHAUFFAGE · CORMONTREUIL</small></span>
+    </a>
+    <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services"><span class="n">01</span>Services</a></li>
+      <li><a href="#methode"><span class="n">02</span>Méthode</a></li>
+      <li><a href="#entreprise"><span class="n">03</span>Entreprise</a></li>
+      <li><a href="#chantiers"><span class="n">04</span>Chantiers</a></li>
+      <li><a href="#faq"><span class="n">05</span>FAQ</a></li>
+      <li><a href="#contact" class="cta">Devis</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero grille-sombre" id="accueil">
+  <div class="wrap">
+    <div class="rv">
+      <div class="repere">Chauffagiste · Cormontreuil (51)</div>
+      <h1>Adics <span class="amp">&amp;</span><span class="l2">ENR</span></h1>
+      <p class="sous"><strong>Votre chaudière gaz ou fioul, réglée au millimètre.</strong> Remplacement, installation, entretien et dépannage, à Cormontreuil et dans toute l'agglomération rémoise.</p>
+      <div class="btns">
+        <a class="btn btn-vert" href="tel:+33632733836"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Appeler</a>
+        <a class="btn btn-acier" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Demander un devis</a>
+      </div>
+      <div class="plaque">
+        <svg class="sceau" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="#1c2127"/><circle cx="23" cy="23" r="16" fill="none" stroke="#3ccf7a" stroke-width="2"/><path d="M15 23l6 6 11-12" fill="none" stroke="#3ccf7a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>QUALIBAT</b><span>Remplacement chaudière</span></div>
+      </div>
+    </div>
+
+    <div class="ecran rv" aria-hidden="true">
+      <div class="ecran-barre"><span>SUPERVISION · CHAUFFERIE TYPE</span><span class="ok">EN SERVICE</span></div>
+      <svg viewBox="0 0 560 420">
+        <defs>
+          <pattern id="mm" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" fill="none" stroke="#2a323b" stroke-width="1"/></pattern>
+          <linearGradient id="corps" x1="0" x2="1"><stop offset="0" stop-color="#3e4853"/><stop offset=".5" stop-color="#56616d"/><stop offset="1" stop-color="#3e4853"/></linearGradient>
+          <linearGradient id="feu" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#33b5e5"/><stop offset="1" stop-color="#3ccf7a"/></linearGradient>
+        </defs>
+        <rect width="560" height="420" fill="#141a20"/>
+        <rect width="560" height="420" fill="url(#mm)"/>
+        <!-- chaudière en coupe -->
+        <g transform="translate(60 70)">
+          <rect x="0" y="0" width="150" height="240" fill="url(#corps)" stroke="#cfd5db" stroke-width="2"/>
+          <path d="M0 0l12 -12h150l-12 12" fill="#2d353e" stroke="#cfd5db" stroke-width="2"/>
+          <path d="M150 0l12 -12v240l-12 12" fill="#2a3139" stroke="#cfd5db" stroke-width="2"/>
+          <!-- coupe -->
+          <rect x="20" y="30" width="110" height="150" fill="#0f1418" stroke="#33b5e5" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <g stroke="#cfd5db" stroke-width="3" fill="none"><path d="M34 50h82M34 64h82M34 78h82M34 92h82M34 106h82"/></g>
+          <g class="flamme"><path d="M75 168c-22 -4 -26 -24 -12 -40 0 12 8 14 10 4 6 12 20 14 12 -8 18 14 16 42 -10 44z" fill="url(#feu)"/></g>
+          <path d="M40 172h70" stroke="#cfd5db" stroke-width="3"/>
+          <rect x="20" y="196" width="110" height="28" fill="#1c2127" stroke="#cfd5db" stroke-width="1.5"/>
+          <rect x="30" y="204" width="34" height="12" fill="#3ccf7a" opacity=".85"/>
+          <circle cx="86" cy="210" r="5" fill="#33b5e5"/><circle cx="104" cy="210" r="5" fill="#5b6672"/>
+          <text x="-6" y="-24" font-family="Roboto Mono,monospace" font-size="10" fill="#33b5e5">A</text>
+        </g>
+        <!-- conduit -->
+        <path d="M120 58V20" stroke="#5b6672" stroke-width="16"/>
+        <!-- cotes -->
+        <g stroke="#33b5e5" stroke-width="1" fill="none"><path d="M44 70v240M40 70h8M40 310h8"/><path d="M60 330h150M60 326v8M210 326v8"/></g>
+        <!-- tuyaux départ / retour -->
+        <path d="M222 120H300V90H420" stroke="#2a3139" stroke-width="12" fill="none"/>
+        <path class="flux" d="M222 120H300V90H420" stroke="#3ccf7a" stroke-width="4" fill="none"/>
+        <path d="M222 260H330V300H420" stroke="#2a3139" stroke-width="12" fill="none"/>
+        <path class="flux-r" d="M222 260H330V300H420" stroke="#33b5e5" stroke-width="4" fill="none"/>
+        <text x="306" y="80" font-family="Roboto Mono,monospace" font-size="10" fill="#3ccf7a">DÉPART</text>
+        <text x="338" y="320" font-family="Roboto Mono,monospace" font-size="10" fill="#33b5e5">RETOUR</text>
+        <!-- radiateur -->
+        <g transform="translate(420 70)">
+          <rect x="0" y="0" width="110" height="250" fill="none" stroke="#cfd5db" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <g fill="#3e4853" stroke="#cfd5db" stroke-width="1.5"><rect x="14" y="12" width="14" height="66" rx="5"/><rect x="34" y="12" width="14" height="66" rx="5"/><rect x="54" y="12" width="14" height="66" rx="5"/><rect x="74" y="12" width="14" height="66" rx="5"/></g>
+          <!-- ballon -->
+          <rect x="22" y="120" width="66" height="112" rx="30" fill="#3e4853" stroke="#cfd5db" stroke-width="1.5"/>
+          <rect x="34" y="150" width="42" height="60" rx="8" fill="#0f1418"/>
+          <rect x="34" y="180" width="42" height="30" fill="#33b5e5" opacity=".55"/>
+          <text x="-2" y="-8" font-family="Roboto Mono,monospace" font-size="10" fill="#33b5e5">B</text>
+        </g>
+        <!-- manomètre -->
+        <g transform="translate(300 200)">
+          <circle r="40" fill="#1c2127" stroke="#cfd5db" stroke-width="3"/>
+          <circle r="33" fill="#0f1418"/>
+          <path d="M-26 15A30 30 0 0 1 -10 -28" stroke="#33b5e5" stroke-width="5" fill="none"/>
+          <path d="M-10 -28A30 30 0 0 1 22 -20" stroke="#3ccf7a" stroke-width="5" fill="none"/>
+          <path d="M22 -20A30 30 0 0 1 28 12" stroke="#5b6672" stroke-width="5" fill="none"/>
+          <g stroke="#cfd5db" stroke-width="1.5"><path d="M0 -33v6M-23 -23l4 4M23 -23l-4 4M-33 0h6M33 0h-6"/></g>
+          <g class="aiguille"><path d="M0 0L0 -28" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/></g>
+          <circle r="5" fill="#3ccf7a"/>
+          <text y="24" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="8" fill="#93a0ad">PRESSION</text>
+        </g>
+        <!-- courbes de rendement décoratives -->
+        <g transform="translate(60 350)">
+          <rect x="0" y="0" width="470" height="56" fill="#0f1418" stroke="#2a323b"/>
+          <path class="courbe" d="M6 46 C60 44 90 30 140 28 S230 14 290 18 S400 8 464 10" stroke="#3ccf7a" stroke-width="2" fill="none"/>
+          <path class="courbe" d="M6 50 C70 50 110 44 160 40 S260 36 320 32 S410 28 464 26" stroke="#33b5e5" stroke-width="1.5" fill="none" style="animation-delay:.6s"/>
+          <g class="balayage"><rect x="290" y="2" width="2" height="52" fill="#3ccf7a" opacity=".5"/></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="confiance">
+  <ul class="wrap">
+    <li><svg viewBox="0 0 32 32"><path d="M16 3l11 4v9c0 7-5 11-11 13C10 27 5 23 5 16V7z"/><path d="M11 16l4 4 7-8"/></svg><span><small>Label</small><b>QUALIBAT Remplacement chaudière</b></span></li>
+    <li><svg viewBox="0 0 32 32"><path d="M16 4c4 5 8 8 8 14a8 8 0 0 1-16 0c0-3 2-6 3-7 0 3 2 4 3 4 0-4 1-8 2-11z"/></svg><span><small>Énergies</small><b>Chaudières gaz &amp; fioul</b></span></li>
+    <li><svg viewBox="0 0 32 32"><path d="M16 28s-9-8-9-15a9 9 0 0 1 18 0c0 7-9 15-9 15z"/><circle cx="16" cy="13" r="3"/></svg><span><small>Zone</small><b>Cormontreuil &amp; agglo. rémoise</b></span></li>
+    <li><svg viewBox="0 0 32 32"><path d="M8 5h5l2 6-3 2a14 14 0 0 0 7 7l2-3 6 2v5a2 2 0 0 1-2 2A21 21 0 0 1 6 7a2 2 0 0 1 2-2"/></svg><span><small>Ligne directe</small><b><a href="tel:+33632733836">06 32 73 38 36</a></b></span></li>
+  </ul>
+</div>
+
+<section class="sec grille-mm" id="services">
+  <div class="wrap">
+    <div class="tete rv"><span class="idx">01</span><span class="surt">Prestations · chauffage</span><h2>Ce qu'Adics &amp; ENR prend en charge</h2><p>Une spécialité nette : la chaudière gaz ou fioul, de son remplacement complet à son entretien chaque année.</p></div>
+    <div class="cartes">
+      <article class="carte rv"><div class="ref"><span>REF. 01</span><span>QUALIBAT</span></div><div class="pic"><svg viewBox="0 0 32 32"><rect x="6" y="4" width="14" height="24" rx="2"/><path d="M20 16h7M24 12l3 4-3 4"/><path d="M10 9h6"/></svg></div><h3>Remplacement de chaudière</h3><p>Dépose de l'ancien appareil et pose d'un modèle récent dimensionné pour votre logement, jusqu'à la mise en service.</p></article>
+      <article class="carte rv"><div class="ref"><span>REF. 02</span><span>GAZ</span></div><div class="pic"><svg viewBox="0 0 32 32"><rect x="8" y="3" width="16" height="26" rx="2"/><path d="M12 8h8"/><path d="M16 24c-3 0-4-3-2-6 0 2 1 2 2 1 1 2 3 2 2-2 3 2 3 7-2 7z"/></svg></div><h3>Installation chaudière gaz</h3><p>Installation neuve ou création de chaufferie, raccordements gaz, eau et évacuation des fumées dans les règles.</p></article>
+      <article class="carte rv"><div class="ref"><span>REF. 03</span><span>FIOUL</span></div><div class="pic"><svg viewBox="0 0 32 32"><rect x="4" y="10" width="15" height="18" rx="2"/><path d="M19 16h4v12M8 15h7"/><rect x="23" y="18" width="6" height="10" rx="3"/><path d="M11 10V5h6"/></svg></div><h3>Installation chaudière fioul</h3><p>Pose ou remplacement de chaudière fioul, raccordement à la cuve et réglage précis de la combustion.</p></article>
+      <article class="carte rv"><div class="ref"><span>REF. 04</span><span>ANNUEL</span></div><div class="pic"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 16l6-5"/><path d="M8 16h2M22 16h2M16 8v2"/></svg></div><h3>Entretien annuel</h3><p>Nettoyage, contrôles de sécurité, analyse de combustion et réglages, avec attestation d'entretien remise.</p></article>
+      <article class="carte rv"><div class="ref"><span>REF. 05</span><span>PANNE</span></div><div class="pic"><svg viewBox="0 0 32 32"><path d="M21 4a7 7 0 0 0-7 9L5 22a3 3 0 0 0 4 4l9-9a7 7 0 0 0 9-7l-4 4-4-1-1-4z"/></svg></div><h3>Dépannage</h3><p>Chaudière en sécurité, plus d'eau chaude, perte de pression : diagnostic méthodique puis réparation.</p></article>
+      <article class="carte rv"><div class="ref"><span>REF. 06</span><span>ENR</span></div><div class="pic"><svg viewBox="0 0 32 32"><path d="M6 26C6 14 14 6 27 5c0 13-8 21-20 21z"/><path d="M6 26l11-11"/></svg></div><h3>Conseil économies d'énergie</h3><p>Réglages, régulation et pistes d'amélioration pour une installation qui consomme au plus juste.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sombre grille-sombre">
+  <div class="wrap">
+    <div class="tete rv"><span class="idx">02</span><span class="surt">Indicateurs qualité</span><h2>Pourquoi choisir Adics &amp; ENR</h2><p>Des repères simples pour confier votre chauffage en toute sérénité.</p></div>
+    <div class="atouts">
+      <div class="atout rv"><svg class="jauge" viewBox="0 0 110 66" aria-hidden="true"><path d="M8 58a47 47 0 0 1 94 0" fill="none" stroke="#3e4853" stroke-width="8"/><path d="M8 58a47 47 0 0 1 94 0" fill="none" stroke="#3ccf7a" stroke-width="8" stroke-dasharray="148" stroke-dashoffset="22"/><g class="ai" style="--a:62deg"><path d="M55 58V18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><circle cx="55" cy="58" r="5" fill="#3ccf7a"/></svg><h3>Qualification QUALIBAT</h3><p>Une qualification « Remplacement chaudière » qui encadre ce type de chantier.</p></div>
+      <div class="atout rv"><svg class="jauge" viewBox="0 0 110 66" aria-hidden="true"><path d="M8 58a47 47 0 0 1 94 0" fill="none" stroke="#3e4853" stroke-width="8"/><path d="M8 58a47 47 0 0 1 94 0" fill="none" stroke="#33b5e5" stroke-width="8" stroke-dasharray="148" stroke-dashoffset="40"/><g class="ai" style="--a:38deg"><path d="M55 58V18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><circle cx="55" cy="58" r="5" fill="#33b5e5"/></svg><h3>Gaz et fioul</h3><p>Les deux énergies maîtrisées, pour les maisons raccordées au gaz comme pour celles équipées d'une cuve.</p></div>
+      <div class="atout rv"><svg class="jauge" viewBox="0 0 110 66" aria-hidden="true"><path d="M8 58a47 47 0 0 1 94 0" fill="none" stroke="#3e4853" stroke-width="8"/><path d="M8 58a47 47 0 0 1 94 0" fill="none" stroke="#3ccf7a" stroke-width="8" stroke-dasharray="148" stroke-dashoffset="12"/><g class="ai" style="--a:72deg"><path d="M55 58V18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><circle cx="55" cy="58" r="5" fill="#3ccf7a"/></svg><h3>Proximité rémoise</h3><p>Basée à Cormontreuil, l'entreprise rayonne sur l'agglomération de Reims.</p></div>
+      <div class="atout rv"><svg class="jauge" viewBox="0 0 110 66" aria-hidden="true"><path d="M8 58a47 47 0 0 1 94 0" fill="none" stroke="#3e4853" stroke-width="8"/><path d="M8 58a47 47 0 0 1 94 0" fill="none" stroke="#33b5e5" stroke-width="8" stroke-dasharray="148" stroke-dashoffset="30"/><g class="ai" style="--a:50deg"><path d="M55 58V18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><circle cx="55" cy="58" r="5" fill="#33b5e5"/></svg><h3>Ligne directe</h3><p>Un numéro mobile pour joindre directement l'entreprise et poser vos questions.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec grille-mm" id="methode">
+  <div class="wrap">
+    <div class="tete rv"><span class="idx">03</span><span class="surt">Procédure d'intervention</span><h2>Comment ça se passe</h2><p>Quatre phases, toujours les mêmes, pour un chantier sans mauvaise surprise.</p></div>
+    <div class="etapes">
+      <div class="etape rv"><span class="ph">PHASE</span><div class="nb">01</div><h3>Prise de contact</h3><p>Par téléphone ou formulaire : vous décrivez votre installation et votre besoin.</p></div>
+      <div class="etape rv"><span class="ph">PHASE</span><div class="nb">02</div><h3>Relevé sur place</h3><p>Visite technique : chaudière existante, conduit, réseau, contraintes du local.</p></div>
+      <div class="etape rv"><span class="ph">PHASE</span><div class="nb">03</div><h3>Devis chiffré</h3><p>Une proposition détaillée, ligne par ligne, avec le matériel prévu.</p></div>
+      <div class="etape rv"><span class="ph">PHASE</span><div class="nb">04</div><h3>Pose &amp; mise en service</h3><p>Installation, essais, réglages, puis explication du fonctionnement.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sombre grille-sombre" id="entreprise">
+  <div class="wrap">
+    <div class="apropos-g">
+      <div class="fiche rv">
+        <div class="h"><span>FICHE ENTREPRISE</span><span>● ACTIVE</span></div>
+        <dl>
+          <dt>Raison</dt><dd>SARL Adics &amp; Enr</dd>
+          <dt>Siège</dt><dd>Cormontreuil (51350)</dd>
+          <dt>Métier</dt><dd>Chauffagiste – chaudières gaz &amp; fioul</dd>
+          <dt>Label</dt><dd>QUALIBAT Remplacement chaudière</dd>
+          <dt>Tél.</dt><dd><a href="tel:+33632733836">06 32 73 38 36</a></dd>
+        </dl>
+        <svg viewBox="0 0 400 130" aria-hidden="true"><rect width="400" height="130" fill="#f7f9fa"/><g stroke="#cfd5db" stroke-width="1"><path d="M0 26h400M0 52h400M0 78h400M0 104h400M50 0v130M100 0v130M150 0v130M200 0v130M250 0v130M300 0v130M350 0v130"/></g><path d="M20 110h360" stroke="#3e4853" stroke-width="2"/><g fill="none" stroke="#1c2127" stroke-width="2"><path d="M40 110V70l20-14 20 14v40"/><path d="M90 110V60l30-20 30 20v50"/><path d="M230 110V40h14V24h12v16h14v70"/><path d="M280 110V70h40v40"/></g><path d="M244 24l6 -10 6 10" fill="none" stroke="#1c2127" stroke-width="2"/><path d="M180 110c10-30 30-30 40 0" fill="none" stroke="#3ccf7a" stroke-width="2" stroke-dasharray="4 3"/><text x="40" y="20" font-family="Roboto Mono,monospace" font-size="10" fill="#5b6672">CORMONTREUIL</text><text x="270" y="20" font-family="Roboto Mono,monospace" font-size="10" fill="#5b6672">REIMS</text><circle cx="120" cy="86" r="5" fill="#3ccf7a"/></svg>
+      </div>
+      <div class="apropos-txt rv">
+        <div class="tete" style="margin-bottom:24px"><span class="idx">04</span><span class="surt">L'entreprise</span><h2 style="color:#fff">Adics &amp; ENR</h2></div>
+        <p class="lead" style="color:#fff">La SARL Adics &amp; Enr est une entreprise de chauffage installée à Cormontreuil, aux portes de Reims.</p>
+        <p style="color:var(--alu)">Son domaine : les chaudières gaz et fioul, qu'elle remplace, installe, entretient et dépanne chez les particuliers de l'agglomération rémoise.</p>
+        <p style="color:var(--alu)">L'entreprise est titulaire de la qualification QUALIBAT « Remplacement chaudière ». Son nom l'annonce : l'attention portée aux énergies et à une consommation plus raisonnable fait partie de sa façon de travailler.</p>
+      </div>
+    </div>
+    <div class="enr rv">
+      <div>
+        <h3>ENR : chauffer mieux, consommer moins</h3>
+        <p style="margin:0">Une chaudière bien choisie et bien réglée, c'est déjà une économie. Lors de la visite, Adics &amp; ENR peut faire le point avec vous sur les pistes adaptées à votre logement.</p>
+      </div>
+      <div>
+        <ul>
+          <li>Remplacer un appareil ancien par un modèle plus performant</li>
+          <li>Ajuster la régulation et la programmation du chauffage</li>
+          <li>Entretenir chaque année pour garder un bon rendement</li>
+          <li>Étudier, si besoin, des solutions plus économes en énergie</li>
+        </ul>
+        <p class="note">Conseils généraux : les économies réelles dépendent de chaque logement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec grille-mm" id="chantiers">
+  <div class="wrap">
+    <div class="tete rv"><span class="idx">05</span><span class="surt">Fiches d'intervention</span><h2>Types de chantiers</h2><p>Les interventions les plus courantes, présentées sous forme de schémas.</p></div>
+    <div class="galerie">
+      <figure class="plan rv" style="margin:0">
+        <svg viewBox="0 0 280 200" aria-hidden="true"><g stroke="#e1e6ea"><path d="M0 40h280M0 80h280M0 120h280M0 160h280M40 0v200M80 0v200M120 0v200M160 0v200M200 0v200M240 0v200"/></g><rect x="40" y="40" width="60" height="110" fill="none" stroke="#9aa3ad" stroke-width="2" stroke-dasharray="5 4"/><path d="M48 50l44 90M92 50l-44 90" stroke="#9aa3ad" stroke-width="1.5"/><path d="M112 95h40" stroke="#3ccf7a" stroke-width="3"/><path d="M144 87l10 8-10 8" fill="none" stroke="#3ccf7a" stroke-width="3"/><rect x="170" y="40" width="66" height="110" fill="#fff" stroke="#1c2127" stroke-width="2.5"/><rect x="178" y="50" width="50" height="12" fill="#1c2127"/><circle cx="203" cy="100" r="16" fill="none" stroke="#1c2127" stroke-width="2"/><path d="M203 108c-6 0-8-6-4-11 0 3 2 3 3 1 1 3 5 3 3-3 5 4 4 13-2 13z" fill="#3ccf7a"/><path d="M170 164h66M170 160v8M236 160v8" stroke="#33b5e5"/></svg>
+        <figcaption class="cart"><div><small>REF. 01</small><h3>Remplacement de chaudière</h3></div><div><span class="tag">SUR DEVIS</span></div></figcaption>
+      </figure>
+      <figure class="plan rv" style="margin:0">
+        <svg viewBox="0 0 280 200" aria-hidden="true"><g stroke="#e1e6ea"><path d="M0 40h280M0 80h280M0 120h280M0 160h280M40 0v200M80 0v200M120 0v200M160 0v200M200 0v200M240 0v200"/></g><rect x="40" y="50" width="70" height="110" fill="#fff" stroke="#1c2127" stroke-width="2.5"/><path d="M75 50V20h40" fill="none" stroke="#1c2127" stroke-width="5"/><g stroke="#1c2127" stroke-width="2"><path d="M110 80h50M110 130h50"/></g><path class="flux" d="M110 80h50" stroke="#3ccf7a" stroke-width="3"/><path class="flux-r" d="M110 130h50" stroke="#33b5e5" stroke-width="3"/><rect x="160" y="60" width="80" height="90" fill="none" stroke="#1c2127" stroke-width="2"/><g stroke="#9aa3ad" stroke-width="5"><path d="M176 70v70M192 70v70M208 70v70M224 70v70"/></g><text x="40" y="182" font-family="Roboto Mono,monospace" font-size="10" fill="#5b6672">GAZ · CIRCUIT CHAUFFAGE</text></svg>
+        <figcaption class="cart"><div><small>REF. 02</small><h3>Installation chaudière gaz</h3></div><div><span class="tag">SUR DEVIS</span></div></figcaption>
+      </figure>
+      <figure class="plan rv" style="margin:0">
+        <svg viewBox="0 0 280 200" aria-hidden="true"><g stroke="#e1e6ea"><path d="M0 40h280M0 80h280M0 120h280M0 160h280M40 0v200M80 0v200M120 0v200M160 0v200M200 0v200M240 0v200"/></g><rect x="30" y="60" width="90" height="100" fill="#fff" stroke="#1c2127" stroke-width="2.5"/><rect x="40" y="70" width="70" height="14" fill="#3e4853"/><circle cx="75" cy="120" r="18" fill="none" stroke="#1c2127" stroke-width="2"/><path d="M120 140h50" stroke="#1c2127" stroke-width="3"/><rect x="170" y="90" width="80" height="70" rx="30" fill="#fff" stroke="#1c2127" stroke-width="2.5"/><path d="M180 130h60" stroke="#33b5e5" stroke-width="2" stroke-dasharray="4 3"/><text x="187" y="150" font-family="Roboto Mono,monospace" font-size="10" fill="#5b6672">CUVE</text><path d="M30 176h90M30 172v8M120 172v8" stroke="#33b5e5"/></svg>
+        <figcaption class="cart"><div><small>REF. 03</small><h3>Chaudière fioul &amp; cuve</h3></div><div><span class="tag">SUR DEVIS</span></div></figcaption>
+      </figure>
+      <figure class="plan rv" style="margin:0">
+        <svg viewBox="0 0 280 200" aria-hidden="true"><g stroke="#e1e6ea"><path d="M0 40h280M0 80h280M0 120h280M0 160h280M40 0v200M80 0v200M120 0v200M160 0v200M200 0v200M240 0v200"/></g><circle cx="110" cy="100" r="56" fill="#fff" stroke="#1c2127" stroke-width="3"/><path d="M70 120a44 44 0 0 1 80 0" fill="none" stroke="#3ccf7a" stroke-width="6"/><g transform="translate(110 100)"><path class="aiguille" d="M0 0V-40" stroke="#1c2127" stroke-width="3" stroke-linecap="round"/></g><circle cx="110" cy="100" r="6" fill="#1c2127"/><g fill="none" stroke="#1c2127" stroke-width="2"><rect x="190" y="50" width="60" height="80"/><path d="M200 66h40M200 80h40M200 94h30"/><path d="M204 112l8 8 16-16" stroke="#3ccf7a" stroke-width="3"/></g></svg>
+        <figcaption class="cart"><div><small>REF. 04</small><h3>Entretien &amp; attestation</h3></div><div><span class="tag">SUR DEVIS</span></div></figcaption>
+      </figure>
+    </div>
+    <p class="mention">// Schémas illustrant des types d'interventions, sans représenter de chantiers réels.</p>
+    <div class="tableau rv">
+      <table>
+        <thead><tr><th>Réf.</th><th>Prestation</th><th>Tarif</th></tr></thead>
+        <tbody>
+          <tr><td>REF. 01</td><td>Remplacement de chaudière gaz ou fioul</td><td>Sur devis</td></tr>
+          <tr><td>REF. 02</td><td>Installation chaudière gaz</td><td>Sur devis</td></tr>
+          <tr><td>REF. 03</td><td>Installation chaudière fioul</td><td>Sur devis</td></tr>
+          <tr><td>REF. 04</td><td>Entretien annuel</td><td>Sur devis</td></tr>
+          <tr><td>REF. 05</td><td>Dépannage</td><td>Sur devis</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" id="avis">
+  <div class="wrap">
+    <div class="avis rv">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 0H120V100L100 120H0V20Z" fill="#1c2127"/><path d="M60 28l9 19 21 2-16 14 5 21-19-11-19 11 5-21-16-14 21-2z" fill="none" stroke="#3ccf7a" stroke-width="3" stroke-linejoin="round"/></svg>
+      <div><span class="mono" style="font-size:.72rem;letter-spacing:.16em;color:var(--vert-f)">RETOURS CLIENTS</span><h2>Votre avis compte</h2><p>Après une intervention d'Adics &amp; ENR, partagez votre expérience : vos retours aideront d'autres habitants de l'agglomération rémoise à choisir leur chauffagiste.</p></div>
+      <a class="btn btn-sombre" href="#contact">Laisser un retour</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sombre grille-sombre faq" id="faq">
+  <div class="wrap">
+    <div class="tete rv"><span class="idx">06</span><span class="surt">Questions fréquentes</span><h2>FAQ chauffage</h2></div>
+    <div class="faq-l">
+      <details class="rv"><summary><span class="q">Q.01</span>L'entretien annuel de la chaudière est-il obligatoire ?</summary><p>Oui, l'entretien annuel par un professionnel est obligatoire pour les chaudières gaz et fioul de puissance courante en habitation. Il contrôle la sécurité, aide à préserver le rendement et donne lieu à une attestation.</p></details>
+      <details class="rv"><summary><span class="q">Q.02</span>Quand faut-il remplacer sa chaudière ?</summary><p>Pannes à répétition, consommation qui augmente, pièces difficiles à trouver ou appareil très ancien sont des signaux. Une visite permet d'évaluer s'il vaut mieux réparer ou remplacer.</p></details>
+      <details class="rv"><summary><span class="q">Q.03</span>Existe-t-il des aides pour changer de chauffage ?</summary><p>Des aides comme MaPrimeRénov' ou les certificats d'économies d'énergie peuvent exister selon l'éligibilité du foyer et l'équipement choisi. Leurs conditions évoluent : renseignez-vous sur France Rénov' avant de signer un devis.</p></details>
+      <details class="rv"><summary><span class="q">Q.04</span>Ma chaudière s'est mise en sécurité, que faire ?</summary><p>Vérifiez la pression (souvent entre 1 et 2 bars à froid), l'alimentation électrique et l'arrivée de gaz ou de fioul. Si la panne persiste, notez le code affiché et appelez. En cas d'odeur de gaz, coupez l'arrivée, aérez et sortez avant d'appeler les urgences gaz.</p></details>
+      <details class="rv"><summary><span class="q">Q.05</span>Quel délai pour une intervention ?</summary><p>Il varie selon la saison et la nature du chantier. Un dépannage est traité au plus vite ; un remplacement est planifié avec vous après acceptation du devis.</p></details>
+      <details class="rv"><summary><span class="q">Q.06</span>Le devis est-il payant ?</summary><p>Les conditions sont précisées lors de votre premier contact. Dans tous les cas, le devis détaille le matériel et la main-d'œuvre avant tout engagement.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec grille-mm" id="contact">
+  <div class="wrap">
+    <div class="tete rv"><span class="idx">07</span><span class="surt">Contact · devis</span><h2>Parlons de votre chaudière</h2></div>
+    <div class="contact-g">
+      <div class="bloc rv">
+        <span class="surt">Horaires &amp; zone</span>
+        <table class="horaires" aria-label="Horaires indicatifs">
+          <tbody>
+            <tr data-j="1"><td>Lundi</td><td>8h–12h / 14h–18h</td></tr>
+            <tr data-j="2"><td>Mardi</td><td>8h–12h / 14h–18h</td></tr>
+            <tr data-j="3"><td>Mercredi</td><td>8h–12h / 14h–18h</td></tr>
+            <tr data-j="4"><td>Jeudi</td><td>8h–12h / 14h–18h</td></tr>
+            <tr data-j="5"><td>Vendredi</td><td>8h–12h / 14h–18h</td></tr>
+            <tr data-j="6"><td>Samedi</td><td>Fermé</td></tr>
+            <tr data-j="0"><td>Dimanche</td><td>Fermé</td></tr>
+          </tbody>
+        </table>
+        <p class="indic">// Horaires indicatifs, à confirmer.</p>
+        <div class="coord">
+          <div><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><small>Téléphone</small><a href="tel:+33632733836">06 32 73 38 36</a></span></div>
+          <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg><span><small>Email</small><a href="mailto:adics.enr@orange.fr">adics.enr@orange.fr</a></span></div>
+          <div><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span><small>Zone</small>Cormontreuil et agglomération rémoise</span></div>
+        </div>
+        <div class="btns-c">
+          <a class="btn btn-vert" href="tel:+33632733836">Appeler</a>
+          <a class="btn btn-sombre" href="https://www.google.com/maps/search/?api=1&amp;query=Cormontreuil+51350" target="_blank" rel="noopener">Itinéraire</a>
+        </div>
+      </div>
+      <div class="bloc rv">
+        <span class="surt">Demande de devis</span>
+        <h2>Décrivez votre installation</h2>
+        <form id="form" novalidate>
+          <div class="duo">
+            <div class="ch"><label for="nom">Nom</label><input id="nom" autocomplete="name"></div>
+            <div class="ch"><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel"></div>
+          </div>
+          <div class="ch"><label for="email">Email</label><input id="email" type="email" autocomplete="email"></div>
+          <div class="ch"><label for="besoin">Type de besoin</label><select id="besoin"><option>Remplacement de chaudière</option><option>Installation chaudière gaz</option><option>Installation chaudière fioul</option><option>Entretien annuel</option><option>Dépannage</option><option>Conseil économies d'énergie</option></select></div>
+          <div class="ch"><label for="msg">Message</label><textarea id="msg" rows="4" placeholder="Énergie, marque et âge de la chaudière, commune…"></textarea></div>
+          <button class="btn btn-vert" type="submit" style="justify-self:start">Envoyer la demande</button>
+          <p class="retour" id="retour" role="status">Maquette de démonstration – le formulaire sera activé à la mise en ligne.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap pied">
+    <div><span class="logo-txt" style="color:#fff">ADICS <span>&amp;</span> ENR</span><p style="margin-top:12px">Chauffagiste à Cormontreuil : remplacement, installation, entretien et dépannage de chaudières gaz et fioul. QUALIBAT Remplacement chaudière.</p></div>
+    <div><h3>COORDONNÉES</h3><ul><li><a href="tel:+33632733836">06 32 73 38 36</a></li><li><a href="mailto:adics.enr@orange.fr">adics.enr@orange.fr</a></li><li>Cormontreuil (51350) et agglomération rémoise</li></ul></div>
+    <div><h3>HORAIRES</h3><ul><li>Lun–ven : 8h–12h / 14h–18h</li><li>Sam–dim : fermé</li><li>(indicatifs)</li></ul></div>
+    <div><h3>NAVIGATION</h3><ul><li><a href="#services">Services</a></li><li><a href="#chantiers">Chantiers &amp; tarifs</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Demander un devis</a></li></ul></div>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement · © <span id="an">2026</span> Adics &amp; ENR</div>
+</footer>
+
+<a class="flottant" href="tel:+33632733836" aria-label="Appeler Adics &amp; ENR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var b=document.querySelector('.burger'),m=document.getElementById('menu');
+  function fermer(){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Ouvrir le menu');m.classList.remove('ouvert');}
+  b.addEventListener('click',function(){if(b.getAttribute('aria-expanded')==='true'){fermer();}else{b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Fermer le menu');m.classList.add('ouvert');}});
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',fermer);});
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -30px 0px'});
+    els.forEach(function(el){io.observe(el);});
+  } else { els.forEach(function(el){el.classList.add('vu');}); }
+  var tr=document.querySelector('.horaires tr[data-j="'+new Date().getDay()+'"]');if(tr)tr.classList.add('auj');
+  document.getElementById('an').textContent=new Date().getFullYear();
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('retour').classList.add('ok');});
+})();
+</script>
+</body>
+</html>
