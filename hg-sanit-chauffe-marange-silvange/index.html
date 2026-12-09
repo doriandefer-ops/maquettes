@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HG Sanit Chauffe – Chauffagiste à Marange-Silvange</title>
+<meta name="description" content="HG Sanit Chauffe, chauffagiste à Marange-Silvange depuis 2011 : chaudières gaz et fioul, radiateurs et chaudières électriques, sanitaire. Installation, entretien et dépannage en Moselle. Devis sur demande.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#f6eedd;
+  --creme2:#efe2c8;
+  --sarcelle:#2a7f7a;
+  --sarcelle-f:#1f625e;
+  --jaune:#f4c542;
+  --orange:#e98a3a;
+  --brun:#5a3a22;
+  --rose:#e8a5a0;
+  --titre:"Shrikhand",Georgia,serif;
+  --txt:"Work Sans",system-ui,sans-serif;
+  --r:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--txt);background:var(--creme);color:var(--brun);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.35;background-image:radial-gradient(rgba(90,58,34,.18) 1px,transparent 1.2px);background-size:5px 5px;mix-blend-mode:multiply}
+svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1220px,100% - 48px);margin-inline:auto}
+h1,h2,h3.t{font-family:var(--titre);font-weight:400;line-height:1.05;color:var(--brun)}
+
+/* bande 70s */
+.bande{display:flex;flex-direction:column;gap:6px}
+.bande i{display:block;height:10px;border-radius:10px}
+.bande i:nth-child(1){background:var(--jaune)}
+.bande i:nth-child(2){background:var(--orange)}
+.bande i:nth-child(3){background:var(--rose)}
+.bande i:nth-child(4){background:var(--sarcelle)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:60;background:rgba(246,238,221,.95);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:3px solid var(--brun)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo .rond{width:44px;height:44px;border-radius:50%;background:var(--sarcelle);color:var(--creme);display:grid;place-items:center;font-family:var(--titre);font-size:1.15rem;box-shadow:3px 3px 0 var(--orange)}
+.logo b{font-family:var(--titre);font-weight:400;font-size:1.3rem;line-height:1}
+.logo small{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--sarcelle)}
+.menu{display:flex;list-style:none;gap:4px}
+.menu a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;transition:background .2s,color .2s}
+.menu a:hover{background:var(--jaune)}
+.nav-tel{background:var(--orange);color:#fff;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px;border:2px solid var(--brun);box-shadow:3px 3px 0 var(--brun);white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.nav-tel:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--brun)}
+.burger{display:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--brun);background:var(--jaune);position:relative;cursor:pointer}
+.burger span{position:absolute;left:13px;right:13px;height:2.5px;border-radius:2px;background:var(--brun);transition:.25s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded="true"] span:nth-child(1){top:22px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){top:22px;transform:rotate(-45deg)}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-family:var(--txt);font-weight:700;font-size:1.02rem;text-decoration:none;border:2.5px solid var(--brun);cursor:pointer;box-shadow:4px 4px 0 var(--brun);transition:transform .15s,box-shadow .15s,background .2s}
+.btn:hover{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--brun)}
+.btn svg{width:20px;height:20px}
+.btn-o{background:var(--orange);color:#fff}
+.btn-s{background:var(--sarcelle);color:#fff}
+.btn-c{background:var(--creme);color:var(--brun)}
+.btn-j{background:var(--jaune);color:var(--brun)}
+
+/* hero */
+.hero{padding-top:72px;position:relative;overflow:hidden}
+.hero-g{display:grid;grid-template-columns:1.02fr 1fr;align-items:center;gap:40px;min-height:calc(100svh - 72px);padding:48px 0 56px}
+.surtitre{display:inline-flex;align-items:center;gap:10px;background:var(--brun);color:var(--creme);padding:7px 16px;border-radius:999px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.surtitre i{width:10px;height:10px;border-radius:50%;background:var(--jaune)}
+.hero h1{font-size:clamp(3.2rem,6.6vw,6.2rem);margin:22px 0 10px;color:var(--sarcelle);text-shadow:4px 4px 0 var(--jaune),7px 7px 0 var(--orange)}
+.hero h1 span{display:block;color:var(--orange);text-shadow:4px 4px 0 var(--brun)}
+.hero .acc{font-size:clamp(1.08rem,1.5vw,1.3rem);max-width:540px;margin-top:18px}
+.hero .acc strong{color:var(--sarcelle-f)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero-txt{position:relative}
+.badge{position:absolute;right:0;top:-6px;width:136px;height:136px}
+.badge .tourne{animation:tourne 18s linear infinite;transform-origin:50% 50%}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.badge .centre{font-family:var(--titre)}
+.hero-ill{position:relative;border-radius:var(--r) var(--r) 200px var(--r);overflow:hidden;background:var(--creme2);border:3px solid var(--brun);box-shadow:10px 10px 0 var(--brun);aspect-ratio:1/1.02}
+.hero-ill svg{width:100%;height:100%}
+.soleil{animation:monte 6s ease-in-out infinite alternate}
+@keyframes monte{from{transform:translateY(8px)}to{transform:translateY(-6px)}}
+.flamme{transform-box:fill-box;transform-origin:50% 100%;animation:fl 1.8s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.8)}}
+.chaleur path{animation:ch 3s ease-in-out infinite}
+.chaleur path:nth-child(2){animation-delay:.6s}.chaleur path:nth-child(3){animation-delay:1.2s}
+@keyframes ch{0%,100%{opacity:.2;transform:translateY(4px)}50%{opacity:1;transform:translateY(-4px)}}
+
+/* ruban confiance */
+.ruban{background:var(--sarcelle);color:var(--creme);border-block:3px solid var(--brun);position:relative}
+.ruban .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:26px 0}
+.ruban .it{display:flex;align-items:center;gap:14px}
+.ruban .pastille{flex:none;width:54px;height:54px;border-radius:50%;background:var(--jaune);border:2.5px solid var(--brun);display:grid;place-items:center}
+.ruban .pastille svg{width:28px;height:28px}
+.ruban b{display:block;font-size:1.04rem;line-height:1.25}
+.ruban small{opacity:.85;font-size:.86rem}
+
+/* sections */
+section.s{padding:104px 0;position:relative}
+.s-tete{text-align:center;max-width:760px;margin:0 auto 56px}
+.s-tete .eti{display:inline-block;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--sarcelle);border:2px solid var(--sarcelle);padding:5px 14px;border-radius:999px;margin-bottom:18px}
+.s-tete h2{font-size:clamp(2.2rem,4.4vw,3.6rem)}
+.s-tete p{margin-top:14px;font-size:1.06rem}
+.s-tete .bande{width:160px;margin:20px auto 0}
+.s-tete .bande i{height:7px}
+
+/* services */
+.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.carte{background:#fffaf0;border:2.5px solid var(--brun);border-radius:var(--r);padding:28px 26px 30px;position:relative;box-shadow:6px 6px 0 var(--c,var(--orange));transition:transform .2s,box-shadow .2s}
+.carte:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--c,var(--orange))}
+.carte .ico{width:74px;height:74px;border-radius:50%;background:var(--c,var(--orange));border:2.5px solid var(--brun);display:grid;place-items:center;margin-bottom:20px}
+.carte .ico svg{width:40px;height:40px}
+.carte h3{font-family:var(--titre);font-weight:400;font-size:1.45rem;line-height:1.1;margin-bottom:10px}
+.carte p{font-size:.97rem}
+.carte .no{position:absolute;top:22px;right:24px;font-weight:800;font-size:.8rem;letter-spacing:.1em;color:var(--sarcelle)}
+.carte:nth-child(1){--c:var(--orange)}
+.carte:nth-child(2){--c:var(--jaune)}
+.carte:nth-child(3){--c:var(--rose)}
+.carte:nth-child(4){--c:var(--sarcelle)}
+.carte:nth-child(4) .ico svg *{stroke:#fff}
+.carte:nth-child(5){--c:var(--jaune)}
+.carte:nth-child(6){--c:var(--orange)}
+
+/* pourquoi */
+.pourquoi{background:var(--brun);color:var(--creme)}
+.pourquoi .s-tete h2{color:var(--jaune)}
+.pourquoi .s-tete .eti{color:var(--rose);border-color:var(--rose)}
+.atouts{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.atout{border-radius:120px 120px var(--r) var(--r);padding:44px 24px 30px;text-align:center;border:2.5px solid var(--creme)}
+.atout:nth-child(1){background:var(--sarcelle)}
+.atout:nth-child(2){background:var(--orange)}
+.atout:nth-child(3){background:var(--rose);color:var(--brun)}
+.atout:nth-child(4){background:var(--jaune);color:var(--brun)}
+.atout .num{width:58px;height:58px;margin:0 auto 18px;border-radius:50%;background:var(--creme);color:var(--brun);display:grid;place-items:center;font-family:var(--titre);font-size:1.5rem;border:2.5px solid var(--brun)}
+.atout h3{font-family:var(--titre);font-weight:400;font-size:1.35rem;line-height:1.15;margin-bottom:10px;color:inherit}
+.atout p{font-size:.95rem}
+
+/* étapes */
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+.etapes::before{content:"";position:absolute;left:8%;right:8%;top:44px;height:10px;border-radius:10px;background:repeating-linear-gradient(90deg,var(--jaune) 0 40px,var(--orange) 40px 80px,var(--rose) 80px 120px,var(--sarcelle) 120px 160px);border:2px solid var(--brun)}
+.etape{text-align:center;position:relative}
+.etape .rond{width:90px;height:90px;margin:0 auto 20px;border-radius:50%;background:var(--creme);border:3px solid var(--brun);display:grid;place-items:center;font-family:var(--titre);font-size:2.2rem;color:var(--orange);box-shadow:4px 4px 0 var(--sarcelle);position:relative;z-index:1;transition:transform .3s}
+.etape:hover .rond{transform:rotate(-10deg) scale(1.05)}
+.etape h3{font-family:var(--titre);font-weight:400;font-size:1.3rem;margin-bottom:8px}
+.etape p{font-size:.95rem;max-width:250px;margin:0 auto}
+
+/* à propos */
+.apropos-g{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.carton{background:var(--sarcelle);border:3px solid var(--brun);border-radius:var(--r);padding:34px;color:var(--creme);box-shadow:10px 10px 0 var(--jaune);position:relative;overflow:hidden}
+.carton .bande{position:absolute;left:0;right:0;bottom:22px}
+.carton .bande i{border-radius:0;height:9px}
+.carton h3{font-family:var(--titre);font-weight:400;font-size:2rem;color:var(--jaune);margin-bottom:16px}
+.carton dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin-bottom:70px;font-size:.96rem}
+.carton dt{font-weight:700;text-transform:uppercase;font-size:.72rem;letter-spacing:.12em;opacity:.8;padding-top:3px}
+.carton dd a{text-decoration:none;border-bottom:2px solid var(--jaune)}
+.apropos-txt h2{font-size:clamp(2rem,3.6vw,3rem);margin-bottom:20px}
+.apropos-txt p{font-size:1.05rem;margin-bottom:14px}
+.apropos-txt .gros{font-size:1.25rem;font-weight:600;color:var(--sarcelle-f)}
+
+/* catalogue */
+.catalogue{background:var(--creme2);border-block:3px solid var(--brun)}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.fiche{background:#fffaf0;border:2.5px solid var(--brun);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s}
+.fiche:hover{transform:rotate(-1deg) translateY(-4px)}
+.fiche .vue{aspect-ratio:4/3;display:grid;place-items:center;position:relative;border-bottom:2.5px solid var(--brun)}
+.fiche .vue svg{width:70%;height:auto}
+.fiche:nth-child(1) .vue{background:linear-gradient(var(--jaune) 0 0) bottom/100% 30% no-repeat,var(--rose)}
+.fiche:nth-child(2) .vue{background:linear-gradient(var(--orange) 0 0) bottom/100% 30% no-repeat,var(--jaune)}
+.fiche:nth-child(3) .vue{background:linear-gradient(var(--sarcelle) 0 0) bottom/100% 30% no-repeat,var(--rose)}
+.fiche .corps{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.fiche .ref{font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sarcelle)}
+.fiche h3{font-family:var(--titre);font-weight:400;font-size:1.4rem;line-height:1.1}
+.fiche p{font-size:.94rem;flex:1}
+.ticket{align-self:flex-start;margin-top:8px;background:var(--orange);color:#fff;font-weight:700;font-size:.88rem;padding:7px 18px;border-radius:999px;border:2px solid var(--brun);position:relative}
+.cat-note{text-align:center;font-size:.85rem;margin-top:26px;opacity:.85}
+
+/* avis */
+.avis-box{max-width:900px;margin:0 auto;display:grid;grid-template-columns:200px 1fr;gap:34px;align-items:center;background:#fffaf0;border:3px dashed var(--brun);border-radius:var(--r);padding:36px}
+.avis-box .medaille{width:180px;height:180px}
+.avis-box h3{font-family:var(--titre);font-weight:400;font-size:1.7rem;line-height:1.15;margin-bottom:10px}
+.avis-box p{margin-bottom:18px}
+
+/* FAQ */
+.faq{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.q{background:#fffaf0;border:2.5px solid var(--brun);border-radius:22px;overflow:hidden;transition:box-shadow .2s}
+.q.open{box-shadow:5px 5px 0 var(--sarcelle)}
+.q button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;background:none;border:0;text-align:left;font-family:var(--txt);font-weight:700;font-size:1.06rem;color:var(--brun);cursor:pointer}
+.q button .pm{flex:none;width:36px;height:36px;border-radius:50%;background:var(--jaune);border:2px solid var(--brun);position:relative;transition:transform .3s,background .2s}
+.q button .pm::before,.q button .pm::after{content:"";position:absolute;left:9px;right:9px;top:15px;height:2.5px;border-radius:2px;background:var(--brun)}
+.q button .pm::after{transform:rotate(90deg)}
+.q.open .pm{transform:rotate(45deg);background:var(--orange)}
+.q .rep{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.q .rep>div{overflow:hidden}
+.q .rep p{padding:0 22px 22px}
+.q.open .rep{grid-template-rows:1fr}
+
+/* horaires */
+.infos{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.panneau{background:#fffaf0;border:3px solid var(--brun);border-radius:var(--r);padding:32px;box-shadow:8px 8px 0 var(--orange)}
+.panneau h3{font-family:var(--titre);font-weight:400;font-size:1.7rem;margin-bottom:18px}
+.jours{list-style:none}
+.jours li{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-radius:999px;font-weight:500}
+.jours li:nth-child(odd){background:var(--creme)}
+.jours li.auj{background:var(--sarcelle);color:#fff;font-weight:700}
+.jours li.auj span:first-child::after{content:" — aujourd'hui";font-weight:500;font-size:.85rem}
+.panneau .note{font-size:.88rem;margin-top:14px}
+.panneau.adr{box-shadow:8px 8px 0 var(--sarcelle);display:flex;flex-direction:column}
+.plan{border-radius:20px;overflow:hidden;border:2.5px solid var(--brun);margin-bottom:20px;background:var(--creme2)}
+.adr .btn{align-self:flex-start}
+.adr address{font-style:normal;font-size:1.12rem;font-weight:600;margin-bottom:18px}
+
+/* contact */
+.contact{background:var(--sarcelle);color:var(--creme);border-top:3px solid var(--brun)}
+.contact .s-tete h2{color:var(--jaune)}
+.contact .s-tete .eti{color:var(--creme);border-color:var(--creme)}
+.contact-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:start}
+.coords{display:flex;flex-direction:column;gap:14px}
+.coords a,.coords div{display:flex;align-items:center;gap:14px;background:var(--creme);color:var(--brun);border:2.5px solid var(--brun);border-radius:999px;padding:10px 20px 10px 10px;text-decoration:none;transition:transform .15s}
+.coords a:hover{transform:translateX(5px)}
+.coords span.r{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--orange);border:2px solid var(--brun)}
+.coords span.r svg{width:22px;height:22px}
+.coords b{display:block;font-size:.98rem;word-break:break-word;line-height:1.25}
+.coords small{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--sarcelle)}
+form{background:var(--creme);color:var(--brun);border:3px solid var(--brun);border-radius:var(--r);padding:32px;box-shadow:10px 10px 0 var(--brun);display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.ch{display:flex;flex-direction:column;gap:6px}
+.ch.full{grid-column:1/-1}
+.ch label{font-weight:700;font-size:.88rem}
+.ch input,.ch select,.ch textarea{font-family:var(--txt);font-size:1rem;color:var(--brun);background:#fffaf0;border:2px solid var(--brun);border-radius:16px;padding:12px 14px;outline:none;transition:box-shadow .2s}
+.ch textarea{min-height:120px;resize:vertical}
+.ch input:focus,.ch select:focus,.ch textarea:focus{box-shadow:0 0 0 4px var(--jaune)}
+.f-bas{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.msg{font-weight:700;color:var(--sarcelle-f)}
+
+/* footer */
+footer{background:var(--brun);color:var(--creme)}
+footer .bande{gap:0}
+footer .bande i{border-radius:0;height:12px}
+.f-g{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px;padding:60px 0 40px}
+.f-g h4{font-family:var(--titre);font-weight:400;font-size:1.25rem;color:var(--jaune);margin-bottom:12px}
+.f-g p,.f-g li{list-style:none;font-size:.95rem;line-height:1.8}
+.f-g a{text-decoration:none}
+.f-g a:hover{color:var(--jaune)}
+.f-logo{font-family:var(--titre);font-size:2.2rem;line-height:1;color:var(--orange);margin-bottom:12px}
+.f-bas2{border-top:1px solid rgba(246,238,221,.25);padding:18px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.84rem;opacity:.8}
+.demo{background:#3f2817;color:rgba(246,238,221,.8);text-align:center;font-size:.8rem;padding:12px 16px}
+
+.flottant{display:none;position:fixed;right:16px;bottom:16px;z-index:70;background:var(--orange);color:#fff;font-weight:700;text-decoration:none;border:2.5px solid var(--brun);border-radius:999px;padding:13px 20px;box-shadow:4px 4px 0 var(--brun);align-items:center;gap:10px}
+.flottant svg{width:20px;height:20px}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.3,1.2)}
+.rv.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .badge .tourne,.soleil,.flamme,.chaleur path{animation:none}
+}
+
+@media (max-width:1060px){
+  .menu a{padding:8px 9px;font-size:.88rem}
+  .cartes,.cat-grid{grid-template-columns:repeat(2,1fr)}
+  .atouts{grid-template-columns:repeat(2,1fr)}
+  .etapes{grid-template-columns:repeat(2,1fr);row-gap:40px}
+  .etapes::before{display:none}
+  .ruban .wrap{grid-template-columns:repeat(2,1fr)}
+  .f-g{grid-template-columns:1fr 1fr}
+}
+@media (max-width:880px){
+  .wrap{width:calc(100% - 32px)}
+  .menu{display:none;position:fixed;top:72px;left:0;right:0;background:var(--creme);flex-direction:column;padding:12px 16px 18px;border-bottom:3px solid var(--brun);gap:6px}
+  .menu.ouvert{display:flex}
+  .menu a{font-size:1.08rem;padding:12px 16px;background:#fffaf0;border:2px solid var(--brun)}
+  .burger{display:block}
+  .nav-tel{display:none}
+  .hero-g{grid-template-columns:1fr;min-height:0;padding:30px 0 48px;gap:44px}
+  .badge{width:104px;height:104px;top:-14px;right:-4px}
+  .surtitre{max-width:calc(100% - 112px);border-radius:16px;font-size:.72rem;line-height:1.35;align-items:flex-start}
+  .surtitre i{margin-top:3px;flex:none}
+  .jours li{padding:10px 12px;font-size:.95rem}
+  .jours li.auj span:first-child::after{content:" · auj."}
+  .hero h1{font-size:clamp(2.9rem,13vw,4.2rem);margin-top:26px}
+  .btn{width:100%;justify-content:center}
+  .hero-ill{box-shadow:6px 6px 0 var(--brun);border-radius:var(--r) var(--r) 120px var(--r)}
+  section.s{padding:72px 0}
+  .s-tete{margin-bottom:38px}
+  .cartes,.cat-grid,.atouts,.etapes{grid-template-columns:1fr}
+  .ruban .wrap{grid-template-columns:1fr}
+  .apropos-g,.infos,.contact-g{grid-template-columns:1fr;gap:34px}
+  .avis-box{grid-template-columns:1fr;text-align:center;padding:26px}
+  .avis-box .medaille{margin:0 auto;width:140px;height:140px}
+  .avis-box .btn{width:100%}
+  form{grid-template-columns:1fr;padding:22px}
+  .panneau,.carton{padding:24px}
+  .f-g{grid-template-columns:1fr}
+  .flottant{display:flex}
+  .demo{padding-bottom:84px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="logo" href="#haut"><span class="rond">HG</span><span><b>HG Sanit Chauffe</b><small>Marange-Silvange</small></span></a>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#etapes">Déroulé</a></li>
+      <li><a href="#apropos">L'entreprise</a></li>
+      <li><a href="#catalogue">Catalogue</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-tel" href="tel:+33387701489">03 87 70 14 89</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="hero" id="haut">
+  <div class="wrap hero-g">
+    <div class="hero-txt">
+      <span class="surtitre"><i></i>Chauffage &amp; sanitaire · Moselle</span>
+      <svg class="badge" viewBox="0 0 140 140" aria-label="Depuis 2011">
+        <defs><path id="cercle" d="M70 70 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0"/></defs>
+        <circle cx="70" cy="70" r="66" fill="#f4c542" stroke="#5a3a22" stroke-width="3"/>
+        <g class="tourne">
+          <text font-family="Work Sans" font-weight="800" font-size="12.5" letter-spacing="3.2" fill="#5a3a22"><textPath href="#cercle">MARANGE-SILVANGE ★ CHAUFFAGE ★ SANITAIRE ★</textPath></text>
+        </g>
+        <circle cx="70" cy="70" r="38" fill="#e98a3a" stroke="#5a3a22" stroke-width="2.5"/>
+        <text x="70" y="64" text-anchor="middle" font-family="Work Sans" font-weight="700" font-size="11" fill="#fff">DEPUIS</text>
+        <text class="centre" x="70" y="88" text-anchor="middle" font-size="24" fill="#fff">2011</text>
+      </svg>
+      <h1>HG Sanit<span>Chauffe</span></h1>
+      <p class="acc"><strong>Le chaud, l'eau et le confort de votre maison, depuis 2011 à Marange-Silvange.</strong> Chaudière gaz ou fioul, radiateurs et chaudière électrique, salle de bain et sanitaire : un seul artisan pour tout ce qui chauffe et tout ce qui coule.</p>
+      <div class="actions">
+        <a class="btn btn-o" href="tel:+33387701489"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Appeler</a>
+        <a class="btn btn-c" href="#contact">Demander un devis</a>
+      </div>
+    </div>
+    <div class="hero-ill" aria-hidden="true">
+      <svg viewBox="0 0 500 510" preserveAspectRatio="xMidYMid slice">
+        <rect width="500" height="510" fill="#f6eedd"/>
+        <!-- soleil couchant -->
+        <g class="soleil"><circle cx="250" cy="190" r="120" fill="#f4c542"/><circle cx="250" cy="190" r="120" fill="none" stroke="#e98a3a" stroke-width="4" stroke-dasharray="2 14"/></g>
+        <!-- bandes 70s arrondies -->
+        <g stroke="#5a3a22" stroke-width="3">
+          <rect x="-40" y="210" width="580" height="42" rx="21" fill="#e98a3a"/>
+          <rect x="-40" y="262" width="580" height="42" rx="21" fill="#e8a5a0"/>
+          <rect x="-40" y="314" width="580" height="42" rx="21" fill="#2a7f7a"/>
+          <rect x="-40" y="366" width="580" height="42" rx="21" fill="#f4c542"/>
+        </g>
+        <rect x="0" y="420" width="500" height="90" fill="#5a3a22"/>
+        <path d="M0 420 H500" stroke="#f6eedd" stroke-width="3" stroke-dasharray="18 10"/>
+        <!-- chaudière rétro -->
+        <g stroke="#5a3a22" stroke-width="3.5">
+          <rect x="88" y="150" width="150" height="250" rx="34" fill="#f6eedd"/>
+          <rect x="108" y="172" width="110" height="46" rx="20" fill="#2a7f7a"/>
+          <circle cx="132" cy="195" r="9" fill="#f4c542"/>
+          <circle cx="163" cy="195" r="9" fill="#e98a3a"/>
+          <rect x="182" y="186" width="24" height="18" rx="6" fill="#f6eedd"/>
+          <circle cx="163" cy="290" r="44" fill="#5a3a22"/>
+          <circle cx="163" cy="290" r="32" fill="#e98a3a"/>
+          <path class="flamme" d="M163 266 C176 282 178 294 171 304 C167 310 159 310 155 304 C148 294 150 282 163 266 Z" fill="#f4c542"/>
+          <rect x="108" y="350" width="110" height="22" rx="11" fill="#e8a5a0"/>
+          <path d="M120 400 V430 M146 400 V430 M180 400 V430 M206 400 V430" fill="none"/>
+        </g>
+        <text x="163" y="366" text-anchor="middle" font-family="Work Sans" font-weight="800" font-size="12" letter-spacing="2" fill="#5a3a22">HG · 57</text>
+        <!-- radiateur rétro -->
+        <g stroke="#5a3a22" stroke-width="3.5">
+          <rect x="270" y="298" width="22" height="110" rx="11" fill="#e8a5a0"/>
+          <rect x="298" y="298" width="22" height="110" rx="11" fill="#e8a5a0"/>
+          <rect x="326" y="298" width="22" height="110" rx="11" fill="#e8a5a0"/>
+          <rect x="354" y="298" width="22" height="110" rx="11" fill="#e8a5a0"/>
+          <rect x="382" y="298" width="22" height="110" rx="11" fill="#e8a5a0"/>
+          <rect x="410" y="298" width="22" height="110" rx="11" fill="#e8a5a0"/>
+          <path d="M262 322 H440 M262 384 H440" fill="none"/>
+          <path d="M282 408 V428 M420 408 V428" fill="none"/>
+          <path d="M238 330 H262" fill="none"/>
+        </g>
+        <g class="chaleur" fill="none" stroke="#e98a3a" stroke-width="4" stroke-linecap="round">
+          <path d="M300 280 q10 -14 0 -28 q-10 -14 0 -28"/>
+          <path d="M350 280 q10 -14 0 -28 q-10 -14 0 -28"/>
+          <path d="M400 280 q10 -14 0 -28 q-10 -14 0 -28"/>
+        </g>
+        <!-- étoiles -->
+        <g fill="#2a7f7a"><path d="M420 90 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z"/><path d="M70 80 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z"/></g>
+        <text x="250" y="474" text-anchor="middle" font-family="Shrikhand" font-size="26" fill="#f4c542">Chaud devant !</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="ruban">
+  <div class="wrap">
+    <div class="it"><span class="pastille"><svg viewBox="0 0 28 28" fill="none" stroke="#5a3a22" stroke-width="2.2"><circle cx="14" cy="14" r="10"/><path d="M14 8v6l4 3"/></svg></span><span><b>Depuis 2011</b><small>Établissement actif depuis le 1<sup>er</sup> janvier 2011</small></span></div>
+    <div class="it"><span class="pastille"><svg viewBox="0 0 28 28" fill="none" stroke="#5a3a22" stroke-width="2.2"><path d="M14 4c6 7 7 11 4 16c-2 3-6 3-8 0c-3-5-2-9 4-16z"/></svg></span><span><b>Gaz, fioul, électrique</b><small>Chaudières et radiateurs</small></span></div>
+    <div class="it"><span class="pastille"><svg viewBox="0 0 28 28" fill="none" stroke="#5a3a22" stroke-width="2.2"><path d="M4 10h12v6h6v6"/><path d="M10 6h8M14 6v4"/></svg></span><span><b>Sanitaire</b><small>Eau, salle de bain, équipements</small></span></div>
+    <div class="it"><span class="pastille"><svg viewBox="0 0 28 28" fill="none" stroke="#5a3a22" stroke-width="2.2"><path d="M14 25s8-7 8-13a8 8 0 0 0-16 0c0 6 8 13 8 13z"/><circle cx="14" cy="12" r="3"/></svg></span><span><b>Marange-Silvange</b><small>57535 · Moselle</small></span></div>
+  </div>
+</div>
+
+<main>
+<section class="s" id="services">
+  <div class="wrap">
+    <div class="s-tete rv">
+      <span class="eti">Au programme</span>
+      <h2>Nos services</h2>
+      <p>Tout ce qu'il faut pour une maison bien chauffée et une eau qui coule comme il faut.</p>
+      <div class="bande"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="cartes">
+      <article class="carte rv"><span class="no">N° 01</span><div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="#5a3a22" stroke-width="2.4"><rect x="9" y="4" width="22" height="32" rx="6"/><circle cx="20" cy="22" r="6"/><path d="M14 10h12"/></svg></div><h3>Chaudière gaz</h3><p>Installation, remplacement et mise en service de chaudières gaz, adaptées à votre logement.</p></article>
+      <article class="carte rv"><span class="no">N° 02</span><div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="#5a3a22" stroke-width="2.4"><rect x="4" y="14" width="20" height="22" rx="5"/><rect x="28" y="8" width="8" height="28" rx="4"/><path d="M24 30h4M14 4c3 3 3 6 0 8c-3-2-3-5 0-8z"/></svg></div><h3>Chaudière fioul</h3><p>Pose et remplacement de chaudières fioul, réglages et conseils sur votre installation.</p></article>
+      <article class="carte rv"><span class="no">N° 03</span><div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="#5a3a22" stroke-width="2.4"><rect x="5" y="10" width="6" height="22" rx="3"/><rect x="13" y="10" width="6" height="22" rx="3"/><rect x="21" y="10" width="6" height="22" rx="3"/><rect x="29" y="10" width="6" height="22" rx="3"/><path d="M20 2l-3 5h6l-3 5"/></svg></div><h3>Radiateurs &amp; chaudière électrique</h3><p>Radiateurs électriques et chaudières électriques : choix, pose et raccordement soignés.</p></article>
+      <article class="carte rv"><span class="no">N° 04</span><div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="#5a3a22" stroke-width="2.4"><path d="M6 20h28v4a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/><path d="M10 20V9a4 4 0 0 1 8 0"/><path d="M12 32l-2 4M28 32l2 4"/></svg></div><h3>Sanitaire</h3><p>Salle de bain, WC, lavabo, chauffe-eau : installation et remplacement des équipements sanitaires.</p></article>
+      <article class="carte rv"><span class="no">N° 05</span><div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="#5a3a22" stroke-width="2.4"><rect x="6" y="8" width="28" height="26" rx="6"/><path d="M6 16h28M14 4v8M26 4v8"/><path d="M14 25l4 4l8-8"/></svg></div><h3>Entretien annuel</h3><p>Contrôle, nettoyage et réglage de votre chaudière, avec l'attestation d'entretien à la clé.</p></article>
+      <article class="carte rv"><span class="no">N° 06</span><div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="#5a3a22" stroke-width="2.4"><path d="M26 6a7 7 0 0 0-8 9L6 27a3 3 0 0 0 4 4l12-12a7 7 0 0 0 9-8l-4 4-4-1-1-4z"/></svg></div><h3>Dépannage</h3><p>Panne de chauffage, fuite, plus d'eau chaude : diagnostic et réparation de votre installation.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="s pourquoi" id="pourquoi">
+  <div class="wrap">
+    <div class="s-tete rv">
+      <span class="eti">Bonnes raisons</span>
+      <h2>Pourquoi nous choisir</h2>
+    </div>
+    <div class="atouts">
+      <div class="atout rv"><div class="num">1</div><h3>Installés depuis 2011</h3><p>Une entreprise du secteur, établie à Marange-Silvange depuis plus d'une décennie.</p></div>
+      <div class="atout rv"><div class="num">2</div><h3>Chauffage + sanitaire</h3><p>Le même artisan pour la chaudière, les radiateurs et la salle de bain.</p></div>
+      <div class="atout rv"><div class="num">3</div><h3>Toutes énergies</h3><p>Gaz, fioul ou électrique : on part de votre maison, pas d'une solution toute faite.</p></div>
+      <div class="atout rv"><div class="num">4</div><h3>Un devis clair</h3><p>Chaque prestation est détaillée et chiffrée avant le moindre coup de clé.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="etapes">
+  <div class="wrap">
+    <div class="s-tete rv">
+      <span class="eti">Pas à pas</span>
+      <h2>Comment ça se passe</h2>
+      <div class="bande"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="etapes">
+      <div class="etape rv"><div class="rond">1</div><h3>On en parle</h3><p>Vous appelez ou écrivez : vous décrivez votre besoin et votre équipement actuel.</p></div>
+      <div class="etape rv"><div class="rond">2</div><h3>On vient voir</h3><p>Visite chez vous pour comprendre l'installation et les contraintes du logement.</p></div>
+      <div class="etape rv"><div class="rond">3</div><h3>On chiffre</h3><p>Devis détaillé, expliqué ligne par ligne. Vous prenez le temps de décider.</p></div>
+      <div class="etape rv"><div class="rond">4</div><h3>On installe</h3><p>Travaux propres, mise en service, et explications pour bien utiliser votre équipement.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="apropos">
+  <div class="wrap apropos-g">
+    <div class="carton rv">
+      <h3>Fiche maison</h3>
+      <dl>
+        <dt>Nom</dt><dd>HG Sanit Chauffe</dd>
+        <dt>Forme</dt><dd>SAS</dd>
+        <dt>Depuis</dt><dd>1<sup>er</sup> janvier 2011</dd>
+        <dt>Activité</dt><dd>Installation thermique &amp; climatisation</dd>
+        <dt>Adresse</dt><dd>5 rue de l'Amitié<br>57535 Marange-Silvange</dd>
+        <dt>Tél.</dt><dd><a href="tel:+33387701489">03 87 70 14 89</a></dd>
+      </dl>
+      <div class="bande"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="apropos-txt rv">
+      <span class="s-tete"><span class="eti">L'entreprise</span></span>
+      <h2>Une maison de chauffagiste à Marange-Silvange</h2>
+      <p class="gros">HG Sanit Chauffe est installée au 5 rue de l'Amitié, à Marange-Silvange, et exerce depuis le 1<sup>er</sup> janvier 2011.</p>
+      <p>Son métier : les travaux d'installation thermique, avec les chaudières gaz et fioul, les radiateurs et chaudières électriques, et tout ce qui touche au sanitaire.</p>
+      <p>L'idée est restée la même depuis le début : un travail soigné, des explications simples et une installation qui dure, pour les habitants de Marange-Silvange et des alentours.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s catalogue" id="catalogue">
+  <div class="wrap">
+    <div class="s-tete rv">
+      <span class="eti">Le catalogue</span>
+      <h2>Prestations à la carte</h2>
+      <p>Chaque intervention est étudiée chez vous. Tous les tarifs sont établis sur devis.</p>
+    </div>
+    <div class="cat-grid">
+      <article class="fiche rv">
+        <div class="vue"><svg viewBox="0 0 200 160" stroke="#5a3a22" stroke-width="3"><rect x="66" y="14" width="68" height="120" rx="18" fill="#f6eedd"/><rect x="78" y="26" width="44" height="20" rx="9" fill="#2a7f7a"/><circle cx="100" cy="88" r="20" fill="#e98a3a"/><path d="M100 76c7 8 7 15 0 22c-7-7-7-14 0-22z" fill="#f4c542"/><path d="M80 134v18M100 134v18M120 134v18" fill="none"/></svg></div>
+        <div class="corps"><span class="ref">Réf. A — Chauffage</span><h3>Chaudière neuve</h3><p>Remplacement ou première installation d'une chaudière gaz ou fioul, de l'étude à la mise en service.</p><span class="ticket">Sur devis</span></div>
+      </article>
+      <article class="fiche rv">
+        <div class="vue"><svg viewBox="0 0 200 160" stroke="#5a3a22" stroke-width="3"><rect x="34" y="40" width="20" height="90" rx="10" fill="#e8a5a0"/><rect x="58" y="40" width="20" height="90" rx="10" fill="#e8a5a0"/><rect x="82" y="40" width="20" height="90" rx="10" fill="#e8a5a0"/><rect x="106" y="40" width="20" height="90" rx="10" fill="#e8a5a0"/><rect x="130" y="40" width="20" height="90" rx="10" fill="#e8a5a0"/><path d="M28 62h128M28 108h128" fill="none"/><path d="M166 20l-8 14h12l-8 14" fill="none" stroke="#2a7f7a" stroke-width="4"/></svg></div>
+        <div class="corps"><span class="ref">Réf. B — Électrique</span><h3>Radiateurs &amp; chaudière électrique</h3><p>Choix et pose de radiateurs électriques ou d'une chaudière électrique, pièce par pièce.</p><span class="ticket">Sur devis</span></div>
+      </article>
+      <article class="fiche rv">
+        <div class="vue"><svg viewBox="0 0 200 160" stroke="#5a3a22" stroke-width="3"><path d="M30 80h140v16a32 32 0 0 1-32 32H62a32 32 0 0 1-32-32z" fill="#f6eedd"/><path d="M48 80V40a16 16 0 0 1 32 0" fill="none"/><path d="M80 40h10" fill="none"/><g fill="#2a7f7a" stroke="none"><circle cx="88" cy="56" r="4"/><circle cx="96" cy="66" r="3"/></g><path d="M54 128l-6 16M146 128l6 16" fill="none"/></svg></div>
+        <div class="corps"><span class="ref">Réf. C — Sanitaire</span><h3>Salle de bain &amp; sanitaire</h3><p>Baignoire, douche, lavabo, WC ou chauffe-eau : pose et remplacement des équipements.</p><span class="ticket">Sur devis</span></div>
+      </article>
+    </div>
+    <p class="cat-note">Illustrations de style — elles ne représentent pas des chantiers réels.</p>
+  </div>
+</section>
+
+<section class="s" id="avis">
+  <div class="wrap">
+    <div class="s-tete rv">
+      <span class="eti">Ils en parlent</span>
+      <h2>Avis clients</h2>
+    </div>
+    <div class="avis-box rv">
+      <svg class="medaille" viewBox="0 0 180 180" aria-hidden="true">
+        <g fill="#e98a3a" stroke="#5a3a22" stroke-width="3"><path d="M90 8 l12 14 18-4 4 18 18 6-6 17 12 14-14 12 4 18-18 4-6 18-17-6-15 12-12-14-18 4-4-18-18-6 6-17-12-14 14-12-4-18 18-4 6-18 17 6z" transform="translate(0 4)"/></g>
+        <circle cx="90" cy="94" r="50" fill="#f4c542" stroke="#5a3a22" stroke-width="3"/>
+        <g fill="#5a3a22"><path d="M90 66 l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z"/></g>
+        <text x="90" y="128" text-anchor="middle" font-family="Work Sans" font-weight="800" font-size="11" letter-spacing="2" fill="#5a3a22">BIENTÔT</text>
+      </svg>
+      <div>
+        <h3>Les avis de vos clients s'afficheront ici</h3>
+        <p>Une fois le site en ligne, les avis Google d'HG Sanit Chauffe pourront apparaître dans cet encart, avec la note réelle et le lien vers la fiche.</p>
+        <a class="btn btn-j" href="https://www.hellowatt.fr/chauffage/chauffagistes/moselle/maizieres-les-metz" target="_blank" rel="noopener">Voir la fiche annuaire</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="s-tete rv">
+      <span class="eti">Questions</span>
+      <h2>On vous répond</h2>
+      <div class="bande"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="faq rv">
+      <div class="q"><button aria-expanded="false">Faut-il faire entretenir sa chaudière chaque année ?<span class="pm"></span></button><div class="rep"><div><p>Pour les chaudières gaz et fioul, un entretien annuel est obligatoire au-delà d'une certaine puissance. Il garantit la sécurité de l'appareil, un bon rendement et vous permet d'obtenir l'attestation demandée.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Gaz, fioul ou électrique : que choisir ?<span class="pm"></span></button><div class="rep"><div><p>Cela dépend de votre logement, de l'énergie déjà disponible, de l'isolation et de votre budget. Le mieux est d'en parler lors de la visite pour comparer les options adaptées à votre maison.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Mes radiateurs chauffent mal, que faire ?<span class="pm"></span></button><div class="rep"><div><p>Un radiateur froid en haut peut simplement avoir besoin d'être purgé. Si le problème persiste ou concerne plusieurs radiateurs, un contrôle du circuit et de la pression est recommandé.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Intervenez-vous aussi pour la salle de bain ?<span class="pm"></span></button><div class="rep"><div><p>Oui, le sanitaire fait partie du métier : installation et remplacement d'équipements comme lavabo, douche, WC ou chauffe-eau.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Dans quel secteur intervenez-vous ?<span class="pm"></span></button><div class="rep"><div><p>L'entreprise est basée à Marange-Silvange (57535). Pour savoir si votre commune est desservie, le plus simple est d'appeler.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Combien coûte une intervention ?<span class="pm"></span></button><div class="rep"><div><p>Chaque situation est différente : les tarifs sont établis sur devis, après avoir compris votre besoin. Le devis vous est expliqué avant tout engagement.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="horaires" style="padding-top:20px">
+  <div class="wrap infos">
+    <div class="panneau rv">
+      <h3>Horaires</h3>
+      <ul class="jours" id="jours">
+        <li data-j="1"><span>Lundi</span><span>Sur rendez-vous</span></li>
+        <li data-j="2"><span>Mardi</span><span>Sur rendez-vous</span></li>
+        <li data-j="3"><span>Mercredi</span><span>Sur rendez-vous</span></li>
+        <li data-j="4"><span>Jeudi</span><span>Sur rendez-vous</span></li>
+        <li data-j="5"><span>Vendredi</span><span>Sur rendez-vous</span></li>
+        <li data-j="6"><span>Samedi</span><span>À confirmer</span></li>
+        <li data-j="0"><span>Dimanche</span><span>À confirmer</span></li>
+      </ul>
+      <p class="note">Du lundi au vendredi, sur rendez-vous — horaires à confirmer par téléphone.</p>
+    </div>
+    <div class="panneau adr rv">
+      <h3>Nous trouver</h3>
+      <div class="plan">
+        <svg viewBox="0 0 400 200" aria-label="Plan stylisé">
+          <rect width="400" height="200" fill="#efe2c8"/>
+          <path d="M-10 150 C80 120 140 170 220 130 S360 90 410 110" stroke="#2a7f7a" stroke-width="16" fill="none" stroke-linecap="round" opacity=".55"/>
+          <path d="M40 -10 L120 210 M0 60 H400 M260 -10 L300 210" stroke="#f6eedd" stroke-width="12"/>
+          <path d="M40 -10 L120 210 M0 60 H400 M260 -10 L300 210" stroke="#5a3a22" stroke-width="2" stroke-dasharray="8 8"/>
+          <circle cx="110" cy="92" r="30" fill="#f4c542" stroke="#5a3a22" stroke-width="3"/>
+          <path d="M110 74c9 0 15 7 15 15c0 11-15 23-15 23s-15-12-15-23c0-8 6-15 15-15z" fill="#e98a3a" stroke="#5a3a22" stroke-width="2.5"/>
+          <circle cx="110" cy="89" r="5" fill="#f6eedd"/>
+          <text x="150" y="98" font-family="Shrikhand" font-size="20" fill="#5a3a22">Marange-Silvange</text>
+        </svg>
+      </div>
+      <address>HG Sanit Chauffe<br>5 rue de l'Amitié<br>57535 Marange-Silvange</address>
+      <a class="btn btn-s" href="https://www.google.com/maps/search/?api=1&amp;query=5%20rue%20de%20l%27Amiti%C3%A9%2057535%20Marange-Silvange" target="_blank" rel="noopener">Itinéraire</a>
+    </div>
+  </div>
+</section>
+
+<section class="s contact" id="contact">
+  <div class="wrap">
+    <div class="s-tete rv">
+      <span class="eti">Contact</span>
+      <h2>Un devis, une question ?</h2>
+      <p>Laissez quelques mots, vous serez rappelé pour en parler.</p>
+    </div>
+    <div class="contact-g">
+      <div class="coords rv">
+        <a href="tel:+33387701489"><span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></span><span><small>Téléphone</small><b>03 87 70 14 89</b></span></a>
+        <a href="mailto:gerard.heimfert@wanadoo.fr"><span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg></span><span><small>E-mail</small><b>gerard.heimfert@wanadoo.fr</b></span></a>
+        <div><span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Adresse</small><b>5 rue de l'Amitié, 57535 Marange-Silvange</b></span></div>
+      </div>
+      <form id="form" class="rv" novalidate>
+        <div class="ch"><label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="name"></div>
+        <div class="ch"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+        <div class="ch"><label for="commune">Commune</label><input id="commune" name="commune" placeholder="Ex. Marange-Silvange"></div>
+        <div class="ch"><label for="objet">Votre demande</label>
+          <select id="objet" name="objet"><option>Chaudière gaz</option><option>Chaudière fioul</option><option>Radiateurs / chaudière électrique</option><option>Sanitaire / salle de bain</option><option>Entretien</option><option>Dépannage</option><option>Autre</option></select></div>
+        <div class="ch full"><label for="message">Message</label><textarea id="message" name="message" placeholder="Décrivez votre installation ou votre projet…"></textarea></div>
+        <div class="f-bas"><button class="btn btn-o" type="submit">Envoyer ma demande</button><span class="msg" id="msg" role="status"></span></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="bande"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap f-g">
+    <div><div class="f-logo">HG Sanit Chauffe</div><p>Chauffage et sanitaire à Marange-Silvange depuis 2011. Chaudières gaz et fioul, radiateurs et chaudières électriques, sanitaire.</p></div>
+    <div><h4>Coordonnées</h4><ul><li><a href="tel:+33387701489">03 87 70 14 89</a></li><li><a href="mailto:gerard.heimfert@wanadoo.fr">gerard.heimfert@wanadoo.fr</a></li></ul></div>
+    <div><h4>Adresse</h4><p>5 rue de l'Amitié<br>57535 Marange-Silvange<br>Moselle</p></div>
+    <div><h4>Horaires</h4><p>Lundi – vendredi<br>Sur rendez-vous<br>Horaires à confirmer</p></div>
+  </div>
+  <div class="wrap f-bas2"><span>© HG Sanit Chauffe — SAS</span><span>Chauffage · Sanitaire · Marange-Silvange</span></div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="flottant" href="tel:+33387701489" aria-label="Appeler HG Sanit Chauffe"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Appeler</a>
+
+<script>
+(function(){
+  var b=document.getElementById('burger'),m=document.getElementById('menu');
+  b.addEventListener('click',function(){var o=m.classList.toggle('ouvert');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');});
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('ouvert');b.setAttribute('aria-expanded','false');});});
+  document.querySelectorAll('.q button').forEach(function(btn){btn.addEventListener('click',function(){var o=btn.parentNode.classList.toggle('open');btn.setAttribute('aria-expanded',o);});});
+  var li=document.querySelector('#jours li[data-j="'+new Date().getDay()+'"]'); if(li) li.classList.add('auj');
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.12});
+    els.forEach(function(e){io.observe(e);});
+  } else els.forEach(function(e){e.classList.add('vis');});
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.target;
+    var c='Nom : '+f.nom.value+'\nTéléphone : '+f.tel.value+'\nCommune : '+f.commune.value+'\nDemande : '+f.objet.value+'\n\n'+f.message.value;
+    document.getElementById('msg').textContent='Maquette de démonstration — ouverture de votre messagerie…';
+    window.location.href='mailto:gerard.heimfert@wanadoo.fr?subject='+encodeURIComponent('Demande de devis – '+f.objet.value)+'&body='+encodeURIComponent(c);
+  });
+})();
+</script>
+</body>
+</html>

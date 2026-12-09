@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pro Technique – Pompe à chaleur et climatisation à Semécourt / Maizières-lès-Metz</title>
+<meta name="description" content="Pro Technique, installateur de pompes à chaleur, climatisation, chauffe-eau thermodynamique et VMC à Semécourt, Maizières-lès-Metz et au nord de Metz. Qualifications QualiPAC Chauffage et QualiPAC CET. Devis sur demande.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sarcelle:#052a2e;
+  --sarcelle-2:#0a3b40;
+  --indigo:#1b1e5c;
+  --aqua:#5ef2d6;
+  --citron:#c6f36b;
+  --blanc:#f4f8fb;
+  --brume:#b7cfd6;
+  --verre:rgba(244,248,251,.07);
+  --verre-fort:rgba(244,248,251,.12);
+  --bord:rgba(244,248,251,.17);
+  --ombre:0 24px 60px rgba(1,10,14,.45);
+  --r:26px;
+  --titre:"Unbounded",system-ui,sans-serif;
+  --texte:"Plus Jakarta Sans",system-ui,sans-serif;
+  --grad:linear-gradient(125deg,var(--aqua),var(--citron));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{font-family:var(--texte);background:var(--sarcelle);color:var(--blanc);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1220px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:var(--titre);line-height:1.12;letter-spacing:-.02em;font-weight:700}
+
+/* fond */
+body{position:relative}
+.ambiance{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:
+  radial-gradient(1100px 700px at 100% 0%,rgba(27,30,92,.95),transparent 62%),
+  radial-gradient(900px 700px at 0% 60%,rgba(10,59,64,.9),transparent 60%),
+  linear-gradient(160deg,#04252a 0%,#0b2440 55%,#141a52 100%)}
+.ambiance::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(244,248,251,.06) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.orbe{position:absolute;border-radius:50%;filter:blur(80px);animation:derive 20s ease-in-out infinite alternate}
+.orbe.a{width:440px;height:440px;background:var(--aqua);opacity:.2;top:-80px;left:-120px}
+.orbe.b{width:520px;height:520px;background:#3b3fb8;opacity:.35;top:12%;right:-220px;animation-delay:-7s}
+.orbe.c{width:340px;height:340px;background:var(--citron);opacity:.1;top:30%;left:30%;animation-delay:-12s}
+.orbe.d{width:480px;height:480px;background:#3b3fb8;opacity:.3;top:48%;left:-200px;animation-delay:-4s}
+.orbe.e{width:420px;height:420px;background:var(--aqua);opacity:.14;top:66%;right:-160px;animation-delay:-9s}
+.orbe.f{width:460px;height:460px;background:#3b3fb8;opacity:.28;top:84%;left:20%;animation-delay:-14s}
+@keyframes derive{to{transform:translate(70px,-50px) scale(1.15)}}
+
+/* nav */
+.nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:60;width:min(1200px,100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 10px 9px 18px;border-radius:20px;background:rgba(5,42,46,.55);border:1px solid var(--bord);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font-family:var(--titre);font-weight:700;font-size:1rem;letter-spacing:-.02em}
+.logo small{display:block;font-size:.66rem;color:var(--brume);letter-spacing:.1em;text-transform:uppercase;line-height:1.1;font-weight:600}
+.logo svg{width:36px;height:36px;flex:none}
+.menu{display:flex;gap:2px;list-style:none}
+.menu a{display:block;padding:8px 13px;border-radius:12px;text-decoration:none;font-size:.9rem;font-weight:600;color:var(--brume);transition:.25s}
+.menu a:hover{color:var(--blanc);background:var(--verre-fort)}
+.nav-tel{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:14px;background:var(--grad);color:var(--sarcelle);font-weight:800;font-size:.9rem;text-decoration:none;white-space:nowrap;transition:transform .25s,box-shadow .25s}
+.nav-tel:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(94,242,214,.3)}
+.nav-tel svg{width:16px;height:16px}
+.burger{display:none;width:44px;height:44px;border-radius:14px;border:1px solid var(--bord);background:var(--verre-fort);cursor:pointer;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:var(--blanc);transition:.3s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+.burger[aria-expanded="true"] span:nth-child(1){top:21px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){top:21px;transform:rotate(-45deg)}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:16px;font-weight:800;font-size:1rem;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s;border:0;cursor:pointer;font-family:var(--texte)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-plein{background:var(--grad);color:var(--sarcelle)}
+.btn-plein:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(94,242,214,.32)}
+.btn-verre{background:var(--verre-fort);color:var(--blanc);border:1px solid var(--bord);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn-verre:hover{background:rgba(244,248,251,.2);transform:translateY(-3px)}
+
+/* verre */
+.verre{background:linear-gradient(150deg,rgba(244,248,251,.12),rgba(244,248,251,.04));border:1px solid var(--bord);border-radius:var(--r);backdrop-filter:blur(20px) saturate(130%);-webkit-backdrop-filter:blur(20px) saturate(130%);box-shadow:var(--ombre),inset 0 1px 0 rgba(255,255,255,.12)}
+
+/* hero bento */
+.hero{padding:112px 0 40px}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(120px,auto);gap:16px}
+.b-titre{grid-column:1/8;grid-row:1/4;padding:44px 44px 40px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;position:relative;overflow:hidden}
+.b-titre::before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(94,242,214,.22),transparent 70%);top:-160px;right:-120px}
+.pastille{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(94,242,214,.12);border:1px solid rgba(94,242,214,.35);color:var(--aqua);font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;width:max-content;max-width:100%}
+.pastille i{width:8px;height:8px;border-radius:50%;background:var(--citron);box-shadow:0 0 0 0 rgba(198,243,107,.6);animation:pouls 2s infinite}
+@keyframes pouls{70%{box-shadow:0 0 0 10px rgba(198,243,107,0)}100%{box-shadow:0 0 0 0 rgba(198,243,107,0)}}
+.b-titre h1{font-size:clamp(2.4rem,5.4vw,4.6rem);font-weight:800;margin-top:18px}
+.b-titre h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.b-titre p.accroche{font-size:1.14rem;color:var(--brume);max-width:34em;margin-top:18px}
+.b-titre p.accroche strong{color:var(--blanc)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.b-illu{grid-column:8/13;grid-row:1/3;padding:18px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.b-illu svg{width:100%;height:auto;max-height:330px}
+.b-illu .etiq{position:absolute;left:18px;bottom:16px;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brume)}
+.b-label{grid-column:8/10;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.b-label2{grid-column:10/13;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.b-label svg,.b-label2 svg{width:34px;height:34px}
+.b-label b,.b-label2 b{display:block;font-family:var(--titre);font-size:1.02rem;font-weight:600;line-height:1.2}
+.b-label span,.b-label2 span{display:block;margin-top:2px;font-size:.84rem;color:var(--brume)}
+.b-zone{grid-column:1/6;padding:22px 26px;display:flex;align-items:center;gap:18px}
+.b-zone svg{width:58px;height:58px;flex:none}
+.b-zone b{font-family:var(--titre);font-size:1rem;font-weight:600;display:block}
+.b-zone span{color:var(--brume);font-size:.9rem}
+.b-services{grid-column:6/10;padding:22px 26px;display:flex;flex-wrap:wrap;align-content:center;gap:8px}
+.b-services .chip{padding:7px 12px;border-radius:999px;background:rgba(244,248,251,.08);border:1px solid var(--bord);font-size:.84rem;font-weight:600}
+.b-appel{grid-column:10/13;padding:22px 24px;text-decoration:none;display:flex;flex-direction:column;justify-content:center;gap:4px;background:linear-gradient(135deg,rgba(94,242,214,.28),rgba(198,243,107,.2));transition:transform .25s}
+.b-appel:hover{transform:translateY(-4px)}
+.b-appel small{font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--aqua)}
+.b-appel b{font-family:var(--titre);font-size:1.3rem;font-weight:700;white-space:nowrap}
+.helice{transform-origin:center;transform-box:fill-box;animation:tourne 2.4s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.flux{stroke-dasharray:6 10;animation:coule 1.6s linear infinite}
+.flux.lent{animation-duration:2.6s}
+@keyframes coule{to{stroke-dashoffset:-32}}
+.souffle{animation:souffle 3s ease-in-out infinite}
+@keyframes souffle{0%,100%{opacity:.25;transform:translateX(0)}50%{opacity:.9;transform:translateX(-8px)}}
+
+/* bandeau confiance */
+.confiance{padding:10px 0 30px}
+.confiance .rangee{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.conf{display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:20px;background:var(--verre);border:1px solid var(--bord)}
+.conf svg{width:30px;height:30px;flex:none}
+.conf b{display:block;font-size:.95rem}
+.conf span{font-size:.84rem;color:var(--brume)}
+
+/* sections */
+section{position:relative}
+.sec{padding:90px 0}
+.tete{max-width:760px;margin-bottom:44px}
+.surtitre{display:inline-flex;align-items:center;gap:10px;color:var(--aqua);font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.surtitre::before{content:"";width:26px;height:2px;background:var(--grad);border-radius:2px}
+.tete h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
+.tete p{color:var(--brume);font-size:1.06rem;margin-top:14px}
+
+.grille-services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.carte{padding:28px;border-radius:24px;background:linear-gradient(160deg,rgba(244,248,251,.1),rgba(244,248,251,.03));border:1px solid var(--bord);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .35s,border-color .35s,background .35s;position:relative;overflow:hidden}
+.carte::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(94,242,214,.25),transparent 70%);top:-90px;right:-90px;opacity:0;transition:opacity .35s}
+.carte:hover{transform:translateY(-6px);border-color:rgba(94,242,214,.5)}
+.carte:hover::after{opacity:1}
+.ico{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(140deg,rgba(94,242,214,.2),rgba(27,30,92,.6));border:1px solid rgba(94,242,214,.35);margin-bottom:20px}
+.ico svg{width:30px;height:30px}
+.carte h3{font-size:1.08rem;font-weight:600;margin-bottom:8px}
+.carte p{color:var(--brume);font-size:.95rem}
+.carte .tag{display:inline-block;margin-top:14px;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--citron)}
+
+/* pourquoi */
+.pourquoi{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:stretch}
+.pq-grand{padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;background:linear-gradient(150deg,rgba(94,242,214,.16),rgba(27,30,92,.55));}
+.pq-grand h2{font-size:clamp(1.7rem,3.2vw,2.5rem)}
+.pq-grand p{color:var(--brume)}
+.pq-liste{display:grid;gap:14px}
+.atout{display:flex;gap:18px;padding:22px 24px;border-radius:22px;background:var(--verre);border:1px solid var(--bord);transition:transform .3s,background .3s}
+.atout:hover{transform:translateX(6px);background:var(--verre-fort)}
+.atout .n{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;font-family:var(--titre);font-weight:700;color:var(--sarcelle);background:var(--grad)}
+.atout h3{font-size:1rem;font-weight:600;margin-bottom:4px}
+.atout p{color:var(--brume);font-size:.94rem}
+
+/* etapes */
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.etapes::before{content:"";position:absolute;left:6%;right:6%;top:38px;height:2px;background:linear-gradient(90deg,transparent,var(--aqua),var(--citron),transparent);opacity:.5}
+.etape{padding:26px 24px;border-radius:24px;background:var(--verre);border:1px solid var(--bord);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);position:relative}
+.etape .num{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:var(--titre);font-weight:700;font-size:1.1rem;background:var(--sarcelle);border:2px solid var(--aqua);color:var(--aqua);margin-bottom:18px;box-shadow:0 0 0 6px rgba(94,242,214,.08)}
+.etape h3{font-size:1rem;font-weight:600;margin-bottom:6px}
+.etape p{color:var(--brume);font-size:.93rem}
+
+/* a propos */
+.apropos{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:center}
+.ap-illu{padding:26px;aspect-ratio:1/1;display:grid;place-items:center}
+.ap-texte h2{font-size:clamp(1.7rem,3.2vw,2.5rem);margin-bottom:18px}
+.ap-texte p{color:var(--brume);margin-bottom:14px;font-size:1.03rem}
+.ap-texte p strong{color:var(--blanc)}
+.fiche{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.fiche div{padding:14px 16px;border-radius:16px;background:var(--verre);border:1px solid var(--bord)}
+.fiche small{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--aqua);font-weight:700}
+.fiche span{font-weight:600;font-size:.94rem}
+
+/* solutions (section metier) */
+.onglets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.onglet{padding:11px 18px;border-radius:14px;border:1px solid var(--bord);background:var(--verre);color:var(--brume);font-weight:700;font-family:var(--texte);font-size:.92rem;cursor:pointer;transition:.25s}
+.onglet:hover{color:var(--blanc)}
+.onglet[aria-selected="true"]{background:var(--grad);color:var(--sarcelle);border-color:transparent}
+.panneau{display:none;grid-template-columns:1fr 1fr;gap:0;overflow:hidden}
+.panneau.actif{display:grid}
+.pn-illu{padding:28px;background:linear-gradient(160deg,rgba(94,242,214,.1),rgba(27,30,92,.4));display:grid;place-items:center;border-right:1px solid var(--bord)}
+.pn-illu svg{width:100%;max-width:440px;height:auto}
+.pn-texte{padding:36px}
+.pn-texte h3{font-size:1.35rem;margin-bottom:10px}
+.pn-texte > p{color:var(--brume);margin-bottom:18px}
+.pn-texte ul{list-style:none;display:grid;gap:10px;margin-bottom:22px}
+.pn-texte li{display:flex;gap:10px;font-size:.96rem}
+.pn-texte li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:6px;background:var(--grad);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' stroke='black' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' stroke='black' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prix{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:16px;background:rgba(198,243,107,.1);border:1px dashed rgba(198,243,107,.5)}
+.prix span{color:var(--brume);font-size:.9rem}
+.prix b{font-family:var(--titre);color:var(--citron);font-weight:600;font-size:1rem}
+
+/* avis */
+.avis{padding:44px;display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center}
+.avis .etoiles{display:flex;gap:6px}
+.avis .etoiles svg{width:34px;height:34px}
+.avis h2{font-size:1.5rem;margin-bottom:6px}
+.avis p{color:var(--brume)}
+
+/* faq */
+.faq-grille{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;align-items:start}
+.faq-liste{display:grid;gap:12px}
+.q{border-radius:20px;background:var(--verre);border:1px solid var(--bord);overflow:hidden;transition:border-color .3s}
+.q.ouvert{border-color:rgba(94,242,214,.5)}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;background:none;border:0;color:var(--blanc);font-family:var(--texte);font-weight:700;font-size:1rem;text-align:left;cursor:pointer}
+.q button i{flex:none;width:30px;height:30px;border-radius:10px;background:var(--verre-fort);position:relative;transition:.3s}
+.q button i::before,.q button i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--aqua);transform:translate(-50%,-50%);transition:.3s}
+.q button i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.q.ouvert button i{background:var(--aqua)}
+.q.ouvert button i::before,.q.ouvert button i::after{background:var(--sarcelle)}
+.q.ouvert button i::after{transform:translate(-50%,-50%) rotate(0)}
+.rep{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.rep p{padding:0 22px 20px;color:var(--brume);font-size:.96rem}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.25fr;gap:22px;align-items:stretch}
+.infos{padding:34px;display:flex;flex-direction:column;gap:22px}
+.infos h3{font-size:1.15rem}
+.ligne{display:flex;gap:14px;align-items:flex-start}
+.ligne svg{width:22px;height:22px;flex:none;margin-top:3px}
+.ligne small{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--aqua);font-weight:700}
+.ligne a,.ligne span{font-weight:600;text-decoration:none;word-break:break-word}
+.ligne a:hover{color:var(--aqua)}
+.horaires{list-style:none;display:grid;gap:4px}
+.horaires li{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border-radius:10px;font-size:.92rem;color:var(--brume)}
+.horaires li.auj{background:rgba(94,242,214,.14);color:var(--blanc);font-weight:700;outline:1px solid rgba(94,242,214,.4)}
+.horaires li.auj::after{content:"Aujourd'hui";font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--citron);align-self:center}
+.horaires li.auj span:last-child{margin-left:auto}
+.note-h{font-size:.84rem;color:var(--brume)}
+form.verre{padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form h3{grid-column:1/-1;font-size:1.15rem}
+form .plein{grid-column:1/-1}
+label{display:block;font-size:.82rem;font-weight:700;color:var(--brume);margin-bottom:6px}
+input,select,textarea{width:100%;padding:13px 15px;border-radius:14px;border:1px solid var(--bord);background:rgba(2,20,24,.45);color:var(--blanc);font-family:var(--texte);font-size:1rem;transition:border-color .25s,box-shadow .25s}
+select option{background:#0a2f35}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--aqua);box-shadow:0 0 0 4px rgba(94,242,214,.15)}
+.msg-demo{grid-column:1/-1;display:none;padding:14px 16px;border-radius:14px;background:rgba(198,243,107,.12);border:1px solid rgba(198,243,107,.45);color:var(--citron);font-weight:700}
+.msg-demo.vu{display:block}
+
+/* footer */
+footer{padding:60px 0 0;margin-top:40px;border-top:1px solid var(--bord);background:rgba(2,18,22,.5)}
+.pied{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding-bottom:40px}
+.pied h4{font-family:var(--titre);font-size:.9rem;font-weight:600;margin-bottom:14px;color:var(--aqua)}
+.pied p,.pied li{color:var(--brume);font-size:.92rem}
+.pied ul{list-style:none;display:grid;gap:6px}
+.pied a{text-decoration:none}
+.pied a:hover{color:var(--blanc)}
+.demo{border-top:1px solid var(--bord);padding:16px;text-align:center;font-size:.8rem;color:var(--brume)}
+
+/* appel flottant */
+.flottant{display:none;position:fixed;right:16px;bottom:16px;z-index:70;align-items:center;gap:8px;padding:14px 20px;border-radius:999px;background:var(--grad);color:var(--sarcelle);font-weight:800;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.flottant svg{width:20px;height:20px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rv.vu{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  .menu{display:none}
+  .burger{display:block}
+  .menu.ouvert{display:flex;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;padding:12px;border-radius:20px;background:rgba(5,42,46,.96);border:1px solid var(--bord);backdrop-filter:blur(18px)}
+  .menu.ouvert a{padding:13px 14px;font-size:1rem}
+  .b-titre{grid-column:1/-1;grid-row:auto}
+  .b-illu{grid-column:1/8;grid-row:auto}
+  .b-label{grid-column:8/13}
+  .b-label2{grid-column:8/13}
+  .b-zone{grid-column:1/7}.b-services{grid-column:7/13}.b-appel{grid-column:1/-1}
+  .grille-services{grid-template-columns:repeat(2,1fr)}
+  .etapes{grid-template-columns:repeat(2,1fr)}.etapes::before{display:none}
+  .pied{grid-template-columns:1fr 1fr}
+}
+@media (max-width:1100px) and (min-width:761px){
+  .b-illu{grid-row:2/4}
+}
+@media (max-width:760px){
+  .hero{padding-top:96px}
+  .nav-tel{display:none}
+  .bento{gap:12px}
+  .b-titre{padding:30px 22px 26px}
+  .b-illu,.b-label,.b-label2,.b-zone,.b-services,.b-appel{grid-column:1/-1}
+  .b-label{grid-column:1/7}.b-label2{grid-column:7/13}
+  .confiance .rangee{grid-template-columns:1fr 1fr}
+  .grille-services{grid-template-columns:1fr}
+  .pourquoi,.apropos,.faq-grille,.contact{grid-template-columns:1fr}
+  .pq-grand{padding:28px}
+  .etapes{grid-template-columns:1fr}
+  .panneau.actif{grid-template-columns:1fr}
+  .pn-illu{border-right:0;border-bottom:1px solid var(--bord)}
+  .pn-texte{padding:24px}
+  .avis{grid-template-columns:1fr;padding:28px;text-align:left}
+  form.verre{grid-template-columns:1fr;padding:24px}
+  .infos{padding:24px}
+  .sec{padding:64px 0}
+  .pied{grid-template-columns:1fr}
+  .flottant{display:inline-flex}
+  .demo{padding-bottom:90px}
+  .fiche{grid-template-columns:1fr}
+  .ap-illu{aspect-ratio:auto}
+  .horaires li.auj::after{display:none}
+}
+@media (max-width:420px){
+  .confiance .rangee{grid-template-columns:1fr}
+  .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="ambiance" aria-hidden="true"><div class="orbe a"></div><div class="orbe b"></div><div class="orbe c"></div><div class="orbe d"></div><div class="orbe e"></div><div class="orbe f"></div></div>
+
+<header>
+<nav class="nav" aria-label="Navigation principale">
+  <a class="logo" href="#accueil">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ef2d6"/><stop offset="1" stop-color="#c6f36b"/></linearGradient></defs><rect x="1" y="1" width="38" height="38" rx="12" fill="url(#lg)"/><circle cx="20" cy="20" r="11" fill="none" stroke="#052a2e" stroke-width="2.4"/><path d="M20 20 L20 10 A10 10 0 0 1 28.5 15Z M20 20 L28.7 25 A10 10 0 0 1 20 30Z M20 20 L11.4 25 A10 10 0 0 1 11.4 15Z" fill="#052a2e"/><circle cx="20" cy="20" r="2.6" fill="url(#lg)"/></svg>
+    <span><b>Pro Technique</b><small>Pompes à chaleur · Clim</small></span>
+  </a>
+  <ul class="menu" id="menu">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#solutions">Solutions</a></li>
+    <li><a href="#methode">Méthode</a></li>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;gap:8px;align-items:center">
+    <a class="nav-tel" href="tel:+33661993783"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>06 61 99 37 83</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+</header>
+
+<main id="accueil">
+<!-- HERO BENTO -->
+<section class="hero">
+  <div class="wrap bento">
+    <div class="verre b-titre rv">
+      <div>
+        <span class="pastille"><i></i>Semécourt · Maizières-lès-Metz</span>
+        <h1>L'air extérieur devient <em>votre chauffage.</em></h1>
+        <p class="accroche"><strong>Pro Technique</strong> installe pompes à chaleur, climatisations et chauffe-eau thermodynamiques au nord de Metz. Une étude de votre logement, un matériel bien dimensionné, une pose soignée par un installateur qualifié <strong>QualiPAC</strong>.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-plein" href="tel:+33661993783"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Appeler</a>
+        <a class="btn btn-verre" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Demander un devis</a>
+      </div>
+    </div>
+
+    <div class="verre b-illu rv" aria-label="Illustration d'une pompe à chaleur air/eau reliée à une maison">
+      <svg viewBox="0 0 440 330" role="img" aria-hidden="true">
+        <defs>
+          <linearGradient id="gv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f8fb" stop-opacity=".9"/><stop offset="1" stop-color="#b7cfd6" stop-opacity=".75"/></linearGradient>
+          <linearGradient id="ga" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5ef2d6"/><stop offset="1" stop-color="#c6f36b"/></linearGradient>
+          <radialGradient id="gh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5ef2d6" stop-opacity=".35"/><stop offset="1" stop-color="#5ef2d6" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- sol -->
+        <ellipse cx="220" cy="300" rx="210" ry="18" fill="#f4f8fb" opacity=".06"/>
+        <!-- maison -->
+        <path d="M232 128 L336 62 L432 128 L432 292 L232 292 Z" fill="#f4f8fb" fill-opacity=".08" stroke="#f4f8fb" stroke-opacity=".45" stroke-width="2"/>
+        <path d="M222 134 L336 58 L442 134" fill="none" stroke="url(#ga)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="262" y="158" width="52" height="46" rx="6" fill="#5ef2d6" fill-opacity=".14" stroke="#f4f8fb" stroke-opacity=".5"/>
+        <path d="M288 158v46M262 181h52" stroke="#f4f8fb" stroke-opacity=".4"/>
+        <rect x="350" y="214" width="44" height="78" rx="6" fill="#1b1e5c" fill-opacity=".6" stroke="#f4f8fb" stroke-opacity=".5"/>
+        <circle cx="384" cy="254" r="3" fill="#c6f36b"/>
+        <!-- radiateur / plancher -->
+        <rect x="256" y="234" width="72" height="34" rx="6" fill="none" stroke="#c6f36b" stroke-width="2"/>
+        <path d="M268 238v26M280 238v26M292 238v26M304 238v26M316 238v26" stroke="#c6f36b" stroke-width="2" stroke-linecap="round"/>
+        <path class="souffle" d="M270 226 q6 -8 0 -16 M292 226 q6 -8 0 -16 M314 226 q6 -8 0 -16" fill="none" stroke="#c6f36b" stroke-width="2" stroke-linecap="round"/>
+        <!-- ballon -->
+        <rect x="350" y="150" width="44" height="54" rx="20" fill="url(#gv)" fill-opacity=".25" stroke="#5ef2d6" stroke-width="2"/>
+        <text x="372" y="182" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="800" fill="#5ef2d6">ECS</text>
+        <!-- tuyaux -->
+        <path class="flux" d="M176 250 H232 H256" fill="none" stroke="#c6f36b" stroke-width="4" stroke-linecap="round"/>
+        <path class="flux lent" d="M256 262 H232 H176" fill="none" stroke="#5ef2d6" stroke-width="4" stroke-linecap="round"/>
+        <!-- halo -->
+        <circle cx="96" cy="226" r="110" fill="url(#gh)"/>
+        <!-- unité extérieure -->
+        <rect x="14" y="166" width="168" height="120" rx="16" fill="url(#gv)" fill-opacity=".18" stroke="#f4f8fb" stroke-opacity=".7" stroke-width="2"/>
+        <rect x="14" y="166" width="168" height="120" rx="16" fill="#f4f8fb" fill-opacity=".06"/>
+        <circle cx="84" cy="226" r="46" fill="#052a2e" fill-opacity=".55" stroke="#f4f8fb" stroke-opacity=".7" stroke-width="2"/>
+        <g stroke="#f4f8fb" stroke-opacity=".35" stroke-width="1.5"><path d="M44 226h80M84 186v80M56 198l56 56M112 198l-56 56"/></g>
+        <g class="helice">
+          <path d="M84 226 C 80 206, 90 192, 100 190 C 102 204, 96 218, 84 226Z" fill="url(#ga)"/>
+          <path d="M84 226 C 104 222, 118 232, 120 242 C 106 244, 92 238, 84 226Z" fill="url(#ga)"/>
+          <path d="M84 226 C 88 246, 78 260, 68 262 C 66 248, 72 234, 84 226Z" fill="url(#ga)"/>
+          <path d="M84 226 C 64 230, 50 220, 48 210 C 62 208, 76 214, 84 226Z" fill="url(#ga)"/>
+        </g>
+        <circle cx="84" cy="226" r="7" fill="#052a2e" stroke="#c6f36b" stroke-width="2"/>
+        <g stroke="#f4f8fb" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"><path d="M146 190h22M146 202h22M146 214h22M146 226h22M146 238h22M146 250h22M146 262h22"/></g>
+        <rect x="28" y="286" width="20" height="10" rx="3" fill="#f4f8fb" fill-opacity=".4"/><rect x="148" y="286" width="20" height="10" rx="3" fill="#f4f8fb" fill-opacity=".4"/>
+        <!-- air entrant -->
+        <g fill="none" stroke="#5ef2d6" stroke-width="2.4" stroke-linecap="round" opacity=".8">
+          <path class="souffle" d="M30 150 q14 -10 28 0 t28 0"/>
+          <path class="souffle" style="animation-delay:-1s" d="M60 130 q14 -10 28 0 t28 0"/>
+          <path class="souffle" style="animation-delay:-2s" d="M24 112 q14 -10 28 0 t28 0"/>
+        </g>
+        <!-- soleil / thermomètre -->
+        <g transform="translate(200 40)">
+          <rect x="-9" y="0" width="18" height="70" rx="9" fill="#f4f8fb" fill-opacity=".12" stroke="#f4f8fb" stroke-opacity=".6" stroke-width="2"/>
+          <circle cx="0" cy="78" r="14" fill="#c6f36b" fill-opacity=".9"/>
+          <rect x="-4" y="24" width="8" height="54" rx="4" fill="#c6f36b"/>
+        </g>
+      </svg>
+      <span class="etiq">PAC air / eau · schéma de principe</span>
+    </div>
+
+    <div class="verre b-label rv">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3l14 6v10c0 9-6 15-14 18C12 34 6 28 6 19V9z" fill="rgba(94,242,214,.18)" stroke="#5ef2d6" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 20l5 5 9-10" stroke="#c6f36b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>QualiPAC Chauffage</b><span>Pompes à chaleur</span></div>
+    </div>
+    <div class="verre b-label2 rv">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="11" y="4" width="18" height="32" rx="9" fill="rgba(198,243,107,.16)" stroke="#c6f36b" stroke-width="2.2"/><path d="M16 22c0-3 4-4 4-8 2 2 4 5 4 8a4 4 0 0 1-8 0z" fill="#5ef2d6"/></svg>
+      <div><b>QualiPAC CET</b><span>Chauffe-eau thermodynamique</span></div>
+    </div>
+
+    <div class="verre b-zone rv">
+      <svg viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="30" r="27" stroke="#5ef2d6" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 5"/><circle cx="30" cy="30" r="16" stroke="#5ef2d6" stroke-opacity=".6" stroke-width="2"/><path d="M30 14c-6 0-10 4.5-10 10 0 7.5 10 18 10 18s10-10.5 10-18c0-5.5-4-10-10-10z" fill="url(#lg)"/><circle cx="30" cy="24" r="3.6" fill="#052a2e"/></svg>
+      <div><b>Nord de Metz</b><span>Semécourt, Maizières-lès-Metz et environs</span></div>
+    </div>
+    <div class="verre b-services rv">
+      <span class="chip">Pompe à chaleur</span><span class="chip">Climatisation</span><span class="chip">Chauffe-eau thermo.</span><span class="chip">VMC</span>
+    </div>
+    <a class="verre b-appel rv" href="tel:+33661993783">
+      <small>Ligne directe</small>
+      <b>06 61 99 37 83</b>
+    </a>
+  </div>
+</section>
+
+<!-- CONFIANCE -->
+<section class="confiance" aria-label="En bref">
+  <div class="wrap rangee">
+    <div class="conf rv"><svg viewBox="0 0 24 24" fill="none" stroke="#5ef2d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>QualiPAC Chauffage</b><span>Installateur qualifié PAC</span></div></div>
+    <div class="conf rv"><svg viewBox="0 0 24 24" fill="none" stroke="#c6f36b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="5"/><path d="M12 8v6"/></svg><div><b>QualiPAC CET</b><span>Chauffe-eau thermodynamique</span></div></div>
+    <div class="conf rv"><svg viewBox="0 0 24 24" fill="none" stroke="#5ef2d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><b>Moselle (57)</b><span>Nord de Metz et environs</span></div></div>
+    <div class="conf rv"><svg viewBox="0 0 24 24" fill="none" stroke="#c6f36b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><div><b>Devis sur demande</b><span>Après visite du logement</span></div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="tete rv">
+      <span class="surtitre">Nos services</span>
+      <h2>Chauffer, rafraîchir et ventiler avec une seule équipe.</h2>
+      <p>De la pompe à chaleur qui remplace une vieille chaudière au chauffe-eau qui puise les calories de l'air, Pro Technique s'occupe de l'étude, de la pose et du suivi.</p>
+    </div>
+    <div class="grille-services">
+      <article class="carte rv">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#5ef2d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="26" height="18" rx="3"/><circle cx="13" cy="16" r="6"/><path d="M13 10v12M7 16h12" stroke="#c6f36b"/><path d="M23 11h3M23 15h3M23 19h3"/></svg></div>
+        <h3>Pompe à chaleur air / eau</h3>
+        <p>Une PAC reliée à vos radiateurs ou à votre plancher chauffant, qui produit aussi votre eau chaude selon le modèle.</p>
+        <span class="tag">QualiPAC Chauffage</span>
+      </article>
+      <article class="carte rv">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#5ef2d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="26" height="10" rx="3"/><path d="M7 12h18"/><path d="M9 20v3M16 20v6M23 20v3" stroke="#c6f36b"/></svg></div>
+        <h3>Climatisation réversible</h3>
+        <p>Des splits muraux ou consoles pour rafraîchir l'été et chauffer à la mi-saison, posés discrètement et proprement.</p>
+        <span class="tag">PAC air / air</span>
+      </article>
+      <article class="carte rv">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#5ef2d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="3" width="12" height="26" rx="6"/><path d="M16 11c-2 2-3 3.5-3 5.5a3 3 0 0 0 6 0c0-2-1-3.5-3-5.5z" stroke="#c6f36b"/></svg></div>
+        <h3>Chauffe-eau thermodynamique</h3>
+        <p>Un ballon qui récupère la chaleur de l'air pour chauffer votre eau sanitaire, en remplacement d'un cumulus classique.</p>
+        <span class="tag">QualiPAC CET</span>
+      </article>
+      <article class="carte rv">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#5ef2d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M16 16c0-5 2-8 5-8 0 4-2 7-5 8zM16 16c5 0 8 2 8 5-4 0-7-2-8-5zM16 16c0 5-2 8-5 8 0-4 2-7 5-8zM16 16c-5 0-8-2-8-5 4 0 7 2 8 5z" stroke="#c6f36b"/></svg></div>
+        <h3>Ventilation (VMC)</h3>
+        <p>Une VMC adaptée à votre logement pour renouveler l'air, limiter l'humidité et préserver l'efficacité de votre chauffage.</p>
+        <span class="tag">Air sain</span>
+      </article>
+      <article class="carte rv">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#5ef2d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4a6 6 0 0 0-5.6 8.2L5 21.6a2.8 2.8 0 0 0 4 4l9.4-9.4A6 6 0 0 0 26.5 10l-3.6 3.6-3.5-1-1-3.5L22 5.5A6 6 0 0 0 20 4z"/><circle cx="8" cy="23.5" r="1" fill="#c6f36b" stroke="#c6f36b"/></svg></div>
+        <h3>Entretien de PAC</h3>
+        <p>Contrôle des performances, nettoyage, vérification du circuit frigorifique : une visite régulière pour une PAC qui dure.</p>
+        <span class="tag">Suivi</span>
+      </article>
+      <article class="carte rv">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#5ef2d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 26h24"/><path d="M8 26V14l8-7 8 7v12"/><path d="M13 26v-6h6v6" stroke="#c6f36b"/><path d="M24 4l3 3M27 4l-3 3" stroke="#c6f36b"/></svg></div>
+        <h3>Étude et conseil</h3>
+        <p>Visite du logement, choix entre PAC, clim ou ballon thermodynamique, dimensionnement : on vous oriente vers la bonne solution.</p>
+        <span class="tag">Sur devis</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI -->
+<section class="sec" style="padding-top:20px">
+  <div class="wrap pourquoi">
+    <div class="verre pq-grand rv">
+      <div>
+        <span class="surtitre">Pourquoi Pro Technique</span>
+        <h2>Un installateur qualifié, pas un simple revendeur.</h2>
+      </div>
+      <p>Une pompe à chaleur mal dimensionnée consomme trop et s'use vite. Notre métier, c'est de choisir le bon appareil pour votre maison, de le poser dans les règles et de rester joignable ensuite.</p>
+      <div class="actions"><a class="btn btn-plein" href="#contact">Parler de mon projet</a></div>
+    </div>
+    <div class="pq-liste">
+      <div class="atout rv"><span class="n">01</span><div><h3>Double qualification QualiPAC</h3><p>QualiPAC Chauffage et QualiPAC CET : des compétences reconnues sur les pompes à chaleur et les chauffe-eau thermodynamiques.</p></div></div>
+      <div class="atout rv"><span class="n">02</span><div><h3>Un interlocuteur unique</h3><p>Le même contact de l'étude à la mise en service, joignable en direct sur son portable.</p></div></div>
+      <div class="atout rv"><span class="n">03</span><div><h3>Chauffage, eau chaude et air</h3><p>PAC, clim, CET et VMC : une vision d'ensemble du confort de votre logement plutôt qu'un appareil isolé.</p></div></div>
+      <div class="atout rv"><span class="n">04</span><div><h3>Un artisan du secteur</h3><p>Basé entre Semécourt et Maizières-lès-Metz, au plus près des maisons du nord de Metz.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS (section métier) -->
+<section class="sec" id="solutions">
+  <div class="wrap">
+    <div class="tete rv">
+      <span class="surtitre">Quelle solution pour vous ?</span>
+      <h2>Trois équipements, trois besoins différents.</h2>
+      <p>Choisissez votre projet pour voir comment il fonctionne et ce que comprend l'intervention. Chaque installation fait l'objet d'un devis personnalisé.</p>
+    </div>
+    <div class="onglets" role="tablist" aria-label="Solutions">
+      <button class="onglet" role="tab" aria-selected="true" aria-controls="p1" id="t1">Pompe à chaleur</button>
+      <button class="onglet" role="tab" aria-selected="false" aria-controls="p2" id="t2">Climatisation</button>
+      <button class="onglet" role="tab" aria-selected="false" aria-controls="p3" id="t3">Chauffe-eau thermo.</button>
+    </div>
+
+    <div class="verre panneau actif rv" role="tabpanel" id="p1" aria-labelledby="t1">
+      <div class="pn-illu">
+        <svg viewBox="0 0 420 300" aria-hidden="true">
+          <rect x="10" y="10" width="400" height="280" rx="20" fill="#052a2e" fill-opacity=".4" stroke="#f4f8fb" stroke-opacity=".15"/>
+          <text x="30" y="42" font-family="Unbounded,sans-serif" font-size="12" fill="#5ef2d6">AIR EXTÉRIEUR</text>
+          <text x="262" y="42" font-family="Unbounded,sans-serif" font-size="12" fill="#c6f36b">INTÉRIEUR</text>
+          <path d="M210 30v250" stroke="#f4f8fb" stroke-opacity=".2" stroke-dasharray="4 6"/>
+          <rect x="40" y="110" width="130" height="96" rx="14" fill="#f4f8fb" fill-opacity=".1" stroke="#f4f8fb" stroke-opacity=".6" stroke-width="2"/>
+          <circle cx="92" cy="158" r="34" fill="none" stroke="#5ef2d6" stroke-width="2"/>
+          <g class="helice"><path d="M92 158l0-28 10 6zM92 158l24 14-10 6zM92 158l-24 14 0-12z" fill="#5ef2d6"/></g>
+          <path d="M140 126h18M140 140h18M140 154h18M140 168h18M140 182h18" stroke="#f4f8fb" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+          <path class="flux" d="M170 146 H250" stroke="#c6f36b" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path class="flux lent" d="M250 172 H170" stroke="#5ef2d6" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <rect x="250" y="120" width="60" height="80" rx="10" fill="#1b1e5c" fill-opacity=".7" stroke="#f4f8fb" stroke-opacity=".6" stroke-width="2"/>
+          <rect x="262" y="134" width="36" height="12" rx="3" fill="#5ef2d6" fill-opacity=".5"/>
+          <circle cx="280" cy="172" r="9" fill="none" stroke="#c6f36b" stroke-width="2"/>
+          <path d="M310 150 H340 V230 H360" stroke="#c6f36b" stroke-width="3" fill="none"/>
+          <rect x="330" y="222" width="66" height="34" rx="6" fill="none" stroke="#c6f36b" stroke-width="2"/>
+          <path d="M342 226v26M354 226v26M366 226v26M378 226v26" stroke="#c6f36b" stroke-width="2"/>
+          <path class="souffle" d="M346 214q5-7 0-14M366 214q5-7 0-14" stroke="#c6f36b" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <text x="40" y="236" font-family="Plus Jakarta Sans,sans-serif" font-size="12" fill="#b7cfd6">Unité extérieure</text>
+          <text x="236" y="222" font-family="Plus Jakarta Sans,sans-serif" font-size="12" fill="#b7cfd6">Module</text>
+          <text x="326" y="276" font-family="Plus Jakarta Sans,sans-serif" font-size="12" fill="#b7cfd6">Radiateurs</text>
+        </svg>
+      </div>
+      <div class="pn-texte">
+        <h3>Pompe à chaleur air / eau</h3>
+        <p>Elle capte les calories de l'air extérieur et les transmet à l'eau de votre circuit de chauffage. Une solution courante en remplacement d'une chaudière fioul ou gaz.</p>
+        <ul>
+          <li>Visite et étude des besoins de chauffage du logement</li>
+          <li>Choix et dimensionnement de la PAC et de son module</li>
+          <li>Raccordement au réseau de radiateurs ou au plancher chauffant</li>
+          <li>Mise en service, réglages et explications d'utilisation</li>
+        </ul>
+        <div class="prix"><span>Tarif</span><b>Sur devis</b></div>
+      </div>
+    </div>
+
+    <div class="verre panneau" role="tabpanel" id="p2" aria-labelledby="t2">
+      <div class="pn-illu">
+        <svg viewBox="0 0 420 300" aria-hidden="true">
+          <rect x="10" y="10" width="400" height="280" rx="20" fill="#052a2e" fill-opacity=".4" stroke="#f4f8fb" stroke-opacity=".15"/>
+          <rect x="70" y="60" width="280" height="70" rx="18" fill="#f4f8fb" fill-opacity=".14" stroke="#f4f8fb" stroke-opacity=".7" stroke-width="2"/>
+          <path d="M90 112h240" stroke="#f4f8fb" stroke-opacity=".4" stroke-width="2"/>
+          <circle cx="320" cy="82" r="5" fill="#c6f36b"/>
+          <g fill="none" stroke="#5ef2d6" stroke-width="3" stroke-linecap="round">
+            <path class="souffle" d="M110 150 q20 20 0 40 t0 40"/>
+            <path class="souffle" style="animation-delay:-.6s" d="M170 150 q20 20 0 40 t0 40"/>
+            <path class="souffle" style="animation-delay:-1.2s" d="M230 150 q20 20 0 40 t0 40"/>
+            <path class="souffle" style="animation-delay:-1.8s" d="M290 150 q20 20 0 40 t0 40"/>
+          </g>
+          <g transform="translate(340 200)" stroke="#c6f36b" stroke-width="2.4" stroke-linecap="round"><path d="M0-26v52M-22-13l44 26M-22 13l44-26"/><path d="M-6-20l6 6 6-6M-6 20l6-6 6 6"/></g>
+          <text x="70" y="270" font-family="Plus Jakarta Sans,sans-serif" font-size="12" fill="#b7cfd6">Split mural réversible : froid l'été, chaleur à la mi-saison</text>
+        </svg>
+      </div>
+      <div class="pn-texte">
+        <h3>Climatisation réversible</h3>
+        <p>Une PAC air / air qui rafraîchit en été et peut chauffer lorsque les températures sont douces. Idéale pour les chambres sous toiture ou les pièces de vie.</p>
+        <ul>
+          <li>Choix du nombre d'unités intérieures selon les pièces</li>
+          <li>Emplacement étudié pour le confort et la discrétion</li>
+          <li>Passage soigné des liaisons et des évacuations</li>
+          <li>Mise en service et prise en main de la télécommande</li>
+        </ul>
+        <div class="prix"><span>Tarif</span><b>Sur devis</b></div>
+      </div>
+    </div>
+
+    <div class="verre panneau" role="tabpanel" id="p3" aria-labelledby="t3">
+      <div class="pn-illu">
+        <svg viewBox="0 0 420 300" aria-hidden="true">
+          <rect x="10" y="10" width="400" height="280" rx="20" fill="#052a2e" fill-opacity=".4" stroke="#f4f8fb" stroke-opacity=".15"/>
+          <rect x="160" y="40" width="100" height="40" rx="12" fill="#f4f8fb" fill-opacity=".16" stroke="#f4f8fb" stroke-opacity=".7" stroke-width="2"/>
+          <g class="helice" style="transform-origin:210px 60px"><circle cx="210" cy="60" r="12" fill="none" stroke="#5ef2d6" stroke-width="2"/><path d="M210 60l0-10M210 60l9 5M210 60l-9 5" stroke="#5ef2d6" stroke-width="3" stroke-linecap="round"/></g>
+          <rect x="160" y="80" width="100" height="190" rx="40" fill="#1b1e5c" fill-opacity=".55" stroke="#5ef2d6" stroke-width="2"/>
+          <rect x="174" y="150" width="72" height="104" rx="30" fill="url(#ga)" opacity=".35"/>
+          <path d="M186 240c0-20 24-20 24-40s24-20 24-40" stroke="#c6f36b" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <g fill="none" stroke="#5ef2d6" stroke-width="2.4" stroke-linecap="round"><path class="souffle" d="M60 60 q14 -10 28 0 t28 0"/><path class="souffle" style="animation-delay:-1s" d="M70 90 q14 -10 28 0 t28 0"/></g>
+          <path class="flux" d="M260 230 H330 V200" stroke="#c6f36b" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M318 196h24l-4 -30h-16z" fill="#f4f8fb" fill-opacity=".2" stroke="#f4f8fb" stroke-opacity=".6"/>
+          <text x="40" y="130" font-family="Plus Jakarta Sans,sans-serif" font-size="12" fill="#b7cfd6">Air ambiant</text>
+          <text x="296" y="262" font-family="Plus Jakarta Sans,sans-serif" font-size="12" fill="#b7cfd6">Eau chaude</text>
+        </svg>
+      </div>
+      <div class="pn-texte">
+        <h3>Chauffe-eau thermodynamique</h3>
+        <p>Un ballon équipé d'une petite pompe à chaleur qui utilise l'air ambiant ou extérieur pour chauffer l'eau sanitaire. Il remplace avantageusement un cumulus électrique.</p>
+        <ul>
+          <li>Évaluation de vos besoins en eau chaude</li>
+          <li>Choix de l'emplacement (garage, buanderie, cave…)</li>
+          <li>Dépose de l'ancien ballon et raccordements</li>
+          <li>Réglage des modes de fonctionnement</li>
+        </ul>
+        <div class="prix"><span>Tarif</span><b>Sur devis</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHODE -->
+<section class="sec" id="methode">
+  <div class="wrap">
+    <div class="tete rv">
+      <span class="surtitre">Comment ça se passe</span>
+      <h2>De votre appel à la mise en service, en quatre temps.</h2>
+    </div>
+    <div class="etapes">
+      <div class="etape rv"><span class="num">1</span><h3>Premier échange</h3><p>Vous appelez ou remplissez le formulaire : on fait le point sur votre logement et votre projet.</p></div>
+      <div class="etape rv"><span class="num">2</span><h3>Visite technique</h3><p>Relevés sur place, état du chauffage existant, emplacement possible des équipements.</p></div>
+      <div class="etape rv"><span class="num">3</span><h3>Devis détaillé</h3><p>Une proposition claire, avec le matériel choisi et le déroulé de l'intervention.</p></div>
+      <div class="etape rv"><span class="num">4</span><h3>Pose et mise en service</h3><p>Installation, réglages, essais et explications pour bien utiliser votre nouvel équipement.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- A PROPOS -->
+<section class="sec" id="apropos" style="padding-top:30px">
+  <div class="wrap apropos">
+    <div class="verre ap-illu rv">
+      <svg viewBox="0 0 320 320" aria-hidden="true" style="width:100%;max-width:380px">
+        <circle cx="160" cy="160" r="140" fill="none" stroke="#5ef2d6" stroke-opacity=".25" stroke-width="2" stroke-dasharray="4 8"/>
+        <circle cx="160" cy="160" r="104" fill="#5ef2d6" fill-opacity=".06" stroke="#f4f8fb" stroke-opacity=".2"/>
+        <!-- carte schématique nord de Metz -->
+        <path d="M120 40 C 140 90, 110 130, 140 170 S 150 250, 130 290" fill="none" stroke="#5ef2d6" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+        <text x="96" y="70" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#5ef2d6" transform="rotate(-70 96 70)">Moselle</text>
+        <circle cx="196" cy="118" r="9" fill="#c6f36b"/><text x="210" y="122" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="13" fill="#f4f8fb">Semécourt</text>
+        <circle cx="170" cy="150" r="9" fill="#5ef2d6"/><text x="184" y="155" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="12" fill="#f4f8fb">Maizières-lès-Metz</text>
+        <circle cx="160" cy="250" r="6" fill="none" stroke="#f4f8fb" stroke-width="2"/><text x="172" y="255" font-family="Plus Jakarta Sans,sans-serif" font-size="12" fill="#b7cfd6">Metz</text>
+        <path d="M160 244 V170" stroke="#f4f8fb" stroke-opacity=".3" stroke-dasharray="3 5"/>
+        <circle cx="183" cy="134" r="60" fill="none" stroke="#c6f36b" stroke-opacity=".5" stroke-width="2" stroke-dasharray="2 6"/>
+      </svg>
+    </div>
+    <div class="ap-texte rv">
+      <span class="surtitre">À propos</span>
+      <h2>Pro Technique, l'énergie de l'air au nord de Metz.</h2>
+      <p><strong>Pro Technique</strong> est une entreprise d'installation spécialisée dans les pompes à chaleur, la climatisation et les chauffe-eau thermodynamiques, référencée à Semécourt et à Maizières-lès-Metz (57280).</p>
+      <p>Elle est qualifiée <strong>QualiPAC Chauffage</strong> et <strong>QualiPAC CET</strong>, et intervient aussi sur la ventilation (VMC), un élément souvent oublié mais essentiel au confort d'une maison bien chauffée.</p>
+      <p>Son approche est simple : comprendre votre logement avant de proposer un équipement, puis le poser avec soin pour qu'il fonctionne bien, longtemps.</p>
+      <div class="fiche">
+        <div><small>Spécialités</small><span>PAC, clim, CET, VMC</span></div>
+        <div><small>Qualifications</small><span>QualiPAC Chauffage · CET</span></div>
+        <div><small>Secteur</small><span>Semécourt, Maizières-lès-Metz</span></div>
+        <div><small>Contact</small><span>06 61 99 37 83</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section class="sec" style="padding-top:30px" aria-label="Avis clients">
+  <div class="wrap">
+    <div class="verre avis rv">
+      <div class="etoiles" aria-hidden="true"><svg viewBox="0 0 64 64" style="width:72px;height:72px" fill="none"><path d="M10 14h44a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H28l-12 10v-10h-6a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="rgba(94,242,214,.14)" stroke="#5ef2d6" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 28h24M20 36h16" stroke="#c6f36b" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+      <div>
+        <span class="surtitre">Avis clients</span>
+        <h2>Les avis de vos clients s'afficheront ici.</h2>
+        <p>Cet emplacement accueillera vos avis Google une fois le site en ligne. En attendant, retrouvez Pro Technique dans l'annuaire des installateurs.</p>
+      </div>
+      <a class="btn btn-verre" href="https://www.hellowatt.fr/chauffage/chauffagistes/moselle/maizieres-les-metz" target="_blank" rel="noopener">Voir la fiche annuaire</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap faq-grille">
+    <div class="tete rv" style="margin-bottom:0">
+      <span class="surtitre">Questions fréquentes</span>
+      <h2>Vos questions sur la pompe à chaleur.</h2>
+      <p>Des réponses générales pour y voir plus clair. Pour votre cas précis, le plus simple reste d'appeler.</p>
+      <div class="actions" style="margin-top:22px"><a class="btn btn-plein" href="tel:+33661993783">06 61 99 37 83</a></div>
+    </div>
+    <div class="faq-liste">
+      <div class="q rv"><button aria-expanded="false">Une pompe à chaleur fonctionne-t-elle en hiver en Moselle&nbsp;?<i></i></button><div class="rep"><p>Oui. Les pompes à chaleur actuelles sont conçues pour fonctionner par temps froid. Leur rendement baisse quand il gèle fort, c'est pourquoi le dimensionnement selon votre logement et votre région est essentiel.</p></div></div>
+      <div class="q rv"><button aria-expanded="false">Puis-je garder mes radiateurs actuels&nbsp;?<i></i></button><div class="rep"><p>Souvent oui, avec une PAC air / eau. Selon le type de radiateurs et la température d'eau nécessaire, on vérifie lors de la visite si votre réseau est compatible ou s'il faut l'adapter.</p></div></div>
+      <div class="q rv"><button aria-expanded="false">Existe-t-il des aides pour installer une PAC&nbsp;?<i></i></button><div class="rep"><p>Des aides publiques existent pour certains travaux de rénovation énergétique, sous conditions et lorsqu'ils sont réalisés par un professionnel qualifié. Leurs montants et critères évoluent : nous vous conseillons de vérifier votre éligibilité sur les sites officiels avant de vous engager.</p></div></div>
+      <div class="q rv"><button aria-expanded="false">Où installer un chauffe-eau thermodynamique&nbsp;?<i></i></button><div class="rep"><p>Dans un local non chauffé et suffisamment volumineux (garage, cave, buanderie), ou raccordé à l'extérieur par des gaines selon le modèle. L'emplacement est étudié pour le bruit et l'efficacité.</p></div></div>
+      <div class="q rv"><button aria-expanded="false">Une PAC doit-elle être entretenue&nbsp;?<i></i></button><div class="rep"><p>Oui, un entretien régulier est recommandé et, selon la puissance et le fluide de l'appareil, un contrôle périodique peut être obligatoire. Il permet de conserver de bonnes performances et de prolonger la durée de vie.</p></div></div>
+      <div class="q rv"><button aria-expanded="false">Pourquoi parler de VMC avec une pompe à chaleur&nbsp;?<i></i></button><div class="rep"><p>Une bonne ventilation évite l'humidité et les moisissures, et contribue au confort global du logement. Lors d'une rénovation du chauffage, c'est un bon moment pour vérifier l'état de la ventilation.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="tete rv">
+      <span class="surtitre">Contact & devis</span>
+      <h2>Parlons de votre projet.</h2>
+      <p>Décrivez votre logement et votre besoin : Pro Technique vous recontacte pour organiser une visite.</p>
+    </div>
+    <div class="contact">
+      <div class="verre infos rv">
+        <h3>Coordonnées</h3>
+        <div class="ligne"><svg viewBox="0 0 24 24" fill="none" stroke="#5ef2d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><div><small>Téléphone</small><a href="tel:+33661993783">06 61 99 37 83</a></div></div>
+        <div class="ligne"><svg viewBox="0 0 24 24" fill="none" stroke="#5ef2d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 7 10-7"/></svg><div><small>Email</small><a href="mailto:pro-technique@outlook.fr">pro-technique@outlook.fr</a></div></div>
+        <div class="ligne"><svg viewBox="0 0 24 24" fill="none" stroke="#5ef2d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><small>Zone d'intervention</small><span>Semécourt, Maizières-lès-Metz et environs (nord de Metz)</span></div></div>
+        <a class="btn btn-verre" href="https://www.google.com/maps/search/?api=1&query=Maizi%C3%A8res-l%C3%A8s-Metz%2057280" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg>Itinéraire</a>
+        <div>
+          <div class="ligne" style="margin-bottom:10px"><svg viewBox="0 0 24 24" fill="none" stroke="#5ef2d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><small>Horaires</small><span>Sur rendez-vous</span></div></div>
+          <ul class="horaires" id="horaires">
+            <li data-j="1"><span>Lundi</span><span>Sur rendez-vous</span></li>
+            <li data-j="2"><span>Mardi</span><span>Sur rendez-vous</span></li>
+            <li data-j="3"><span>Mercredi</span><span>Sur rendez-vous</span></li>
+            <li data-j="4"><span>Jeudi</span><span>Sur rendez-vous</span></li>
+            <li data-j="5"><span>Vendredi</span><span>Sur rendez-vous</span></li>
+            <li data-j="6"><span>Samedi</span><span>À confirmer</span></li>
+            <li data-j="0"><span>Dimanche</span><span>Fermé</span></li>
+          </ul>
+          <p class="note-h" style="margin-top:8px">Horaires à confirmer – appelez pour convenir d'un rendez-vous.</p>
+        </div>
+      </div>
+      <form class="verre rv" id="form" novalidate>
+        <h3>Demande de devis</h3>
+        <div><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" placeholder="Votre nom"></div>
+        <div><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="06 …"></div>
+        <div class="plein"><label for="ville">Commune</label><input id="ville" name="ville" placeholder="Ex. Semécourt, Maizières-lès-Metz, Talange…"></div>
+        <div class="plein"><label for="projet">Votre projet</label>
+          <select id="projet" name="projet">
+            <option>Pompe à chaleur air / eau</option>
+            <option>Climatisation réversible</option>
+            <option>Chauffe-eau thermodynamique</option>
+            <option>Ventilation (VMC)</option>
+            <option>Entretien d'une PAC</option>
+            <option>Autre demande</option>
+          </select></div>
+        <div class="plein"><label for="msg">Message</label><textarea id="msg" name="msg" placeholder="Type de logement, surface, chauffage actuel…"></textarea></div>
+        <div class="plein"><button class="btn btn-plein" type="submit" style="width:100%">Envoyer ma demande</button></div>
+        <p class="msg-demo" id="msgDemo" role="status">Maquette de démonstration : votre logiciel de messagerie s'ouvre avec la demande pré-remplie.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap pied">
+    <div>
+      <a class="logo" href="#accueil" style="margin-bottom:14px"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="12" fill="url(#lg)"/><circle cx="20" cy="20" r="11" fill="none" stroke="#052a2e" stroke-width="2.4"/><path d="M20 20 L20 10 A10 10 0 0 1 28.5 15Z M20 20 L28.7 25 A10 10 0 0 1 20 30Z M20 20 L11.4 25 A10 10 0 0 1 11.4 15Z" fill="#052a2e"/></svg><span><b>Pro Technique</b><small>Pompes à chaleur · Clim</small></span></a>
+      <p>Installateur de pompes à chaleur, climatisation, chauffe-eau thermodynamique et VMC. Qualifié QualiPAC Chauffage et QualiPAC CET.</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul><li><a href="tel:+33661993783">06 61 99 37 83</a></li><li><a href="mailto:pro-technique@outlook.fr">pro-technique@outlook.fr</a></li></ul>
+    </div>
+    <div>
+      <h4>Horaires</h4>
+      <ul><li>Lundi – vendredi</li><li>Sur rendez-vous</li><li>Horaires à confirmer</li></ul>
+    </div>
+    <div>
+      <h4>Zone</h4>
+      <ul><li>Semécourt</li><li>Maizières-lès-Metz (57280)</li><li>Nord de Metz et environs</li></ul>
+    </div>
+  </div>
+  <p class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</p>
+</footer>
+
+<a class="flottant" href="tel:+33661993783" aria-label="Appeler Pro Technique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Appeler</a>
+
+<script>
+(function(){
+  var b=document.getElementById('burger'),m=document.getElementById('menu');
+  b.addEventListener('click',function(){var o=m.classList.toggle('ouvert');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');});
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('ouvert');b.setAttribute('aria-expanded','false');});});
+
+  var tabs=document.querySelectorAll('.onglet');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected','false');document.getElementById(x.getAttribute('aria-controls')).classList.remove('actif');});
+    t.setAttribute('aria-selected','true');var p=document.getElementById(t.getAttribute('aria-controls'));p.classList.add('actif');p.classList.add('vu');
+  });});
+
+  document.querySelectorAll('.q button').forEach(function(btn){btn.addEventListener('click',function(){
+    var q=btn.parentElement,r=q.querySelector('.rep'),o=q.classList.toggle('ouvert');
+    btn.setAttribute('aria-expanded',o);r.style.maxHeight=o?r.scrollHeight+'px':'0';
+  });});
+
+  var j=new Date().getDay();
+  document.querySelectorAll('#horaires li').forEach(function(li){if(+li.dataset.j===j)li.classList.add('auj');});
+
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.target;
+    var corps='Nom : '+f.nom.value+'\nTéléphone : '+f.tel.value+'\nCommune : '+f.ville.value+'\nProjet : '+f.projet.value+'\n\n'+f.msg.value;
+    document.getElementById('msgDemo').classList.add('vu');
+    window.location.href='mailto:pro-technique@outlook.fr?subject='+encodeURIComponent('Demande de devis – '+f.projet.value)+'&body='+encodeURIComponent(corps);
+  });
+
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('vu')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pereira Construction – Chauffagiste à Semécourt (Moselle)</title>
+<meta name="description" content="Pereira Construction, chauffagiste à Semécourt, au nord de Metz : chaudière gaz ou fioul, pompe à chaleur, climatisation et chauffe-eau thermodynamique. Qualifié QUALIBAT et QualiPAC.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#0e1520;
+  --nuit-2:#121b29;
+  --ardoise:#1c2635;
+  --ardoise-2:#243145;
+  --cuivre:#d08b6a;
+  --cuivre-clair:#e7b296;
+  --sable:#e9dccb;
+  --blanc:#f6f2ec;
+  --gris:#a6adb8;
+  --filet:rgba(208,139,106,.32);
+  --filet-fin:rgba(208,139,106,.16);
+  --serif:'Marcellus','Trajan Pro','Times New Roman',serif;
+  --sans:'Outfit','Segoe UI',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--nuit);color:var(--blanc);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.15;margin:0;letter-spacing:.01em}
+p{margin:0 0 1em}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.sur{display:inline-flex;align-items:center;gap:.9rem;font-size:.72rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--cuivre)}
+.sur::before{content:"";width:34px;height:1px;background:var(--cuivre)}
+.rom{font-family:var(--serif);color:var(--cuivre);letter-spacing:.12em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.65em;padding:1em 1.8em;font-family:var(--sans);font-size:.8rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border:1px solid var(--cuivre);border-radius:999px;transition:transform .3s,box-shadow .3s,background .3s,color .3s;cursor:pointer}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-plein{background:linear-gradient(135deg,#e6ac8d,#c97d5b 60%,#dd9c7b);color:#1a1310}
+.btn-plein:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px rgba(208,139,106,.7)}
+.btn-trait{background:transparent;color:var(--sable)}
+.btn-trait:hover{background:rgba(208,139,106,.12);color:var(--blanc);transform:translateY(-2px)}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
+.nav.scrolled,.nav.ouvert{background:rgba(14,21,32,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--filet-fin)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:.8rem;text-decoration:none}
+.logo svg{width:40px;height:40px}
+.logo b{font-family:var(--serif);font-weight:400;font-size:1.3rem;letter-spacing:.08em;display:block;line-height:1}
+.logo small{display:block;font-size:.58rem;letter-spacing:.36em;text-transform:uppercase;color:var(--cuivre);margin-top:.35rem}
+.menu{display:flex;align-items:center;gap:1.9rem;list-style:none;margin:0;padding:0}
+.menu a{text-decoration:none;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);position:relative;padding:.35rem 0;transition:color .3s}
+.menu a:not(.btn)::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--cuivre);transition:right .35s}
+.menu a:not(.btn):hover{color:var(--sable)}
+.menu a:not(.btn):hover::after{right:0}
+.menu .btn{padding:.7em 1.3em;color:#1a1310}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--filet);background:transparent;cursor:pointer;position:relative}
+.burger span{position:absolute;left:13px;right:13px;height:1px;background:var(--sable);transition:transform .35s,opacity .3s}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:22.5px}.burger span:nth-child(3){top:28px}
+.nav.ouvert .burger span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.nav.ouvert .burger span:nth-child(2){opacity:0}
+.nav.ouvert .burger span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:110px 0 70px;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 50% 40%,rgba(208,139,106,.22),transparent 65%),radial-gradient(ellipse 120% 80% at 50% 110%,#1a2436,transparent 60%),var(--nuit)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(233,220,203,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(233,220,203,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 75%)}
+.hero-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.hero-ill{width:min(720px,100%);margin:0 auto 1.4rem}
+.hero-ill .trait{fill:none;stroke:var(--cuivre);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.hero-ill .fin{fill:none;stroke:rgba(208,139,106,.45);stroke-width:.8}
+.hero-ill .flux{fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:6 10;animation:flux 2.4s linear infinite}
+.hero-ill .chaud{stroke:#f0a07a}
+.hero-ill .froid{stroke:#8fb4d8;animation-direction:reverse}
+.hero-ill .helice{transform-origin:center;transform-box:fill-box;animation:tourne 3s linear infinite}
+.hero-ill .flamme{transform-origin:bottom;transform-box:fill-box;animation:flamme 1.6s ease-in-out infinite}
+.hero-ill .dessin{stroke-dasharray:1400;stroke-dashoffset:1400;animation:dessin 3.2s ease forwards .2s}
+@keyframes flux{to{stroke-dashoffset:-32}}
+@keyframes tourne{to{transform:rotate(360deg)}}
+@keyframes flamme{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.82)}}
+@keyframes dessin{to{stroke-dashoffset:0}}
+.hero .sur{margin-bottom:1.1rem}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.4rem);letter-spacing:.06em;line-height:1.02}
+.hero h1 em{display:block;font-style:normal;font-size:.38em;letter-spacing:.42em;color:var(--cuivre-clair);margin-top:.7rem}
+.hero .accroche{max-width:640px;margin:1.4rem auto 2rem;font-size:1.12rem;color:var(--sable)}
+.hero .btns{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+.medaillons{display:flex;flex-wrap:wrap;justify-content:center;gap:1.4rem;margin-top:2.6rem}
+.med{width:132px;height:132px;border-radius:50%;border:1px solid var(--filet);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;position:relative;background:radial-gradient(circle at 50% 30%,rgba(208,139,106,.12),transparent 70%)}
+.med::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1px dashed rgba(208,139,106,.28)}
+.med .rom{font-size:.72rem}
+.med b{font-family:var(--serif);font-weight:400;font-size:1rem;letter-spacing:.06em;margin:.2rem 0;color:var(--blanc)}
+.med span{font-size:.66rem;letter-spacing:.08em;line-height:1.35;color:var(--gris)}
+
+/* CONFIANCE */
+.confiance{border-top:1px solid var(--filet-fin);border-bottom:1px solid var(--filet-fin);background:var(--nuit-2)}
+.confiance .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.conf{padding:1.6rem 1.4rem;display:flex;gap:1rem;align-items:center;border-left:1px solid var(--filet-fin)}
+.conf:first-child{border-left:0}
+.conf svg{width:34px;height:34px;flex:none;stroke:var(--cuivre);fill:none;stroke-width:1.3}
+.conf b{display:block;font-family:var(--serif);font-weight:400;font-size:1.05rem;letter-spacing:.03em}
+.conf span{font-size:.84rem;color:var(--gris)}
+
+/* SECTIONS */
+section{position:relative}
+.bloc{padding:110px 0}
+.titre{max-width:720px;margin-bottom:3.4rem}
+.titre.centre{margin-inline:auto;text-align:center}
+.titre.centre .sur::after{content:"";width:34px;height:1px;background:var(--cuivre)}
+.titre h2{font-size:clamp(2rem,4vw,3.1rem);margin-top:1rem}
+.titre p{color:var(--gris);margin-top:1.1rem;font-size:1.04rem}
+
+/* SERVICES */
+.services{background:linear-gradient(180deg,var(--nuit),var(--ardoise) 140%)}
+.grille-serv{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--filet-fin);border:1px solid var(--filet-fin)}
+.serv{background:var(--nuit);padding:2.4rem 2rem 2.2rem;position:relative;transition:background .4s}
+.serv:hover{background:#131d2c}
+.serv .num{position:absolute;top:1.4rem;right:1.6rem;font-size:.85rem}
+.serv svg{width:54px;height:54px;stroke:var(--cuivre);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:1.4rem;transition:transform .5s}
+.serv:hover svg{transform:translateY(-4px)}
+.serv h3{font-size:1.32rem;margin-bottom:.6rem}
+.serv p{color:var(--gris);font-size:.95rem;margin:0}
+.serv::after{content:"";position:absolute;left:2rem;right:2rem;bottom:0;height:2px;background:linear-gradient(90deg,var(--cuivre),transparent);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.serv:hover::after{transform:scaleX(1)}
+
+/* POURQUOI */
+.pourquoi{background:var(--ardoise)}
+.pq-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:5rem;align-items:center}
+.pq-ill{border:1px solid var(--filet-fin);padding:2rem;position:relative}
+.pq-ill::before,.pq-ill::after{content:"";position:absolute;width:22px;height:22px;border:1px solid var(--cuivre)}
+.pq-ill::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.pq-ill::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.atouts{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem 2.6rem}
+.atout .rom{font-size:1.6rem;display:block;margin-bottom:.4rem}
+.atout h3{font-size:1.2rem;margin-bottom:.5rem}
+.atout p{color:var(--gris);font-size:.95rem;margin:0}
+
+/* ETAPES */
+.etapes{background:var(--nuit)}
+.ligne-etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;position:relative}
+.ligne-etapes::before{content:"";position:absolute;top:38px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--cuivre),transparent)}
+.etape{text-align:center;position:relative}
+.etape .rond{width:76px;height:76px;border-radius:50%;border:1px solid var(--cuivre);background:var(--nuit);display:flex;align-items:center;justify-content:center;margin:0 auto 1.4rem;font-family:var(--serif);font-size:1.5rem;color:var(--cuivre-clair);transition:background .4s,color .4s}
+.etape:hover .rond{background:var(--cuivre);color:var(--nuit)}
+.etape h3{font-size:1.18rem;margin-bottom:.5rem}
+.etape p{color:var(--gris);font-size:.94rem;max-width:260px;margin:0 auto}
+
+/* A PROPOS */
+.apropos{background:var(--sable);color:#1f2633}
+.apropos .sur{color:#a35f40}.apropos .sur::before{background:#a35f40}
+.ap-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;align-items:center}
+.apropos h2{font-size:clamp(2rem,4vw,3rem);margin:1rem 0 1.6rem;color:#141b27}
+.apropos p{color:#3b4250}
+.apropos p.lettrine::first-letter{font-family:var(--serif);float:left;font-size:4.2rem;line-height:.85;padding:.35rem .6rem 0 0;color:#a35f40}
+.fiche{background:var(--blanc);border:1px solid rgba(163,95,64,.3);padding:2.2rem;box-shadow:0 30px 60px -30px rgba(14,21,32,.35)}
+.fiche h3{font-size:1.2rem;color:#141b27;margin-bottom:1.2rem;letter-spacing:.08em}
+.fiche dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.8rem 1.2rem;font-size:.94rem}
+.fiche dt{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#a35f40;padding-top:.25rem}
+.fiche dd{margin:0;color:#283040}
+
+/* SOLUTIONS (section metier) */
+.solutions{background:linear-gradient(180deg,var(--nuit),var(--nuit-2))}
+.planches{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.planche{border:1px solid var(--filet-fin);background:linear-gradient(180deg,#131c2a,#0f1622);transition:border-color .4s,transform .4s}
+.planche:hover{border-color:var(--cuivre);transform:translateY(-4px)}
+.planche .vue{aspect-ratio:1/1;border-bottom:1px solid var(--filet-fin);display:flex;align-items:center;justify-content:center;padding:1.4rem;background:radial-gradient(circle at 50% 60%,rgba(208,139,106,.1),transparent 70%)}
+.planche .vue svg{width:100%;height:100%;stroke:var(--cuivre);fill:none;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.planche .leg{padding:1.2rem 1.3rem 1.4rem}
+.planche .rom{font-size:.78rem}
+.planche h3{font-size:1.1rem;margin:.3rem 0 .4rem}
+.planche p{font-size:.88rem;color:var(--gris);margin:0 0 .8rem}
+.devis{display:inline-block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cuivre-clair);border:1px solid var(--filet);padding:.3rem .75rem;border-radius:999px}
+
+/* AVIS */
+.avis{background:var(--ardoise);text-align:center}
+.avis-carte{max-width:760px;margin:0 auto;border:1px solid var(--filet);padding:3.2rem 2.4rem;position:relative}
+.avis-carte .etoiles{display:flex;gap:.5rem;justify-content:center;margin-bottom:1.4rem}
+.avis-carte .etoiles svg{width:26px;height:26px;fill:none;stroke:var(--cuivre);stroke-width:1.2}
+.avis-carte h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:1rem}
+.avis-carte p{color:var(--gris);max-width:560px;margin:0 auto 1.6rem}
+
+/* FAQ */
+.faq{background:var(--nuit)}
+.faq-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:5rem;align-items:start}
+.q{border-top:1px solid var(--filet-fin)}
+.q:last-child{border-bottom:1px solid var(--filet-fin)}
+.q button{width:100%;background:none;border:0;color:var(--blanc);text-align:left;font-family:var(--serif);font-size:1.15rem;padding:1.4rem 3rem 1.4rem 0;cursor:pointer;position:relative;display:flex;gap:1.2rem;align-items:baseline}
+.q button .rom{font-size:.85rem;min-width:2.2rem}
+.q button::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;border-right:1px solid var(--cuivre);border-bottom:1px solid var(--cuivre);transform:translateY(-70%) rotate(45deg);transition:transform .35s}
+.q.ouvert button::after{transform:translateY(-30%) rotate(-135deg)}
+.q button:hover{color:var(--cuivre-clair)}
+.rep{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.rep p{color:var(--gris);padding:0 0 1.4rem 3.4rem;margin:0;font-size:.96rem}
+
+/* HORAIRES / CONTACT */
+.contact{background:linear-gradient(180deg,var(--nuit-2),var(--ardoise))}
+.ct-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:3rem;align-items:start}
+.carte{border:1px solid var(--filet-fin);background:rgba(14,21,32,.6);padding:2.4rem}
+.carte h3{font-size:1.4rem;margin-bottom:1.4rem}
+.horaires{list-style:none;margin:0 0 1.2rem;padding:0}
+.horaires li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem .9rem;border-bottom:1px solid var(--filet-fin);font-size:.95rem;color:var(--gris);transition:background .3s}
+.horaires li span:first-child{color:var(--sable)}
+.horaires li span:last-child{white-space:nowrap;text-align:right}
+.horaires li.auj{background:rgba(208,139,106,.14);border-left:2px solid var(--cuivre);color:var(--blanc)}
+.horaires li.auj span:first-child::after{content:" · aujourd'hui";font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cuivre-clair)}
+.note{font-size:.84rem;color:var(--gris);font-style:italic}
+.coord{margin-top:1.8rem;display:grid;gap:1rem}
+.coord a,.coord div{display:flex;gap:.9rem;align-items:flex-start;text-decoration:none;color:var(--sable);font-size:.98rem;word-break:break-word}
+.coord svg{width:22px;height:22px;flex:none;stroke:var(--cuivre);fill:none;stroke-width:1.3;margin-top:.15rem}
+.coord a:hover{color:var(--cuivre-clair)}
+.carte .btn{margin-top:1.6rem}
+form .champs{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+form .plein{grid-column:1/-1}
+label{display:block;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cuivre);margin-bottom:.45rem}
+input,select,textarea{width:100%;background:rgba(246,242,236,.04);border:1px solid var(--filet-fin);border-bottom-color:var(--filet);color:var(--blanc);font-family:var(--sans);font-size:1rem;font-weight:300;padding:.85rem 1rem;border-radius:2px;transition:border-color .3s,background .3s}
+select option{background:var(--ardoise)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cuivre);background:rgba(208,139,106,.06)}
+textarea{min-height:130px;resize:vertical}
+form .btn{margin-top:1.4rem;width:100%}
+.msg-demo{display:none;margin-top:1rem;padding:1rem 1.2rem;border:1px solid var(--cuivre);color:var(--cuivre-clair);font-size:.92rem;text-align:center}
+.msg-demo.on{display:block}
+
+/* FOOTER */
+footer{background:#0a1018;border-top:1px solid var(--filet-fin);padding:80px 0 0}
+.ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3.4rem}
+footer h4{font-size:.74rem;font-family:var(--sans);font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--cuivre);margin-bottom:1.2rem}
+footer p,footer li{color:var(--gris);font-size:.92rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+footer a{text-decoration:none;transition:color .3s}
+footer a:hover{color:var(--cuivre-clair)}
+.ft-bas{border-top:1px solid var(--filet-fin);padding:1.4rem 0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:#7d8592}
+.demo{background:#070b11;color:#8c939e;text-align:center;font-size:.78rem;padding:.9rem 20px;letter-spacing:.03em}
+
+/* FLOTTANT */
+.appel-flottant{display:none;position:fixed;right:18px;bottom:18px;z-index:70;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#e6ac8d,#c97d5b);align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(208,139,106,.8)}
+.appel-flottant svg{width:26px;height:26px;stroke:#1a1310;fill:none;stroke-width:1.8}
+.appel-flottant::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--cuivre);animation:onde 2.2s ease-out infinite}
+@keyframes onde{from{transform:scale(1);opacity:.9}to{transform:scale(1.6);opacity:0}}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.rv.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .hero-ill .dessin{stroke-dashoffset:0}
+  html{scroll-behavior:auto}
+}
+
+/* RESPONSIVE */
+@media (max-width:1020px){
+  .grille-serv{grid-template-columns:1fr 1fr}
+  .planches{grid-template-columns:1fr 1fr}
+  .pq-grid,.ap-grid,.faq-grid,.ct-grid{grid-template-columns:1fr;gap:3rem}
+  .ft-grid{grid-template-columns:1fr 1fr}
+  .confiance .wrap{grid-template-columns:1fr 1fr}
+  .conf:nth-child(3){border-left:0}
+  .conf:nth-child(n+3){border-top:1px solid var(--filet-fin)}
+  .ligne-etapes{grid-template-columns:1fr 1fr;row-gap:3rem}
+  .ligne-etapes::before{display:none}
+}
+@media (max-width:860px){
+  .burger{display:block}
+  .menu{position:fixed;top:74px;left:0;right:0;flex-direction:column;gap:0;background:rgba(14,21,32,.98);border-bottom:1px solid var(--filet-fin);padding:1rem 20px 1.6rem;transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .35s,transform .35s,visibility .35s}
+  .nav.ouvert .menu{opacity:1;visibility:visible;transform:none}
+  .menu li{width:100%;border-bottom:1px solid var(--filet-fin)}
+  .menu li:last-child{border:0;margin-top:1rem}
+  .menu a:not(.btn){display:block;padding:1rem 0;font-size:.85rem}
+  .menu .btn{width:100%}
+  .appel-flottant{display:flex}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .bloc{padding:80px 0}
+  .hero{padding-top:96px}
+  .hero h1{letter-spacing:.03em}
+  .hero h1 em{letter-spacing:.26em}
+  .hero .btns{flex-direction:column;width:100%;max-width:340px}
+  .med{width:108px;height:108px;padding:8px}
+  .med b{font-size:.86rem}
+  .med span{font-size:.54rem;letter-spacing:0}
+  .medaillons{gap:.7rem}
+  .grille-serv,.planches,.atouts,.ligne-etapes{grid-template-columns:1fr}
+  .confiance .wrap{grid-template-columns:1fr}
+  .conf{border-left:0!important;border-top:1px solid var(--filet-fin)}
+  .conf:first-child{border-top:0}
+  form .champs{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr;gap:2.2rem}
+  .carte{padding:1.6rem}
+  .fiche{padding:1.6rem}
+  .rep p{padding-left:0}
+  .avis-carte{padding:2.4rem 1.4rem}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#accueil" class="logo" aria-label="Pereira Construction, accueil">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#d08b6a" stroke-width="1"/><path d="M10 21 20 12l10 9M13 19v10h14V19" fill="none" stroke="#d08b6a" stroke-width="1.3" stroke-linejoin="round"/><path d="M20 28c-2.2 0-3.4-1.6-3.4-3.3 0-2 2-3 2.4-5 .9 1 1.4 1.9 1.4 2.8.6-.5 1-1.1 1.1-1.8 1.2 1.1 1.9 2.4 1.9 3.9 0 1.9-1.4 3.4-3.4 3.4Z" fill="#d08b6a"/></svg>
+      <span><b>PEREIRA</b><small>Construction · Chauffage</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#solutions">Équipements</a></li>
+      <li><a href="#methode">Méthode</a></li>
+      <li><a href="#apropos">L'entreprise</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact" class="btn btn-plein">Devis</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <div class="wrap hero-in">
+    <svg class="hero-ill" viewBox="0 0 720 330" role="img" aria-label="Maison contemporaine en coupe avec chaudière, pompe à chaleur et chauffe-eau thermodynamique">
+      <!-- sol -->
+      <path class="fin" d="M20 296h680"/>
+      <path class="fin" d="M40 304h640" opacity=".5"/>
+      <!-- maison : toit monopente -->
+      <path class="trait dessin" d="M150 296V118L470 70v226M150 118l-24 4M470 70l26-4"/>
+      <path class="trait" d="M150 196h320" opacity=".7"/>
+      <!-- vitrage -->
+      <path class="fin" d="M380 120v62h70v-62zM415 120v62"/>
+      <path class="fin" d="M380 214v72h70v-72zM415 214v72"/>
+      <!-- escalier -->
+      <path class="fin" d="M300 296v-16h16v-16h16v-16h16v-16h16v-16h16" />
+      <!-- radiateur / plancher -->
+      <path class="fin" d="M170 286h190" stroke-dasharray="3 5"/>
+      <path class="trait" d="M330 150h36v30h-36zM336 150v30M342 150v30M348 150v30M354 150v30M360 150v30" stroke-width="1"/>
+      <!-- chaudière murale -->
+      <rect class="trait" x="178" y="214" width="52" height="66" rx="4"/>
+      <circle class="trait" cx="204" cy="236" r="9"/>
+      <path class="fin" d="M186 266h36M186 272h36"/>
+      <path class="flamme" d="M204 243c-3 0-5-2-5-4.6 0-2.7 2.6-4 3.2-6.8 1.2 1.3 1.9 2.6 1.9 3.8.8-.7 1.3-1.5 1.5-2.4 1.6 1.5 2.6 3.2 2.6 5.3 0 2.6-1.9 4.7-4.2 4.7Z" fill="#d08b6a"/>
+      <!-- ballon thermodynamique -->
+      <rect class="trait" x="250" y="212" width="40" height="76" rx="18"/>
+      <path class="fin" d="M256 232h28M256 246h28"/>
+      <circle class="trait" cx="270" cy="222" r="5"/>
+      <!-- PAC extérieure -->
+      <rect class="trait" x="520" y="232" width="118" height="64" rx="4"/>
+      <circle class="trait" cx="560" cy="264" r="22"/>
+      <g class="helice"><path d="M560 264c0-12 6-18 10-18M560 264c10 6 13 14 11 18M560 264c-10 6-18 4-20 0" fill="none" stroke="#d08b6a" stroke-width="1.3" stroke-linecap="round"/><circle cx="560" cy="264" r="3" fill="#d08b6a"/></g>
+      <path class="fin" d="M596 246h30M596 256h30M596 266h30M596 276h30"/>
+      <!-- clim split -->
+      <rect class="trait" x="180" y="138" width="80" height="22" rx="6"/>
+      <path class="fin" d="M188 154h64"/>
+      <path class="flux froid" d="M192 168c4 8 4 14 0 20M220 168c4 8 4 14 0 20M248 168c4 8 4 14 0 20"/>
+      <!-- flux -->
+      <path class="flux chaud" d="M520 252H486V226H290"/>
+      <path class="flux froid" d="M520 280H480V270H290"/>
+      <path class="flux chaud" d="M230 230H250"/>
+      <path class="flux chaud" d="M204 214V176h126"/>
+      <!-- cotations -->
+      <path class="fin" d="M520 316h118M520 312v8M638 312v8"/>
+      <text x="579" y="328" fill="#a6adb8" font-family="Outfit,sans-serif" font-size="9" letter-spacing="2" text-anchor="middle">PAC AIR / EAU</text>
+      <text x="204" y="208" fill="#a6adb8" font-family="Outfit,sans-serif" font-size="8" letter-spacing="1.5" text-anchor="middle">CHAUDIÈRE</text>
+      <text x="270" y="206" fill="#a6adb8" font-family="Outfit,sans-serif" font-size="8" letter-spacing="1.5" text-anchor="middle">CET</text>
+      <text x="220" y="132" fill="#a6adb8" font-family="Outfit,sans-serif" font-size="8" letter-spacing="1.5" text-anchor="middle">CLIMATISATION</text>
+      <!-- arbre stylisé -->
+      <path class="fin" d="M80 296V230M80 250l-14-14M80 240l12-12"/>
+      <circle class="fin" cx="80" cy="222" r="26"/>
+      <!-- lune / halo -->
+      <circle cx="600" cy="80" r="26" fill="none" stroke="#d08b6a" stroke-width="1" opacity=".6"/>
+      <circle cx="600" cy="80" r="40" fill="none" stroke="#d08b6a" stroke-width=".5" opacity=".3"/>
+    </svg>
+    <span class="sur">Semécourt · Nord de Metz</span>
+    <h1>Pereira<em>Construction</em></h1>
+    <p class="accroche">De la chaudière gaz ou fioul à la pompe à chaleur, nous dessinons le chauffage de votre maison comme un ouvrage : sobre, bien pensé et posé dans les règles de l'art, entre Semécourt et Maizières-lès-Metz.</p>
+    <div class="btns">
+      <a class="btn btn-plein" href="tel:+33387340993"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Appeler</a>
+      <a class="btn btn-trait" href="#contact">Demander un devis</a>
+    </div>
+    <div class="medaillons">
+      <div class="med"><span class="rom">I</span><b>QUALIBAT</b><span>Remplacement<br>chaudière</span></div>
+      <div class="med"><span class="rom">II</span><b>QualiPAC</b><span>Chauffage</span></div>
+      <div class="med"><span class="rom">III</span><b>QualiPAC</b><span>Chauffe-eau<br>thermodynamique</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="confiance" aria-label="En bref">
+  <div class="wrap">
+    <div class="conf"><svg viewBox="0 0 32 32"><path d="M16 3 5 7v8c0 7 5 12 11 14 6-2 11-7 11-14V7z"/><path d="m11 16 4 4 7-8"/></svg><div><b>3 qualifications</b><span>QUALIBAT &amp; QualiPAC</span></div></div>
+    <div class="conf"><svg viewBox="0 0 32 32"><path d="M16 29s9-8.5 9-15a9 9 0 0 0-18 0c0 6.5 9 15 9 15Z"/><circle cx="16" cy="14" r="3.5"/></svg><div><b>Semécourt</b><span>Maizières-lès-Metz &amp; nord de Metz</span></div></div>
+    <div class="conf"><svg viewBox="0 0 32 32"><path d="M16 27c-5 0-8-3.5-8-7.5C8 14 13 12 14 7c2.5 2.5 4 5 4 7.5 1.5-1 2.5-2.5 3-4 3 2.5 4 5.5 4 9 0 4.5-4 7.5-9 7.5Z"/></svg><div><b>Gaz, fioul, PAC</b><span>Chauffage &amp; eau chaude</span></div></div>
+    <div class="conf"><svg viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="20" rx="2"/><path d="M5 12h22M11 3v6M21 3v6M10 18h5M10 22h9"/></svg><div><b>Devis gratuit</b><span>Étude adaptée à votre maison</span></div></div>
+  </div>
+</section>
+
+<section class="bloc services" id="services">
+  <div class="wrap">
+    <div class="titre rv">
+      <span class="sur">Nos services</span>
+      <h2>Le confort thermique, du sous-sol au toit</h2>
+      <p>Chauffage, eau chaude et rafraîchissement : nous installons et remplaçons les équipements qui font une maison agréable à vivre, été comme hiver.</p>
+    </div>
+    <div class="grille-serv">
+      <article class="serv rv"><span class="num rom">I</span>
+        <svg viewBox="0 0 54 54"><rect x="13" y="6" width="28" height="40" rx="3"/><circle cx="27" cy="20" r="6"/><path d="M27 23c-1.6 0-2.6-1-2.6-2.4 0-1.4 1.4-2 1.7-3.6.9.8 1.5 1.7 1.5 2.4.4-.3.8-.8.9-1.3 1 .9 1.4 1.9 1.4 2.8 0 1.2-1.3 2.1-2.9 2.1Z"/><path d="M18 34h18M18 38h18M21 46v4M33 46v4"/></svg>
+        <h3>Chaudière gaz ou fioul</h3><p>Remplacement de votre ancienne chaudière par un modèle actuel, mieux réglé et plus économe, avec reprise des raccordements.</p></article>
+      <article class="serv rv"><span class="num rom">II</span>
+        <svg viewBox="0 0 54 54"><rect x="5" y="14" width="44" height="28" rx="3"/><circle cx="21" cy="28" r="9"/><path d="M21 28c0-5 2.5-7 4-7M21 28c4 2.5 5 5.5 4.5 7M21 28c-4 2.5-7 1.5-8 0"/><path d="M36 20h9M36 25h9M36 30h9M36 35h9M10 42v5M44 42v5"/></svg>
+        <h3>Pompe à chaleur</h3><p>Étude et pose de pompes à chaleur air/eau pour chauffer la maison à partir des calories de l'air extérieur.</p></article>
+      <article class="serv rv"><span class="num rom">III</span>
+        <svg viewBox="0 0 54 54"><rect x="6" y="10" width="42" height="14" rx="4"/><path d="M11 19h32"/><path d="M14 30c3 4 3 8 0 12M27 30c3 4 3 8 0 12M40 30c3 4 3 8 0 12"/><path d="M42 6l2 2M44 6l-2 2"/></svg>
+        <h3>Climatisation</h3><p>Climatiseurs réversibles pour rafraîchir les chambres l'été et apporter un complément de chaleur à la mi-saison.</p></article>
+      <article class="serv rv"><span class="num rom">IV</span>
+        <svg viewBox="0 0 54 54"><rect x="16" y="4" width="22" height="46" rx="10"/><circle cx="27" cy="13" r="3"/><path d="M20 24h14M20 31h14M20 38h14"/><path d="M27 50v2"/></svg>
+        <h3>Chauffe-eau thermodynamique</h3><p>Un ballon qui récupère la chaleur de l'air pour produire votre eau chaude sanitaire en consommant moins d'électricité.</p></article>
+      <article class="serv rv"><span class="num rom">V</span>
+        <svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="19"/><path d="M27 14v13l8 5"/><path d="M14 8l-4 4M40 8l4 4"/></svg>
+        <h3>Entretien &amp; réglages</h3><p>Contrôle, nettoyage et réglage de vos appareils pour garder un chauffage fiable et un bon rendement dans la durée.</p></article>
+      <article class="serv rv"><span class="num rom">VI</span>
+        <svg viewBox="0 0 54 54"><path d="M8 44h38M12 44V22l15-12 15 12v22"/><path d="M21 44V30h12v14"/><path d="M33 18v-8h5v12"/></svg>
+        <h3>Conseil &amp; étude</h3><p>Visite sur place, choix de l'équipement le plus adapté à votre maison et à vos habitudes, et devis détaillé.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="bloc pourquoi">
+  <div class="wrap pq-grid">
+    <div class="pq-ill rv">
+      <svg viewBox="0 0 400 360" aria-hidden="true" style="width:100%">
+        <g fill="none" stroke="#d08b6a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="200" cy="180" r="140" opacity=".25"/>
+          <circle cx="200" cy="180" r="100" opacity=".4" stroke-dasharray="2 6"/>
+          <path d="M120 250V150l80-56 80 56v100z"/>
+          <path d="M120 250h160"/>
+          <path d="M170 250v-56h60v56"/>
+          <path d="M200 194v56"/>
+          <path d="M146 162h22v22h-22zM232 162h22v22h-22z" opacity=".7"/>
+          <path d="M200 60v20M200 280v20M60 180h20M320 180h20M101 81l14 14M285 265l14 14M299 81l-14 14M115 265l-14 14" opacity=".6"/>
+        </g>
+        <text x="200" y="335" fill="#a6adb8" font-family="Outfit,sans-serif" font-size="11" letter-spacing="4" text-anchor="middle">CONFORT · SOBRIÉTÉ · DURABILITÉ</text>
+      </svg>
+    </div>
+    <div>
+      <div class="titre rv" style="margin-bottom:2.6rem">
+        <span class="sur">Pourquoi nous choisir</span>
+        <h2>Un savoir-faire reconnu, une approche de bâtisseur</h2>
+      </div>
+      <div class="atouts">
+        <div class="atout rv"><span class="rom">I.</span><h3>Des qualifications officielles</h3><p>QUALIBAT pour le remplacement de chaudière, QualiPAC pour le chauffage et le chauffe-eau thermodynamique.</p></div>
+        <div class="atout rv"><span class="rom">II.</span><h3>Toutes les énergies</h3><p>Gaz, fioul, pompe à chaleur ou climatisation : un seul interlocuteur pour comparer les solutions.</p></div>
+        <div class="atout rv"><span class="rom">III.</span><h3>Une entreprise locale</h3><p>Basés à Semécourt, nous intervenons rapidement à Maizières-lès-Metz et dans le nord messin.</p></div>
+        <div class="atout rv"><span class="rom">IV.</span><h3>Un regard global</h3><p>L'œil d'une entreprise de construction : nous pensons votre installation avec la maison, pas à côté.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc etapes" id="methode">
+  <div class="wrap">
+    <div class="titre centre rv">
+      <span class="sur">Comment ça se passe</span>
+      <h2>Quatre temps, aucune surprise</h2>
+    </div>
+    <div class="ligne-etapes">
+      <div class="etape rv"><div class="rond">I</div><h3>Premier contact</h3><p>Vous nous appelez ou remplissez le formulaire : nous échangeons sur votre projet et votre équipement actuel.</p></div>
+      <div class="etape rv"><div class="rond">II</div><h3>Visite &amp; étude</h3><p>Nous venons voir la maison, la chaufferie et les contraintes du chantier pour vous conseiller.</p></div>
+      <div class="etape rv"><div class="rond">III</div><h3>Devis détaillé</h3><p>Vous recevez une proposition claire, poste par poste, avec l'équipement retenu et le planning.</p></div>
+      <div class="etape rv"><div class="rond">IV</div><h3>Pose &amp; mise en service</h3><p>Installation soignée, réglages, explications d'usage et chantier laissé propre.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc apropos" id="apropos">
+  <div class="wrap ap-grid">
+    <div class="rv">
+      <span class="sur">L'entreprise</span>
+      <h2>Pereira Construction, à Semécourt</h2>
+      <p class="lettrine">Basée à Semécourt, au nord de Metz, Pereira Construction accompagne les particuliers dans le remplacement et la modernisation de leur chauffage. Chaudière gaz ou fioul, pompe à chaleur, climatisation ou chauffe-eau thermodynamique : l'entreprise maîtrise aussi bien les énergies traditionnelles que les solutions renouvelables.</p>
+      <p>Son sérieux est attesté par trois qualifications : QUALIBAT Remplacement chaudière, QualiPAC Chauffage et QualiPAC Chauffe-eau thermodynamique. Chaque projet commence par une écoute attentive, pour proposer l'installation qui convient vraiment à votre maison.</p>
+    </div>
+    <div class="fiche rv">
+      <h3>FICHE D'IDENTITÉ</h3>
+      <dl>
+        <dt>Nom</dt><dd>Pereira Construction</dd>
+        <dt>Siège</dt><dd>Semécourt (57280), Moselle</dd>
+        <dt>Zone</dt><dd>Semécourt, Maizières-lès-Metz, nord de Metz</dd>
+        <dt>Métiers</dt><dd>Chaudière gaz / fioul, pompe à chaleur, climatisation, chauffe-eau thermodynamique</dd>
+        <dt>Labels</dt><dd>QUALIBAT Remplacement chaudière · QualiPAC Chauffage · QualiPAC CET</dd>
+        <dt>Téléphone</dt><dd><a href="tel:+33387340993">03 87 34 09 93</a></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="bloc solutions" id="solutions">
+  <div class="wrap">
+    <div class="titre rv">
+      <span class="sur">Planches d'équipements</span>
+      <h2>Les installations que nous réalisons</h2>
+      <p>Chaque maison est différente : ces planches présentent les grandes familles d'équipements. Le choix final se fait ensemble, après la visite.</p>
+    </div>
+    <div class="planches">
+      <article class="planche rv"><div class="vue"><svg viewBox="0 0 160 160"><rect x="50" y="22" width="60" height="96" rx="5"/><circle cx="80" cy="56" r="14"/><path d="M80 63c-3 0-5-2-5-4.5s2.5-4 3-6.5c1.5 1.3 2.5 2.8 2.5 4 .7-.6 1.2-1.4 1.4-2.3 1.6 1.5 2.6 3.2 2.6 5.3 0 2.3-2 4-4.5 4Z" fill="#d08b6a"/><path d="M60 88h40M60 96h40M60 104h40M64 118v18M80 118v18M96 118v18"/><path d="M30 140h100" opacity=".5"/></svg></div><div class="leg"><span class="rom">Pl. I</span><h3>Chaudière à condensation</h3><p>Gaz ou fioul, en remplacement d'un ancien modèle.</p><span class="devis">Sur devis</span></div></article>
+      <article class="planche rv"><div class="vue"><svg viewBox="0 0 160 160"><rect x="20" y="50" width="120" height="66" rx="5"/><circle cx="62" cy="83" r="24"/><circle cx="62" cy="83" r="4"/><path d="M62 83c0-12 6-18 10-18M62 83c10 6 13 14 11 18M62 83c-10 6-18 4-20 0"/><path d="M100 64h28M100 74h28M100 84h28M100 94h28M100 104h28M32 116v12M128 116v12"/><path d="M20 128h120" opacity=".5"/></svg></div><div class="leg"><span class="rom">Pl. II</span><h3>Pompe à chaleur air/eau</h3><p>Chauffage central alimenté par l'énergie de l'air.</p><span class="devis">Sur devis</span></div></article>
+      <article class="planche rv"><div class="vue"><svg viewBox="0 0 160 160"><rect x="22" y="40" width="116" height="30" rx="8"/><path d="M32 60h96"/><path d="M40 84c5 8 5 18 0 26M64 84c5 8 5 18 0 26M88 84c5 8 5 18 0 26M112 84c5 8 5 18 0 26" opacity=".8"/><circle cx="124" cy="50" r="3"/></svg></div><div class="leg"><span class="rom">Pl. III</span><h3>Climatisation réversible</h3><p>Fraîcheur l'été, appoint de chaleur en mi-saison.</p><span class="devis">Sur devis</span></div></article>
+      <article class="planche rv"><div class="vue"><svg viewBox="0 0 160 160"><rect x="56" y="14" width="48" height="128" rx="22"/><rect x="66" y="22" width="28" height="16" rx="3"/><path d="M64 60h32M64 78h32M64 96h32M64 114h32"/><path d="M80 142v8M40 150h80" opacity=".6"/></svg></div><div class="leg"><span class="rom">Pl. IV</span><h3>Chauffe-eau thermodynamique</h3><p>Eau chaude sanitaire produite à partir de l'air.</p><span class="devis">Sur devis</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="bloc avis" id="avis">
+  <div class="wrap">
+    <div class="avis-carte rv">
+      <div class="etoiles" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+      </div>
+      <span class="sur">Avis clients</span>
+      <h2 style="margin-top:1rem">Vos avis s'afficheront ici</h2>
+      <p>Cet espace accueillera les avis Google de vos clients, pour que vos futurs clients découvrent la qualité de votre travail. En attendant, retrouvez la fiche de l'entreprise sur l'annuaire HelloWatt.</p>
+      <a class="btn btn-trait" href="https://www.hellowatt.fr/chauffage/chauffagistes/moselle/maizieres-les-metz" target="_blank" rel="noopener">Voir la fiche HelloWatt</a>
+    </div>
+  </div>
+</section>
+
+<section class="bloc faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="titre rv" style="margin:0">
+      <span class="sur">Questions fréquentes</span>
+      <h2>Ce que l'on nous demande souvent</h2>
+      <p>Une autre question ? Appelez-nous au <a href="tel:+33387340993" style="color:var(--cuivre-clair)">03 87 34 09 93</a>.</p>
+    </div>
+    <div class="rv">
+      <div class="q"><button aria-expanded="false"><span class="rom">I</span>Faut-il remplacer ma chaudière ou passer à la pompe à chaleur ?</button><div class="rep"><p>Tout dépend de votre maison, de son isolation, de vos émetteurs (radiateurs, plancher chauffant) et de votre budget. Nous comparons les deux options lors de la visite pour vous aider à choisir sereinement.</p></div></div>
+      <div class="q"><button aria-expanded="false"><span class="rom">II</span>Pouvez-vous m'aider pour les aides financières ?</button><div class="rep"><p>Certains travaux de rénovation énergétique peuvent ouvrir droit à des aides, sous conditions. Grâce à nos qualifications, nous pouvons vous indiquer les démarches à effectuer ; les montants dépendent de votre situation.</p></div></div>
+      <div class="q"><button aria-expanded="false"><span class="rom">III</span>Combien de temps dure l'installation ?</button><div class="rep"><p>Un remplacement de chaudière se fait généralement en peu de jours ; une pompe à chaleur demande un peu plus de travail. Le délai précis est indiqué dans le devis, selon la configuration de votre logement.</p></div></div>
+      <div class="q"><button aria-expanded="false"><span class="rom">IV</span>Un chauffe-eau thermodynamique, c'est pour moi ?</button><div class="rep"><p>C'est souvent une bonne option pour réduire la consommation liée à l'eau chaude. Il faut un emplacement adapté (volume, garage, cellier…) : nous vérifions cela sur place.</p></div></div>
+      <div class="q"><button aria-expanded="false"><span class="rom">V</span>Le devis est-il gratuit ?</button><div class="rep"><p>Oui, la visite et le devis sont proposés sans engagement. Vous recevez une proposition détaillée pour décider en toute tranquillité.</p></div></div>
+      <div class="q"><button aria-expanded="false"><span class="rom">VI</span>Dans quelles communes intervenez-vous ?</button><div class="rep"><p>Principalement à Semécourt, Maizières-lès-Metz et dans le nord de Metz. Pour une autre commune de Moselle, contactez-nous : nous vous dirons si nous pouvons intervenir.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc contact" id="contact">
+  <div class="wrap">
+    <div class="titre centre rv">
+      <span class="sur">Contact &amp; devis</span>
+      <h2>Parlons de votre projet</h2>
+      <p>Décrivez-nous votre besoin : nous vous recontactons pour organiser une visite.</p>
+    </div>
+    <div class="ct-grid">
+      <div class="carte rv">
+        <h3>Horaires</h3>
+        <ul class="horaires" id="horaires">
+          <li data-j="1"><span>Lundi</span><span>Sur rendez-vous</span></li>
+          <li data-j="2"><span>Mardi</span><span>Sur rendez-vous</span></li>
+          <li data-j="3"><span>Mercredi</span><span>Sur rendez-vous</span></li>
+          <li data-j="4"><span>Jeudi</span><span>Sur rendez-vous</span></li>
+          <li data-j="5"><span>Vendredi</span><span>Sur rendez-vous</span></li>
+          <li data-j="6"><span>Samedi</span><span>À confirmer</span></li>
+          <li data-j="0"><span>Dimanche</span><span>À confirmer</span></li>
+        </ul>
+        <p class="note">Du lundi au vendredi, sur rendez-vous – horaires à confirmer par téléphone.</p>
+        <div class="coord">
+          <a href="tel:+33387340993"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>03 87 34 09 93</a>
+          <a href="mailto:sec.pereiraconstruction@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>sec.pereiraconstruction@gmail.com</a>
+          <div><svg viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-11.5a7 7 0 0 0-14 0C5 14.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Semécourt (57280) – intervention à Maizières-lès-Metz et dans le nord de Metz</div>
+        </div>
+        <a class="btn btn-trait" href="https://www.google.com/maps/search/?api=1&amp;query=Pereira+Construction+S%C3%A9m%C3%A9court+57280" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 11 18-8-8 18-2-8z"/></svg>Itinéraire</a>
+      </div>
+      <form class="carte rv" id="form" novalidate>
+        <h3>Demande de devis</h3>
+        <div class="champs">
+          <div><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" placeholder="Votre nom"></div>
+          <div><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="06 …"></div>
+          <div class="plein"><label for="commune">Commune</label><input id="commune" name="commune" placeholder="Ex. Maizières-lès-Metz"></div>
+          <div class="plein"><label for="projet">Projet</label>
+            <select id="projet" name="projet">
+              <option>Remplacement de chaudière gaz ou fioul</option>
+              <option>Pompe à chaleur</option>
+              <option>Climatisation</option>
+              <option>Chauffe-eau thermodynamique</option>
+              <option>Entretien / autre demande</option>
+            </select></div>
+          <div class="plein"><label for="message">Message</label><textarea id="message" name="message" placeholder="Surface, équipement actuel, délai souhaité…"></textarea></div>
+        </div>
+        <button class="btn btn-plein" type="submit">Envoyer ma demande</button>
+        <p class="msg-demo" id="msg-demo" role="status">Maquette de démonstration : votre messagerie va s'ouvrir avec le message pré-rempli.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap ft-grid">
+    <div>
+      <a href="#accueil" class="logo" style="margin-bottom:1.2rem">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#d08b6a" stroke-width="1"/><path d="M10 21 20 12l10 9M13 19v10h14V19" fill="none" stroke="#d08b6a" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        <span><b>PEREIRA</b><small>Construction · Chauffage</small></span>
+      </a>
+      <p>Chaudière gaz ou fioul, pompe à chaleur, climatisation et chauffe-eau thermodynamique à Semécourt et au nord de Metz.</p>
+    </div>
+    <div><h4>Coordonnées</h4><ul><li><a href="tel:+33387340993">03 87 34 09 93</a></li><li><a href="mailto:sec.pereiraconstruction@gmail.com" style="word-break:break-all">sec.pereiraconstruction@gmail.com</a></li><li>Semécourt (57280)</li></ul></div>
+    <div><h4>Horaires</h4><ul><li>Lundi – vendredi</li><li>Sur rendez-vous</li><li>Horaires à confirmer</li></ul></div>
+    <div><h4>Zone &amp; labels</h4><ul><li>Semécourt · Maizières-lès-Metz</li><li>Nord de Metz</li><li>QUALIBAT · QualiPAC</li></ul></div>
+  </div>
+  <div class="wrap ft-bas"><span>© <span id="annee"></span> Pereira Construction</span><span>Chauffagiste à Semécourt, Moselle</span></div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="appel-flottant" href="tel:+33387340993" aria-label="Appeler Pereira Construction"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  function sc(){nav.classList.toggle('scrolled',window.scrollY>30)}
+  sc();window.addEventListener('scroll',sc,{passive:true});
+  burger.addEventListener('click',function(){var o=nav.classList.toggle('ouvert');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('ouvert');burger.setAttribute('aria-expanded','false')})});
+
+  document.querySelectorAll('.q button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var q=b.parentNode,r=q.querySelector('.rep'),o=q.classList.toggle('ouvert');
+      b.setAttribute('aria-expanded',o);r.style.maxHeight=o?r.scrollHeight+'px':'0';
+    });
+  });
+
+  var j=new Date().getDay();
+  var li=document.querySelector('#horaires li[data-j="'+j+'"]');if(li)li.classList.add('auj');
+  document.getElementById('annee').textContent=new Date().getFullYear();
+
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('vu')})}
+
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=e.target,g=function(n){return (f.elements[n].value||'').trim()};
+    var corps='Bonjour,\n\nProjet : '+g('projet')+'\nCommune : '+g('commune')+'\n\n'+g('message')+'\n\n'+g('nom')+'\n'+g('tel');
+    document.getElementById('msg-demo').classList.add('on');
+    window.location.href='mailto:sec.pereiraconstruction@gmail.com?subject='+encodeURIComponent('Demande de devis – '+g('projet'))+'&body='+encodeURIComponent(corps);
+  });
+})();
+</script>
+</body>
+</html>
