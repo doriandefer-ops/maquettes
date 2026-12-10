@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jimmy Paul Chauffage – chauffagiste à Pau</title>
+<meta name="description" content="Jimmy Paul, chauffagiste à Pau : installation, remplacement, entretien et dépannage de chaudières gaz et fioul à Pau et dans l'agglomération paloise. Devis gratuit au 06 45 92 47 41.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#ffffff;
+  --snow:#f4f5f3;
+  --rule:#e1e3df;
+  --rock:#5f6660;
+  --ink:#121513;
+  --accent:#0b7a53;
+  --accent-dark:#085e40;
+  --accent-tint:#e6f2ec;
+  --sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Space Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --gutter:24px;
+  --max:1280px;
+  --nav-h:68px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+p{margin:0}
+section{scroll-margin-top:calc(var(--nav-h) + 8px)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--rule);z-index:50}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:34px;height:34px;flex:none}
+.brand b{font-weight:800;font-size:18px;letter-spacing:-.02em;display:block;line-height:1}
+.brand small{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--rock);display:block;margin-top:4px}
+.menu{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.menu a{display:block;text-decoration:none;font-size:15px;font-weight:500;padding:8px 12px;color:var(--ink);position:relative}
+.menu a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.menu a:hover::after{transform:scaleX(1)}
+.menu .menu-call a{background:var(--ink);color:#fff;margin-left:8px;font-family:var(--mono);font-size:13px;letter-spacing:.02em;padding:9px 14px}
+.menu .menu-call a::after{display:none}
+.menu .menu-call a:hover{background:var(--accent)}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--rule);background:#fff;cursor:pointer;position:relative;padding:0}
+.burger span{position:absolute;left:12px;right:12px;height:1.5px;background:var(--ink);transition:transform .3s ease,opacity .2s ease}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------- BUTTONS ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:16px;padding:15px 22px;border:1.5px solid var(--ink);transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s ease;cursor:pointer;font-family:var(--sans);line-height:1}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark);border-color:var(--accent-dark);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+.btn .arrow{transition:transform .25s ease}
+.btn:hover .arrow{transform:translateX(4px)}
+
+/* ---------- HERO ---------- */
+.hero{padding-top:var(--nav-h);border-bottom:1px solid var(--rule)}
+.hero .grid{min-height:calc(100vh - var(--nav-h));min-height:calc(100svh - var(--nav-h));align-items:stretch}
+.hero-text{grid-column:1 / span 6;padding:64px 0 48px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--rule);padding-right:var(--gutter)}
+.hero-kicker{display:flex;align-items:center;gap:12px;color:var(--rock);margin-bottom:28px}
+.hero-kicker::before{content:"";width:28px;height:1.5px;background:var(--accent)}
+.hero h1{font-size:clamp(60px,9.4vw,138px);font-weight:800;letter-spacing:-.055em;line-height:.88}
+.hero h1 .l2{display:block;color:var(--accent)}
+.hero h1 .sub{display:block;font-size:.2em;font-weight:500;letter-spacing:-.01em;color:var(--rock);margin-top:.9em;line-height:1.2}
+.hero-lead{font-size:clamp(18px,1.5vw,21px);max-width:31em;margin:28px 0 36px;color:#2b302c}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-meta{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule)}
+.hero-meta div{padding:14px 12px 0 0}
+.hero-meta div + div{padding-left:14px;border-left:1px solid var(--rule)}
+.hero-meta dt{color:var(--rock)}
+.hero-meta dd{margin:6px 0 0;font-weight:600;font-size:15px;line-height:1.35}
+.hero-art{grid-column:7 / span 6;position:relative;display:flex;align-items:center;justify-content:center;padding:40px 0 40px var(--gutter);background:
+  linear-gradient(var(--rule) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/40px 40px;background-color:var(--white)}
+.hero-art::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 55% 50%,rgba(255,255,255,.2) 0,rgba(255,255,255,.92) 70%);pointer-events:none}
+.hero-art svg{position:relative;width:100%;max-width:600px;height:auto}
+.fig-label{position:absolute;left:var(--gutter);bottom:20px;color:var(--rock)}
+.fig-label-r{position:absolute;right:0;top:22px;color:var(--rock)}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s cubic-bezier(.6,.1,.2,1) .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.flame{transform-origin:50% 100%;transform-box:fill-box;animation:flicker 1.6s ease-in-out infinite}
+.flame2{transform-origin:50% 100%;transform-box:fill-box;animation:flicker 1.2s ease-in-out .3s infinite}
+@keyframes flicker{0%,100%{transform:scale(1,1)}30%{transform:scale(.92,1.1)}60%{transform:scale(1.05,.9)}}
+.flow{stroke-dasharray:4 10;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.heat{animation:heat 3s ease-in-out infinite}
+.heat:nth-of-type(2){animation-delay:.5s}
+@keyframes heat{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:.9;transform:translateY(-6px)}}
+
+/* ---------- TRUST STRIP ---------- */
+.trust{border-bottom:1px solid var(--rule)}
+.trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.trust li{padding:26px var(--gutter) 26px 0;display:flex;gap:14px;align-items:flex-start}
+.trust li + li{padding-left:var(--gutter);border-left:1px solid var(--rule)}
+.trust svg{width:28px;height:28px;flex:none;color:var(--accent)}
+.trust b{display:block;font-size:16px;line-height:1.3}
+.trust span{display:block;color:var(--rock);font-size:14px;margin-top:2px;line-height:1.4}
+
+/* ---------- SECTIONS ---------- */
+.sec{padding:120px 0;border-bottom:1px solid var(--rule)}
+.sec.alt{background:var(--snow)}
+.sec-head{margin-bottom:64px;align-items:end}
+.sec-num{grid-column:1 / span 2;color:var(--accent);font-size:13px;padding-top:12px;border-top:1.5px solid var(--accent);align-self:start}
+.sec-num i{font-style:normal;color:var(--rock);display:block;margin-top:4px}
+.sec-title{grid-column:3 / span 6}
+.sec-title h2{font-size:clamp(36px,4.6vw,64px);letter-spacing:-.04em}
+.sec-intro{grid-column:9 / span 4;color:var(--rock);font-size:16px}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.svc{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:32px 28px 36px;position:relative;background:var(--white);transition:background .3s ease}
+.svc::before{content:"";position:absolute;left:-1px;top:-1px;width:calc(100% + 2px);height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.svc:hover::before{transform:scaleX(1)}
+.svc:hover{background:var(--snow)}
+.svc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:44px}
+.svc-top .mono{color:var(--rock)}
+.svc svg{width:44px;height:44px;color:var(--ink);transition:color .3s ease,transform .3s ease}
+.svc:hover svg{color:var(--accent);transform:translateY(-3px)}
+.svc h3{font-size:21px;letter-spacing:-.02em;margin-bottom:10px}
+.svc p{color:var(--rock);font-size:15px;line-height:1.55}
+.svc .tag{display:inline-block;margin-top:16px;color:var(--accent);border:1px solid currentColor;padding:3px 8px;font-size:10.5px}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gutter)}
+.why-item{border-top:1.5px solid var(--ink);padding-top:22px}
+.why-item .mono{color:var(--accent);display:block;margin-bottom:28px}
+.why-item h3{font-size:22px;margin-bottom:12px}
+.why-item p{color:var(--rock);font-size:15.5px}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s;position:relative}
+.step{padding:0 var(--gutter) 0 0;position:relative}
+.step-n{font-family:var(--sans);font-weight:400;font-size:88px;letter-spacing:-.05em;line-height:1;color:var(--ink);display:block;font-variant-numeric:tabular-nums;transition:color .3s ease}
+.step:hover .step-n{color:var(--accent)}
+.step-bar{height:1.5px;background:var(--rule);margin:22px 0 24px;position:relative;overflow:hidden}
+.step-bar::after{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.6,.1,.2,1)}
+.is-in .step-bar::after{transform:scaleX(1)}
+.step:nth-child(2) .step-bar::after{transition-delay:.2s}
+.step:nth-child(3) .step-bar::after{transition-delay:.4s}
+.step:nth-child(4) .step-bar::after{transition-delay:.6s}
+.step h3{font-size:21px;margin-bottom:10px}
+.step p{color:var(--rock);font-size:15.5px}
+
+/* about */
+.about-body{grid-column:3 / span 6}
+.about-body p{font-size:clamp(21px,2vw,27px);line-height:1.42;letter-spacing:-.012em;margin-bottom:22px}
+.about-body p + p{font-size:17px;color:var(--rock);letter-spacing:0;line-height:1.65}
+.about-card{grid-column:10 / span 3;border:1px solid var(--rule);background:var(--white);align-self:start}
+.about-card dl{margin:0}
+.about-card div{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--rule)}
+.about-card div:last-child{border-bottom:0}
+.about-card dt{color:var(--rock)}
+.about-card dd{margin:0;font-weight:600;font-size:14.5px;text-align:right}
+.about-card dd a{color:var(--accent);text-decoration:none}
+.about-ridge{grid-column:1 / span 12;margin-top:72px;color:var(--ink)}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gutter)}
+.plate{grid-column:span 4;border:1px solid var(--rule);background:var(--white);display:flex;flex-direction:column;transition:border-color .3s ease,transform .3s ease}
+.plate:hover{border-color:var(--ink);transform:translateY(-3px)}
+.plate.wide{grid-column:span 8}
+.plate-fig{aspect-ratio:4/3;background:
+  linear-gradient(var(--rule) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/24px 24px;background-color:#fbfbfa;display:flex;align-items:center;justify-content:center;padding:24px;border-bottom:1px solid var(--rule)}
+.plate.wide .plate-fig{aspect-ratio:auto;height:100%;min-height:260px}
+.plate-fig svg{width:100%;height:100%;max-height:260px}
+.plate-cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 18px}
+.plate-cap b{font-size:16.5px;display:block}
+.plate-cap span.d{color:var(--rock);font-size:14px;display:block;margin-top:2px}
+.plate-cap .price{color:var(--accent);white-space:nowrap}
+
+/* reviews */
+.reviews{grid-column:3 / span 10;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:var(--gutter);align-items:stretch}
+.rev-empty{grid-column:span 6;border:1.5px dashed #bfc4bd;padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;background:var(--white)}
+.rev-empty .stars{display:flex;gap:8px;color:var(--rule)}
+.rev-empty .stars svg{width:30px;height:30px}
+.rev-empty h3{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em}
+.rev-empty p{color:var(--rock);margin-top:12px}
+.rev-side{grid-column:span 4;border-top:1.5px solid var(--ink);padding-top:22px}
+.rev-side .mono{color:var(--accent);display:block;margin-bottom:18px}
+.rev-side ol{margin:0;padding:0;list-style:none}
+.rev-side li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.rev-side li span{font-family:var(--mono);color:var(--rock);font-size:12px;padding-top:3px}
+
+/* faq */
+.faq{grid-column:3 / span 10;border-top:1.5px solid var(--ink)}
+.faq-item{border-bottom:1px solid var(--rule)}
+.faq-q{width:100%;background:none;border:0;padding:24px 0;display:grid;grid-template-columns:64px 1fr 32px;align-items:center;gap:12px;text-align:left;font-family:var(--sans);font-size:clamp(18px,1.6vw,21px);font-weight:600;color:var(--ink);cursor:pointer;letter-spacing:-.01em}
+.faq-q .mono{color:var(--accent)}
+.faq-q:hover{color:var(--accent)}
+.faq-ico{width:32px;height:32px;border:1px solid var(--rule);position:relative;transition:background .25s ease,border-color .25s ease}
+.faq-ico::before,.faq-ico::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%);transition:transform .3s ease}
+.faq-ico::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq-q[aria-expanded="true"] .faq-ico{background:var(--accent);border-color:var(--accent);color:#fff}
+.faq-q[aria-expanded="true"] .faq-ico::after{transform:translate(-50%,-50%) rotate(0deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.faq-a > div{overflow:hidden}
+.faq-a p{padding:0 44px 26px 76px;color:var(--rock);max-width:60em}
+.faq-q[aria-expanded="true"] + .faq-a{grid-template-rows:1fr}
+
+/* hours + contact */
+.info{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gutter)}
+.hours{grid-column:1 / span 5}
+.hours h3,.form-box h3{font-size:24px;margin-bottom:6px}
+.hours .note{color:var(--rock);font-size:15px;margin-bottom:22px}
+.hours table{width:100%;border-collapse:collapse;border-top:1.5px solid var(--ink)}
+.hours td{padding:13px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.hours td:last-child{text-align:right;font-family:var(--mono);font-size:13px;color:var(--rock)}
+.hours tr.today td{color:var(--accent);font-weight:700}
+.hours tr.today td:first-child::before{content:"";display:inline-block;width:8px;height:8px;background:var(--accent);margin-right:10px;vertical-align:middle;border-radius:50%}
+.hours tr.today td:last-child{color:var(--accent)}
+.zone{margin-top:36px;border:1px solid var(--rule);background:var(--white)}
+.zone-map{border-bottom:1px solid var(--rule);background:#fbfbfa}
+.zone-body{padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.zone-body b{display:block;font-size:17px}
+.zone-body span{color:var(--rock);font-size:14px}
+.btn-sm{padding:12px 16px;font-size:14.5px}
+.form-box{grid-column:7 / span 6;background:var(--white);border:1px solid var(--rule);padding:40px}
+.form-box .sub{color:var(--rock);font-size:15px;margin-bottom:28px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1 / -1}
+.field label{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--rock)}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--white);border:0;border-bottom:1.5px solid var(--rule);padding:10px 0;border-radius:0;transition:border-color .25s ease;width:100%}
+.field select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 12px) 55%,calc(100% - 7px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom-color:var(--accent)}
+.form-foot{margin-top:28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.form-foot small{color:var(--rock);font-size:13.5px}
+.form-msg{display:none;margin-top:22px;padding:16px 18px;background:var(--accent-tint);border-left:3px solid var(--accent);font-size:15px;color:#0c3d2b}
+.form-msg.show{display:block}
+
+/* footer */
+.foot{background:var(--ink);color:#d9dcd8;padding:88px 0 0}
+.foot-ridge{color:#3a3f3b;margin-bottom:56px}
+.foot-name{grid-column:1 / span 5}
+.foot-name b{font-size:clamp(40px,5vw,72px);font-weight:800;letter-spacing:-.05em;color:#fff;line-height:.92;display:block}
+.foot-name b span{color:#3fbf8c}
+.foot-name p{margin-top:18px;color:#a9aea9;max-width:24em;font-size:15.5px}
+.foot-col{grid-column:span 2}
+.foot-col.w3{grid-column:span 3}
+.foot-col h4{margin:0 0 16px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8d938e;font-weight:400}
+.foot-col p,.foot-col a{font-size:15px;color:#e8eae7;text-decoration:none;line-height:1.7}
+.foot-col a:hover{color:#3fbf8c}
+.foot-col ul{list-style:none;margin:0;padding:0}
+.foot-bottom{margin-top:72px;border-top:1px solid #2a2f2b;padding:22px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#8d938e}
+.demo{background:#0b0d0c;color:#9aa09b;text-align:center;font-size:13px;padding:14px var(--gutter);border-top:1px solid #1d211e}
+
+/* floating call */
+.fab{display:none;position:fixed;right:16px;bottom:16px;z-index:60;background:var(--accent);color:#fff;width:58px;height:58px;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(11,122,83,.35);text-decoration:none;border-radius:50%}
+.fab svg{width:24px;height:24px}
+.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--accent);animation:ring 2.2s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.is-in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1080px){
+  .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .why{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}
+  .sec-title{grid-column:3 / span 10}
+  .sec-intro{grid-column:3 / span 10;margin-top:20px}
+  .about-body{grid-column:1 / span 12}
+  .about-card{grid-column:1 / span 12;margin-top:24px}
+  .reviews,.faq{grid-column:1 / span 12}
+  .hours{grid-column:1 / span 12}
+  .form-box{grid-column:1 / span 12;margin-top:40px}
+  .foot-name{grid-column:1 / span 12;margin-bottom:40px}
+  .foot-col,.foot-col.w3{grid-column:span 4}
+}
+@media (max-width:900px){
+  .menu{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid var(--rule);padding:8px var(--gutter) 20px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility .25s}
+  .menu.open{opacity:1;transform:none;visibility:visible}
+  .menu li{border-bottom:1px solid var(--rule)}
+  .menu a{padding:16px 0;font-size:18px}
+  .menu a::after{display:none}
+  .menu .menu-call{border:0;margin-top:16px}
+  .menu .menu-call a{margin:0;text-align:center;padding:16px;font-size:15px}
+  .burger{display:block}
+  .hero .grid{min-height:0}
+  .hero-text{grid-column:1 / span 12;border-right:0;padding:48px 0 40px}
+  .hero-art{grid-column:1 / span 12;border-top:1px solid var(--rule);padding:40px 0 56px;margin:0 calc(var(--gutter) * -1);padding-left:var(--gutter);padding-right:var(--gutter)}
+  .fig-label{left:var(--gutter)}
+  .fig-label-r{right:var(--gutter)}
+  .trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trust li:nth-child(3){padding-left:0;border-left:0}
+  .trust li:nth-child(n+3){border-top:1px solid var(--rule)}
+  .plate,.plate.wide{grid-column:span 6}
+  .plate.wide .plate-fig{aspect-ratio:4/3;height:auto;min-height:0}
+  .rev-empty,.rev-side{grid-column:span 10}
+  .fab{display:flex}
+}
+@media (max-width:600px){
+  :root{--gutter:16px;--nav-h:62px}
+  body{font-size:16px}
+  .sec{padding:80px 0}
+  .sec-head{margin-bottom:40px}
+  .sec-num{grid-column:1 / span 12;display:flex;justify-content:space-between;margin-bottom:20px}
+  .sec-num i{margin-top:0}
+  .sec-title,.sec-intro{grid-column:1 / span 12}
+  .brand small{display:none}
+  .hero h1{font-size:clamp(58px,19vw,92px)}
+  .hero-actions .btn{flex:1 1 100%;justify-content:center}
+  .hero-meta{grid-template-columns:1fr}
+  .hero-meta div,.hero-meta div + div{padding:12px 0;border-left:0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px}
+  .hero-meta dd{margin:0;text-align:right}
+  .fig-label-r{display:none}
+  .trust ul{grid-template-columns:1fr}
+  .trust li,.trust li + li{padding:18px 0;border-left:0}
+  .trust li + li{border-top:1px solid var(--rule)}
+  .services{grid-template-columns:1fr}
+  .svc-top{margin-bottom:28px}
+  .why,.steps{grid-template-columns:1fr}
+  .step-n{font-size:68px}
+  .step{padding-right:0}
+  .plate,.plate.wide{grid-column:span 12}
+  .rev-empty{padding:26px}
+  .faq-q{grid-template-columns:40px 1fr 32px;padding:20px 0}
+  .faq-a p{padding:0 0 22px 52px}
+  .form-box{padding:26px 20px}
+  .form-grid{grid-template-columns:1fr}
+  .form-foot .btn{width:100%;justify-content:center}
+  .foot-col,.foot-col.w3{grid-column:span 12;margin-bottom:28px}
+  .foot{padding-top:64px}
+  .demo{padding-bottom:86px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .draw{stroke-dashoffset:0}
+  .step-bar::after{transform:scaleX(1)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#services">Aller au contenu</a>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Jimmy Paul Chauffage, retour en haut">
+      <svg class="brand-mark" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+        <rect x=".75" y=".75" width="32.5" height="32.5" stroke="#121513" stroke-width="1.5"/>
+        <path d="M4 22 L10 14 L14 18 L19 9 L24 16 L27 13 L30 18" stroke="#121513" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M17 29c-2.6 0-4-1.7-4-3.7 0-2.3 2.2-3.2 2.6-5.6 1.7 1.2 2.4 2.6 2.4 3.6.6-.4 1-1.1 1.1-1.8 1.2 1 1.9 2.3 1.9 3.8 0 2-1.6 3.7-4 3.7z" fill="#0b7a53"/>
+      </svg>
+      <span><b>Jimmy Paul</b><small>Chauffage · Pau</small></span>
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Prestations</a></li>
+      <li><a href="#methode">Méthode</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="menu-call"><a href="tel:+33645924741">06 45 92 47 41</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" aria-label="Présentation">
+  <div class="wrap grid">
+    <div class="hero-text">
+      <p class="hero-kicker mono">Chauffagiste · Pau · 64000</p>
+      <h1>Jimmy<span class="l2">Paul</span><span class="sub">Chauffage gaz &amp; fioul — Pau et agglomération paloise</span></h1>
+      <p class="hero-lead">Votre chaudière gaz ou fioul installée, remplacée, entretenue ou dépannée par un chauffagiste palois. Un seul interlocuteur, joignable en direct, pour passer l'hiver au chaud face aux Pyrénées.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="tel:+33645924741">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
+          Appeler
+        </a>
+        <a class="btn btn-ghost" href="#contact">Demander un devis <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <dl class="hero-meta">
+        <div><dt class="mono">Énergies</dt><dd>Gaz · Fioul</dd></div>
+        <div><dt class="mono">Zone</dt><dd>Pau &amp; agglomération</dd></div>
+        <div><dt class="mono">Ligne directe</dt><dd>06 45 92 47 41</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <span class="fig-label-r mono">Fig. 01 — Circuit de chauffage</span>
+      <svg viewBox="0 0 600 520" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Pyrenees ridge line -->
+        <path class="draw" pathLength="1" d="M0 118 L38 104 L62 110 L92 86 L114 94 L140 70 L158 78 L176 58 L196 72 L214 64 L236 30 L252 46 L262 40 L276 60 L300 52 L322 74 L346 66 L366 84 L392 70 L414 88 L440 80 L466 96 L494 90 L520 104 L552 100 L600 112" stroke="#121513" stroke-width="1.5"/>
+        <path d="M236 30 L232 18" stroke="#0b7a53" stroke-width="1.5"/>
+        <text x="244" y="20" font-family="Space Mono, monospace" font-size="10" fill="#5f6660" stroke="none" letter-spacing="1">PIC DU MIDI D'OSSAU</text>
+        <line x1="0" y1="140" x2="600" y2="140" stroke="#e1e3df" stroke-width="1"/>
+
+        <!-- Boiler -->
+        <g stroke="#121513" stroke-width="1.5">
+          <rect x="232" y="176" width="136" height="196" fill="#fff"/>
+          <line x1="232" y1="214" x2="368" y2="214"/>
+          <rect x="252" y="228" width="96" height="30" fill="#f4f5f3"/>
+          <circle cx="270" cy="243" r="6"/>
+          <circle cx="330" cy="243" r="6"/>
+          <line x1="292" y1="243" x2="308" y2="243"/>
+          <rect x="262" y="276" width="76" height="72" fill="#fff"/>
+          <line x1="262" y1="336" x2="338" y2="336"/>
+          <circle cx="300" cy="195" r="9" fill="#fff"/>
+          <line x1="300" y1="195" x2="305" y2="190" stroke="#0b7a53"/>
+          <line x1="268" y1="372" x2="268" y2="396"/>
+          <line x1="290" y1="372" x2="290" y2="396"/>
+          <line x1="310" y1="372" x2="310" y2="396"/>
+          <line x1="332" y1="372" x2="332" y2="396"/>
+          <!-- flue -->
+          <path d="M350 176 V150 H380" />
+        </g>
+        <!-- Flame -->
+        <g>
+          <path class="flame" d="M300 332c-11 0-17-7-17-15 0-10 9-13 11-24 7 5 10 11 10 15 3-2 5-5 5-8 5 4 8 10 8 16 0 9-7 16-17 16z" fill="#0b7a53"/>
+          <path class="flame2" d="M300 332c-5 0-8-3-8-7 0-4 4-6 5-11 3 3 5 6 5 8 1-1 2-2 2-4 2 2 4 5 4 8 0 4-3 6-8 6z" fill="#fff"/>
+        </g>
+        <text x="232" y="168" font-family="Space Mono, monospace" font-size="10" fill="#5f6660" stroke="none" letter-spacing="1">A — CHAUDIÈRE</text>
+
+        <!-- Pipes to radiators: departure (green), return (ink) -->
+        <g stroke-width="1.5">
+          <path d="M268 396 V430 H92 V372" stroke="#121513"/>
+          <path d="M290 396 V446 H76 V372" stroke="#0b7a53"/>
+          <path d="M310 396 V446 H524 V372" stroke="#0b7a53"/>
+          <path d="M332 396 V430 H508 V372" stroke="#121513"/>
+          <path class="flow" d="M290 396 V446 H76 V372" stroke="#0b7a53" stroke-width="3" opacity=".55"/>
+          <path class="flow" d="M310 396 V446 H524 V372" stroke="#0b7a53" stroke-width="3" opacity=".55"/>
+        </g>
+
+        <!-- Radiator left -->
+        <g stroke="#121513" stroke-width="1.5" fill="#fff">
+          <rect x="52" y="262" width="124" height="110"/>
+          <line x1="72" y1="270" x2="72" y2="364"/>
+          <line x1="92" y1="270" x2="92" y2="364"/>
+          <line x1="112" y1="270" x2="112" y2="364"/>
+          <line x1="132" y1="270" x2="132" y2="364"/>
+          <line x1="152" y1="270" x2="152" y2="364"/>
+          <circle cx="176" cy="290" r="7"/>
+        </g>
+        <g stroke="#0b7a53" stroke-width="1.5">
+          <path class="heat" d="M80 246c-6-6 6-10 0-18"/>
+          <path class="heat" d="M114 246c-6-6 6-10 0-18"/>
+          <path class="heat" d="M148 246c-6-6 6-10 0-18"/>
+        </g>
+        <text x="52" y="210" font-family="Space Mono, monospace" font-size="10" fill="#5f6660" letter-spacing="1">B — SÉJOUR</text>
+
+        <!-- Radiator right -->
+        <g stroke="#121513" stroke-width="1.5" fill="#fff">
+          <rect x="424" y="262" width="124" height="110"/>
+          <line x1="444" y1="270" x2="444" y2="364"/>
+          <line x1="464" y1="270" x2="464" y2="364"/>
+          <line x1="484" y1="270" x2="484" y2="364"/>
+          <line x1="504" y1="270" x2="504" y2="364"/>
+          <line x1="524" y1="270" x2="524" y2="364"/>
+          <circle cx="424" cy="290" r="7"/>
+        </g>
+        <g stroke="#0b7a53" stroke-width="1.5">
+          <path class="heat" d="M452 246c-6-6 6-10 0-18"/>
+          <path class="heat" d="M486 246c-6-6 6-10 0-18"/>
+          <path class="heat" d="M520 246c-6-6 6-10 0-18"/>
+        </g>
+        <text x="424" y="210" font-family="Space Mono, monospace" font-size="10" fill="#5f6660" letter-spacing="1">C — CHAMBRE</text>
+
+        <!-- Legend -->
+        <g font-family="Space Mono, monospace" font-size="10" letter-spacing="1">
+          <line x1="52" y1="488" x2="80" y2="488" stroke="#0b7a53" stroke-width="1.5"/>
+          <text x="88" y="492" fill="#5f6660">DÉPART</text>
+          <line x1="160" y1="488" x2="188" y2="488" stroke="#121513" stroke-width="1.5"/>
+          <text x="196" y="492" fill="#5f6660">RETOUR</text>
+          <text x="548" y="492" fill="#5f6660" text-anchor="end">1:50</text>
+        </g>
+      </svg>
+      <span class="fig-label mono">Pau · 43.29° N</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust" aria-label="En bref">
+  <div class="wrap">
+    <ul>
+      <li class="rv"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 25s-8-7.5-8-13a8 8 0 0 1 16 0c0 5.5-8 13-8 13z"/><circle cx="14" cy="12" r="3"/></svg><div><b>Basé à Pau</b><span>64000 · Pyrénées-Atlantiques</span></div></li>
+      <li class="rv d1"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="14" cy="14" r="11"/><path d="M3 14h22M14 3c3 3.2 4.5 6.9 4.5 11S17 21.8 14 25M14 3c-3 3.2-4.5 6.9-4.5 11S11 21.8 14 25"/></svg><div><b>Agglomération paloise</b><span>Interventions à domicile</span></div></li>
+      <li class="rv d2"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 25c-5 0-8-3.4-8-7.4 0-4.6 4.4-6.4 5.2-11.2 3.4 2.4 4.8 5.2 4.8 7.2 1.2-.8 2-2.2 2.2-3.6 2.4 2 3.8 4.6 3.8 7.6 0 4-3 7.4-8 7.4z"/></svg><div><b>Chaudières gaz &amp; fioul</b><span>Installation · entretien · dépannage</span></div></li>
+      <li class="rv d3"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 4h4l2 5-2.5 1.5a11 11 0 0 0 6 6L18 14l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 5 6a2 2 0 0 1 2-2"/></svg><div><b>Contact direct</b><span>06 45 92 47 41</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="grid sec-head">
+      <p class="sec-num mono rv">01<i>/ 08</i></p>
+      <div class="sec-title rv"><h2>Prestations</h2></div>
+      <p class="sec-intro rv d1">De la pose d'une chaudière neuve à l'entretien annuel, chaque intervention est pensée pour un chauffage fiable, sûr et économe.</p>
+    </div>
+    <div class="services">
+      <article class="svc rv">
+        <div class="svc-top"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="11" y="5" width="22" height="30"/><line x1="11" y1="12" x2="33" y2="12"/><path d="M22 30c-3 0-4.5-2-4.5-4 0-2.6 2.5-3.4 3-6 1.8 1.4 2.6 2.8 2.6 4 .8-.5 1.2-1.2 1.3-2 1.3 1.1 2.1 2.5 2.1 4 0 2-1.5 4-4.5 4z"/><path d="M16 35v4M22 35v4M28 35v4"/></svg><span class="mono">S.01</span></div>
+        <h3>Installation de chaudière</h3>
+        <p>Pose d'une chaudière gaz ou fioul adaptée à votre logement, raccordements et mise en service soignés.</p>
+      </article>
+      <article class="svc rv d1">
+        <div class="svc-top"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="10" width="14" height="22"/><rect x="25" y="10" width="14" height="22"/><path d="M19 16h6M22 13l3 3-3 3"/><path d="M25 26h-6M22 23l-3 3 3 3"/></svg><span class="mono">S.02</span></div>
+        <h3>Remplacement</h3>
+        <p>Votre ancienne chaudière fatigue ou consomme trop ? Dépose et remplacement par un modèle actuel.</p>
+      </article>
+      <article class="svc rv d2">
+        <div class="svc-top"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="8" width="30" height="30"/><line x1="7" y1="16" x2="37" y2="16"/><line x1="14" y1="5" x2="14" y2="11"/><line x1="30" y1="5" x2="30" y2="11"/><path d="M15 27l5 5 9-10"/></svg><span class="mono">S.03</span></div>
+        <h3>Entretien annuel</h3>
+        <p>Contrôle, nettoyage et réglages de votre chaudière, avec remise de l'attestation d'entretien.</p>
+      </article>
+      <article class="svc rv d3">
+        <div class="svc-top"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M28 6a8 8 0 0 0-7.4 11L7 30.6a3.4 3.4 0 0 0 4.8 4.8L25.4 21.8A8 8 0 0 0 36 13l-5 5-4-1-1-4 5-5a8 8 0 0 0-3-2z"/></svg><span class="mono">S.04</span></div>
+        <h3>Dépannage</h3>
+        <p>Panne, mise en sécurité, plus d'eau chaude : diagnostic de la chaudière et remise en route.</p>
+      </article>
+      <article class="svc rv">
+        <div class="svc-top"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 16h36M4 28h36"/><path d="M4 16v12M40 16v12"/><circle cx="14" cy="22" r="2"/><circle cx="24" cy="21" r="1.4"/><circle cx="31" cy="23" r="2.4"/><path d="M8 36c3-2 5 2 8 0s5 2 8 0 5 2 8 0 5 2 8 0"/></svg><span class="mono">S.05</span></div>
+        <h3>Désembouage</h3>
+        <p>Nettoyage du circuit pour éliminer les boues : radiateurs qui chauffent de nouveau sur toute leur surface.</p>
+      </article>
+      <article class="svc rv d1">
+        <div class="svc-top"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="14" width="22" height="22"/><path d="M10 18v14M16 18v14M22 18v14"/><rect x="31" y="16" width="8" height="12" rx="4"/><path d="M35 28v4H27"/><path d="M33 20h4M33 23h4"/></svg><span class="mono">S.06</span></div>
+        <h3>Radiateurs &amp; thermostatiques</h3>
+        <p>Pose ou remplacement de radiateurs à eau chaude et de robinets thermostatiques, pièce par pièce.</p>
+      </article>
+      <article class="svc rv d2">
+        <div class="svc-top"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="10" y="4" width="24" height="36" rx="2"/><circle cx="22" cy="16" r="6"/><path d="M22 16l3-3"/><path d="M16 30h12M16 34h8"/></svg><span class="mono">S.07</span></div>
+        <h3>Réglages &amp; optimisation</h3>
+        <p>Équilibrage, réglage des températures et conseils pour mieux maîtriser votre consommation.</p>
+      </article>
+      <article class="svc rv d3">
+        <div class="svc-top"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 4h18l6 6v30H10z"/><path d="M28 4v6h6"/><path d="M15 18h14M15 24h14M15 30h8"/></svg><span class="mono">S.08</span></div>
+        <h3>Devis gratuit</h3>
+        <p>Visite, étude de votre installation et proposition claire, sans engagement.</p>
+        <span class="tag mono">Sur rendez-vous</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec alt" id="atouts">
+  <div class="wrap">
+    <div class="grid sec-head">
+      <p class="sec-num mono rv">02<i>/ 08</i></p>
+      <div class="sec-title rv"><h2>Pourquoi Jimmy&nbsp;Paul</h2></div>
+      <p class="sec-intro rv d1">Un artisan, une ligne directe, une méthode simple. Pas de centre d'appels.</p>
+    </div>
+    <div class="why">
+      <div class="why-item rv"><span class="mono">A.</span><h3>Un interlocuteur unique</h3><p>Vous parlez directement au chauffagiste qui viendra chez vous, du premier appel à la mise en service.</p></div>
+      <div class="why-item rv d1"><span class="mono">B.</span><h3>Gaz et fioul</h3><p>Une maîtrise des deux énergies les plus répandues dans les maisons et appartements du Béarn.</p></div>
+      <div class="why-item rv d2"><span class="mono">C.</span><h3>Local, à Pau</h3><p>Basé à Pau, il connaît le bâti palois, des immeubles du centre aux maisons de l'agglomération.</p></div>
+      <div class="why-item rv d3"><span class="mono">D.</span><h3>Des devis lisibles</h3><p>Chaque poste est détaillé avant le chantier. Vous décidez en connaissance de cause.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="sec" id="methode">
+  <div class="wrap">
+    <div class="grid sec-head">
+      <p class="sec-num mono rv">03<i>/ 08</i></p>
+      <div class="sec-title rv"><h2>Comment ça se passe</h2></div>
+      <p class="sec-intro rv d1">Quatre étapes, de votre appel à une maison chauffée.</p>
+    </div>
+    <ol class="steps rv">
+      <li class="step"><span class="step-n">01</span><div class="step-bar"></div><h3>Vous appelez</h3><p>Un coup de fil ou un message : vous décrivez votre chaudière et votre besoin.</p></li>
+      <li class="step"><span class="step-n">02</span><div class="step-bar"></div><h3>Diagnostic</h3><p>Passage chez vous à Pau ou dans l'agglomération pour examiner l'installation.</p></li>
+      <li class="step"><span class="step-n">03</span><div class="step-bar"></div><h3>Devis détaillé</h3><p>Une proposition claire, gratuite et sans engagement, poste par poste.</p></li>
+      <li class="step"><span class="step-n">04</span><div class="step-bar"></div><h3>Intervention</h3><p>Travaux réalisés proprement, mise en service, explications et conseils d'usage.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec alt" id="apropos">
+  <div class="wrap">
+    <div class="grid sec-head">
+      <p class="sec-num mono rv">04<i>/ 08</i></p>
+      <div class="sec-title rv"><h2>À propos</h2></div>
+    </div>
+    <div class="grid">
+      <div class="about-body rv">
+        <p>Jimmy Paul est chauffagiste à Pau. Son métier : les chaudières gaz et fioul, de l'installation au remplacement, de l'entretien au dépannage.</p>
+        <p>Il intervient chez les particuliers de Pau et de l'agglomération paloise, avec une approche simple : écouter votre besoin, vous expliquer ce qu'il constate et vous proposer la solution la plus adaptée à votre logement. Pour toute question, sa ligne est directe.</p>
+      </div>
+      <aside class="about-card rv d1" aria-label="Fiche">
+        <dl>
+          <div><dt class="mono">Artisan</dt><dd>Jimmy Paul</dd></div>
+          <div><dt class="mono">Métier</dt><dd>Chauffagiste</dd></div>
+          <div><dt class="mono">Énergies</dt><dd>Gaz, fioul</dd></div>
+          <div><dt class="mono">Ville</dt><dd>Pau (64000)</dd></div>
+          <div><dt class="mono">Tél.</dt><dd><a href="tel:+33645924741">06 45 92 47 41</a></dd></div>
+        </dl>
+      </aside>
+      <svg class="about-ridge" viewBox="0 0 1200 80" fill="none" preserveAspectRatio="none" aria-hidden="true" style="width:100%;height:60px">
+        <path d="M0 70 L60 58 L110 64 L170 44 L210 52 L270 30 L300 38 L340 22 L380 36 L420 28 L460 8 L490 22 L520 16 L560 34 L610 26 L650 44 L700 36 L740 52 L790 40 L840 56 L890 48 L950 62 L1010 54 L1080 66 L1140 60 L1200 68" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec" id="installations">
+  <div class="wrap">
+    <div class="grid sec-head">
+      <p class="sec-num mono rv">05<i>/ 08</i></p>
+      <div class="sec-title rv"><h2>Exemples d'installations</h2></div>
+      <p class="sec-intro rv d1">Planches indicatives des équipements sur lesquels Jimmy Paul intervient. Chaque projet fait l'objet d'un devis personnalisé.</p>
+    </div>
+    <div class="gallery">
+      <figure class="plate wide rv" style="margin:0">
+        <div class="plate-fig">
+          <svg viewBox="0 0 520 240" fill="none" stroke="#121513" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="200" y="30" width="96" height="150" fill="#fff"/>
+            <line x1="200" y1="58" x2="296" y2="58"/>
+            <rect x="216" y="70" width="64" height="20"/>
+            <circle cx="248" cy="44" r="6"/>
+            <path d="M248 160c-8 0-12-5-12-11 0-7 6-9 8-17 5 4 7 8 7 11 2-1 4-4 4-6 4 3 6 7 6 12 0 6-5 11-13 11z" fill="#0b7a53" stroke="none" class="flame"/>
+            <path d="M220 180v24M240 180v30M256 180v30M276 180v24"/>
+            <path d="M240 210H90v-40M256 210h174v-40" stroke="#0b7a53"/>
+            <rect x="40" y="110" width="100" height="60" fill="#fff"/>
+            <path d="M58 116v48M76 116v48M94 116v48M112 116v48"/>
+            <rect x="380" y="110" width="100" height="60" fill="#fff"/>
+            <path d="M398 116v48M416 116v48M434 116v48M452 116v48"/>
+            <text x="200" y="22" font-family="Space Mono, monospace" font-size="10" fill="#5f6660" stroke="none" letter-spacing="1">PL. 05.1</text>
+          </svg>
+        </div>
+        <figcaption class="plate-cap"><div><b>Chaudière gaz murale &amp; circuit radiateurs</b><span class="d">Installation ou remplacement, raccordement au réseau existant</span></div><span class="price mono">Sur devis</span></figcaption>
+      </figure>
+      <figure class="plate rv d1" style="margin:0">
+        <div class="plate-fig">
+          <svg viewBox="0 0 240 180" fill="none" stroke="#121513" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="66" y="30" width="108" height="120" fill="#fff"/>
+            <line x1="66" y1="56" x2="174" y2="56"/>
+            <rect x="80" y="66" width="80" height="56"/>
+            <circle cx="120" cy="94" r="16"/>
+            <path d="M120 104c-5 0-7-3-7-6 0-4 4-5 5-9 3 2 4 4 4 6 1-1 2-2 2-3 2 2 3 4 3 6 0 3-3 6-7 6z" fill="#0b7a53" stroke="none" class="flame2"/>
+            <circle cx="84" cy="43" r="4"/><circle cx="100" cy="43" r="4"/>
+            <path d="M174 44h30v-24"/>
+            <path d="M66 136h-30"/>
+            <text x="66" y="168" font-family="Space Mono, monospace" font-size="9" fill="#5f6660" stroke="none" letter-spacing="1">PL. 05.2</text>
+          </svg>
+        </div>
+        <figcaption class="plate-cap"><div><b>Chaudière fioul au sol</b><span class="d">Remplacement, entretien, dépannage</span></div><span class="price mono">Sur devis</span></figcaption>
+      </figure>
+      <figure class="plate rv" style="margin:0">
+        <div class="plate-fig">
+          <svg viewBox="0 0 240 180" fill="none" stroke="#121513" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="40" y="60" width="140" height="80" fill="#fff"/>
+            <path d="M60 68v64M80 68v64M100 68v64M120 68v64M140 68v64M160 68v64"/>
+            <rect x="184" y="70" width="18" height="30" rx="9" stroke="#0b7a53"/>
+            <path d="M188 80h10M188 86h10M188 92h10" stroke="#0b7a53"/>
+            <path d="M193 100v20h-13"/>
+            <path d="M40 120H24v30"/>
+            <text x="40" y="40" font-family="Space Mono, monospace" font-size="9" fill="#5f6660" stroke="none" letter-spacing="1">PL. 05.3</text>
+          </svg>
+        </div>
+        <figcaption class="plate-cap"><div><b>Radiateur &amp; robinet thermostatique</b><span class="d">Pose, remplacement, réglage</span></div><span class="price mono">Sur devis</span></figcaption>
+      </figure>
+      <figure class="plate rv d1" style="margin:0">
+        <div class="plate-fig">
+          <svg viewBox="0 0 240 180" fill="none" stroke="#121513" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 70h200M20 110h200"/>
+            <path d="M20 70v40M220 70v40"/>
+            <circle cx="60" cy="90" r="6"/><circle cx="84" cy="86" r="3"/><circle cx="104" cy="95" r="8"/><circle cx="130" cy="88" r="4"/>
+            <path d="M150 90h50M190 82l10 8-10 8" stroke="#0b7a53"/>
+            <path d="M20 140c10-6 16 6 26 0s16 6 26 0 16 6 26 0" stroke="#0b7a53"/>
+            <text x="20" y="40" font-family="Space Mono, monospace" font-size="9" fill="#5f6660" stroke="none" letter-spacing="1">PL. 05.4</text>
+          </svg>
+        </div>
+        <figcaption class="plate-cap"><div><b>Désembouage du circuit</b><span class="d">Circuit nettoyé, chaleur mieux répartie</span></div><span class="price mono">Sur devis</span></figcaption>
+      </figure>
+      <figure class="plate rv d2" style="margin:0">
+        <div class="plate-fig">
+          <svg viewBox="0 0 240 180" fill="none" stroke="#121513" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="70" y="24" width="100" height="132" fill="#fff"/>
+            <path d="M88 44h64M88 60h64M88 76h40"/>
+            <path d="M90 104l12 12 24-26" stroke="#0b7a53"/>
+            <path d="M88 136h64"/>
+            <text x="70" y="172" font-family="Space Mono, monospace" font-size="9" fill="#5f6660" stroke="none" letter-spacing="1">PL. 05.5</text>
+          </svg>
+        </div>
+        <figcaption class="plate-cap"><div><b>Visite d'entretien annuel</b><span class="d">Contrôle, nettoyage, attestation</span></div><span class="price mono">Sur devis</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec alt" id="avis">
+  <div class="wrap">
+    <div class="grid sec-head">
+      <p class="sec-num mono rv">06<i>/ 08</i></p>
+      <div class="sec-title rv"><h2>Avis clients</h2></div>
+    </div>
+    <div class="grid">
+      <div class="reviews">
+        <div class="rev-empty rv">
+          <div class="stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/></svg>
+          </div>
+          <div>
+            <h3>Vos avis Google apparaîtront ici.</h3>
+            <p>Cet espace accueillera les retours de vos clients palois dès la mise en ligne du site. Aucun avis n'est affiché tant qu'il n'est pas réel et vérifiable.</p>
+          </div>
+        </div>
+        <div class="rev-side rv d1">
+          <span class="mono">Votre avis compte</span>
+          <ol>
+            <li><span>01</span>Une intervention réalisée par Jimmy Paul ?</li>
+            <li><span>02</span>Partagez votre expérience sur Google.</li>
+            <li><span>03</span>Elle aide vos voisins à choisir leur chauffagiste.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="grid sec-head">
+      <p class="sec-num mono rv">07<i>/ 08</i></p>
+      <div class="sec-title rv"><h2>Questions fréquentes</h2></div>
+    </div>
+    <div class="grid">
+      <div class="faq rv">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="fa1" id="fq1"><span class="mono">Q.01</span>L'entretien annuel de ma chaudière est-il obligatoire ?<span class="faq-ico" aria-hidden="true"></span></button>
+          <div class="faq-a" id="fa1" role="region" aria-labelledby="fq1"><div><p>Oui, pour les chaudières gaz et fioul, un entretien annuel par un professionnel est obligatoire. Il permet de vérifier la sécurité de l'appareil, d'optimiser son fonctionnement et de prolonger sa durée de vie. Une attestation vous est remise après la visite.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="fa2" id="fq2"><span class="mono">Q.02</span>Sous quel délai pouvez-vous intervenir en cas de panne ?<span class="faq-ico" aria-hidden="true"></span></button>
+          <div class="faq-a" id="fa2" role="region" aria-labelledby="fq2"><div><p>Le délai dépend de la période et du planning en cours. Le plus simple est d'appeler directement le 06 45 92 47 41 : vous saurez tout de suite quand une intervention est possible.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="fa3" id="fq3"><span class="mono">Q.03</span>Le devis est-il gratuit ?<span class="faq-ico" aria-hidden="true"></span></button>
+          <div class="faq-a" id="fa3" role="region" aria-labelledby="fq3"><div><p>Oui, le devis d'installation ou de remplacement est gratuit et sans engagement. Il détaille le matériel proposé, la main-d'œuvre et les délais, pour que vous puissiez comparer sereinement.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="fa4" id="fq4"><span class="mono">Q.04</span>Existe-t-il des aides pour remplacer ma chaudière ?<span class="faq-ico" aria-hidden="true"></span></button>
+          <div class="faq-a" id="fa4" role="region" aria-labelledby="fq4"><div><p>Des aides à la rénovation énergétique existent, selon votre éligibilité, le type d'équipement choisi et les conditions en vigueur. Nous pouvons en parler lors du devis ; le site officiel France Rénov' permet aussi de vérifier vos droits.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="fa5" id="fq5"><span class="mono">Q.05</span>Sur quelles marques de chaudières intervenez-vous ?<span class="faq-ico" aria-hidden="true"></span></button>
+          <div class="faq-a" id="fa5" role="region" aria-labelledby="fq5"><div><p>Les chaudières gaz et fioul des principales marques du marché peuvent être prises en charge. Précisez la marque et le modèle lors de votre appel pour une réponse précise.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="fa6" id="fq6"><span class="mono">Q.06</span>Quelle est votre zone d'intervention ?<span class="faq-ico" aria-hidden="true"></span></button>
+          <div class="faq-a" id="fa6" role="region" aria-labelledby="fq6"><div><p>Jimmy Paul intervient à Pau et dans l'agglomération paloise. Vous habitez un peu plus loin ? Appelez : la réponse dépend de la nature de l'intervention.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec alt" id="contact">
+  <div class="wrap">
+    <div class="grid sec-head">
+      <p class="sec-num mono rv">08<i>/ 08</i></p>
+      <div class="sec-title rv"><h2>Horaires &amp; contact</h2></div>
+      <p class="sec-intro rv d1">Un projet, une panne, un entretien à prévoir : appelez ou laissez un message.</p>
+    </div>
+    <div class="info">
+      <div class="hours rv">
+        <h3>Horaires</h3>
+        <p class="note">Du lundi au vendredi, sur rendez-vous – horaires à confirmer.</p>
+        <table aria-label="Horaires d'ouverture">
+          <tbody>
+            <tr data-day="1"><td>Lundi</td><td>Sur rendez-vous</td></tr>
+            <tr data-day="2"><td>Mardi</td><td>Sur rendez-vous</td></tr>
+            <tr data-day="3"><td>Mercredi</td><td>Sur rendez-vous</td></tr>
+            <tr data-day="4"><td>Jeudi</td><td>Sur rendez-vous</td></tr>
+            <tr data-day="5"><td>Vendredi</td><td>Sur rendez-vous</td></tr>
+            <tr data-day="6"><td>Samedi</td><td>À confirmer</td></tr>
+            <tr data-day="0"><td>Dimanche</td><td>À confirmer</td></tr>
+          </tbody>
+        </table>
+        <div class="zone">
+          <div class="zone-map" aria-hidden="true">
+            <svg viewBox="0 0 400 150" fill="none" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:auto">
+              <path d="M0 40 L40 32 L70 36 L104 22 L130 28 L160 12 L180 20 L210 16 L240 30 L270 24 L300 34 L340 28 L400 36" stroke="#e1e3df" stroke-width="1.5"/>
+              <path d="M0 112 C60 100 110 122 170 108 S290 96 400 114" stroke="#5f6660" stroke-width="1" stroke-dasharray="3 5"/>
+              <circle cx="200" cy="82" r="46" stroke="#0b7a53" stroke-width="1" stroke-dasharray="2 4"/>
+              <circle cx="200" cy="82" r="5" fill="#0b7a53"/>
+              <text x="212" y="78" font-family="Space Mono, monospace" font-size="11" fill="#121513" letter-spacing="1">PAU</text>
+              <text x="18" y="132" font-family="Space Mono, monospace" font-size="9" fill="#5f6660" letter-spacing="1">GAVE DE PAU</text>
+              <text x="250" y="140" font-family="Space Mono, monospace" font-size="9" fill="#5f6660" letter-spacing="1">AGGLOMÉRATION PALOISE</text>
+            </svg>
+          </div>
+          <div class="zone-body">
+            <div><b>Pau et agglomération paloise</b><span>Interventions à domicile · 64000</span></div>
+            <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Pau%2064000" target="_blank" rel="noopener">Itinéraire <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-box rv d1">
+        <h3>Demander un devis</h3>
+        <p class="sub">Réponse par téléphone ou par email. Ou appelez directement le <a href="tel:+33645924741" style="color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap">06 45 92 47 41</a>.</p>
+        <form id="form" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="f-name">Nom</label><input id="f-name" name="nom" type="text" autocomplete="name" placeholder="Votre nom"></div>
+            <div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" placeholder="06 00 00 00 00"></div>
+            <div class="field full"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr"></div>
+            <div class="field full"><label for="f-need">Type de besoin</label>
+              <select id="f-need" name="besoin">
+                <option>Installation de chaudière</option>
+                <option>Remplacement de chaudière</option>
+                <option>Entretien annuel</option>
+                <option>Dépannage</option>
+                <option>Désembouage / radiateurs</option>
+                <option>Autre demande</option>
+              </select>
+            </div>
+            <div class="field full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Type de chaudière (gaz / fioul), commune, disponibilités…"></textarea></div>
+          </div>
+          <div class="form-foot">
+            <button class="btn btn-primary" type="submit">Envoyer la demande <span class="arrow" aria-hidden="true">→</span></button>
+            <small>Devis gratuit et sans engagement.</small>
+          </div>
+          <p class="form-msg" id="form-msg" role="status">Maquette de démonstration : ce formulaire sera relié à votre boîte email à la mise en ligne.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <svg class="foot-ridge" viewBox="0 0 1200 60" fill="none" preserveAspectRatio="none" aria-hidden="true" style="width:100%;height:48px">
+      <path d="M0 52 L60 44 L110 48 L170 32 L210 38 L270 22 L300 28 L340 16 L380 26 L420 20 L460 4 L490 16 L520 12 L560 24 L610 18 L650 32 L700 26 L740 38 L790 30 L840 42 L890 36 L950 46 L1010 40 L1080 48 L1140 44 L1200 50" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <div class="grid">
+      <div class="foot-name">
+        <b>Jimmy<br><span>Paul</span></b>
+        <p>Chauffagiste à Pau. Chaudières gaz et fioul : installation, remplacement, entretien, dépannage.</p>
+      </div>
+      <div class="foot-col w3">
+        <h4>Coordonnées</h4>
+        <ul>
+          <li><a href="tel:+33645924741">06 45 92 47 41</a></li>
+          <li><a href="mailto:jimmy.paul@hotmail.fr">jimmy.paul@hotmail.fr</a></li>
+          <li><p>Pau (64000)</p></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Horaires</h4>
+        <p>Lun – Ven<br>Sur rendez-vous<br>(à confirmer)</p>
+      </div>
+      <div class="foot-col">
+        <h4>Zone</h4>
+        <p>Pau et agglomération paloise</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="mono">© <span id="year">2026</span> Jimmy Paul Chauffage</span>
+      <span class="mono">Pau · Béarn · 64</span>
+    </div>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="fab" href="tel:+33645924741" aria-label="Appeler Jimmy Paul au 06 45 92 47 41">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
+</a>
+
+<script>
+(function(){
+  // Burger
+  var burger=document.querySelector('.burger'),menu=document.getElementById('menu');
+  function setMenu(open){burger.setAttribute('aria-expanded',open?'true':'false');burger.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');menu.classList.toggle('open',open);}
+  burger.addEventListener('click',function(){setMenu(burger.getAttribute('aria-expanded')!=='true');});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+
+  // FAQ
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var open=q.getAttribute('aria-expanded')==='true';
+      document.querySelectorAll('.faq-q').forEach(function(o){o.setAttribute('aria-expanded','false');});
+      q.setAttribute('aria-expanded',open?'false':'true');
+    });
+  });
+
+  // Today
+  var d=new Date().getDay();
+  var row=document.querySelector('.hours tr[data-day="'+d+'"]');
+  if(row){row.classList.add('today');row.cells[1].textContent+=' · aujourd’hui';}
+  document.getElementById('year').textContent=new Date().getFullYear();
+
+  // Form
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('form-msg').classList.add('show');});
+
+  // Reveal
+  var els=document.querySelectorAll('.rv');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('is-in');});return;}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('is-in');io.unobserve(en.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
