@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEM Provence – chauffagiste à Sorgues</title>
+<meta name="description" content="BEM Provence, chauffagiste et installateur de pompes à chaleur à Sorgues (84) : PAC air-eau, géothermie, climatisation, chauffe-eau thermodynamique, chaudière gaz ou fioul. QualiPAC Chauffage et CET. 06 33 96 11 13.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sauge:#7f9a78;
+  --sauge-clair:#dfe6d6;
+  --olive:#3e4a2c;
+  --olive-2:#4c5a37;
+  --lavande:#9b8ec7;
+  --lavande-clair:#e7e2f4;
+  --sable:#f3ecdf;
+  --sable-2:#ebe1cf;
+  --creme:#fbf8f1;
+  --terre:#a86a3d;
+  --terre-fonce:#8a5230;
+  --encre:#1f261c;
+  --gris:#4f5847;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Onest',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --max:1220px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:84px}
+body{background:var(--sable);color:var(--encre);font-family:var(--sans);font-size:16.5px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lavande);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.2vw,3.1rem)}
+h2 em,h1 em{font-style:italic;color:var(--terre-fonce)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--olive-2)}
+.eyebrow svg{width:26px;height:26px}
+.s{padding:104px 0;position:relative}
+.s-head{max-width:720px;margin-bottom:52px}
+.s-head p{color:var(--gris);margin-top:14px;font-size:1.06rem}
+.s-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.s-head.center .eyebrow{justify-content:center}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:var(--sans);transition:transform .25s ease,background .25s ease,box-shadow .25s ease,color .25s}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-olive{background:var(--olive);color:var(--sable);box-shadow:0 10px 24px -12px rgba(62,74,44,.8)}
+.btn-olive:hover{background:var(--encre);transform:translateY(-2px)}
+.btn-ligne{border-color:var(--terre);color:var(--terre-fonce);background:transparent}
+.btn-ligne:hover{background:var(--terre);color:#fff;transform:translateY(-2px)}
+.btn-sable{background:var(--sable);color:var(--olive)}
+.btn-sable:hover{background:#fff;transform:translateY(-2px)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s,padding .3s;padding:16px 0}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(243,236,223,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(62,74,44,.12);opacity:0;transition:opacity .3s}
+.nav.scrolled::before{opacity:1}
+.nav.scrolled{padding:10px 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:42px;height:42px}
+.logo b{font-family:var(--serif);font-size:1.45rem;font-weight:600;line-height:1;display:block}
+.logo small{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);margin-top:3px}
+.menu{display:flex;align-items:center;gap:26px;list-style:none}
+.menu a{text-decoration:none;font-weight:500;font-size:.95rem;position:relative;padding:4px 0}
+.menu a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--lavande);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.menu a:not(.btn):hover::after{transform:scaleX(1)}
+.menu .btn{padding:11px 20px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--olive);cursor:pointer;position:relative}
+.burger span{position:absolute;left:13px;right:13px;height:2px;background:var(--sable);border-radius:2px;transition:transform .3s,opacity .3s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* hero mosaïque */
+.hero{padding:118px 0 60px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:720px;height:720px;right:-260px;top:-240px;border-radius:50%;background:radial-gradient(circle,rgba(168,106,61,.18),rgba(168,106,61,0) 65%);pointer-events:none}
+.mosaic{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;position:relative}
+.tile{position:relative;overflow:hidden}
+.t-title{grid-column:1/8;grid-row:1/3;background:var(--creme);border-radius:56px 20px 56px 20px;padding:56px 52px 50px;box-shadow:0 30px 60px -40px rgba(62,74,44,.45)}
+.t-title .branche{position:absolute;right:-30px;top:-22px;width:230px;opacity:.9;pointer-events:none}
+.t-title h1{font-size:clamp(2.6rem,5.4vw,4.6rem);margin:18px 0 20px;max-width:12ch}
+.t-title h1 .nom{display:block;font-size:.42em;font-style:normal;font-weight:600;letter-spacing:.02em;color:var(--olive-2);margin-bottom:10px;font-family:var(--sans);text-transform:uppercase;letter-spacing:.14em}
+.t-title p.lead{font-size:1.12rem;color:var(--gris);max-width:52ch}
+.t-title .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.t-terrain{grid-column:8/13;grid-row:1/3;border-radius:20px 56px 20px 56px;background:linear-gradient(#e9efe3,#dfe6d6 40%);min-height:440px}
+.t-terrain svg{width:100%;height:100%;position:absolute;inset:0}
+.t-terrain .cap{position:absolute;right:16px;top:16px;background:rgba(31,38,28,.78);color:var(--sable);font-size:.78rem;padding:7px 13px;border-radius:999px;letter-spacing:.04em}
+.t-note{grid-column:1/5;background:var(--olive);color:var(--sable);border-radius:20px 44px 20px 44px;padding:28px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;text-decoration:none;transition:transform .3s}
+.t-note:hover{transform:translateY(-4px)}
+.t-note .big{font-family:var(--serif);font-size:3.4rem;line-height:1;font-weight:500}
+.t-note .big small{font-size:1.4rem;opacity:.75}
+.t-note .stars{display:flex;gap:3px}
+.t-note .stars svg{width:20px;height:20px}
+.t-note .src{font-size:.9rem;opacity:.9;display:flex;align-items:center;gap:6px}
+.t-labels{grid-column:5/9;background:var(--lavande-clair);border-radius:44px 20px 44px 20px;padding:28px 30px}
+.t-labels h3,.t-adresse h3{font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--olive-2);margin-bottom:14px}
+.label-row{display:flex;align-items:center;gap:12px;padding:9px 0}
+.label-row + .label-row{border-top:1px dashed rgba(62,74,44,.25)}
+.label-row svg{width:38px;height:38px;flex:none}
+.label-row b{display:block;font-family:var(--serif);font-size:1.25rem;font-weight:600;line-height:1.1}
+.label-row span{font-size:.85rem;color:var(--gris)}
+.t-adresse{grid-column:9/13;background:var(--sable-2);border-radius:20px 44px 20px 44px;padding:28px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.t-adresse address{font-style:normal;font-family:var(--serif);font-size:1.35rem;line-height:1.25}
+.t-adresse a.lien{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--terre-fonce);text-decoration:none}
+.t-adresse a.lien:hover{text-decoration:underline}
+.t-adresse .cig{position:absolute;right:16px;top:18px;width:58px;opacity:.75}
+
+/* animations SVG */
+.flux-down{stroke-dasharray:8 12;animation:flux 2.6s linear infinite}
+.flux-up{stroke-dasharray:8 12;animation:flux 2.6s linear infinite reverse}
+@keyframes flux{to{stroke-dashoffset:-40}}
+.chaleur{animation:monte 3.2s ease-in-out infinite}
+.chaleur.d2{animation-delay:1.1s}.chaleur.d3{animation-delay:2.1s}
+@keyframes monte{0%{opacity:0;transform:translateX(-6px)}40%{opacity:1}100%{opacity:0;transform:translateX(8px)}}
+.helice{transform-box:fill-box;transform-origin:center;animation:tourne 2.2s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.brise{animation:brise 5s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+@keyframes brise{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+.soleil{animation:pulse 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+
+/* bandeau confiance */
+.confiance{background:var(--olive);color:var(--sable);padding:26px 0;position:relative}
+.confiance::before,.confiance::after{content:"";position:absolute;left:0;right:0;height:22px;background:var(--olive)}
+.confiance::before{top:-21px;-webkit-mask:radial-gradient(28px 22px at 50% 100%,#000 98%,transparent) 0 0/56px 22px repeat-x;mask:radial-gradient(28px 22px at 50% 100%,#000 98%,transparent) 0 0/56px 22px repeat-x}
+.confiance ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 30px;align-items:center}
+.confiance li{display:flex;align-items:center;gap:12px;font-weight:500}
+.confiance li svg{width:30px;height:30px;flex:none}
+.confiance li b{font-family:var(--serif);font-size:1.2rem;font-weight:500}
+.confiance a{color:var(--lavande-clair)}
+.confiance::after{display:none}
+
+/* services */
+.services{background:var(--sable)}
+.grid-svc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc{background:var(--creme);padding:32px 30px 30px;border-radius:32px 12px 32px 12px;position:relative;transition:transform .35s ease,box-shadow .35s ease;border:1px solid rgba(62,74,44,.08)}
+.svc:nth-child(even){border-radius:12px 32px 12px 32px}
+.svc:hover{transform:translateY(-6px);box-shadow:0 24px 40px -28px rgba(62,74,44,.6)}
+.svc .ico{width:70px;height:70px;border-radius:44% 56% 52% 48%/48% 44% 56% 52%;background:var(--sauge-clair);display:grid;place-items:center;margin-bottom:20px;transition:border-radius .6s,background .3s}
+.svc:hover .ico{border-radius:56% 44% 48% 52%/52% 56% 44% 48%;background:var(--lavande-clair)}
+.svc .ico svg{width:40px;height:40px}
+.svc h3{font-size:1.45rem;margin-bottom:8px}
+.svc p{color:var(--gris);font-size:.98rem}
+.svc .tag{position:absolute;top:22px;right:22px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--olive);background:var(--sauge-clair);padding:4px 10px;border-radius:999px}
+
+/* géothermie / strates (comment) */
+.strates{background:linear-gradient(180deg,#e3d6bf 0%,#d9c4a3 100%);overflow:hidden}
+.strates .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:start}
+.strates .intro{position:sticky;top:110px}
+.strates .intro p{color:#4a4235;margin-top:16px;font-size:1.05rem}
+.steps{list-style:none;position:relative}
+.step{position:relative;padding:28px 30px 28px 98px;margin-bottom:-6px;border-radius:30px 30px 30px 30px}
+.step:nth-child(1){background:#c99a6b}
+.step:nth-child(2){background:#b88459}
+.step:nth-child(3){background:#9a6a43;color:var(--sable)}
+.step:nth-child(4){background:var(--olive);color:var(--sable)}
+.step .num{position:absolute;left:26px;top:26px;width:52px;height:52px;border-radius:50%;background:var(--sable);color:var(--olive);font-family:var(--serif);font-size:1.6rem;display:grid;place-items:center;font-weight:600;box-shadow:inset 0 0 0 2px rgba(62,74,44,.2)}
+.step h3{font-size:1.45rem;margin-bottom:6px}
+.step p{font-size:.98rem;opacity:.92}
+.step:nth-child(1) p,.step:nth-child(2) p{color:#2a2219}
+.steps::before{content:"";position:absolute;left:51px;top:40px;bottom:40px;width:4px;background:repeating-linear-gradient(var(--sable) 0 8px,transparent 8px 16px);opacity:.6;z-index:0}
+.step>*{position:relative;z-index:1}
+
+/* pourquoi */
+.pourquoi{background:var(--creme)}
+.atouts{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.atout{padding:30px 26px;border-top:3px solid var(--sauge);background:linear-gradient(180deg,rgba(223,230,214,.5),rgba(223,230,214,0));border-radius:0 0 28px 28px;transition:transform .3s,border-color .3s}
+.atout:hover{transform:translateY(-4px);border-color:var(--lavande)}
+.atout svg{width:52px;height:52px;margin-bottom:16px}
+.atout h3{font-size:1.35rem;margin-bottom:8px}
+.atout p{color:var(--gris);font-size:.97rem}
+
+/* à propos */
+.apropos{background:var(--sable)}
+.apropos .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:center}
+.medaillon{aspect-ratio:1/1;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;background:radial-gradient(circle at 30% 30%,#e8eedf,#c9d5bf 70%);position:relative;overflow:hidden;box-shadow:0 30px 60px -40px rgba(62,74,44,.6)}
+.medaillon svg{position:absolute;inset:0;width:100%;height:100%}
+.apropos .txt p{margin-top:16px;color:#3d4436;font-size:1.06rem}
+.apropos .txt p strong{color:var(--encre)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;background:var(--creme);border:1px solid rgba(62,74,44,.15);font-size:.9rem;font-weight:500}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--lavande);display:block}
+
+/* galerie */
+.galerie{background:var(--olive);color:var(--sable);overflow:hidden}
+.galerie h2 em{color:#e3b88f}
+.galerie .s-head p{color:#d6dccb}
+.galerie .eyebrow{color:#c9d5bf}
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.fig{background:rgba(243,236,223,.06);border:1px solid rgba(243,236,223,.14);border-radius:30px;overflow:hidden;transition:transform .35s,background .35s}
+.fig:hover{transform:translateY(-6px);background:rgba(243,236,223,.1)}
+.fig:nth-child(1),.fig:nth-child(2){grid-column:span 3}
+.fig:nth-child(n+3){grid-column:span 2}
+.fig .art{aspect-ratio:16/10;background:linear-gradient(180deg,#56653f,#4a5735);position:relative}
+.fig:nth-child(n+3) .art{aspect-ratio:4/3}
+.fig .art svg{position:absolute;inset:0;width:100%;height:100%}
+.fig figcaption{padding:18px 22px 22px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.fig figcaption b{font-family:var(--serif);font-size:1.3rem;font-weight:500;display:block;line-height:1.2}
+.fig figcaption span{font-size:.9rem;color:#cdd5c1}
+.fig figcaption .devis{flex:none;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--lavande);color:var(--encre)}
+
+/* avis */
+.avis{background:var(--sable)}
+.avis-card{display:grid;grid-template-columns:auto 1fr auto;gap:44px;align-items:center;background:var(--creme);border-radius:60px 24px 60px 24px;padding:50px 56px;position:relative;overflow:hidden;box-shadow:0 30px 60px -44px rgba(62,74,44,.55)}
+.avis-card .note{font-family:var(--serif);font-size:6rem;line-height:.9;color:var(--olive)}
+.avis-card .note small{font-size:2rem;color:var(--gris)}
+.avis-card .stars{display:flex;gap:5px;margin:8px 0 6px}
+.avis-card .stars svg{width:28px;height:28px}
+.avis-card h3{font-size:1.8rem;margin-bottom:10px}
+.avis-card p{color:var(--gris)}
+.avis-card .lav{position:absolute;left:-30px;bottom:-40px;width:150px;opacity:.22;pointer-events:none}
+.avis-card>*{position:relative;z-index:1}
+.avis-card>.lav{position:absolute;z-index:0}
+
+/* faq */
+.faq{background:var(--creme)}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.qa{border-bottom:1px solid rgba(62,74,44,.18)}
+.qa button{width:100%;text-align:left;background:none;border:0;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:var(--serif);font-size:1.3rem;color:var(--encre);cursor:pointer;line-height:1.3}
+.qa button .pm{flex:none;width:36px;height:36px;border-radius:50%;background:var(--sauge-clair);display:grid;place-items:center;transition:transform .35s,background .3s}
+.qa button .pm svg{width:16px;height:16px}
+.qa.open button .pm{transform:rotate(45deg);background:var(--lavande-clair)}
+.qa .rep{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.qa.open .rep{grid-template-rows:1fr}
+.qa .rep>div{overflow:hidden}
+.qa .rep p{padding:0 50px 22px 0;color:var(--gris)}
+
+/* infos */
+.infos{background:var(--sable-2)}
+.infos .wrap{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.panel{background:var(--creme);border-radius:36px 14px 36px 14px;padding:40px 40px}
+.panel h3{font-size:1.75rem;margin-bottom:6px}
+.panel .sub{color:var(--gris);font-size:.95rem;margin-bottom:22px}
+#hours{list-style:none}
+#hours li{display:flex;justify-content:space-between;padding:12px 16px;border-radius:14px;font-size:1rem}
+#hours li:nth-child(odd){background:rgba(223,230,214,.45)}
+#hours li span:last-child{font-weight:600}
+#hours li.ferme span:last-child{color:var(--gris);font-weight:500}
+#hours li.today{background:var(--olive);color:var(--sable)}
+#hours li.today span:last-child{color:var(--sable)}
+#hours li.today span:first-child::after{content:" · aujourd'hui";font-size:.82rem;opacity:.8}
+.note-h{font-size:.85rem;color:var(--gris);margin-top:14px;font-style:italic}
+.panel.carte{background:var(--olive);color:var(--sable);display:flex;flex-direction:column;gap:20px;position:relative;overflow:hidden}
+.panel.carte .sub{color:#d6dccb}
+.minimap{border-radius:24px;overflow:hidden;background:#56653f;aspect-ratio:16/9}
+.minimap svg{width:100%;height:100%}
+.coord{display:grid;gap:12px}
+.coord a,.coord div{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:1.02rem}
+.coord svg{width:22px;height:22px;flex:none}
+.coord a:hover{color:#fff;text-decoration:underline}
+
+/* contact */
+.contact{background:var(--sable);overflow:hidden}
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+.contact .txt p{color:var(--gris);margin-top:16px;font-size:1.05rem}
+.call-card{margin-top:30px;display:flex;align-items:center;gap:16px;background:var(--creme);border-radius:999px;padding:12px 26px 12px 12px;text-decoration:none;width:max-content;max-width:100%;transition:transform .3s}
+.call-card:hover{transform:translateX(4px)}
+.call-card .r{width:54px;height:54px;border-radius:50%;background:var(--terre);display:grid;place-items:center;flex:none}
+.call-card .r svg{width:24px;height:24px}
+.call-card b{font-family:var(--serif);font-size:1.5rem;font-weight:500;display:block;line-height:1.1}
+.call-card span{font-size:.85rem;color:var(--gris)}
+.mail-line{margin-top:16px;font-size:.98rem;color:var(--gris)}
+.mail-line a{color:var(--terre-fonce);font-weight:600;word-break:break-all}
+form{background:var(--creme);border-radius:44px 16px 44px 16px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:18px;box-shadow:0 30px 60px -44px rgba(62,74,44,.6)}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:.88rem;font-weight:600;color:var(--olive)}
+input,select,textarea{font-family:var(--sans);font-size:1rem;padding:13px 16px;border-radius:16px;border:1.5px solid rgba(62,74,44,.2);background:#fff;color:var(--encre);transition:border-color .25s,box-shadow .25s;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sauge);box-shadow:0 0 0 4px rgba(127,154,120,.22)}
+textarea{min-height:130px;resize:vertical}
+form .btn{justify-self:start}
+.form-msg{grid-column:1/-1;font-size:.92rem;color:var(--olive);display:none;background:var(--sauge-clair);padding:12px 16px;border-radius:14px}
+.form-msg.show{display:block}
+
+/* footer */
+footer{background:var(--encre);color:#d9ddd2;padding:90px 0 0;position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:-40px;height:42px;background:var(--encre);clip-path:path('M0 40 C 180 0 360 0 540 22 S 900 44 1080 18 S 1440 0 1920 30 L1920 42 L0 42 Z')}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer h4{font-family:var(--serif);font-weight:500;font-size:1.2rem;color:var(--sable);margin-bottom:14px}
+footer p,footer li{font-size:.95rem;line-height:1.75}
+footer ul{list-style:none}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.f-logo{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.f-logo svg{width:46px;height:46px}
+.f-logo b{font-family:var(--serif);font-size:1.6rem;color:var(--sable);font-weight:500}
+.f-bas{margin-top:60px;border-top:1px solid rgba(243,236,223,.12);padding:22px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.85rem;color:#a9b0a0}
+.demo{background:var(--lavande);color:var(--encre);text-align:center;font-size:.85rem;padding:10px 16px;font-weight:500}
+
+/* appel flottant */
+.fab{position:fixed;right:16px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--terre);display:none;place-items:center;opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .3s,transform .3s;}
+.fab.on{opacity:1;transform:none;pointer-events:auto}
+.fab{box-shadow:0 14px 30px -10px rgba(31,38,28,.6);text-decoration:none}
+.fab svg{width:26px;height:26px}
+.fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--terre);animation:onde 2.4s ease-out infinite}
+@keyframes onde{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+
+/* révélation */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+
+@media (max-width:1080px){
+  .t-title{grid-column:1/-1;grid-row:auto}
+  .t-terrain{grid-column:1/8;grid-row:auto;min-height:400px}
+  .t-note{grid-column:8/13}
+  .t-labels{grid-column:1/7}
+  .t-adresse{grid-column:7/13}
+  .grid-svc{grid-template-columns:repeat(2,1fr)}
+  .atouts{grid-template-columns:repeat(2,1fr)}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .menu{position:fixed;top:0;right:0;bottom:0;width:min(84vw,340px);flex-direction:column;align-items:flex-start;background:var(--olive);padding:100px 32px 32px;gap:20px;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.7,.2,1);box-shadow:-20px 0 40px -20px rgba(0,0,0,.4)}
+  .menu.open{transform:none}
+  .menu a{color:var(--sable);font-size:1.15rem}
+  .menu .btn{background:var(--sable);color:var(--olive)}
+  .burger{display:block;z-index:2}
+  .strates .wrap,.apropos .wrap,.faq .wrap,.infos .wrap,.contact .wrap{grid-template-columns:1fr;gap:40px}
+  .strates .intro{position:static}
+  .avis-card{grid-template-columns:1fr;gap:20px;padding:40px 32px}
+  .gal{grid-template-columns:1fr 1fr}
+  .fig:nth-child(n){grid-column:span 1}
+  .fig:nth-child(1){grid-column:span 2}
+  .medaillon{max-width:420px;width:100%;margin:0 auto}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .s{padding:76px 0}
+  .hero{padding:96px 0 44px}
+  .mosaic{grid-template-columns:1fr;gap:14px}
+  .mosaic .tile{grid-column:1/-1}
+  .t-title{padding:36px 24px 30px;border-radius:40px 16px 40px 16px}
+  .t-title .branche{width:150px;right:-36px;top:-18px}
+  .t-title h1{font-size:2.55rem}
+  .t-title .ctas .btn{flex:1 1 100%}
+  .t-terrain{min-height:0;aspect-ratio:4/5}
+  .grid-svc,.atouts{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr}
+  .fig:nth-child(n){grid-column:span 1}
+  .step{padding:24px 20px 24px 84px}
+  .step .num{left:18px;width:48px;height:48px}
+  .steps::before{left:40px}
+  .avis-card .note{font-size:4.6rem}
+  .panel{padding:30px 22px}
+  form{grid-template-columns:1fr;padding:28px 20px}
+  form .btn{justify-self:stretch}
+  .f-grid{grid-template-columns:1fr;gap:30px}
+  .fab{display:grid}
+  .confiance ul{flex-direction:column;align-items:flex-start}
+  .call-card b{font-size:1.3rem}
+  .demo{padding-bottom:84px}
+  .t-title .eyebrow{padding-right:64px}
+  .t-title .branche{width:120px;right:-30px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="feuille" viewBox="0 0 40 16"><path d="M1 8 C 10 -1 28 -1 39 8 C 28 17 10 17 1 8 Z" fill="currentColor"/><path d="M3 8 H36" stroke="rgba(255,255,255,.35)" stroke-width=".8"/></symbol>
+    <symbol id="etoile" viewBox="0 0 24 24"><path d="M12 2.2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.2 6 20.5l1.3-6.7-5-4.6 6.8-.8z" fill="currentColor"/></symbol>
+    <symbol id="tel" viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="cigale" viewBox="0 0 60 70"><path d="M30 14 C 22 14 20 22 20 30 C 20 44 24 58 30 64 C 36 58 40 44 40 30 C 40 22 38 14 30 14 Z" fill="currentColor"/><path d="M22 24 C 6 30 2 50 10 62 C 18 56 22 44 24 32 Z M38 24 C 54 30 58 50 50 62 C 42 56 38 44 36 32 Z" fill="currentColor" opacity=".45"/><circle cx="25" cy="15" r="3.4" fill="currentColor"/><circle cx="35" cy="15" r="3.4" fill="currentColor"/><path d="M27 10 C 26 6 23 4 20 4 M33 10 C 34 6 37 4 40 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M24 40 H36 M25 46 H35 M26 52 H34" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/></symbol>
+    <symbol id="lavande" viewBox="0 0 40 120"><path d="M20 120 C 20 90 19 60 20 30" stroke="#7f9a78" stroke-width="2" fill="none"/><g fill="#9b8ec7"><ellipse cx="20" cy="10" rx="3.6" ry="5.5"/><ellipse cx="15.5" cy="18" rx="3.6" ry="5.5" transform="rotate(-20 15.5 18)"/><ellipse cx="24.5" cy="18" rx="3.6" ry="5.5" transform="rotate(20 24.5 18)"/><ellipse cx="15.5" cy="28" rx="3.6" ry="5.5" transform="rotate(-20 15.5 28)"/><ellipse cx="24.5" cy="28" rx="3.6" ry="5.5" transform="rotate(20 24.5 28)"/><ellipse cx="16" cy="38" rx="3.4" ry="5" transform="rotate(-20 16 38)"/><ellipse cx="24" cy="38" rx="3.4" ry="5" transform="rotate(20 24 38)"/><ellipse cx="20" cy="46" rx="3" ry="4.5"/></g></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#accueil" aria-label="BEM Provence, retour en haut">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 C 38 3 45 12 45 24 C 45 37 36 45 24 45 C 11 45 3 37 3 24 C 3 11 11 3 24 3 Z" fill="#3e4a2c"/><path d="M10 30 C 16 26 32 26 38 30 L38 38 C 32 42 16 42 10 38 Z" fill="#a86a3d"/><path d="M10 30 C 16 26 32 26 38 30" stroke="#f3ecdf" stroke-width="1.4" fill="none"/><path d="M24 30 V40" stroke="#9b8ec7" stroke-width="2.4" stroke-linecap="round"/><path d="M24 26 C 18 22 18 14 24 10 C 30 14 30 22 24 26 Z" fill="#7f9a78"/><path d="M24 25 V13" stroke="#f3ecdf" stroke-width="1"/></svg>
+      <span><b>BEM Provence</b><small>Chauffage · PAC · Sorgues</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#geothermie">Méthode</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#equipements">Équipements</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a class="btn btn-olive" href="#contact">Demander un devis</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <div class="wrap">
+    <div class="mosaic">
+      <div class="tile t-title reveal">
+        <svg class="branche" viewBox="0 0 240 150" aria-hidden="true">
+          <path d="M235 8 C 180 30 120 60 30 120" stroke="#6b5a3e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <g color="#7f9a78"><use href="#feuille" width="44" height="17" transform="translate(196 6) rotate(-30)"/><use href="#feuille" width="44" height="17" transform="translate(170 34) rotate(40)"/><use href="#feuille" width="44" height="17" transform="translate(140 40) rotate(-40)"/><use href="#feuille" width="44" height="17" transform="translate(112 66) rotate(35)"/><use href="#feuille" width="44" height="17" transform="translate(84 70) rotate(-45)"/><use href="#feuille" width="44" height="17" transform="translate(60 98) rotate(30)"/></g>
+          <g color="#3e4a2c"><use href="#feuille" width="40" height="15" transform="translate(150 54) rotate(70)"/><use href="#feuille" width="40" height="15" transform="translate(96 90) rotate(70)"/></g>
+          <circle cx="128" cy="62" r="5" fill="#3e4a2c"/><circle cx="74" cy="96" r="4.5" fill="#4c5a37"/>
+        </svg>
+        <span class="eyebrow"><svg viewBox="0 0 40 120" aria-hidden="true"><use href="#lavande"/></svg>Chauffagiste &amp; pompes à chaleur · Sorgues (84)</span>
+        <h1><span class="nom">BEM Provence</span>La chaleur <em>puisée au sol</em>, le frais quand le mistral tombe.</h1>
+        <p class="lead">Entre Rhône et Ouvèze, les étés frôlent la canicule et les hivers sont secs et venteux. Nous installons des pompes à chaleur air-eau ou géothermiques, la climatisation et le chauffe-eau thermodynamique qui vont avec la vie en Vaucluse — et nous entretenons aussi votre chaudière gaz ou fioul.</p>
+        <div class="ctas">
+          <a class="btn btn-olive" href="tel:+33633961113"><svg aria-hidden="true"><use href="#tel"/></svg>Appeler · 06 33 96 11 13</a>
+          <a class="btn btn-ligne" href="#contact">Demander un devis</a>
+        </div>
+      </div>
+
+      <div class="tile t-terrain reveal d1" aria-label="Illustration : coupe de terrain avec une sonde géothermique reliée à la maison">
+        <svg viewBox="0 -140 400 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <pattern id="calc" width="22" height="16" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.6" fill="#c9b48f"/><circle cx="16" cy="12" r="1.2" fill="#c9b48f"/></pattern>
+            <pattern id="roche" width="40" height="24" patternUnits="userSpaceOnUse"><path d="M0 12 L12 6 L26 14 L40 8" stroke="#6f735f" stroke-width="1.2" fill="none"/></pattern>
+            <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7cf"/><stop offset="1" stop-color="#e9efe3"/></linearGradient>
+          </defs>
+          <rect y="-140" width="400" height="310" fill="url(#ciel)"/>
+          <path d="M40 -60 q14 -10 28 0 t28 0 M250 -90 q14 -10 28 0 t28 0" stroke="#c9d5bf" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle class="soleil" cx="80" cy="20" r="30" fill="#e3b88f"/>
+          <circle cx="80" cy="20" r="46" fill="#e3b88f" opacity=".25"/>
+          <path d="M0 132 C 60 112 120 118 180 128 S 300 110 400 122 V170 H0 Z" fill="#c9d5bf"/>
+          <!-- maison -->
+          <g transform="translate(150 70)">
+            <rect x="0" y="34" width="130" height="66" fill="#f7efe0" stroke="#3e4a2c" stroke-width="2"/>
+            <path d="M-10 36 L65 0 L140 36 Z" fill="#a86a3d" stroke="#3e4a2c" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M8 30 H122 M20 24 H110 M36 16 H94" stroke="#8a5230" stroke-width="1.2"/>
+            <rect x="18" y="52" width="22" height="26" fill="#7f9a78" stroke="#3e4a2c" stroke-width="1.6"/>
+            <rect x="90" y="52" width="22" height="26" fill="#7f9a78" stroke="#3e4a2c" stroke-width="1.6"/>
+            <path d="M55 100 V66 Q65 56 75 66 V100" fill="#9b8ec7" stroke="#3e4a2c" stroke-width="1.6"/>
+          </g>
+          <!-- cyprès et olivier -->
+          <g class="brise"><path d="M120 150 C 108 110 114 80 122 62 C 130 80 136 110 124 150 Z" fill="#3e4a2c"/></g>
+          <g class="brise"><path d="M332 150 V120" stroke="#6b5a3e" stroke-width="5" stroke-linecap="round"/><ellipse cx="332" cy="108" rx="30" ry="20" fill="#7f9a78"/><ellipse cx="318" cy="98" rx="16" ry="11" fill="#93ab8b"/></g>
+          <!-- unité PAC -->
+          <rect x="292" y="132" width="34" height="24" rx="3" fill="#f3ecdf" stroke="#3e4a2c" stroke-width="1.6"/>
+          <circle cx="306" cy="144" r="8" fill="none" stroke="#3e4a2c" stroke-width="1.2"/>
+          <g class="helice"><path d="M306 137 L307.5 144 L306 151 L304.5 144 Z M299 144 L306 142.5 L313 144 L306 145.5 Z" fill="#3e4a2c"/></g>
+          <!-- strates -->
+          <path d="M0 156 C 80 148 160 160 240 154 S 360 150 400 156 V210 C 320 216 240 204 160 212 S 40 206 0 212 Z" fill="#a86a3d"/>
+          <path d="M0 212 C 40 206 120 216 160 212 S 320 216 400 210 V286 C 320 294 230 280 150 290 S 40 284 0 290 Z" fill="#c99a6b"/>
+          <path d="M0 290 C 40 284 70 294 150 290 S 320 294 400 286 V370 C 330 378 250 362 170 372 S 50 366 0 374 Z" fill="#e3d3b5"/>
+          <path d="M0 290 C 40 284 70 294 150 290 S 320 294 400 286 V370 C 330 378 250 362 170 372 S 50 366 0 374 Z" fill="url(#calc)"/>
+          <path d="M0 374 C 50 366 90 380 170 372 S 330 378 400 370 V460 H0 Z" fill="#8a8f7a"/>
+          <path d="M0 374 C 50 366 90 380 170 372 S 330 378 400 370 V460 H0 Z" fill="url(#roche)" opacity=".7"/>
+          <!-- racines / cailloux -->
+          <path d="M120 156 C 118 172 112 182 104 192 M124 156 C 128 174 136 182 144 190" stroke="#6b4426" stroke-width="1.6" fill="none"/>
+          <ellipse cx="60" cy="250" rx="12" ry="7" fill="#b88459"/><ellipse cx="340" cy="240" rx="9" ry="5" fill="#b88459"/><ellipse cx="80" cy="330" rx="14" ry="6" fill="#d2bf9c"/>
+          <!-- sonde -->
+          <path d="M300 156 V430 Q300 442 312 442 Q324 442 324 430 V156" fill="none" stroke="#1f261c" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+          <path d="M300 156 V430 Q300 442 312 442" fill="none" stroke="#9b8ec7" stroke-width="3.4" class="flux-down" stroke-linecap="round"/>
+          <path d="M312 442 Q324 442 324 430 V156" fill="none" stroke="#f2a65e" stroke-width="3.4" class="flux-down" stroke-linecap="round"/>
+          <!-- chaleur du sol -->
+          <g stroke="#f2a65e" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <path class="chaleur" d="M250 330 h28 m-6 -5 l6 5 l-6 5"/>
+            <path class="chaleur d2" d="M250 404 h28 m-6 -5 l6 5 l-6 5"/>
+            <path class="chaleur d3" d="M372 360 h-28 m6 -5 l-6 5 l6 5"/>
+          </g>
+          <g font-family="Onest,sans-serif" font-size="11" fill="#1f261c" font-weight="600">
+            <text x="34" y="190">Terre végétale</text>
+            <text x="34" y="262">Argile</text>
+            <text x="34" y="342">Calcaire</text>
+            <text x="34" y="414" fill="#f3ecdf">Roche</text>
+          </g>
+        </svg>
+        <span class="cap">Géothermie : la chaleur stable du sous-sol</span>
+      </div>
+
+      <a class="tile t-note reveal d1" href="https://www.effy.fr/artisans/pro/1909-bem-provence" target="_blank" rel="noopener">
+        <div class="big">4,8<small>/5</small></div>
+        <div>
+          <div class="stars" aria-label="4,8 étoiles sur 5" style="color:#e3b88f"><svg><use href="#etoile"/></svg><svg><use href="#etoile"/></svg><svg><use href="#etoile"/></svg><svg><use href="#etoile"/></svg><svg><use href="#etoile"/></svg></div>
+          <div class="src" style="margin-top:8px">92 avis clients sur Effy <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" fill="none"/></svg></div>
+        </div>
+      </a>
+
+      <div class="tile t-labels reveal d2">
+        <h3>Qualifications Qualit'EnR</h3>
+        <div class="label-row"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#3e4a2c"/><path d="M13 21l5 5 9-11" stroke="#f3ecdf" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>QualiPAC Chauffage</b><span>Pompes à chaleur</span></div></div>
+        <div class="label-row"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#9b8ec7"/><path d="M13 21l5 5 9-11" stroke="#1f261c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>QualiPAC CET</b><span>Chauffe-eau thermodynamique</span></div></div>
+      </div>
+
+      <div class="tile t-adresse reveal d3">
+        <svg class="cig" aria-hidden="true" style="color:#7f9a78"><use href="#cigale"/></svg>
+        <div>
+          <h3>L'atelier</h3>
+          <address>22 rue du Général Arnault<br>84700 Sorgues</address>
+        </div>
+        <a class="lien" href="https://www.google.com/maps/search/?api=1&amp;query=22+rue+du+G%C3%A9n%C3%A9ral+Arnault+84700+Sorgues" target="_blank" rel="noopener">Itinéraire <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="confiance" aria-label="Ce qui nous qualifie">
+  <div class="wrap">
+    <ul>
+      <li><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#c9d5bf" stroke-width="2"/><path d="M9 15.5l4 4 8-9" stroke="#c9d5bf" stroke-width="2.4" fill="none"/></svg><span><b>QualiPAC Chauffage</b></span></li>
+      <li><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#c9d5bf" stroke-width="2"/><path d="M9 15.5l4 4 8-9" stroke="#c9d5bf" stroke-width="2.4" fill="none"/></svg><span><b>QualiPAC CET</b></span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#e3b88f"><use href="#etoile"/></svg><span><b>4,8/5</b> · <a href="https://www.effy.fr/artisans/pro/1909-bem-provence" target="_blank" rel="noopener">92 avis sur Effy</a></span></li>
+      <li><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3c-5 0-9 4-9 9 0 7 9 15 9 15s9-8 9-15c0-5-4-9-9-9z" fill="none" stroke="#c9d5bf" stroke-width="2"/><circle cx="15" cy="12" r="3.4" fill="#c9d5bf"/></svg><span><b>Sorgues</b> et alentours, Vaucluse</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s services" id="services">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="eyebrow"><svg viewBox="0 0 40 16" aria-hidden="true" style="color:#7f9a78"><use href="#feuille"/></svg>Nos savoir-faire</span>
+      <h2>Du sous-sol au toit, <em>le bon équipement</em> pour votre maison.</h2>
+      <p>Chaque logement a sa façon de se chauffer. Nous vous orientons vers la solution qui colle à votre terrain, à votre isolation et à votre façon de vivre.</p>
+    </div>
+    <div class="grid-svc">
+      <article class="svc reveal">
+        <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="9" width="32" height="22" rx="3" fill="none" stroke="#3e4a2c" stroke-width="2"/><circle cx="16" cy="20" r="7" fill="none" stroke="#3e4a2c" stroke-width="2"/><path d="M16 14v12M10 20h12" stroke="#a86a3d" stroke-width="2"/><path d="M27 15h5M27 20h5M27 25h5" stroke="#3e4a2c" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Pompe à chaleur air-eau</h3>
+        <p>Elle capte les calories de l'air extérieur pour alimenter vos radiateurs ou votre plancher chauffant, même par hiver sec.</p>
+      </article>
+      <article class="svc reveal d1">
+        <span class="tag">Spécialité</span>
+        <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 12c6-2 11 2 17 0s11-2 17 0" stroke="#a86a3d" stroke-width="2" fill="none"/><path d="M3 22c6-2 11 2 17 0s11-2 17 0" stroke="#c99a6b" stroke-width="2" fill="none"/><path d="M17 6v28a3 3 0 0 0 6 0V6" stroke="#3e4a2c" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M3 31c6-2 11 2 17 0" stroke="#7f9a78" stroke-width="2" fill="none"/></svg></div>
+        <h3>Pompe à chaleur géothermique</h3>
+        <p>Une sonde puise la chaleur stable du sous-sol : un confort régulier, été comme hiver, et une unité discrète au jardin.</p>
+      </article>
+      <article class="svc reveal d2">
+        <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="8" width="32" height="13" rx="3" fill="none" stroke="#3e4a2c" stroke-width="2"/><path d="M8 17h24" stroke="#3e4a2c" stroke-width="1.6"/><path d="M12 26c0 3-2 4-2 6M20 26c0 3-2 4-2 6M28 26c0 3-2 4-2 6" stroke="#9b8ec7" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+        <h3>Pompe à chaleur &amp; climatisation</h3>
+        <p>Des splits réversibles pour garder la fraîcheur pendant les étés caniculaires et une chaleur douce dès les premiers coups de mistral.</p>
+      </article>
+      <article class="svc reveal">
+        <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="11" y="4" width="18" height="32" rx="7" fill="none" stroke="#3e4a2c" stroke-width="2"/><path d="M15 26c2-3 4 0 5-3s3-3 5 0" stroke="#a86a3d" stroke-width="2" fill="none"/><circle cx="20" cy="12" r="3" fill="none" stroke="#3e4a2c" stroke-width="1.8"/></svg></div>
+        <h3>Chauffe-eau thermodynamique</h3>
+        <p>L'eau chaude sanitaire produite grâce à l'air ambiant : une alternative économe au cumulus électrique classique.</p>
+      </article>
+      <article class="svc reveal d1">
+        <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="4" width="22" height="28" rx="3" fill="none" stroke="#3e4a2c" stroke-width="2"/><path d="M20 24c-4 0-5-3-4-6 1 2 2 2 2 2-1-4 2-7 4-8-1 3 3 4 3 8 0 3-2 4-5 4z" fill="#a86a3d"/><path d="M14 32v4M26 32v4" stroke="#3e4a2c" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Chaudière gaz ou fioul</h3>
+        <p>Installation, remplacement et mise en service de chaudières gaz ou fioul, avec des réglages adaptés à votre logement.</p>
+      </article>
+      <article class="svc reveal d2">
+        <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M25 6a8 8 0 0 0-8 10L6 27a3 3 0 0 0 4 4l11-11a8 8 0 0 0 10-8l-5 3-4-1-1-4z" fill="none" stroke="#3e4a2c" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="28" r="1.4" fill="#a86a3d"/></svg></div>
+        <h3>Entretien &amp; dépannage</h3>
+        <p>Visite d'entretien de votre pompe à chaleur ou de votre chaudière, diagnostic et intervention en cas de panne.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="s pourquoi" id="pourquoi">
+  <div class="wrap">
+    <div class="s-head center reveal">
+      <span class="eyebrow"><svg viewBox="0 0 60 70" aria-hidden="true" style="color:#7f9a78"><use href="#cigale"/></svg>Pourquoi BEM Provence</span>
+      <h2>Un installateur <em>d'ici</em>, pour un climat qui ne fait pas de cadeau.</h2>
+    </div>
+    <div class="atouts">
+      <div class="atout reveal"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#dfe6d6"/><path d="M17 27l6 6 12-14" stroke="#3e4a2c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Qualifié QualiPAC</h3><p>Deux qualifications Qualit'EnR : QualiPAC Chauffage et QualiPAC CET, pour les pompes à chaleur et les chauffe-eau thermodynamiques.</p></div>
+      <div class="atout reveal d1"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#e7e2f4"/><use href="#etoile" x="13" y="12" width="26" height="26" style="color:#9b8ec7"/></svg><h3>Des clients satisfaits</h3><p>Une note de 4,8/5 sur 92 avis déposés sur Effy : la meilleure carte de visite reste le bouche-à-oreille.</p></div>
+      <div class="atout reveal d2"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#efe0d0"/><path d="M14 30c4-8 8-8 12 0s8 8 12 0" stroke="#a86a3d" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 22c4-8 8-8 12 0s8 8 12 0" stroke="#a86a3d" stroke-width="2" fill="none" stroke-linecap="round" opacity=".5"/></svg><h3>Pensé pour le Vaucluse</h3><p>Canicule l'été, mistral l'hiver : nous dimensionnons l'installation pour les deux saisons, pas pour un catalogue.</p></div>
+      <div class="atout reveal d3"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#dfe6d6"/><path d="M18 18h16v20H18z" fill="none" stroke="#3e4a2c" stroke-width="2.4"/><path d="M22 25h8M22 30h8" stroke="#3e4a2c" stroke-width="2.4" stroke-linecap="round"/></svg><h3>Un devis clair</h3><p>Une visite, un conseil honnête et un devis détaillé avant tout engagement, sans surprise sur ce qui est posé.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s strates" id="geothermie">
+  <div class="wrap">
+    <div class="intro reveal">
+      <span class="eyebrow" style="color:#5a4630"><svg viewBox="0 0 40 120" aria-hidden="true"><use href="#lavande"/></svg>Comment ça se passe</span>
+      <h2>Quatre étapes, <em>couche après couche</em>.</h2>
+      <p>Comme une coupe de terrain, chaque projet se construit par strates : on part de votre maison, on descend dans le détail, et on remonte avec une installation qui tourne.</p>
+    </div>
+    <ol class="steps">
+      <li class="step reveal"><span class="num">1</span><h3>Premier échange</h3><p>Vous nous appelez ou remplissez le formulaire : surface, chauffage actuel, envies. On cale un rendez-vous.</p></li>
+      <li class="step reveal d1"><span class="num">2</span><h3>Visite &amp; étude</h3><p>Nous venons chez vous pour regarder l'isolation, les émetteurs, l'emplacement de l'unité extérieure ou de la sonde.</p></li>
+      <li class="step reveal d2"><span class="num">3</span><h3>Devis détaillé</h3><p>Vous recevez une proposition claire, avec le matériel conseillé et les informations utiles sur les aides éventuelles.</p></li>
+      <li class="step reveal d3"><span class="num">4</span><h3>Pose &amp; mise en service</h3><p>Installation soignée, réglages, explications d'utilisation. Puis l'entretien, pour que tout dure.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="s apropos" id="apropos">
+  <div class="wrap">
+    <div class="medaillon reveal" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <circle cx="290" cy="110" r="40" fill="#e3b88f" opacity=".8"/>
+        <path d="M0 250 C 80 220 160 230 220 246 S 340 230 400 240 V400 H0 Z" fill="#7f9a78"/>
+        <path d="M0 290 C 90 270 180 286 260 280 S 360 270 400 278 V400 H0 Z" fill="#3e4a2c"/>
+        <g transform="translate(60 150)">
+          <rect x="0" y="40" width="120" height="70" fill="#f7efe0" stroke="#3e4a2c" stroke-width="2"/>
+          <path d="M-10 42 L60 6 L130 42 Z" fill="#a86a3d" stroke="#3e4a2c" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="18" y="60" width="20" height="24" fill="#7f9a78"/><rect x="82" y="60" width="20" height="24" fill="#7f9a78"/>
+          <path d="M50 110 V76 Q60 66 70 76 V110" fill="#9b8ec7"/>
+        </g>
+        <g transform="translate(250 230)"><rect x="0" y="0" width="56" height="40" rx="5" fill="#f3ecdf" stroke="#1f261c" stroke-width="2"/><circle cx="24" cy="20" r="13" fill="none" stroke="#1f261c" stroke-width="1.6"/><g class="helice"><path d="M24 9 L26 20 L24 31 L22 20 Z M13 20 L24 18 L35 20 L24 22 Z" fill="#1f261c"/></g><path d="M42 10v20M48 10v20" stroke="#1f261c" stroke-width="1.4"/></g>
+        <g transform="translate(320 200)"><use href="#lavande" width="30" height="90"/></g>
+        <g transform="translate(345 210)"><use href="#lavande" width="26" height="80"/></g>
+        <g transform="translate(20 230)"><use href="#lavande" width="26" height="80"/></g>
+        <g transform="translate(150 60)" style="color:#3e4a2c"><use href="#cigale" width="60" height="70"/></g>
+      </svg>
+    </div>
+    <div class="txt reveal d1">
+      <span class="eyebrow"><svg viewBox="0 0 40 16" aria-hidden="true" style="color:#7f9a78"><use href="#feuille"/></svg>À propos</span>
+      <h2>BEM Provence, <em>chauffagiste à Sorgues</em>.</h2>
+      <p><strong>BEM Provence</strong> est installé au 22 rue du Général Arnault, à Sorgues, au cœur du Vaucluse. Notre métier : faire en sorte que votre maison reste agréable du premier gel de janvier aux soirées d'août qui ne rafraîchissent plus.</p>
+      <p>Nous posons et entretenons des <strong>pompes à chaleur air-eau et géothermiques</strong>, des climatisations réversibles, des chauffe-eau thermodynamiques, et nous intervenons toujours sur les <strong>chaudières gaz ou fioul</strong>.</p>
+      <p>Nos qualifications QualiPAC Chauffage et QualiPAC CET, et une note de 4,8/5 sur 92 avis Effy, disent mieux que nous la façon dont nous travaillons.</p>
+      <div class="chips"><span class="chip"><i></i>Géothermie</span><span class="chip"><i></i>PAC air-eau</span><span class="chip"><i></i>Climatisation</span><span class="chip"><i></i>Chauffe-eau thermo.</span><span class="chip"><i></i>Gaz &amp; fioul</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s galerie" id="equipements">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="eyebrow"><svg viewBox="0 0 40 120" aria-hidden="true"><use href="#lavande"/></svg>Équipements &amp; réalisations</span>
+      <h2>Ce que nous installons <em>chez vous</em>.</h2>
+      <p>Chaque projet est chiffré après visite : tous nos équipements sont proposés sur devis.</p>
+    </div>
+    <div class="gal">
+      <figure class="fig reveal">
+        <div class="art"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M0 120 C 80 110 160 126 320 114 V200 H0 Z" fill="#a86a3d"/><path d="M0 150 C 90 140 200 160 320 146 V200 H0 Z" fill="#c99a6b"/><path d="M0 178 C 100 170 220 186 320 174 V200 H0 Z" fill="#e3d3b5"/>
+          <rect x="40" y="56" width="90" height="64" fill="#f7efe0" stroke="#1f261c" stroke-width="2"/><path d="M32 58 L85 26 L138 58Z" fill="#c4885a" stroke="#1f261c" stroke-width="2"/>
+          <path d="M190 122 V196 M206 122 V196" stroke="#1f261c" stroke-width="4"/><path d="M190 122 V196" stroke="#9b8ec7" stroke-width="2" class="flux-down"/><path d="M206 196 V122" stroke="#f2a65e" stroke-width="2" class="flux-down"/>
+          <path d="M130 100 H198 V122" stroke="#1f261c" stroke-width="3" fill="none"/>
+          <rect x="226" y="90" width="44" height="30" rx="4" fill="#f3ecdf" stroke="#1f261c" stroke-width="2"/><path d="M234 100h28M234 108h28" stroke="#1f261c" stroke-width="1.4"/>
+        </svg></div>
+        <figcaption><div><b>PAC géothermique</b><span>Sonde verticale et module intérieur</span></div><span class="devis">Sur devis</span></figcaption>
+      </figure>
+      <figure class="fig reveal d1">
+        <div class="art"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect x="0" y="0" width="320" height="200" fill="#56653f"/><rect x="40" y="20" width="160" height="160" fill="#efe4cf"/><path d="M40 160 H200" stroke="#c4b496" stroke-width="2"/><rect x="62" y="104" width="46" height="56" fill="#7f9a78" stroke="#1f261c" stroke-width="2"/><path d="M85 104v56" stroke="#1f261c" stroke-width="1.6"/>
+          <rect x="90" y="70" width="110" height="74" rx="8" fill="#f8f4ec" stroke="#1f261c" stroke-width="2.4" transform="translate(110 0)"/>
+          <circle cx="240" cy="107" r="27" fill="#e9e1d0" stroke="#1f261c" stroke-width="2"/><g class="helice"><path d="M240 82 L245 107 L240 132 L235 107 Z M215 107 L240 102 L265 107 L240 112 Z" fill="#3e4a2c"/></g><circle cx="240" cy="107" r="4" fill="#1f261c"/>
+          <path d="M282 80v54M290 80v54" stroke="#1f261c" stroke-width="1.6"/>
+          <path d="M60 60 q20 -14 40 0 t40 0" stroke="#9b8ec7" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M60 90 q20 -14 40 0 t40 0" stroke="#9b8ec7" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
+        </svg></div>
+        <figcaption><div><b>PAC air-eau</b><span>Unité extérieure, raccordée à vos radiateurs</span></div><span class="devis">Sur devis</span></figcaption>
+      </figure>
+      <figure class="fig reveal">
+        <div class="art"><svg viewBox="0 0 240 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect x="30" y="60" width="180" height="46" rx="10" fill="#f8f4ec" stroke="#1f261c" stroke-width="2.4"/><path d="M44 92 H196" stroke="#1f261c" stroke-width="1.6"/><circle cx="190" cy="74" r="3" fill="#7f9a78"/>
+          <g stroke="#b9cde6" stroke-width="3" fill="none" stroke-linecap="round"><path d="M70 118 q-6 14 0 28" class="flux-down"/><path d="M120 118 q-6 14 0 28" class="flux-down"/><path d="M170 118 q-6 14 0 28" class="flux-down"/></g>
+        </svg></div>
+        <figcaption><div><b>Climatisation réversible</b><span>Split mural</span></div><span class="devis">Sur devis</span></figcaption>
+      </figure>
+      <figure class="fig reveal d1">
+        <div class="art"><svg viewBox="0 0 240 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect x="88" y="16" width="64" height="150" rx="24" fill="#f8f4ec" stroke="#1f261c" stroke-width="2.4"/><rect x="100" y="28" width="40" height="26" rx="6" fill="#3e4a2c"/><circle cx="110" cy="41" r="4" fill="#9b8ec7"/><circle cx="126" cy="41" r="4" fill="none" stroke="#9b8ec7" stroke-width="1.6"/>
+          <path d="M100 120c8-10 14 2 20-8s14-2 20 6" stroke="#a86a3d" stroke-width="3" fill="none"/><path d="M100 136c8-10 14 2 20-8s14-2 20 6" stroke="#a86a3d" stroke-width="3" fill="none" opacity=".5"/>
+        </svg></div>
+        <figcaption><div><b>Chauffe-eau thermodynamique</b><span>Ballon avec pompe intégrée</span></div><span class="devis">Sur devis</span></figcaption>
+      </figure>
+      <figure class="fig reveal d2">
+        <div class="art"><svg viewBox="0 0 240 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect x="74" y="20" width="92" height="120" rx="8" fill="#f8f4ec" stroke="#1f261c" stroke-width="2.4"/><rect x="88" y="34" width="64" height="18" rx="4" fill="#3e4a2c"/><text x="120" y="47" text-anchor="middle" font-family="Onest,sans-serif" font-size="11" fill="#e3b88f" font-weight="600">55°</text>
+          <path d="M120 112c-12 0-16-9-12-18 3 5 6 5 6 5-3-11 5-19 11-22-2 9 9 11 9 22 0 9-6 13-14 13z" fill="#a86a3d"/>
+          <path d="M90 140v24M110 140v24M130 140v24M150 140v24" stroke="#1f261c" stroke-width="3"/>
+        </svg></div>
+        <figcaption><div><b>Chaudière gaz ou fioul</b><span>Remplacement et entretien</span></div><span class="devis">Sur devis</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="s avis" id="avis">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#a86a3d"><use href="#etoile"/></svg>Avis clients</span>
+      <h2>Ce que nos clients <em>en disent</em>.</h2>
+    </div>
+    <div class="avis-card reveal">
+      <svg class="lav" viewBox="0 0 120 120" aria-hidden="true"><use href="#lavande" x="0" width="40" height="120"/><use href="#lavande" x="34" y="10" width="40" height="110"/><use href="#lavande" x="68" width="40" height="120"/></svg>
+      <div>
+        <div class="note">4,8<small>/5</small></div>
+        <div class="stars" style="color:#a86a3d" aria-label="4,8 étoiles sur 5"><svg><use href="#etoile"/></svg><svg><use href="#etoile"/></svg><svg><use href="#etoile"/></svg><svg><use href="#etoile"/></svg><svg><use href="#etoile"/></svg></div>
+      </div>
+      <div>
+        <h3>92 avis vérifiés sur Effy</h3>
+        <p>BEM Provence est noté 4,8 sur 5 par ses clients sur la plateforme Effy. Vous pouvez lire l'ensemble des retours directement sur la fiche de l'entreprise.</p>
+      </div>
+      <a class="btn btn-olive" href="https://www.effy.fr/artisans/pro/1909-bem-provence" target="_blank" rel="noopener">Lire les avis</a>
+    </div>
+  </div>
+</section>
+
+<section class="s faq" id="faq">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="eyebrow"><svg viewBox="0 0 40 16" aria-hidden="true" style="color:#7f9a78"><use href="#feuille"/></svg>Questions fréquentes</span>
+      <h2>Vos questions, <em>nos réponses</em>.</h2>
+      <p>Une autre question ? Le plus simple reste de nous appeler au <a href="tel:+33633961113" style="color:var(--terre-fonce);font-weight:600">06 33 96 11 13</a>.</p>
+    </div>
+    <div class="qas reveal d1">
+      <div class="qa"><button aria-expanded="false">Géothermie ou PAC air-eau : laquelle choisir ?<span class="pm"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="#3e4a2c" stroke-width="2"/></svg></span></button><div class="rep"><div><p>Cela dépend de votre terrain, de votre budget et de vos émetteurs. La géothermie offre une production très régulière grâce à la température stable du sol ; la PAC air-eau est plus simple à installer. Nous vous conseillons après visite.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Une pompe à chaleur fonctionne-t-elle quand le mistral souffle ?<span class="pm"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="#3e4a2c" stroke-width="2"/></svg></span></button><div class="rep"><div><p>Oui. L'emplacement de l'unité extérieure est choisi pour limiter l'exposition au vent et au bruit. Pour une PAC géothermique, la question ne se pose pas : les capteurs sont sous terre.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Peut-on aussi rafraîchir la maison l'été ?<span class="pm"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="#3e4a2c" stroke-width="2"/></svg></span></button><div class="rep"><div><p>Une climatisation réversible chauffe l'hiver et rafraîchit l'été. Certaines pompes à chaleur peuvent aussi offrir un rafraîchissement selon le modèle et les émetteurs. Nous en parlons lors de l'étude.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Existe-t-il des aides pour ces équipements ?<span class="pm"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="#3e4a2c" stroke-width="2"/></svg></span></button><div class="rep"><div><p>Des dispositifs d'aide existent pour certains équipements posés par un professionnel qualifié. Leurs conditions évoluent régulièrement : nous vous indiquons les pistes à vérifier au moment du devis.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Faut-il entretenir une pompe à chaleur ?<span class="pm"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="#3e4a2c" stroke-width="2"/></svg></span></button><div class="rep"><div><p>Oui, un entretien régulier préserve les performances et la durée de vie de l'appareil. Selon la puissance de l'installation, il peut aussi être obligatoire. Nous pouvons nous en charger.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Intervenez-vous encore sur les chaudières gaz ou fioul ?<span class="pm"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="#3e4a2c" stroke-width="2"/></svg></span></button><div class="rep"><div><p>Oui : installation, remplacement, entretien et dépannage de chaudières gaz ou fioul. Et si vous envisagez de passer à une pompe à chaleur, nous étudions la transition avec vous.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="s infos" id="infos">
+  <div class="wrap">
+    <div class="panel reveal">
+      <h3>Horaires</h3>
+      <p class="sub">Du lundi au vendredi, sur rendez-vous.</p>
+      <ul id="hours">
+        <li data-d="1"><span>Lundi</span><span>8h–12h · 14h–18h</span></li>
+        <li data-d="2"><span>Mardi</span><span>8h–12h · 14h–18h</span></li>
+        <li data-d="3"><span>Mercredi</span><span>8h–12h · 14h–18h</span></li>
+        <li data-d="4"><span>Jeudi</span><span>8h–12h · 14h–18h</span></li>
+        <li data-d="5"><span>Vendredi</span><span>8h–12h · 14h–18h</span></li>
+        <li data-d="6" class="ferme"><span>Samedi</span><span>Fermé</span></li>
+        <li data-d="0" class="ferme"><span>Dimanche</span><span>Fermé</span></li>
+      </ul>
+      <p class="note-h">Horaires indicatifs — appelez-nous pour convenir d'un passage.</p>
+    </div>
+    <div class="panel carte reveal d1">
+      <div><h3>Nous trouver</h3><p class="sub">À Sorgues, entre Avignon et Orange.</p></div>
+      <div class="minimap" aria-hidden="true">
+        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="180" fill="#56653f"/>
+          <path d="M60 -10 C 80 40 50 90 70 130 S 90 180 80 200" stroke="#9fb7c9" stroke-width="12" fill="none" opacity=".75"/>
+          <path d="M300 10 C 240 50 220 80 170 100 S 90 110 70 130" stroke="#9fb7c9" stroke-width="5" fill="none" opacity=".7"/>
+          <path d="M0 150 C 80 140 180 120 320 70" stroke="#e7dcc6" stroke-width="3" fill="none" opacity=".55"/>
+          <path d="M150 0 C 160 60 170 120 160 180" stroke="#e7dcc6" stroke-width="2" fill="none" opacity=".45"/>
+          <g transform="translate(166 86)"><circle r="22" fill="#9b8ec7" opacity=".3"/><path d="M0 -20 c-8 0 -13 6 -13 13 0 10 13 21 13 21 s13 -11 13 -21 c0 -7 -5 -13 -13 -13z" fill="#a86a3d" stroke="#f3ecdf" stroke-width="2"/><circle cy="-7" r="4.5" fill="#f3ecdf"/></g>
+          <text x="184" y="112" font-family="Onest,sans-serif" font-size="12" fill="#f3ecdf" font-weight="600">Sorgues</text>
+          <text x="80" y="24" font-family="Onest,sans-serif" font-size="10" fill="#dfe6d6">Rhône</text>
+          <text x="240" y="40" font-family="Onest,sans-serif" font-size="10" fill="#dfe6d6">Ouvèze</text>
+        </svg>
+      </div>
+      <div class="coord">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-4 0-7 3-7 7 0 5.5 7 13 7 13s7-7.5 7-13c0-4-3-7-7-7z" fill="none" stroke="#c9d5bf" stroke-width="1.8"/><circle cx="12" cy="9" r="2.6" fill="#c9d5bf"/></svg>22 rue du Général Arnault, 84700 Sorgues</div>
+        <a href="tel:+33633961113"><svg aria-hidden="true" style="color:#c9d5bf"><use href="#tel"/></svg>06 33 96 11 13</a>
+        <a href="mailto:bem.provence@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#c9d5bf" stroke-width="1.8"/><path d="M3 7l9 6 9-6" fill="none" stroke="#c9d5bf" stroke-width="1.8"/></svg>bem.provence@gmail.com</a>
+      </div>
+      <a class="btn btn-sable" href="https://www.google.com/maps/search/?api=1&amp;query=22+rue+du+G%C3%A9n%C3%A9ral+Arnault+84700+Sorgues" target="_blank" rel="noopener" style="align-self:flex-start">Itinéraire <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="s contact" id="contact">
+  <div class="wrap">
+    <div class="txt reveal">
+      <span class="eyebrow"><svg viewBox="0 0 40 120" aria-hidden="true"><use href="#lavande"/></svg>Contact &amp; devis</span>
+      <h2>Parlons de <em>votre projet</em>.</h2>
+      <p>Pompe à chaleur, géothermie, climatisation ou chaudière : décrivez-nous votre logement en quelques lignes, nous revenons vers vous pour organiser une visite.</p>
+      <a class="call-card" href="tel:+33633961113"><span class="r"><svg aria-hidden="true" style="color:#fff"><use href="#tel"/></svg></span><span><b>06 33 96 11 13</b><span>Appel direct, du lundi au vendredi</span></span></a>
+      <p class="mail-line">Ou par email : <a href="mailto:bem.provence@gmail.com">bem.provence@gmail.com</a></p>
+    </div>
+    <form id="form" class="reveal d1" novalidate>
+      <div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="name" required></div>
+      <div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel"></div>
+      <div class="field full"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email"></div>
+      <div class="field full"><label for="f-objet">Votre projet</label>
+        <select id="f-objet" name="objet">
+          <option>Pompe à chaleur air-eau</option>
+          <option>Pompe à chaleur géothermique</option>
+          <option>Climatisation / PAC air-air</option>
+          <option>Chauffe-eau thermodynamique</option>
+          <option>Chaudière gaz ou fioul</option>
+          <option>Entretien ou dépannage</option>
+        </select></div>
+      <div class="field full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Surface, chauffage actuel, commune…"></textarea></div>
+      <button class="btn btn-olive" type="submit">Envoyer ma demande <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+      <p class="form-msg" id="form-msg" role="status">Votre messagerie va s'ouvrir avec la demande pré-remplie à destination de bem.provence@gmail.com. (Maquette de démonstration)</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="f-logo"><svg viewBox="0 0 60 70" aria-hidden="true" style="color:#7f9a78"><use href="#cigale"/></svg><b>BEM Provence</b></div>
+        <p>Chauffagiste et installateur de pompes à chaleur à Sorgues : PAC air-eau et géothermique, climatisation, chauffe-eau thermodynamique, chaudière gaz ou fioul.</p>
+      </div>
+      <div><h4>Coordonnées</h4><ul><li>22 rue du Général Arnault</li><li>84700 Sorgues</li><li><a href="tel:+33633961113">06 33 96 11 13</a></li><li><a href="mailto:bem.provence@gmail.com">bem.provence@gmail.com</a></li></ul></div>
+      <div><h4>Horaires</h4><ul><li>Lun–Ven : 8h–12h / 14h–18h</li><li>Sam–Dim : fermé</li><li>Sur rendez-vous (indicatif)</li></ul></div>
+      <div><h4>Qualifications</h4><ul><li>QualiPAC Chauffage</li><li>QualiPAC CET</li><li><a href="https://www.effy.fr/artisans/pro/1909-bem-provence" target="_blank" rel="noopener">4,8/5 · 92 avis Effy</a></li></ul></div>
+    </div>
+    <div class="f-bas"><span>© BEM Provence · Sorgues, Vaucluse</span><span><a href="#accueil">Retour en haut ↑</a></span></div>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="fab" href="tel:+33633961113" aria-label="Appeler BEM Provence au 06 33 96 11 13"><svg aria-hidden="true" style="color:#fff"><use href="#tel"/></svg></a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  var fab=document.querySelector('.fab');function onScroll(){nav.classList.toggle('scrolled',window.scrollY>20);fab.classList.toggle('on',window.scrollY>500)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  function setMenu(open){menu.classList.toggle('open',open);burger.setAttribute('aria-expanded',open?'true':'false');burger.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu')}
+  burger.addEventListener('click',function(){setMenu(burger.getAttribute('aria-expanded')!=='true')});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+
+  document.querySelectorAll('.qa button').forEach(function(b){
+    b.addEventListener('click',function(){var qa=b.parentElement,open=!qa.classList.contains('open');qa.classList.toggle('open',open);b.setAttribute('aria-expanded',open?'true':'false')});
+  });
+
+  var li=document.querySelector('#hours li[data-d="'+new Date().getDay()+'"]');if(li)li.classList.add('today');
+
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.target;
+    var body='Nom : '+f.nom.value+'\nTéléphone : '+f.tel.value+'\nEmail : '+f.email.value+'\nProjet : '+f.objet.value+'\n\n'+f.message.value;
+    document.getElementById('form-msg').classList.add('show');
+    window.location.href='mailto:bem.provence@gmail.com?subject='+encodeURIComponent('Demande de devis – '+f.objet.value)+'&body='+encodeURIComponent(body);
+  });
+
+  var els=document.querySelectorAll('.reveal');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('visible')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
