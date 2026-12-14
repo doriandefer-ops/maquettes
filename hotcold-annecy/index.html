@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotcold – chauffagiste à Annecy</title>
+<meta name="description" content="Hotcold, chauffagiste à Annecy (74000) : installation, remplacement, entretien et dépannage de chaudières gaz et fioul, pompe à chaleur air-air et climatisation sur Annecy et le Grand Annecy.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#0d1230;
+  --indigo:#1e2563;
+  --braise:#ff6b3d;
+  --corail:#ff9f6e;
+  --glacier:#5ad1ff;
+  --blanc:#f5f7ff;
+  --texte:#d9def5;
+  --muted:#a9b1d6;
+  --verre:rgba(255,255,255,.07);
+  --verre-fort:rgba(255,255,255,.12);
+  --bord:rgba(255,255,255,.16);
+  --chaud:linear-gradient(135deg,var(--braise),var(--corail));
+  --froid:linear-gradient(135deg,#3aa8ff,var(--glacier));
+  --hotcold:linear-gradient(100deg,var(--braise) 0%,var(--corail) 38%,#c9b6ff 52%,var(--glacier) 100%);
+  --rayon:22px;
+  --ombre:0 20px 60px -20px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:"Golos Text",system-ui,sans-serif;background:var(--nuit);color:var(--texte);line-height:1.6;font-size:17px;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:"Lexend",system-ui,sans-serif;color:var(--blanc);line-height:1.15;letter-spacing:-.01em}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* fond global : halos chaud/froid */
+.bg-orbs{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(600px 500px at 0% 10%,rgba(255,107,61,.16),transparent 70%),
+  radial-gradient(700px 600px at 100% 60%,rgba(90,209,255,.13),transparent 70%),
+  radial-gradient(800px 600px at 30% 100%,rgba(30,37,99,.9),transparent 70%),var(--nuit)}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-family:"Lexend",sans-serif;font-weight:600;font-size:1rem;padding:.95rem 1.5rem;border-radius:999px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;white-space:nowrap}
+.btn svg{width:20px;height:20px}
+.btn-hot{background:var(--chaud);color:#2a0d02;box-shadow:0 10px 30px -8px rgba(255,107,61,.7)}
+.btn-hot:hover{transform:translateY(-2px);box-shadow:0 16px 36px -8px rgba(255,107,61,.85)}
+.btn-cold{background:rgba(90,209,255,.12);color:var(--blanc);border-color:rgba(90,209,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn-cold:hover{background:rgba(90,209,255,.24);transform:translateY(-2px)}
+
+/* navigation */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.scrolled{background:rgba(13,18,48,.72);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:"Lexend";font-weight:700;font-size:1.35rem;color:var(--blanc)}
+.logo .h{color:var(--braise)}.logo .c{color:var(--glacier)}
+.nav .logo .h{color:#fff}.nav .logo .c{color:#c8f1ff}.nav .logo span{text-shadow:0 2px 12px rgba(13,18,48,.35)}
+.logo-mark{width:36px;height:36px}
+.menu{display:flex;align-items:center;gap:1.6rem;list-style:none}
+.menu a{text-decoration:none;color:var(--texte);font-weight:500;font-size:.96rem;position:relative}
+.menu a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--hotcold);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.menu a:not(.btn):hover::after{transform:scaleX(1)}
+.menu .btn{padding:.6rem 1.1rem;font-size:.92rem}
+.menu a.btn{color:#2a0d02}
+.burger{display:none;width:46px;height:46px;border-radius:14px;border:1px solid var(--bord);background:var(--verre);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:var(--blanc);transition:transform .3s,opacity .3s}
+.burger span:nth-child(1){top:16px;background:var(--corail)}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:28px;background:var(--glacier)}
+.nav.open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav.open .burger span:nth-child(2){opacity:0}
+.nav.open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;padding:110px 0 0;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,#151c4a,var(--nuit))}
+.hero-hot{position:absolute;inset:0;z-index:-2;clip-path:polygon(0 0,64% 0,36% 100%,0 100%);background:
+  radial-gradient(70% 60% at 20% 30%,rgba(255,159,110,.55),transparent 70%),
+  linear-gradient(160deg,#ff7a45 0%,#c23a2b 45%,#3b1336 100%)}
+.hero-cold{position:absolute;inset:0;z-index:-2;clip-path:polygon(64% 0,100% 0,100% 100%,36% 100%);background:
+  radial-gradient(70% 60% at 80% 25%,rgba(90,209,255,.5),transparent 70%),
+  linear-gradient(200deg,#5ad1ff 0%,#2a64c9 42%,#1a1f5c 100%)}
+.hero-seam{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom right,transparent calc(50% - 2px),rgba(255,255,255,.55) 50%,transparent calc(50% + 2px));opacity:.0}
+.hero-diag{position:absolute;z-index:-1;inset:0;pointer-events:none}
+.hero-grain{position:absolute;inset:0;z-index:-1;opacity:.35;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:4px 4px;mix-blend-mode:overlay}
+.hero-in{position:relative;display:grid;grid-template-columns:1fr;gap:10px;padding-bottom:200px}
+.hero-title{font-family:"Lexend";font-weight:800;font-size:clamp(4rem,14vw,11.5rem);line-height:.9;letter-spacing:-.05em;display:flex;align-items:center;justify-content:center;gap:.12em;text-align:center;color:var(--blanc)}
+.hero-title .hot{background:linear-gradient(180deg,#fff3ea,#ffc4a3);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 8px 30px rgba(255,107,61,.6))}
+.hero-title .cold{background:linear-gradient(180deg,#f0fbff,#9fe6ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 30px rgba(90,209,255,.6))}
+.hero-title .bar{width:.09em;height:.95em;border-radius:99px;background:linear-gradient(180deg,var(--corail),var(--glacier));transform:skewX(-16deg);box-shadow:0 0 30px rgba(255,255,255,.5)}
+.hero-sub{text-align:center;font-family:"Lexend";font-weight:500;letter-spacing:.3em;text-transform:uppercase;font-size:.8rem;color:rgba(255,255,255,.85);margin-top:4px}
+.hero-row{display:grid;grid-template-columns:1.25fr .85fr .7fr;gap:28px;align-items:center;margin-top:34px}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border-radius:var(--rayon);box-shadow:var(--ombre),inset 0 1px 0 rgba(255,255,255,.25)}
+.hero-card{padding:30px}
+.pill{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:600;padding:.35rem .8rem;border-radius:99px;background:rgba(13,18,48,.45);border:1px solid rgba(255,255,255,.2);color:var(--blanc)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--glacier);box-shadow:0 0 10px var(--glacier)}
+.hero-card h1{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:14px 0 12px}
+.hero-card p{color:#eef1ff;font-size:1.02rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.boiler-wrap{position:relative;display:grid;place-items:center}
+.boiler-wrap::before{content:"";position:absolute;width:85%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%);filter:blur(10px)}
+.boiler{width:min(300px,100%);position:relative;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.flame-anim{transform-origin:50% 100%;animation:flick 1.6s ease-in-out infinite alternate}
+@keyframes flick{0%{transform:scaleY(1) scaleX(1)}50%{transform:scaleY(1.12) scaleX(.94)}100%{transform:scaleY(.94) scaleX(1.04)}}
+.snow-anim{transform-origin:center;transform-box:fill-box;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero-side{display:grid;gap:14px}
+.mini{padding:16px 18px;display:flex;gap:14px;align-items:center}
+.mini .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(13,18,48,.45)}
+.mini .ic svg{width:22px;height:22px}
+.mini b{display:block;font-family:"Lexend";color:var(--blanc);font-size:.98rem;font-weight:600}
+.mini span{font-size:.86rem;color:#e7ebff}
+.hero-lake{position:absolute;left:0;right:0;bottom:0;height:230px;z-index:0;pointer-events:none}
+.hero-lake svg{width:100%;height:100%}
+.shimmer{animation:shim 6s ease-in-out infinite}
+@keyframes shim{50%{transform:translateX(18px);opacity:.5}}
+
+/* bandeau de confiance */
+.trust{position:relative;z-index:2;margin-top:-56px}
+.trust-in{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:8px}
+.trust-item{display:flex;align-items:center;gap:14px;padding:18px 20px;border-right:1px solid rgba(255,255,255,.1)}
+.trust-item:last-child{border-right:0}
+.trust-item svg{flex:none;width:34px;height:34px}
+.trust-item b{display:block;color:var(--blanc);font-family:"Lexend";font-weight:600;font-size:.98rem;line-height:1.3}
+.trust-item span{font-size:.85rem;color:var(--muted)}
+.trust-item a{color:var(--glacier)}
+
+/* sections */
+section{position:relative}
+.sec{padding:110px 0}
+.head{max-width:720px;margin-bottom:52px}
+.head.center{margin-inline:auto;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-family:"Lexend";font-weight:600;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--corail);margin-bottom:14px}
+.eyebrow::before{content:"";width:26px;height:2px;border-radius:2px;background:var(--hotcold)}
+.eyebrow.cold{color:var(--glacier)}
+.head h2{font-size:clamp(2rem,4.2vw,3.1rem);font-weight:700}
+.head h2 em{font-style:normal;background:var(--hotcold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.head p{margin-top:16px;color:var(--muted);font-size:1.08rem}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{position:relative;padding:30px 28px;border-radius:var(--rayon);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .35s,border-color .35s,box-shadow .35s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:var(--hotcold);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.card:hover::before{opacity:1}
+.card .ico{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;margin-bottom:20px}
+.card .ico svg{width:32px;height:32px}
+.ico.h{background:linear-gradient(145deg,rgba(255,107,61,.25),rgba(255,159,110,.08));border:1px solid rgba(255,159,110,.35)}
+.ico.c{background:linear-gradient(145deg,rgba(90,209,255,.25),rgba(90,209,255,.06));border:1px solid rgba(90,209,255,.35)}
+.card h3{font-size:1.2rem;font-weight:600;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.98rem}
+.tag{position:absolute;top:22px;right:22px;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .6rem;border-radius:99px}
+.tag.h{color:var(--corail);background:rgba(255,107,61,.12)}
+.tag.c{color:var(--glacier);background:rgba(90,209,255,.12)}
+
+/* pourquoi */
+.why{background:linear-gradient(180deg,transparent,rgba(30,37,99,.45) 30%,rgba(30,37,99,.45) 70%,transparent)}
+.why-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center}
+.thermo-art{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin-inline:auto}
+.why-list{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.why-item{padding:24px}
+.why-item .n{font-family:"Lexend";font-weight:700;font-size:.85rem;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;margin-bottom:14px;color:var(--nuit);background:var(--hotcold)}
+.why-item h3{font-size:1.08rem;margin-bottom:6px}
+.why-item p{font-size:.95rem;color:var(--muted)}
+
+/* étapes */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;top:34px;left:8%;right:8%;height:2px;background:linear-gradient(90deg,var(--braise),var(--corail),#c9b6ff,var(--glacier));opacity:.6}
+.step{position:relative;text-align:center;padding:0 8px}
+.step .num{width:68px;height:68px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;font-family:"Lexend";font-weight:700;font-size:1.4rem;color:var(--blanc);background:rgba(13,18,48,.85);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px);position:relative;box-shadow:0 0 0 6px var(--nuit)}
+.step:nth-child(1) .num{border-color:var(--braise);color:var(--braise)}
+.step:nth-child(2) .num{border-color:var(--corail);color:var(--corail)}
+.step:nth-child(3) .num{border-color:#c9b6ff;color:#c9b6ff}
+.step:nth-child(4) .num{border-color:var(--glacier);color:var(--glacier)}
+.step h3{font-size:1.12rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.95rem}
+
+/* à propos */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.about-text p{margin-bottom:16px;font-size:1.05rem}
+.about-text strong{color:var(--blanc)}
+.facts{display:grid;gap:14px}
+.fact{padding:20px 22px;display:flex;gap:16px;align-items:flex-start}
+.fact svg{flex:none;width:28px;height:28px;margin-top:2px}
+.fact b{display:block;font-family:"Lexend";color:var(--blanc);font-weight:600}
+.fact span,.fact a{color:var(--muted);font-size:.95rem}
+.fact a{color:var(--glacier);text-decoration:none}
+
+/* galerie */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.shot{border-radius:var(--rayon);overflow:hidden;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);transition:transform .35s}
+.shot:hover{transform:translateY(-6px) rotate(-.4deg)}
+.shot .pic{aspect-ratio:4/3.4;display:grid;place-items:center;position:relative}
+.shot .pic svg{width:78%;height:82%}
+.shot.h .pic{background:radial-gradient(circle at 30% 20%,rgba(255,159,110,.45),transparent 60%),linear-gradient(160deg,#4a1a2e,#1b1a45)}
+.shot.c .pic{background:radial-gradient(circle at 70% 20%,rgba(90,209,255,.45),transparent 60%),linear-gradient(200deg,#173a7a,#141a46)}
+.shot figcaption{padding:16px 18px 18px}
+.shot figcaption b{display:block;font-family:"Lexend";color:var(--blanc);font-weight:600}
+.shot figcaption span{font-size:.88rem;color:var(--muted)}
+.price-note{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px 26px}
+.price-note p{color:#e8ecff}
+.price-note b{font-family:"Lexend";color:var(--corail)}
+
+/* avis */
+.reviews{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.rev{padding:34px}
+.rev h3{font-size:1.4rem;margin:10px 0 10px}
+.rev p{color:var(--muted);margin-bottom:20px}
+.rev .badge{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:600;padding:.35rem .8rem;border-radius:99px;background:rgba(90,209,255,.12);color:var(--glacier)}
+.rev.hot .badge{background:rgba(255,107,61,.14);color:var(--corail)}
+
+/* FAQ */
+.faq{max-width:860px;margin-inline:auto;display:grid;gap:14px}
+.qa{border-radius:18px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);backdrop-filter:blur(10px);transition:border-color .3s,background .3s}
+.qa.open{border-color:rgba(90,209,255,.45);background:rgba(255,255,255,.07)}
+.qa button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-family:"Lexend";font-weight:500;color:var(--blanc);font-size:1.05rem}
+.qa button:focus-visible{outline:2px solid var(--glacier);outline-offset:2px;border-radius:18px}
+.qa .pm{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:transform .3s,background .3s}
+.qa .pm svg{width:14px;height:14px}
+.qa.open .pm{transform:rotate(45deg);background:var(--hotcold)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 24px 22px;color:var(--muted)}
+
+/* horaires + contact */
+.contact-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:26px;align-items:start}
+.hours{padding:32px}
+.hours h3,.form h3{font-size:1.35rem;margin-bottom:6px}
+.status{display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:600;padding:.3rem .75rem;border-radius:99px;margin-bottom:18px;background:rgba(255,255,255,.08)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.status.on{color:#8ff0c2}.status.on i{background:#4be39a;box-shadow:0 0 10px #4be39a}
+.status.off{color:var(--corail)}.status.off i{background:var(--braise)}
+.htable{width:100%;border-collapse:collapse;margin-bottom:22px}
+.htable td{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.08);font-size:.98rem}
+.htable td:last-child{text-align:right;color:var(--blanc);font-weight:500}
+.htable tr.closed td:last-child{color:var(--muted);font-weight:400}
+.htable tr.today td{background:rgba(255,107,61,.2);color:var(--blanc);font-weight:600}
+.htable tr.today td:first-child{border-radius:10px 0 0 10px}
+.htable tr.today td:last-child{border-radius:0 10px 10px 0}
+.htable tr.today td:first-child::after{content:"Aujourd'hui";margin-left:10px;font-size:.7rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:.15rem .5rem;border-radius:99px;background:rgba(13,18,48,.6);color:var(--glacier)}
+.addr{display:flex;gap:12px;align-items:flex-start;margin-bottom:20px}
+.addr svg{flex:none;width:24px;height:24px;margin-top:3px}
+.addr b{color:var(--blanc);font-family:"Lexend";font-weight:600;display:block}
+.coord{display:grid;gap:10px;margin-bottom:22px}
+.coord a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--blanc);font-weight:500;word-break:break-all}
+.coord a svg{flex:none;width:22px;height:22px}
+.coord a:hover{color:var(--glacier)}
+.form{padding:32px}
+.form p.lead{color:var(--muted);margin-bottom:20px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:.88rem;font-weight:600;color:var(--blanc)}
+.field input,.field select,.field textarea{font:inherit;font-size:1rem;color:var(--blanc);background:rgba(13,18,48,.55);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:.8rem 1rem;transition:border-color .25s,box-shadow .25s;width:100%}
+.field select option{background:var(--nuit)}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--glacier);box-shadow:0 0 0 4px rgba(90,209,255,.18)}
+.form .btn{width:100%;margin-top:6px}
+.form-msg{display:none;margin-top:16px;padding:14px 18px;border-radius:14px;background:linear-gradient(90deg,rgba(255,107,61,.2),rgba(90,209,255,.2));border:1px solid rgba(255,255,255,.2);color:var(--blanc);font-weight:500}
+.form-msg.show{display:block}
+
+/* footer */
+footer{margin-top:40px;padding:70px 0 0;border-top:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(30,37,99,.35),rgba(13,18,48,1))}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:36px;padding-bottom:44px}
+.foot h4{font-size:.95rem;font-weight:600;margin-bottom:14px;color:var(--blanc)}
+.foot p,.foot li,.foot a{font-size:.94rem;color:var(--muted);text-decoration:none}
+.foot ul{list-style:none;display:grid;gap:8px}
+.foot a:hover{color:var(--glacier)}
+.foot .logo{margin-bottom:12px}
+.demo{border-top:1px solid rgba(255,255,255,.08);padding:16px 0;text-align:center;font-size:.82rem;color:#8d95bd}
+
+/* bouton flottant */
+.fab{display:none;position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;place-items:center;background:var(--chaud);box-shadow:0 14px 30px -6px rgba(255,107,61,.8);color:#2a0d02}
+.fab svg{width:26px;height:26px}
+.fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,159,110,.6);animation:ring 2s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.25);opacity:0}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.visible{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* responsive */
+@media (max-width:1080px){
+  .hero-row{grid-template-columns:1.1fr .9fr}
+  .hero-side{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .trust-in{grid-template-columns:repeat(2,1fr)}
+  .trust-item:nth-child(2){border-right:0}
+  .trust-item:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.1)}
+  .why-grid,.about-grid{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:880px){
+  .burger{display:block}
+  .menu{position:fixed;top:72px;left:12px;right:12px;flex-direction:column;align-items:stretch;gap:4px;padding:14px;border-radius:20px;background:rgba(13,18,48,.92);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:var(--ombre);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .3s,transform .3s,visibility .3s}
+  .nav.open .menu{opacity:1;visibility:visible;transform:none}
+  .nav.open{background:rgba(13,18,48,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  .menu a{display:block;padding:12px 14px;border-radius:12px}
+  .menu a:not(.btn):hover{background:rgba(255,255,255,.06)}
+  .menu a:not(.btn)::after{display:none}
+  .menu a.btn{display:flex;margin-top:8px;padding:.9rem}
+  .steps{grid-template-columns:1fr 1fr;row-gap:40px}
+  .steps::before{display:none}
+  .contact-grid,.reviews{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .fab{display:grid}
+  .hero{padding-top:96px}
+  .hero-hot{clip-path:polygon(0 0,100% 0,100% 30%,0 58%)}
+  .hero-cold{clip-path:polygon(0 58%,100% 30%,100% 100%,0 100%)}
+  .hero-row{grid-template-columns:1fr;margin-top:22px}
+  .boiler-wrap{order:-1}
+  .boiler{width:190px}
+  .hero-side{grid-template-columns:1fr}
+  .hero-card{padding:24px}
+  .hero-ctas .btn{flex:1 1 100%}
+  .hero-in{padding-bottom:150px}
+  .hero-lake{height:150px}
+  .trust{margin-top:-40px}
+  .trust-in{grid-template-columns:1fr}
+  .trust-item{border-right:0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .trust-item:last-child{border-bottom:0}
+  .sec{padding:80px 0}
+  .svc-grid,.gal,.why-list,.frow{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+  .hours,.form,.rev{padding:24px}
+  .price-note .btn{width:100%}
+  .htable td{padding:10px 8px;font-size:.92rem}
+  .demo{padding-bottom:90px}
+}
+</style>
+</head>
+<body>
+<div class="bg-orbs" aria-hidden="true"></div>
+
+<!-- NAVIGATION -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#accueil" class="logo" aria-label="Hotcold – accueil">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b3d"/><stop offset=".5" stop-color="#ff9f6e"/><stop offset=".5" stop-color="#5ad1ff"/><stop offset="1" stop-color="#2a8cff"/></linearGradient></defs>
+        <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#lg)"/>
+        <path d="M14 27c-3-2-3-6 0-9 0 2 1.5 3 2.5 3-.5-3 1-6 3.5-8 0 3 3 4.5 3 8 0 2-1 4-2.5 5" fill="none" stroke="#0d1230" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span><span class="h">Hot</span><span class="c">cold</span></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pourquoi">Atouts</a></li>
+      <li><a href="#realisations">Prestations</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="btn btn-hot" href="tel:+33450234406"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>04 50 23 44 06</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-bg"></div>
+  <div class="hero-hot"></div>
+  <div class="hero-cold"></div>
+  <div class="hero-grain"></div>
+  <div class="wrap hero-in">
+    <p class="hero-title" aria-hidden="true"><span class="hot">Hot</span><span class="bar"></span><span class="cold">Cold</span></p>
+    <p class="hero-sub">Chauffagiste · Annecy · 74000</p>
+
+    <div class="hero-row">
+      <div class="glass hero-card rv">
+        <span class="pill"><i></i>Annecy &amp; Grand Annecy</span>
+        <h1>Le chaud quand le lac gèle, le frais quand la Tournette cuit.</h1>
+        <p>Chaudières gaz et fioul : installation, remplacement, entretien et dépannage. Et pour l'été, la pompe à chaleur air-air qui climatise aussi. Votre chauffagiste du 8 avenue du Rhône, à Annecy.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-hot" href="tel:+33450234406"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Appeler</a>
+          <a class="btn btn-cold" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Demander un devis</a>
+        </div>
+      </div>
+
+      <div class="boiler-wrap rv d1" aria-hidden="true">
+        <!-- Chaudière murale stylisée -->
+        <svg class="boiler" viewBox="0 0 260 340">
+          <defs>
+            <linearGradient id="bBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cdd5f5"/></linearGradient>
+            <linearGradient id="bGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2563"/><stop offset="1" stop-color="#0d1230"/></linearGradient>
+            <linearGradient id="bFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6b3d"/><stop offset=".6" stop-color="#ff9f6e"/><stop offset="1" stop-color="#ffe2c4"/></linearGradient>
+            <linearGradient id="bPipeH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c2492a"/><stop offset=".5" stop-color="#ff9f6e"/><stop offset="1" stop-color="#c2492a"/></linearGradient>
+            <linearGradient id="bPipeC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a7fc0"/><stop offset=".5" stop-color="#9fe6ff"/><stop offset="1" stop-color="#2a7fc0"/></linearGradient>
+          </defs>
+          <!-- conduit ventouse -->
+          <rect x="112" y="0" width="36" height="34" rx="6" fill="#dfe5fb"/>
+          <rect x="106" y="26" width="48" height="12" rx="4" fill="#b9c3ea"/>
+          <!-- corps -->
+          <rect x="30" y="34" width="200" height="246" rx="26" fill="url(#bBody)"/>
+          <rect x="30" y="34" width="200" height="246" rx="26" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2"/>
+          <path d="M56 34h60" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+          <!-- fenêtre de flamme -->
+          <rect x="62" y="70" width="136" height="104" rx="18" fill="url(#bGlass)"/>
+          <g class="flame-anim">
+            <path d="M130 160c-24 0-34-16-28-34 4-11 12-15 12-27 10 7 14 16 13 24 6-4 8-11 8-18 12 10 22 24 22 36 0 12-10 19-27 19z" fill="url(#bFlame)"/>
+            <path d="M130 160c-10 0-15-7-12-15 2-5 6-7 7-13 6 5 9 9 9 14 3-2 4-4 4-7 5 5 7 10 7 14 0 5-6 7-15 7z" fill="#fff4e8" opacity=".9"/>
+          </g>
+          <rect x="62" y="70" width="136" height="104" rx="18" fill="none" stroke="rgba(90,209,255,.5)" stroke-width="2"/>
+          <path d="M74 84l20-6" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".25"/>
+          <!-- écran digital -->
+          <rect x="62" y="190" width="84" height="40" rx="10" fill="#0d1230"/>
+          <text x="104" y="218" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="20" fill="#5ad1ff">21,5°</text>
+          <circle class="pulse" cx="70" cy="198" r="3" fill="#4be39a"/>
+          <!-- molettes -->
+          <circle cx="172" cy="200" r="13" fill="#eef1ff" stroke="#b9c3ea" stroke-width="2"/>
+          <path d="M172 190v8" stroke="#ff6b3d" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="172" cy="232" r="9" fill="#eef1ff" stroke="#b9c3ea" stroke-width="2"/>
+          <path d="M172 225v6" stroke="#5ad1ff" stroke-width="3" stroke-linecap="round"/>
+          <!-- grille -->
+          <g stroke="#b9c3ea" stroke-width="3" stroke-linecap="round"><path d="M70 252h120"/><path d="M70 262h120"/></g>
+          <!-- tuyaux -->
+          <rect x="62" y="280" width="16" height="50" fill="url(#bPipeH)"/>
+          <rect x="94" y="280" width="16" height="44" fill="url(#bPipeH)"/>
+          <rect x="122" y="280" width="16" height="56" fill="#c7cde6"/>
+          <rect x="150" y="280" width="16" height="44" fill="url(#bPipeC)"/>
+          <rect x="182" y="280" width="16" height="50" fill="url(#bPipeC)"/>
+          <rect x="58" y="292" width="24" height="7" rx="2" fill="#ffd3bb"/>
+          <rect x="178" y="292" width="24" height="7" rx="2" fill="#c8f1ff"/>
+          <!-- flocon -->
+          <g class="snow-anim" transform="translate(222 70)">
+            <circle r="20" fill="rgba(90,209,255,.18)" stroke="#5ad1ff" stroke-width="1.5"/>
+            <g stroke="#e9f9ff" stroke-width="2.2" stroke-linecap="round"><path d="M0-12v24M-10.4-6l20.8 12M-10.4 6l20.8-12"/></g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-side">
+        <div class="glass mini rv d2">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ff9f6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><b>Lun – ven</b><span>9h00 – 16h00</span></div>
+        </div>
+        <div class="glass mini rv d3">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#5ad1ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div><b>8 av. du Rhône</b><span>74000 Annecy</span></div>
+        </div>
+        <div class="glass mini rv d4">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ff9f6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7l14 10M5 17L19 7"/></svg></div>
+          <div><b>Gaz · fioul · PAC</b><span>Chaud et froid</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Montagnes + lac -->
+  <div class="hero-lake" aria-hidden="true">
+    <svg viewBox="0 0 1440 230" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="mtn1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3380"/><stop offset="1" stop-color="#1a2060"/></linearGradient>
+        <linearGradient id="mtn2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151b4d"/><stop offset="1" stop-color="#0f1438"/></linearGradient>
+        <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2466"/><stop offset="1" stop-color="#0d1230"/></linearGradient>
+        <linearGradient id="refl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff9f6e"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#5ad1ff"/></linearGradient>
+      </defs>
+      <!-- Semnoz (gauche, long dos arrondi) -->
+      <path d="M0 140 C80 120 150 70 260 58 C340 50 420 78 500 100 C560 116 600 122 640 128 L640 150 L0 150Z" fill="url(#mtn1)"/>
+      <!-- Tournette (droite, sommet découpé) -->
+      <path d="M700 150 L820 110 L900 78 L960 52 L990 36 L1008 46 L1030 34 L1060 60 L1120 82 L1200 100 L1300 112 L1440 104 L1440 150Z" fill="url(#mtn1)"/>
+      <path d="M960 52 L990 36 L1008 46 L1030 34 L1046 48 L1020 52 L1000 60 L980 56Z" fill="#e8f6ff" opacity=".85"/>
+      <path d="M248 60 C270 56 300 56 320 62 L300 70 L270 66Z" fill="#e8f6ff" opacity=".6"/>
+      <!-- collines proches -->
+      <path d="M0 150 C160 128 300 136 420 144 C560 152 640 132 760 136 C900 140 1040 130 1180 138 C1300 144 1380 136 1440 132 L1440 160 L0 160Z" fill="url(#mtn2)"/>
+      <!-- lac -->
+      <rect x="0" y="156" width="1440" height="74" fill="url(#lake)"/>
+      <!-- reflets -->
+      <g opacity=".35"><path d="M0 162 C160 176 300 170 420 166 C560 160 640 176 760 172 C900 168 1040 178 1180 170 C1300 164 1380 172 1440 174 L1440 168 C1380 166 1300 160 1180 164 C1040 172 900 162 760 166 C640 170 560 156 420 160 C300 164 160 170 0 158Z" fill="#2b3380"/></g>
+      <g class="shimmer" stroke="url(#refl)" stroke-linecap="round" opacity=".7">
+        <path d="M180 176h120" stroke-width="2"/><path d="M220 188h70" stroke-width="2"/>
+        <path d="M620 182h160" stroke-width="2"/><path d="M660 196h80" stroke-width="1.5"/>
+        <path d="M980 178h140" stroke-width="2"/><path d="M1020 192h70" stroke-width="1.5"/>
+        <path d="M1260 186h90" stroke-width="1.5"/><path d="M420 200h60" stroke-width="1.5"/>
+      </g>
+      <!-- voilier -->
+      <g transform="translate(860 150)" opacity=".9"><path d="M0 0 L0 -26 L16 0Z" fill="#f5f7ff"/><path d="M-2 -2 L-14 0 L-2 -20Z" fill="#ffd3bb"/><path d="M-16 2h36l-5 5h-27z" fill="#f5f7ff"/></g>
+    </svg>
+  </div>
+</section>
+
+<!-- BANDEAU CONFIANCE -->
+<section class="trust" aria-label="Informations clés">
+  <div class="wrap">
+    <div class="glass trust-in rv">
+      <div class="trust-item">
+        <svg viewBox="0 0 32 32" fill="none" stroke="#ff9f6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 29s10-8.6 10-16.4a10 10 0 1 0-20 0C6 20.4 16 29 16 29z"/><circle cx="16" cy="13" r="3.5"/></svg>
+        <div><b>Annecy &amp; Grand Annecy</b><span>Zone d'intervention</span></div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 32 32" fill="none" stroke="#5ad1ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4c-4 5-8 8-8 14a8 8 0 0 0 16 0c0-6-4-9-8-14z"/><path d="M16 14c-1.5 2-3 3.5-3 6a3 3 0 0 0 6 0c0-2.5-1.5-4-3-6z"/></svg>
+        <div><b>Chaudières gaz &amp; fioul</b><span>Pose, entretien, dépannage</span></div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 32 32" fill="none" stroke="#ff9f6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="24" height="12" rx="3"/><path d="M8 24c2-1.5 2-3 0-4.5M16 26c2-2 2-4 0-6M24 24c2-1.5 2-3 0-4.5M8 14h16"/></svg>
+        <div><b>PAC air-air &amp; clim</b><span>Chaud l'hiver, frais l'été</span></div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 32 32" fill="none" stroke="#5ad1ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14v14H5V14zM10 26h13a3 3 0 0 0 3-2.4l1.6-8A3 3 0 0 0 24.7 12H19l1-5a2.5 2.5 0 0 0-4.6-1.6L10 14"/></svg>
+        <div><b>Recommandé par ses clients</b><span>sur <a href="https://eldo.com/classement/auvergne-rhone-alpes/haute-savoie/annecy/chauffage-climatisation/pompe-a-chaleur-air-air/?page=1" target="_blank" rel="noopener">Eldo</a></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Nos services</span>
+      <h2>Du <em>brûleur</em> au <em>split mural</em>, tout votre confort thermique.</h2>
+      <p>Hotcold intervient sur les chaudières gaz et fioul des maisons et appartements d'Annecy, et installe des pompes à chaleur air-air qui chauffent et rafraîchissent.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="card rv">
+        <span class="tag h">Chaud</span>
+        <div class="ico h"><svg viewBox="0 0 32 32" fill="none" stroke="#ff9f6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="18" height="22" rx="4"/><path d="M16 19c-2.5 0-3.5-1.6-3-3.3.4-1.2 1.6-1.7 1.6-3 1.6.8 2 1.8 2 2.6.6-.4.8-1 .8-1.7 1.4 1 2 2.3 2 3.4 0 1.2-1 2-3.4 2zM11 25v4M16 25v4M21 25v4"/></svg></div>
+        <h3>Installation de chaudière gaz</h3>
+        <p>Pose d'une chaudière gaz adaptée à votre logement, raccordements et mise en service soignés.</p>
+      </article>
+      <article class="card rv d1">
+        <span class="tag h">Chaud</span>
+        <div class="ico h"><svg viewBox="0 0 32 32" fill="none" stroke="#ff9f6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a12 12 0 0 1 20.5-8.5L28 11"/><path d="M28 4v7h-7"/><path d="M28 16A12 12 0 0 1 7.5 24.5L4 21"/><path d="M4 28v-7h7"/></svg></div>
+        <h3>Remplacement de chaudière</h3>
+        <p>Votre vieille chaudière gaz ou fioul fatigue ? On étudie le remplacement le plus pertinent pour vous.</p>
+      </article>
+      <article class="card rv d2">
+        <span class="tag h">Chaud</span>
+        <div class="ico h"><svg viewBox="0 0 32 32" fill="none" stroke="#ff9f6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 7.5a6 6 0 0 0-7.9 7.9L4 23l5 5 7.6-7.6a6 6 0 0 0 7.9-7.9l-3.8 3.8-3.6-1.4-1.4-3.6z"/></svg></div>
+        <h3>Entretien annuel</h3>
+        <p>Nettoyage, réglages et contrôles de votre chaudière, avec l'attestation d'entretien à la clé.</p>
+      </article>
+      <article class="card rv">
+        <span class="tag h">Urgence</span>
+        <div class="ico h"><svg viewBox="0 0 32 32" fill="none" stroke="#ff9f6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3L7 18h8l-2 11 12-16h-8z"/></svg></div>
+        <h3>Dépannage chaudière</h3>
+        <p>Panne, mise en sécurité, plus d'eau chaude : on diagnostique et on remet votre installation en route.</p>
+      </article>
+      <article class="card rv d1">
+        <span class="tag h">Chaud</span>
+        <div class="ico h"><svg viewBox="0 0 32 32" fill="none" stroke="#ff9f6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3c-5 6-9 10-9 16a9 9 0 0 0 18 0c0-6-4-10-9-16z"/><path d="M12 21a4 4 0 0 0 4 4"/></svg></div>
+        <h3>Chaudière fioul</h3>
+        <p>Entretien, dépannage et remplacement des chaudières fioul encore nombreuses autour du lac.</p>
+      </article>
+      <article class="card rv d2">
+        <span class="tag c">Froid</span>
+        <div class="ico c"><svg viewBox="0 0 32 32" fill="none" stroke="#5ad1ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="26" height="12" rx="3"/><path d="M7 13h18M9 22l-1 4M16 22v5M23 22l1 4"/></svg></div>
+        <h3>Pompe à chaleur air-air &amp; clim</h3>
+        <p>Un système réversible qui chauffe en hiver et climatise pendant les étés chauds du bassin annécien.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI -->
+<section class="sec why" id="pourquoi">
+  <div class="wrap why-grid">
+    <div class="rv">
+      <svg class="thermo-art" viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <linearGradient id="ring" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5ad1ff"/><stop offset=".5" stop-color="#c9b6ff"/><stop offset="1" stop-color="#ff6b3d"/></linearGradient>
+          <radialGradient id="face" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#2b3380"/><stop offset="1" stop-color="#0d1230"/></radialGradient>
+        </defs>
+        <circle cx="200" cy="200" r="176" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.12)"/>
+        <circle cx="200" cy="200" r="140" fill="url(#face)" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+        <circle cx="200" cy="200" r="156" fill="none" stroke="url(#ring)" stroke-width="10" stroke-linecap="round" stroke-dasharray="740 1000" transform="rotate(130 200 200)"/>
+        <g stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-linecap="round">
+          <path d="M200 70v12M292 108l-8 8M330 200h-12M108 108l8 8M70 200h12"/>
+        </g>
+        <text x="200" y="208" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="74" fill="#f5f7ff">20°</text>
+        <text x="200" y="246" text-anchor="middle" font-family="Golos Text,sans-serif" font-size="16" fill="#a9b1d6" letter-spacing="3">CONFORT</text>
+        <g transform="translate(150 290)"><path d="M0 14c-6 0-8-4-7-8 1-3 3-4 3-7 3 2 4 4 4 6 1.5-1 2-2.5 2-4 3 2.5 5 5.5 5 8.5S7 14 0 14z" fill="#ff6b3d"/></g>
+        <g transform="translate(250 298)" stroke="#5ad1ff" stroke-width="2.4" stroke-linecap="round"><path d="M0-10v20M-8.7-5l17.4 10M-8.7 5l17.4-10"/></g>
+        <circle cx="331" cy="120" r="12" fill="#ff6b3d"/><circle cx="331" cy="120" r="5" fill="#fff"/>
+      </svg>
+    </div>
+    <div>
+      <div class="head rv">
+        <span class="eyebrow cold">Pourquoi Hotcold</span>
+        <h2>Un seul interlocuteur pour <em>le chaud et le froid</em>.</h2>
+      </div>
+      <div class="why-list">
+        <div class="glass why-item rv"><div class="n">01</div><h3>Chaudière et PAC</h3><p>Gaz, fioul ou pompe à chaleur air-air : un même artisan pour comparer les solutions avec vous.</p></div>
+        <div class="glass why-item rv d1"><div class="n">02</div><h3>Un artisan d'Annecy</h3><p>Installé avenue du Rhône, Hotcold connaît les logements du bassin annécien et leurs contraintes.</p></div>
+        <div class="glass why-item rv d2"><div class="n">03</div><h3>Des conseils clairs</h3><p>On vous explique ce qui est utile ou non, sans vous vendre plus que nécessaire.</p></div>
+        <div class="glass why-item rv d3"><div class="n">04</div><h3>Devis détaillé</h3><p>Une proposition écrite et lisible avant toute intervention, pour décider en connaissance de cause.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉTAPES -->
+<section class="sec" id="etapes">
+  <div class="wrap">
+    <div class="head center rv">
+      <span class="eyebrow">Comment ça se passe</span>
+      <h2>Quatre étapes, <em>zéro surprise</em>.</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="num">1</div><h3>Vous nous appelez</h3><p>Au 04 50 23 44 06 en semaine, ou via le formulaire. Vous décrivez votre besoin.</p></div>
+      <div class="step rv d1"><div class="num">2</div><h3>Diagnostic sur place</h3><p>On vient voir votre installation pour comprendre la situation et vos attentes.</p></div>
+      <div class="step rv d2"><div class="num">3</div><h3>Devis clair</h3><p>Vous recevez une proposition détaillée, sans engagement, à valider tranquillement.</p></div>
+      <div class="step rv d3"><div class="num">4</div><h3>Intervention</h3><p>Pose, entretien ou réparation, puis mise en service et explications d'usage.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section class="sec" id="apropos" style="padding-top:40px">
+  <div class="wrap about-grid">
+    <div class="about-text rv">
+      <div class="head" style="margin-bottom:26px">
+        <span class="eyebrow cold">À propos</span>
+        <h2>Hotcold, <em>chauffagiste</em> au cœur d'Annecy.</h2>
+      </div>
+      <p><strong>Hotcold</strong> est un chauffagiste installé au <strong>8 avenue du Rhône, à Annecy</strong>. Son métier principal : les chaudières à gaz et au fioul, de l'installation au remplacement, en passant par l'entretien et le dépannage.</p>
+      <p>L'entreprise intervient aussi sur les <strong>pompes à chaleur air-air et la climatisation</strong> — un client l'a d'ailleurs recommandée sur Eldo après l'installation de sa PAC.</p>
+      <p>Joignable du lundi au vendredi de 9h à 16h, Hotcold se déplace à Annecy et dans les communes du Grand Annecy.</p>
+    </div>
+    <div class="facts">
+      <div class="glass fact rv"><svg viewBox="0 0 24 24" fill="none" stroke="#ff9f6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Adresse</b><span>8 avenue du Rhône, 74000 Annecy</span></div></div>
+      <div class="glass fact rv d1"><svg viewBox="0 0 24 24" fill="none" stroke="#5ad1ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Horaires</b><span>Lundi – vendredi, 9h00 – 16h00</span></div></div>
+      <div class="glass fact rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="#ff9f6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/></svg><div><b>Email</b><a href="mailto:hotcold.annecy@gmail.com">hotcold.annecy@gmail.com</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RÉALISATIONS TYPES -->
+<section class="sec" id="realisations">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Exemples de prestations</span>
+      <h2>Ce que Hotcold <em>installe et entretient</em>.</h2>
+      <p>Illustrations indicatives des types d'équipements pris en charge — il ne s'agit pas de photos de chantiers réels.</p>
+    </div>
+    <div class="gal">
+      <figure class="shot h rv">
+        <div class="pic"><svg viewBox="0 0 200 200" aria-hidden="true">
+          <rect x="55" y="20" width="90" height="130" rx="16" fill="#f5f7ff"/>
+          <rect x="70" y="40" width="60" height="44" rx="10" fill="#0d1230"/>
+          <path d="M100 78c-10 0-13-6-11-12 1.5-4 5-5 5-10 4 3 6 6 5.5 9 2.5-1.5 3-4 3-6.5 4.5 3.5 7.5 8 7.5 12 0 5-4 7.5-10 7.5z" fill="#ff6b3d"/>
+          <rect x="70" y="96" width="34" height="16" rx="4" fill="#0d1230"/><text x="87" y="108" text-anchor="middle" font-size="10" font-family="Lexend" fill="#5ad1ff" font-weight="700">60°</text>
+          <circle cx="120" cy="104" r="7" fill="#dfe5fb"/>
+          <g fill="#ff9f6e"><rect x="68" y="150" width="8" height="30"/><rect x="86" y="150" width="8" height="24"/></g>
+          <g fill="#5ad1ff"><rect x="106" y="150" width="8" height="24"/><rect x="124" y="150" width="8" height="30"/></g>
+        </svg></div>
+        <figcaption><b>Chaudière gaz murale</b><span>Installation ou remplacement</span></figcaption>
+      </figure>
+      <figure class="shot h rv d1">
+        <div class="pic"><svg viewBox="0 0 200 200" aria-hidden="true">
+          <rect x="40" y="40" width="80" height="140" rx="10" fill="#f5f7ff"/>
+          <rect x="52" y="56" width="56" height="30" rx="6" fill="#0d1230"/>
+          <circle cx="66" cy="71" r="5" fill="#ff6b3d"/><rect x="78" y="68" width="22" height="6" rx="3" fill="#5ad1ff"/>
+          <g stroke="#b9c3ea" stroke-width="3" stroke-linecap="round"><path d="M54 110h52M54 122h52M54 134h52"/></g>
+          <path d="M80 40V20h20" fill="none" stroke="#c7cde6" stroke-width="10"/>
+          <rect x="130" y="110" width="50" height="70" rx="8" fill="#3b1a3f" stroke="#ff9f6e" stroke-width="2"/>
+          <text x="155" y="150" text-anchor="middle" font-size="11" font-family="Lexend" fill="#ff9f6e" font-weight="600">FIOUL</text>
+          <path d="M120 160h10" stroke="#ff9f6e" stroke-width="4"/>
+        </svg></div>
+        <figcaption><b>Chaudière fioul au sol</b><span>Entretien et dépannage</span></figcaption>
+      </figure>
+      <figure class="shot c rv d2">
+        <div class="pic"><svg viewBox="0 0 200 200" aria-hidden="true">
+          <rect x="30" y="34" width="140" height="44" rx="12" fill="#f5f7ff"/>
+          <path d="M42 64h116" stroke="#b9c3ea" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="150" cy="46" r="3" fill="#4be39a"/>
+          <g stroke="#9fe6ff" stroke-width="3" stroke-linecap="round" fill="none"><path d="M60 92c4 6 4 12 0 18"/><path d="M100 92c4 6 4 12 0 18"/><path d="M140 92c4 6 4 12 0 18"/></g>
+          <rect x="54" y="128" width="92" height="56" rx="8" fill="#dfe5fb"/>
+          <circle cx="86" cy="156" r="20" fill="#0d1230"/>
+          <g class="snow-anim" transform="translate(86 156)"><path d="M0-16v32M-16 0h32M-11-11l22 22M-11 11l22-22" stroke="#5ad1ff" stroke-width="3" stroke-linecap="round"/></g>
+          <g stroke="#b9c3ea" stroke-width="2"><path d="M116 140h22M116 148h22M116 156h22M116 164h22"/></g>
+        </svg></div>
+        <figcaption><b>PAC air-air réversible</b><span>Split intérieur + unité extérieure</span></figcaption>
+      </figure>
+      <figure class="shot c rv d3">
+        <div class="pic"><svg viewBox="0 0 200 200" aria-hidden="true">
+          <rect x="50" y="30" width="100" height="140" rx="22" fill="#f5f7ff"/>
+          <circle cx="100" cy="90" r="38" fill="#0d1230"/>
+          <circle cx="100" cy="90" r="44" fill="none" stroke="#ff9f6e" stroke-width="5" stroke-dasharray="140 300" stroke-linecap="round" transform="rotate(150 100 90)"/>
+          <circle cx="100" cy="90" r="44" fill="none" stroke="#5ad1ff" stroke-width="5" stroke-dasharray="80 300" stroke-linecap="round" transform="rotate(330 100 90)"/>
+          <text x="100" y="99" text-anchor="middle" font-size="26" font-family="Lexend" font-weight="700" fill="#f5f7ff">19°</text>
+          <rect x="72" y="144" width="22" height="10" rx="5" fill="#ff6b3d"/><rect x="106" y="144" width="22" height="10" rx="5" fill="#5ad1ff"/>
+        </svg></div>
+        <figcaption><b>Régulation &amp; réglages</b><span>Thermostat, mise en service</span></figcaption>
+      </figure>
+    </div>
+    <div class="glass price-note rv">
+      <p><b>Tarifs : sur devis.</b> Chaque logement est différent : le prix dépend de l'équipement, de l'accès et des travaux nécessaires.</p>
+      <a class="btn btn-hot" href="#contact">Demander un devis</a>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section class="sec" id="avis" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head center rv">
+      <span class="eyebrow cold">Avis clients</span>
+      <h2>Vos avis <em>comptent</em>.</h2>
+    </div>
+    <div class="reviews">
+      <div class="glass rev rv">
+        <span class="badge">Annuaire Eldo</span>
+        <h3>Recommandé par ses clients sur Eldo</h3>
+        <p>Hotcold figure dans le classement Eldo des installateurs de pompes à chaleur air-air à Annecy, avec un retour client positif sur une installation de PAC. Consultez l'avis directement sur la source.</p>
+        <a class="btn btn-cold" href="https://eldo.com/classement/auvergne-rhone-alpes/haute-savoie/annecy/chauffage-climatisation/pompe-a-chaleur-air-air/?page=1" target="_blank" rel="noopener">Voir sur Eldo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      </div>
+      <div class="glass rev hot rv d1">
+        <span class="badge">Votre expérience</span>
+        <h3>Déjà client de Hotcold ?</h3>
+        <p>Un entretien, un dépannage, une nouvelle chaudière ou une PAC : partager votre retour aide d'autres habitants du Grand Annecy à choisir leur chauffagiste en confiance.</p>
+        <a class="btn btn-hot" href="#contact">Nous laisser un mot</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head center rv">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2>Tout ce qu'on nous <em>demande souvent</em>.</h2>
+    </div>
+    <div class="faq">
+      <div class="qa rv"><button aria-expanded="false">L'entretien annuel de la chaudière est-il obligatoire ?<span class="pm"><svg viewBox="0 0 14 14" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></button><div class="ans"><div><p>Oui, l'entretien annuel est obligatoire pour les chaudières gaz et fioul. Il permet de vérifier la sécurité et le bon fonctionnement de l'appareil, et une attestation vous est remise à l'issue de la visite. Pensez à le programmer avant l'hiver.</p></div></div></div>
+      <div class="qa rv"><button aria-expanded="false">Sous quel délai pouvez-vous intervenir en cas de panne ?<span class="pm"><svg viewBox="0 0 14 14" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></button><div class="ans"><div><p>Le délai dépend de la période et du planning en cours. Appelez-nous du lundi au vendredi entre 9h et 16h : nous évaluons l'urgence avec vous et vous proposons un créneau au plus tôt.</p></div></div></div>
+      <div class="qa rv"><button aria-expanded="false">Puis-je bénéficier d'aides comme MaPrimeRénov' ou les CEE ?<span class="pm"><svg viewBox="0 0 14 14" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></button><div class="ans"><div><p>Certaines aides publiques (MaPrimeRénov', primes CEE…) peuvent financer une partie des travaux de chauffage, selon votre éligibilité, vos revenus et l'équipement choisi. Les conditions évoluent régulièrement et certaines exigent une entreprise labellisée : renseignez-vous sur France Rénov' avant de vous engager.</p></div></div></div>
+      <div class="qa rv"><button aria-expanded="false">Le devis est-il gratuit ?<span class="pm"><svg viewBox="0 0 14 14" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></button><div class="ans"><div><p>Contactez-nous pour en parler : nous vous indiquons les modalités du devis selon votre projet (installation, remplacement, PAC…). Vous recevez une proposition écrite et détaillée avant toute intervention.</p></div></div></div>
+      <div class="qa rv"><button aria-expanded="false">Sur quelles marques de chaudières intervenez-vous ?<span class="pm"><svg viewBox="0 0 14 14" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></button><div class="ans"><div><p>Nous intervenons sur la plupart des chaudières gaz et fioul du marché. Indiquez-nous la marque et le modèle de votre appareil lors de votre appel : cela nous permet de préparer l'intervention et les pièces éventuelles.</p></div></div></div>
+      <div class="qa rv"><button aria-expanded="false">Quelle est votre zone d'intervention ?<span class="pm"><svg viewBox="0 0 14 14" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></button><div class="ans"><div><p>Hotcold intervient à Annecy et dans les communes du Grand Annecy. Vous habitez un peu plus loin ? Appelez-nous, nous vous dirons si un déplacement est possible.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HORAIRES + CONTACT -->
+<section class="sec" id="contact" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow cold">Contact &amp; horaires</span>
+      <h2>Parlons de votre <em>chauffage</em>.</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="glass hours rv">
+        <h3>Horaires d'ouverture</h3>
+        <span class="status" id="status"><i></i><span>Horaires</span></span>
+        <table class="htable" id="htable">
+          <tbody>
+            <tr data-d="1"><td>Lundi</td><td>9h00 – 16h00</td></tr>
+            <tr data-d="2"><td>Mardi</td><td>9h00 – 16h00</td></tr>
+            <tr data-d="3"><td>Mercredi</td><td>9h00 – 16h00</td></tr>
+            <tr data-d="4"><td>Jeudi</td><td>9h00 – 16h00</td></tr>
+            <tr data-d="5"><td>Vendredi</td><td>9h00 – 16h00</td></tr>
+            <tr data-d="6" class="closed"><td>Samedi</td><td>Fermé</td></tr>
+            <tr data-d="0" class="closed"><td>Dimanche</td><td>Fermé</td></tr>
+          </tbody>
+        </table>
+        <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="#ff9f6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>8 avenue du Rhône</b>74000 Annecy · Annecy et Grand Annecy</div></div>
+        <div class="coord">
+          <a href="tel:+33450234406"><svg viewBox="0 0 24 24" fill="none" stroke="#ff9f6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>04 50 23 44 06</a>
+          <a href="mailto:hotcold.annecy@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="#5ad1ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>hotcold.annecy@gmail.com</a>
+        </div>
+        <a class="btn btn-cold" href="https://www.google.com/maps/search/?api=1&amp;query=Hotcold%208%20avenue%20du%20Rh%C3%B4ne%2074000%20Annecy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8z"/></svg>Itinéraire</a>
+      </div>
+
+      <form class="glass form rv d1" id="form" novalidate>
+        <h3>Demander un devis</h3>
+        <p class="lead">Décrivez votre projet ou votre panne, on vous recontacte aux heures d'ouverture.</p>
+        <div class="frow">
+          <div class="field"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" placeholder="Votre nom"></div>
+          <div class="field"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="06 …"></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label for="mail">Email</label><input id="mail" name="mail" type="email" autocomplete="email" placeholder="vous@exemple.fr"></div>
+          <div class="field"><label for="commune">Commune</label><input id="commune" name="commune" placeholder="Annecy, Seynod, Cran…"></div>
+        </div>
+        <div class="field"><label for="besoin">Votre besoin</label>
+          <select id="besoin" name="besoin">
+            <option>Installation de chaudière gaz</option>
+            <option>Remplacement de chaudière</option>
+            <option>Entretien annuel</option>
+            <option>Dépannage</option>
+            <option>Pompe à chaleur air-air / climatisation</option>
+            <option>Autre demande</option>
+          </select></div>
+        <div class="field"><label for="msg">Message</label><textarea id="msg" name="msg" placeholder="Type d'appareil, marque, logement…"></textarea></div>
+        <button class="btn btn-hot" type="submit">Envoyer ma demande</button>
+        <div class="form-msg" id="formMsg" role="status">Maquette de démonstration – le formulaire sera actif sur le site final</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a href="#accueil" class="logo"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="11" fill="url(#lg)"/><path d="M14 27c-3-2-3-6 0-9 0 2 1.5 3 2.5 3-.5-3 1-6 3.5-8 0 3 3 4.5 3 8 0 2-1 4-2.5 5" fill="none" stroke="#0d1230" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="h">Hot</span><span class="c">cold</span></span></a>
+      <p>Chauffagiste à Annecy : chaudières gaz et fioul, pompe à chaleur air-air et climatisation.</p>
+    </div>
+    <div>
+      <h4>Coordonnées</h4>
+      <ul>
+        <li>8 avenue du Rhône<br>74000 Annecy</li>
+        <li><a href="tel:+33450234406">04 50 23 44 06</a></li>
+        <li><a href="mailto:hotcold.annecy@gmail.com">hotcold.annecy@gmail.com</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Horaires</h4>
+      <ul><li>Lundi – vendredi : 9h00 – 16h00</li><li>Samedi, dimanche : fermé</li></ul>
+    </div>
+    <div>
+      <h4>Zone</h4>
+      <ul><li>Annecy</li><li>Grand Annecy</li><li><a href="#services">Nos services</a></li><li><a href="#faq">FAQ</a></li></ul>
+    </div>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="fab" href="tel:+33450234406" aria-label="Appeler Hotcold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>30)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  function setOpen(o){nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')}
+  burger.addEventListener('click',function(){setOpen(!nav.classList.contains('open'))});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setOpen(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
+
+  // apparition au défilement
+  var els=document.querySelectorAll('.rv');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('visible')})}
+  else{var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});els.forEach(function(e){io.observe(e)})}
+
+  // FAQ
+  document.querySelectorAll('.qa button').forEach(function(b){b.addEventListener('click',function(){var q=b.parentElement,o=!q.classList.contains('open');document.querySelectorAll('.qa').forEach(function(x){x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});if(o){q.classList.add('open');b.setAttribute('aria-expanded','true')}})});
+
+  // horaires : jour courant
+  var now=new Date(),d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  var row=document.querySelector('#htable tr[data-d="'+d+'"]');if(row)row.classList.add('today');
+  var st=document.getElementById('status'),open=d>=1&&d<=5&&h>=9&&h<16;
+  st.classList.add(open?'on':'off');st.querySelector('span').textContent=open?'Ouvert en ce moment':'Fermé actuellement – laissez-nous un message';
+
+  // formulaire
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('formMsg').classList.add('show')});
+})();
+</script>
+</body>
+</html>
