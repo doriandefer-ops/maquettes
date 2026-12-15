@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R.O.H. Régions Ouest Habitat – photovoltaïque et pompe à chaleur à Dompierre-sur-Mer</title>
+<meta name="description" content="R.O.H. – Régions Ouest Habitat, 5 rue Becquerel à Dompierre-sur-Mer (17139) : panneaux photovoltaïques, pompe à chaleur, climatisation, chauffe-eau thermodynamique et chaudière gaz ou fioul. Qualifications QualiPV Elec, QualiPAC Chauffage et QualiPAC CET (RGE).">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abysse:#061a2e;
+  --abysse-2:#08243f;
+  --ocean:#0b4f7c;
+  --turquoise:#20c4b4;
+  --soleil:#ffc94d;
+  --couchant:#ff8a3d;
+  --blanc:#f4f9ff;
+  --doux:#c4d6e8;
+  --verre:rgba(255,255,255,.12);
+  --verre-fort:rgba(255,255,255,.18);
+  --bord:rgba(255,255,255,.22);
+  --titre:"Sora",system-ui,sans-serif;
+  --texte:"Plus Jakarta Sans",system-ui,sans-serif;
+  --rayon:26px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:var(--texte);color:var(--blanc);background:var(--abysse);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg{display:block;max-width:100%}
+a{color:var(--soleil)}
+h1,h2,h3,h4{font-family:var(--titre);margin:0;line-height:1.12;letter-spacing:-.02em}
+p{margin:0 0 1em}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--soleil);outline-offset:3px;border-radius:8px}
+
+/* verre */
+.verre{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid var(--bord);border-radius:var(--rayon);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 20px 50px rgba(2,10,22,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;font-family:var(--titre);font-weight:600;font-size:1rem;padding:.95em 1.5em;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.btn svg{width:1.15em;height:1.15em;flex:none}
+.btn-soleil{background:linear-gradient(120deg,var(--soleil),var(--couchant));color:var(--abysse);box-shadow:0 10px 30px rgba(255,138,61,.35)}
+.btn-soleil:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(255,138,61,.5)}
+.btn-verre{background:rgba(255,255,255,.1);color:var(--blanc);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px)}
+.btn-verre:hover{background:rgba(255,255,255,.2);transform:translateY(-3px)}
+
+/* nav */
+.nav{position:fixed;top:14px;left:0;right:0;z-index:50}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 20px;border-radius:999px;background:rgba(6,26,46,.45);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:background .3s,box-shadow .3s}
+.nav.solid .nav-in{background:rgba(6,26,46,.82);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.logo{display:flex;align-items:center;gap:10px;color:var(--blanc);text-decoration:none}
+.logo svg{width:38px;height:38px}
+.logo b{font-family:var(--titre);font-size:1.15rem;letter-spacing:.02em}
+.logo small{display:block;font-size:.72rem;color:var(--doux);font-weight:500;letter-spacing:.04em}
+.menu{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
+.menu a{display:block;color:var(--blanc);text-decoration:none;font-weight:500;font-size:.95rem;padding:8px 13px;border-radius:999px;transition:background .2s}
+.menu a:hover{background:rgba(255,255,255,.12)}
+.menu .btn{display:inline-flex;white-space:nowrap;padding:.7em 1.2em;margin-left:6px;font-size:.92rem;color:var(--abysse)}
+.menu .btn:hover{background:linear-gradient(120deg,var(--soleil),var(--couchant))}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);cursor:pointer;position:relative;padding:0}
+.burger span{position:absolute;left:13px;right:13px;height:2px;border-radius:2px;background:var(--blanc);transition:transform .3s,opacity .3s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* orbes */
+.orbe{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:.75;animation:flotte 16s ease-in-out infinite}
+@keyframes flotte{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-40px) scale(1.08)}}
+
+/* en-tête mosaïque */
+.hero{position:relative;overflow:hidden;padding:128px 0 90px;background:
+  radial-gradient(70% 55% at 88% 100%,rgba(255,138,61,.55),transparent 60%),
+  radial-gradient(45% 40% at 80% 88%,rgba(255,201,77,.45),transparent 65%),
+  linear-gradient(170deg,#061a2e 0%,#08304f 35%,#0b4f7c 62%,#137a8c 84%,#1a9a9c 100%)}
+.hero .o1{width:420px;height:420px;background:#20c4b4;top:-120px;left:-120px;opacity:.45}
+.hero .o2{width:360px;height:360px;background:#ffc94d;bottom:-80px;right:8%;opacity:.5;animation-delay:-6s}
+.hero .o3{width:300px;height:300px;background:#0b4f7c;top:30%;left:40%;opacity:.6;animation-delay:-10s}
+.mosaique{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(150px,auto);gap:20px}
+.m-titre{grid-column:1/8;grid-row:1/3;padding:44px 44px 40px;display:flex;flex-direction:column;justify-content:center}
+.m-maison{grid-column:8/13;grid-row:1/3;padding:0;overflow:hidden;min-height:400px}
+.m-labels{grid-column:1/5;padding:26px 26px 24px}
+.m-adresse{grid-column:5/9;padding:26px}
+.m-energie{grid-column:9/13;padding:26px}
+.m-adresse,.m-energie,.m-labels{background:linear-gradient(145deg,rgba(6,26,46,.62),rgba(6,26,46,.4))}
+.m-energie p,.m-adresse p{color:#e3edf7}
+.pastille{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--blanc);background:rgba(32,196,180,.18);border:1px solid rgba(32,196,180,.55);padding:6px 14px;border-radius:999px;margin-bottom:22px}
+.pastille i{width:8px;height:8px;border-radius:50%;background:var(--turquoise);box-shadow:0 0 0 4px rgba(32,196,180,.25)}
+.m-titre h1{font-size:clamp(2.7rem,6.2vw,5rem);font-weight:800;line-height:1}
+.m-titre h1 .grad{background:linear-gradient(100deg,#fff 0%,#ffe3a1 45%,var(--soleil) 70%,var(--couchant) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.m-titre h1 small{display:block;font-size:.42em;font-weight:600;color:var(--blanc);margin-top:.35em;letter-spacing:-.01em}
+.m-titre .accroche{font-size:clamp(1.02rem,1.6vw,1.15rem);color:#dce8f4;max-width:560px;margin:22px 0 30px}
+.m-titre .accroche strong{color:var(--blanc)}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px}
+.m-tit{display:flex;align-items:center;gap:10px;font-family:var(--titre);font-size:.82rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--doux);margin-bottom:14px}
+.m-tit svg{width:20px;height:20px}
+.labels{display:flex;flex-direction:column;gap:8px}
+.label{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(6,26,46,.35);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:9px 14px;font-weight:600;font-size:.95rem}
+.label em{font-style:normal;font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--abysse);background:var(--turquoise);padding:3px 8px;border-radius:999px}
+.m-adresse address{font-style:normal;font-family:var(--titre);font-size:1.3rem;font-weight:600;line-height:1.3;margin-bottom:6px}
+.m-adresse p{color:var(--doux);font-size:.92rem;margin-bottom:14px}
+.lien-fleche{display:inline-flex;align-items:center;gap:8px;color:var(--soleil);font-weight:600;text-decoration:none}
+.lien-fleche:hover{text-decoration:underline}
+.lien-fleche svg{width:16px;height:16px}
+.equation{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.equation .bulle{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(6,26,46,.35);border:1px solid rgba(255,255,255,.16)}
+.equation .bulle svg{width:32px;height:32px}
+.equation b{font-family:var(--titre);font-size:1.3rem;color:var(--doux)}
+.m-energie h3{font-size:1.15rem;margin-bottom:4px}
+.m-energie p{color:var(--doux);font-size:.92rem;margin:0}
+
+/* animation maison PV */
+.rayons{transform-origin:330px 80px;animation:tourne 40s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.reflet{animation:reflet 4.5s ease-in-out infinite}
+@keyframes reflet{0%{transform:translateX(-220px)}55%,100%{transform:translateX(260px)}}
+.helice{transform-box:fill-box;transform-origin:center;animation:tourne 1.6s linear infinite}
+.flux{stroke-dasharray:6 10;animation:flux 1.2s linear infinite}
+@keyframes flux{to{stroke-dashoffset:-32}}
+.vague1{animation:houle 6s ease-in-out infinite}
+.vague2{animation:houle 8s ease-in-out infinite reverse}
+@keyframes houle{0%,100%{transform:translateX(0)}50%{transform:translateX(-30px)}}
+.photon{animation:photon 2.6s ease-in infinite;opacity:0}
+.photon.p2{animation-delay:.9s}.photon.p3{animation-delay:1.7s}
+@keyframes photon{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(-70px,92px)}}
+
+/* bandeau confiance */
+.confiance{position:relative;background:var(--abysse);padding:0 0 10px}
+.conf-in{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-40px;position:relative;z-index:2}
+.conf{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:20px}
+.conf .ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,rgba(32,196,180,.35),rgba(11,79,124,.4));border:1px solid rgba(255,255,255,.2)}
+.conf .ic svg{width:26px;height:26px}
+.conf b{display:block;font-family:var(--titre);font-size:1rem}
+.conf span{font-size:.86rem;color:var(--doux);line-height:1.4}
+.conf-src{text-align:center;color:#9fb6cc;font-size:.8rem;margin:14px 0 0}
+
+/* sections */
+.sec{position:relative;padding:110px 0;overflow:hidden}
+.sec>.wrap{position:relative;z-index:1}
+.tete{max-width:700px;margin:0 auto 56px;text-align:center}
+.sur{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--turquoise);margin-bottom:14px}
+.tete h2{font-size:clamp(2rem,4.2vw,3.1rem);font-weight:700}
+.tete p{color:var(--doux);margin:16px 0 0}
+
+.services{background:linear-gradient(180deg,var(--abysse),#072642 60%,var(--abysse))}
+.services .o1{width:380px;height:380px;background:#20c4b4;top:20%;right:-140px;opacity:.28}
+.services .o2{width:320px;height:320px;background:#ff8a3d;bottom:-60px;left:-100px;opacity:.25;animation-delay:-5s}
+.svc-grid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc{padding:30px 28px;transition:transform .35s,border-color .35s,background .35s}
+.svc:hover{transform:translateY(-8px);border-color:rgba(255,201,77,.6);background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.08))}
+.svc .ico{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;margin-bottom:20px;background:linear-gradient(140deg,rgba(255,201,77,.25),rgba(255,138,61,.15));border:1px solid rgba(255,201,77,.4)}
+.svc .ico svg{width:38px;height:38px}
+.svc h3{font-size:1.25rem;margin-bottom:8px}
+.svc p{margin:0;color:var(--doux);font-size:.97rem}
+.svc .tag{display:inline-block;margin-top:14px;font-size:.75rem;font-weight:700;letter-spacing:.06em;color:var(--turquoise);border:1px solid rgba(32,196,180,.5);padding:3px 10px;border-radius:999px}
+
+/* pourquoi */
+.pourquoi{background:radial-gradient(60% 80% at 0% 0%,rgba(32,196,180,.25),transparent 60%),radial-gradient(50% 70% at 100% 100%,rgba(255,138,61,.22),transparent 60%),linear-gradient(160deg,#0b4f7c,#08304f 70%,#061a2e)}
+.atouts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.atout{padding:28px 24px;transition:transform .3s}
+.atout:hover{transform:translateY(-6px)}
+.atout .n{font-family:var(--titre);font-size:2.6rem;font-weight:800;line-height:1;background:linear-gradient(120deg,var(--soleil),var(--couchant));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:14px}
+.atout h3{font-size:1.15rem;margin-bottom:8px}
+.atout p{margin:0;color:#d4e2ef;font-size:.95rem}
+
+/* étapes */
+.etapes{background:var(--abysse)}
+.etapes .o1{width:420px;height:420px;background:#0b4f7c;top:10%;left:30%;opacity:.55}
+.ligne{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;list-style:none;margin:0;padding:0;counter-reset:e}
+.ligne::before{content:"";position:absolute;top:34px;left:8%;right:8%;height:2px;background:linear-gradient(90deg,var(--turquoise),var(--soleil),var(--couchant));opacity:.7}
+.etape{position:relative;text-align:center;padding:0 8px}
+.etape .rond{width:70px;height:70px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;font-family:var(--titre);font-weight:800;font-size:1.5rem;color:var(--abysse);background:linear-gradient(140deg,var(--soleil),var(--couchant));box-shadow:0 0 0 8px rgba(255,201,77,.15),0 10px 30px rgba(255,138,61,.35);transition:transform .3s}
+.etape:nth-child(odd) .rond{background:linear-gradient(140deg,#5fe3d6,var(--turquoise));box-shadow:0 0 0 8px rgba(32,196,180,.15),0 10px 30px rgba(32,196,180,.3)}
+.etape:hover .rond{transform:scale(1.08)}
+.etape h3{font-size:1.15rem;margin-bottom:8px}
+.etape p{color:var(--doux);font-size:.95rem;margin:0}
+
+/* à propos */
+.apropos{background:linear-gradient(180deg,var(--abysse),#08304f)}
+.ap-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.ap-txt h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:20px}
+.ap-txt p{color:#d4e2ef}
+.ap-txt strong{color:var(--blanc)}
+.ap-carte{padding:30px}
+.ap-carte svg{width:100%;height:auto}
+.puces{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;list-style:none;padding:0}
+.puces li{font-size:.86rem;font-weight:600;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
+
+/* réalisations */
+.realis{background:linear-gradient(180deg,#08304f,var(--abysse))}
+.realis .o1{width:360px;height:360px;background:#ffc94d;top:40%;right:-120px;opacity:.22}
+.gal{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.carte{padding:14px;overflow:hidden;transition:transform .35s}
+.carte:hover{transform:translateY(-8px) scale(1.01)}
+.carte .vue{border-radius:18px;overflow:hidden;aspect-ratio:4/3}
+.carte .vue svg{width:100%;height:100%;transition:transform .5s}
+.carte:hover .vue svg{transform:scale(1.06)}
+.carte h3{font-size:1.05rem;margin:16px 6px 4px}
+.carte p{margin:0 6px 6px;color:var(--doux);font-size:.9rem}
+.tarif{margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 34px;flex-wrap:wrap}
+.tarif .prix{font-family:var(--titre);font-size:2rem;font-weight:800;background:linear-gradient(120deg,var(--soleil),var(--couchant));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.tarif p{margin:0;color:#d4e2ef;max-width:640px}
+
+/* avis */
+.avis{background:radial-gradient(60% 90% at 50% 100%,rgba(255,138,61,.3),transparent 70%),var(--abysse)}
+.avis-box{max-width:760px;margin:0 auto;text-align:center;padding:46px clamp(22px,5vw,56px)}
+.etoiles{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
+.etoiles svg{width:34px;height:34px}
+.avis-box h3{font-size:1.6rem;margin-bottom:12px}
+.avis-box p{color:#d4e2ef;margin-bottom:24px}
+
+/* FAQ */
+.faq{background:linear-gradient(180deg,var(--abysse),#072642)}
+.faq-list{max-width:860px;margin:0 auto;display:grid;gap:14px}
+.q{border-radius:20px;overflow:hidden}
+.q button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;font-family:var(--titre);font-weight:600;font-size:1.05rem;cursor:pointer}
+.q button:focus-visible{outline:3px solid var(--soleil);outline-offset:-4px;border-radius:20px}
+.q .pm{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);transition:transform .3s,background .3s}
+.q .pm svg{width:14px;height:14px}
+.q button[aria-expanded="true"] .pm{transform:rotate(45deg);background:var(--soleil)}
+.q button[aria-expanded="true"] .pm path{stroke:var(--abysse)}
+.q .rep{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.q .rep>div{overflow:hidden}
+.q .rep p{margin:0;padding:0 24px 22px;color:#d4e2ef}
+.q.open .rep{grid-template-rows:1fr}
+
+/* horaires */
+.horaires{background:linear-gradient(170deg,#072642,#0b4f7c 120%)}
+.horaires .o1{width:340px;height:340px;background:#20c4b4;bottom:-80px;left:-80px;opacity:.3}
+.h-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.h-carte{padding:32px}
+.h-carte h3{font-size:1.4rem;margin-bottom:6px}
+.h-carte .note{color:var(--soleil);font-size:.9rem;font-weight:600;margin-bottom:16px}
+table{width:100%;border-collapse:collapse}
+td{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.12);font-size:.97rem}
+td:last-child{text-align:right;color:#d4e2ef}
+tr.auj td{background:rgba(255,201,77,.16);color:var(--blanc);font-weight:700}
+tr.auj td:first-child{border-radius:12px 0 0 12px}
+tr.auj td:last-child{border-radius:0 12px 12px 0}
+tr.auj td:first-child::after{content:"Aujourd'hui";margin-left:10px;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--abysse);background:var(--soleil);padding:2px 8px;border-radius:999px;vertical-align:2px}
+.h-carte address{font-style:normal;font-family:var(--titre);font-size:1.25rem;font-weight:600;margin:6px 0 14px}
+.plan{border-radius:18px;overflow:hidden;margin:4px 0 20px;border:1px solid rgba(255,255,255,.18)}
+.plan svg{width:100%;height:auto}
+
+/* contact */
+.contact{background:var(--abysse)}
+.contact .o1{width:400px;height:400px;background:#ff8a3d;top:20%;right:-120px;opacity:.25}
+.contact .o2{width:360px;height:360px;background:#20c4b4;bottom:0;left:-120px;opacity:.25}
+.c-grid{position:relative;display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;align-items:start}
+.c-info{display:grid;gap:14px}
+.c-item{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:20px;text-decoration:none;color:var(--blanc);transition:transform .25s;word-break:break-word}
+a.c-item:hover{transform:translateX(6px)}
+.c-item .ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,var(--soleil),var(--couchant))}
+.c-item .ic svg{width:24px;height:24px}
+.c-item small{display:block;color:var(--doux);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.c-item b{font-family:var(--titre);font-weight:600;font-size:1.02rem}
+.form{padding:34px clamp(20px,4vw,40px)}
+.form h3{font-size:1.5rem;margin-bottom:20px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.f label{font-size:.88rem;font-weight:600;color:#dce8f4}
+.f input,.f select,.f textarea{font:inherit;font-size:1rem;color:var(--blanc);background:rgba(6,26,46,.45);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 14px;width:100%;transition:border-color .2s,box-shadow .2s}
+.f select option{color:#061a2e}
+.f input::placeholder,.f textarea::placeholder{color:#8fa8c0}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--turquoise);box-shadow:0 0 0 4px rgba(32,196,180,.25)}
+.f textarea{min-height:120px;resize:vertical}
+.f-msg{display:none;margin:16px 0 0;padding:14px 18px;border-radius:14px;background:rgba(32,196,180,.2);border:1px solid var(--turquoise);font-weight:600}
+.f-msg.show{display:block}
+
+/* footer */
+footer{position:relative;background:#04121f;padding:0 0 0;color:#c4d6e8}
+.vagues-pied{display:block;width:100%;height:70px;background:var(--abysse)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px;padding:40px 0 0}
+footer h4{font-size:1rem;color:var(--blanc);margin-bottom:14px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:.93rem}
+footer a{color:#c4d6e8;text-decoration:none}
+footer a:hover{color:var(--soleil)}
+footer p{font-size:.93rem}
+.foot-labels{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.foot-labels span{font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid rgba(32,196,180,.5);color:#bff3ee}
+.foot-bas{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:44px;padding:18px 0;border-top:1px solid rgba(255,255,255,.1);font-size:.85rem;color:#9fb6cc}
+.demo{background:#020b14;color:#9fb6cc;text-align:center;font-size:.8rem;padding:10px 16px}
+
+.appel-flottant{display:none;position:fixed;right:16px;bottom:16px;z-index:60;width:60px;height:60px;border-radius:50%;place-items:center;background:linear-gradient(140deg,var(--soleil),var(--couchant));box-shadow:0 10px 30px rgba(255,138,61,.5);color:var(--abysse)}
+.appel-flottant svg{width:26px;height:26px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .m-titre{grid-column:1/13;grid-row:auto}
+  .m-maison{grid-column:1/8;grid-row:auto;min-height:360px}
+  .m-labels{grid-column:8/13}
+  .m-adresse{grid-column:1/7}
+  .m-energie{grid-column:7/13}
+  .conf-in{grid-template-columns:repeat(2,1fr)}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .atouts,.gal{grid-template-columns:repeat(2,1fr)}
+  .ligne{grid-template-columns:repeat(2,1fr);row-gap:40px}
+  .ligne::before{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:920px){
+  .burger{display:block}
+  .nav-in{position:relative}
+  .menu{position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:14px;border-radius:24px;background:#061a2e;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 24px 50px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .3s,transform .3s,visibility .3s}
+  .menu.open{opacity:1;visibility:visible;transform:none}
+  .menu a{padding:14px 16px;font-size:1.05rem;border-radius:14px}
+  .menu .btn{display:flex;margin:8px 0 0}
+  .ap-grid,.h-grid,.c-grid{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  body{font-size:16px}
+  .appel-flottant{display:grid}
+  .sec{padding:80px 0}
+  .hero{padding:110px 0 80px}
+  .mosaique{grid-template-columns:1fr;gap:14px}
+  .m-titre,.m-maison,.m-labels,.m-adresse,.m-energie{grid-column:1/-1}
+  .m-titre{padding:30px 24px}
+  .m-maison{min-height:0;aspect-ratio:1/1}
+  .hero-btns .btn{flex:1 1 100%}
+  .pastille{font-size:.7rem;letter-spacing:.04em}
+}
+@media (max-width:560px){
+  .conf-in,.svc-grid,.atouts,.gal,.ligne,.foot-grid,.f-row{grid-template-columns:1fr}
+  .logo small{display:none}
+  .tarif{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 3.5c.6-.6 1.6-.5 2.1.2l2 2.8c.4.6.4 1.4-.1 1.9l-1.3 1.3c.9 2 2.6 3.7 4.6 4.6l1.3-1.3c.5-.5 1.3-.6 1.9-.1l2.8 2c.7.5.8 1.5.2 2.1l-1.4 1.4c-.9.9-2.3 1.2-3.5.7C9.6 17.4 6.6 14.4 4.9 9.4c-.4-1.2-.2-2.6.7-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-devis" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 11h7M9 15h7M9 7h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-7 7-12.5A7 7 0 005 9.5C5 15 12 22 12 22z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.6" fill="currentColor"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-fleche" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><path d="M12 2l2.4 2.1 3.2-.3.8 3.1 2.8 1.6-1.2 3 1.2 3-2.8 1.6-.8 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.8-3.1L2.8 15.5l1.2-3-1.2-3 2.8-1.6.8-3.1 3.2.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="logo" viewBox="0 0 40 40">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc94d"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#20c4b4"/><stop offset="1" stop-color="#0b4f7c"/></linearGradient></defs>
+      <rect width="40" height="40" rx="12" fill="url(#lg2)"/>
+      <circle cx="27" cy="12" r="5.5" fill="url(#lg)"/>
+      <path d="M7 30l12-11 12 11" fill="none" stroke="#f4f9ff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M11 33c3-2 6-2 9 0s6 2 9 0" fill="none" stroke="#f4f9ff" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#accueil" class="logo" aria-label="R.O.H. Régions Ouest Habitat, retour en haut"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>R.O.H.</b><small>Régions Ouest Habitat</small></span></a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pourquoi">Atouts</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="btn btn-soleil" href="tel:+33546448465"><svg aria-hidden="true"><use href="#i-tel"/></svg>05 46 44 84 65</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- ============ EN-TÊTE MOSAÏQUE ============ -->
+<section class="hero" id="accueil">
+  <span class="orbe o1" aria-hidden="true"></span><span class="orbe o2" aria-hidden="true"></span><span class="orbe o3" aria-hidden="true"></span>
+  <div class="wrap mosaique">
+    <div class="verre m-titre">
+      <span class="pastille"><i></i>Installateur RGE · Dompierre-sur-Mer</span>
+      <h1><span class="grad">R.O.H.</span><small>Régions Ouest Habitat</small></h1>
+      <p class="accroche">Sur la côte rochelaise, le soleil ne manque pas : captez-le sur votre toit en <strong>photovoltaïque</strong>, chauffez-vous avec une <strong>pompe à chaleur</strong> qui tient tête à l'air salin de l'Atlantique, de Dompierre-sur-Mer à l'île de Ré.</p>
+      <div class="hero-btns">
+        <a class="btn btn-soleil" href="tel:+33546448465"><svg aria-hidden="true"><use href="#i-tel"/></svg>Appeler</a>
+        <a class="btn btn-verre" href="#contact"><svg aria-hidden="true"><use href="#i-devis"/></svg>Demander un devis</a>
+      </div>
+    </div>
+
+    <div class="verre m-maison" aria-hidden="true">
+      <svg viewBox="0 0 440 440" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+        <defs>
+          <radialGradient id="ciel" cx=".75" cy=".18" r=".9"><stop offset="0" stop-color="#ffd978" stop-opacity=".9"/><stop offset=".25" stop-color="#ff8a3d" stop-opacity=".35"/><stop offset=".6" stop-color="#0b4f7c" stop-opacity="0"/></radialGradient>
+          <linearGradient id="panneau" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a5c8c"/><stop offset="1" stop-color="#0a2f52"/></linearGradient>
+          <linearGradient id="mur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f9ff"/><stop offset="1" stop-color="#cfe0ef"/></linearGradient>
+          <linearGradient id="mer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20c4b4" stop-opacity=".8"/><stop offset="1" stop-color="#0b4f7c"/></linearGradient>
+          <linearGradient id="refl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <clipPath id="toitclip"><path d="M92 228L206 136l118 92z"/></clipPath>
+        </defs>
+        <rect width="440" height="440" fill="url(#ciel)"/>
+        <!-- soleil -->
+        <g class="rayons" stroke="#ffc94d" stroke-width="4" stroke-linecap="round" opacity=".85">
+          <path d="M330 18v-14M330 156v-14M268 80h-14M406 80h-14M286 36l-10-10M384 134l-10-10M286 124l-10 10M384 26l-10 10"/>
+        </g>
+        <circle cx="330" cy="80" r="40" fill="#ffc94d"/>
+        <circle cx="330" cy="80" r="40" fill="none" stroke="#ff8a3d" stroke-width="4" opacity=".6"/>
+        <!-- photons -->
+        <circle class="photon" cx="292" cy="112" r="4" fill="#ffe3a1"/>
+        <circle class="photon p2" cx="304" cy="122" r="3.5" fill="#ffe3a1"/>
+        <circle class="photon p3" cx="282" cy="126" r="3" fill="#ffe3a1"/>
+        <!-- maison -->
+        <path d="M106 226h204v118H106z" fill="url(#mur)"/>
+        <path d="M84 232L206 132l124 100" fill="none" stroke="#f4f9ff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M92 228L206 136l118 92z" fill="#b8ccdf"/>
+        <!-- panneaux PV -->
+        <g clip-path="url(#toitclip)">
+          <g fill="url(#panneau)" stroke="#7fb8e0" stroke-width="1.4">
+            <path d="M150 202l30-24h40l-30 24z"/><path d="M192 202l30-24h40l-30 24z" transform="translate(4 0)"/>
+            <path d="M126 222l30-24h40l-30 24z" transform="translate(-2 4)"/><path d="M170 226l30-24h40l-30 24z"/><path d="M214 226l30-24h40l-30 24z" transform="translate(4 0)"/>
+          </g>
+          <g stroke="#7fb8e0" stroke-width=".8" opacity=".6"><path d="M120 214l200 0M130 206l190 0M140 194l170 0M150 186l140 0"/></g>
+          <g transform="skewX(-30)"><rect class="reflet" x="160" y="130" width="70" height="120" fill="url(#refl)"/></g>
+        </g>
+        <!-- fenêtres & porte -->
+        <rect x="126" y="250" width="44" height="40" rx="6" fill="#0b4f7c"/>
+        <path d="M148 250v40M126 270h44" stroke="#cfe0ef" stroke-width="2"/>
+        <rect x="242" y="250" width="44" height="40" rx="6" fill="#0b4f7c"/>
+        <path d="M264 250v40M242 270h44" stroke="#cfe0ef" stroke-width="2"/>
+        <rect x="186" y="270" width="40" height="74" rx="8" fill="#ff8a3d"/>
+        <circle cx="216" cy="308" r="3" fill="#061a2e"/>
+        <!-- flux énergie panneaux -> maison -->
+        <path class="flux" d="M318 228c18 10 24 30 24 50v30" fill="none" stroke="#ffc94d" stroke-width="3" stroke-linecap="round"/>
+        <!-- PAC -->
+        <g transform="translate(322 300)">
+          <rect width="84" height="56" rx="10" fill="#f4f9ff"/>
+          <circle cx="30" cy="28" r="19" fill="#d8e6f3"/>
+          <g class="helice" fill="#0b4f7c"><path d="M30 28c-2-8 0-14 6-15 2 6-1 11-6 15zM30 28c8-2 14 0 15 6-6 2-11-1-15-6zM30 28c2 8 0 14-6 15-2-6 1-11 6-15zM30 28c-8 2-14 0-15-6 6-2 11 1 15 6z"/></g>
+          <circle cx="30" cy="28" r="3.5" fill="#061a2e"/>
+          <path d="M58 12v32M66 12v32M74 12v32" stroke="#9db8d1" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+        <path class="flux" d="M322 330h-12" stroke="#20c4b4" stroke-width="3"/>
+        <!-- sol -->
+        <path d="M0 344h440v20H0z" fill="#e7dcc0" opacity=".9"/>
+        <!-- vagues -->
+        <rect x="0" y="362" width="440" height="80" fill="url(#mer)"/>
+        <path class="vague1" d="M-40 372c30-12 50-12 80 0s50 12 80 0 50-12 80 0 50 12 80 0 50-12 80 0 50 12 80 0v80h-480z" fill="#20c4b4" opacity=".55"/>
+        <path class="vague2" d="M-40 396c30-10 50-10 80 0s50 10 80 0 50-10 80 0 50 10 80 0 50-10 80 0 50 10 80 0v60h-480z" fill="#0b4f7c" opacity=".9"/>
+        <path class="vague1" d="M20 416c14-6 28-6 42 0M200 424c14-6 28-6 42 0M340 412c14-6 28-6 42 0" stroke="#bff3ee" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/>
+      </svg>
+    </div>
+
+    <div class="verre m-labels">
+      <div class="m-tit"><svg aria-hidden="true" style="color:#20c4b4"><use href="#i-badge"/></svg>Qualifications RGE</div>
+      <div class="labels">
+        <div class="label">QualiPV Elec<em>RGE</em></div>
+        <div class="label">QualiPAC Chauffage<em>RGE</em></div>
+        <div class="label">QualiPAC CET<em>RGE</em></div>
+      </div>
+    </div>
+
+    <div class="verre m-adresse">
+      <div class="m-tit"><svg aria-hidden="true" style="color:#ffc94d"><use href="#i-pin"/></svg>Notre adresse</div>
+      <address>5 rue Becquerel<br>17139 Dompierre-sur-Mer</address>
+      <p>Aux portes de La Rochelle, en Charente-Maritime.</p>
+      <a class="lien-fleche" href="https://www.google.com/maps/search/?api=1&amp;query=5%20rue%20Becquerel%2017139%20Dompierre-sur-Mer" target="_blank" rel="noopener">Itinéraire<svg aria-hidden="true"><use href="#i-fleche"/></svg></a>
+    </div>
+
+    <div class="verre m-energie">
+      <div class="equation" aria-hidden="true">
+        <span class="bulle"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="7" fill="#ffc94d"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M22 22l3 3M7 25l3-3M22 10l3-3" stroke="#ffc94d" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <b>+</b>
+        <span class="bulle"><svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="4" fill="none" stroke="#f4f9ff" stroke-width="2"/><circle cx="13" cy="16" r="5.5" fill="none" stroke="#20c4b4" stroke-width="2"/><path d="M13 11v10M8 16h10" stroke="#20c4b4" stroke-width="1.6"/><path d="M22 11v10M25 11v10" stroke="#f4f9ff" stroke-width="1.8"/></svg></span>
+        <b>=</b>
+        <span class="bulle"><svg viewBox="0 0 32 32"><path d="M5 16L16 6l11 10v11H5z" fill="none" stroke="#ff8a3d" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 14l-3 6h4l-2 5" fill="none" stroke="#ffc94d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <h3>Énergie solaire + PAC</h3>
+      <p>Produire une partie de votre électricité et chauffer plus efficacement : deux leviers qui se complètent.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONFIANCE ============ -->
+<section class="confiance" aria-label="Nos garanties">
+  <div class="wrap">
+    <div class="conf-in">
+      <div class="verre conf"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#ffc94d"><use href="#i-badge"/></svg></span><div><b>QualiPV Elec</b><span>Photovoltaïque · RGE</span></div></div>
+      <div class="verre conf"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#ffc94d"><use href="#i-badge"/></svg></span><div><b>QualiPAC Chauffage</b><span>Pompe à chaleur · RGE</span></div></div>
+      <div class="verre conf"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#ffc94d"><use href="#i-badge"/></svg></span><div><b>QualiPAC CET</b><span>Chauffe-eau thermodynamique · RGE</span></div></div>
+      <div class="verre conf"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#20c4b4"><use href="#i-pin"/></svg></span><div><b>Dompierre-sur-Mer</b><span>La Rochelle et alentours</span></div></div>
+    </div>
+    <p class="conf-src">Qualifications référencées par Qualit'EnR.</p>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="sec services" id="services">
+  <span class="orbe o1" aria-hidden="true"></span><span class="orbe o2" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="tete reveal">
+      <span class="sur">Nos services</span>
+      <h2>L'énergie de l'Atlantique, chez vous</h2>
+      <p>Production solaire, chauffage, eau chaude et climatisation : des équipements choisis pour le climat doux et venté de la côte charentaise.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="verre svc reveal">
+        <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="31" cy="9" r="5" fill="#ffc94d"/><path d="M4 32l7-16h22l-7 16z" stroke="#f4f9ff" stroke-width="2.2" fill="rgba(11,79,124,.6)"/><path d="M8 24h22M15 16l-5 16M22 16l-5 16M29 16l-5 16" stroke="#7fb8e0" stroke-width="1.5"/><path d="M14 32v4M24 32v4" stroke="#f4f9ff" stroke-width="2.2"/></svg></div>
+        <h3>Panneaux photovoltaïques</h3>
+        <p>Étude de votre toiture et pose de panneaux solaires pour produire votre propre électricité.</p>
+        <span class="tag">QualiPV Elec</span>
+      </article>
+      <article class="verre svc reveal">
+        <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="34" height="23" rx="4" stroke="#f4f9ff" stroke-width="2.2"/><circle cx="15" cy="20.5" r="7" stroke="#20c4b4" stroke-width="2.2"/><path d="M15 14v13M8.5 20.5h13" stroke="#20c4b4" stroke-width="1.6"/><path d="M27 14v13M31 14v13" stroke="#f4f9ff" stroke-width="2"/><path d="M8 32v3M32 32v3" stroke="#f4f9ff" stroke-width="2.2"/></svg></div>
+        <h3>Pompe à chaleur</h3>
+        <p>PAC air/eau ou air/air dimensionnée pour votre logement, en neuf comme en rénovation.</p>
+        <span class="tag">QualiPAC Chauffage</span>
+      </article>
+      <article class="verre svc reveal">
+        <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="34" height="13" rx="4" stroke="#f4f9ff" stroke-width="2.2"/><path d="M8 16h24" stroke="#f4f9ff" stroke-width="1.6"/><path d="M10 26l-2 5M17 26v7M23 26v7M30 26l2 5" stroke="#20c4b4" stroke-width="2.2"/></svg></div>
+        <h3>Climatisation</h3>
+        <p>Climatisation réversible pour un été au frais et un chauffage d'appoint à la mi-saison.</p>
+      </article>
+      <article class="verre svc reveal">
+        <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="9" width="18" height="28" rx="8" stroke="#f4f9ff" stroke-width="2.2"/><path d="M14 4h12v5H14z" stroke="#f4f9ff" stroke-width="2"/><path d="M20 20c-3 4-4 6-4 8a4 4 0 008 0c0-2-1-4-4-8z" fill="#20c4b4"/><path d="M33 12c2 1 3 1 4 0M33 17c2 1 3 1 4 0" stroke="#ffc94d" stroke-width="1.8"/></svg></div>
+        <h3>Chauffe-eau thermodynamique</h3>
+        <p>Un ballon qui récupère les calories de l'air pour produire votre eau chaude sanitaire.</p>
+        <span class="tag">QualiPAC CET</span>
+      </article>
+      <article class="verre svc reveal">
+        <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="22" height="30" rx="4" stroke="#f4f9ff" stroke-width="2.2"/><rect x="13" y="8" width="14" height="6" rx="1.5" fill="#20c4b4"/><path d="M20 28c-3 0-4-2-4-3.5 0-2.5 2.5-3 2.5-6 2 1.3 2.5 2.8 2 4 1-.3 1.5-1 1.5-2 1.4 1.2 2 2.4 2 3.6 0 2.2-1.6 3.9-4 3.9z" fill="#ff8a3d"/><path d="M14 33v4M20 33v4M26 33v4" stroke="#ffc94d" stroke-width="2"/></svg></div>
+        <h3>Chaudière gaz ou fioul</h3>
+        <p>Installation, remplacement et entretien de chaudières gaz ou fioul performantes.</p>
+      </article>
+      <article class="verre svc reveal">
+        <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20L20 7l15 13v15H5z" stroke="#f4f9ff" stroke-width="2.2"/><path d="M13 16l5-4h10l-5 4z" fill="#ffc94d"/><path d="M14 27h12" stroke="#20c4b4" stroke-width="2.2"/><path d="M18 23l-3 4 3 4M22 23l3 4-3 4" stroke="#20c4b4" stroke-width="2"/></svg></div>
+        <h3>Solutions combinées</h3>
+        <p>Associer photovoltaïque, PAC et ballon thermodynamique pour une maison plus autonome.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POURQUOI ============ -->
+<section class="sec pourquoi" id="pourquoi">
+  <div class="wrap">
+    <div class="tete reveal">
+      <span class="sur">Pourquoi nous choisir</span>
+      <h2>Un partenaire qualifié pour votre transition</h2>
+    </div>
+    <div class="atouts">
+      <div class="verre atout reveal"><div class="n">01</div><h3>Qualifié RGE</h3><p>QualiPV Elec, QualiPAC Chauffage et QualiPAC CET : des qualifications qui peuvent conditionner certaines aides.</p></div>
+      <div class="verre atout reveal"><div class="n">02</div><h3>Ancré localement</h3><p>Installés à Dompierre-sur-Mer, nous intervenons sur l'agglomération de La Rochelle.</p></div>
+      <div class="verre atout reveal"><div class="n">03</div><h3>Une vision globale</h3><p>Production solaire, chauffage et eau chaude : un seul interlocuteur pour un projet cohérent.</p></div>
+      <div class="verre atout reveal"><div class="n">04</div><h3>Un devis transparent</h3><p>Une proposition détaillée et adaptée à votre logement, sans engagement de votre part.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ÉTAPES ============ -->
+<section class="sec etapes" id="etapes">
+  <span class="orbe o1" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="tete reveal">
+      <span class="sur">Comment ça se passe</span>
+      <h2>Votre projet en quatre étapes</h2>
+    </div>
+    <ol class="ligne">
+      <li class="etape reveal"><div class="rond">1</div><h3>Premier échange</h3><p>Par téléphone ou via le formulaire, vous nous présentez votre projet.</p></li>
+      <li class="etape reveal"><div class="rond">2</div><h3>Visite technique</h3><p>Orientation du toit, isolation, installation existante : nous étudions votre maison.</p></li>
+      <li class="etape reveal"><div class="rond">3</div><h3>Proposition chiffrée</h3><p>Un devis détaillé avec la solution recommandée et ses alternatives.</p></li>
+      <li class="etape reveal"><div class="rond">4</div><h3>Installation</h3><p>Pose, mise en service et prise en main de votre nouvel équipement.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ À PROPOS ============ -->
+<section class="sec apropos" id="apropos">
+  <div class="wrap ap-grid">
+    <div class="ap-txt reveal">
+      <span class="sur">À propos</span>
+      <h2>R.O.H., l'habitat de l'Ouest plus économe</h2>
+      <p><strong>R.O.H. – Régions Ouest Habitat</strong> est installée au <strong>5 rue Becquerel à Dompierre-sur-Mer</strong>, à quelques minutes de La Rochelle.</p>
+      <p>L'entreprise est qualifiée <strong>QualiPV Elec</strong>, <strong>QualiPAC Chauffage</strong> et <strong>QualiPAC CET</strong> (RGE). Elle installe des panneaux photovoltaïques, des pompes à chaleur et climatisations, des chauffe-eau thermodynamiques ainsi que des chaudières gaz ou fioul.</p>
+      <p>Notre objectif : vous aider à tirer parti de l'ensoleillement charentais et à réduire la part d'énergie que vous achetez.</p>
+      <ul class="puces"><li>Photovoltaïque</li><li>Pompe à chaleur</li><li>Climatisation</li><li>Thermodynamique</li><li>Gaz &amp; fioul</li></ul>
+    </div>
+    <div class="verre ap-carte reveal">
+      <svg viewBox="0 0 480 340" aria-hidden="true">
+        <defs><linearGradient id="apg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc94d"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs>
+        <!-- schéma flux d'énergie -->
+        <g font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="#f4f9ff" text-anchor="middle">
+          <circle cx="80" cy="80" r="42" fill="rgba(255,201,77,.15)" stroke="#ffc94d" stroke-width="2"/>
+          <circle cx="80" cy="80" r="16" fill="url(#apg)"/>
+          <text x="80" y="146">Soleil</text>
+          <circle cx="400" cy="80" r="42" fill="rgba(32,196,180,.15)" stroke="#20c4b4" stroke-width="2"/>
+          <path d="M384 70c8-6 16 6 32 0M384 82c8-6 16 6 32 0M384 94c8-6 16 6 32 0" stroke="#20c4b4" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <text x="400" y="146">Air extérieur</text>
+          <rect x="170" y="180" width="140" height="110" rx="20" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.4)" stroke-width="2"/>
+          <path d="M205 250l35-30 35 30v26h-70z" fill="none" stroke="#f4f9ff" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M222 232l18-15h22l-18 15z" fill="#ffc94d"/>
+          <text x="240" y="318">Votre maison</text>
+          <path class="flux" d="M115 105C170 140 190 160 210 180" stroke="#ffc94d" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path class="flux" d="M365 105C310 140 290 160 270 180" stroke="#20c4b4" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <text x="128" y="186" font-size="12" fill="#ffe3a1">électricité</text>
+          <text x="354" y="186" font-size="12" fill="#bff3ee">chaleur</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RÉALISATIONS ============ -->
+<section class="sec realis" id="realisations">
+  <span class="orbe o1" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="tete reveal">
+      <span class="sur">Types d'installations</span>
+      <h2>Ce que nous installons</h2>
+      <p>Illustrations des équipements que nous posons couramment chez les particuliers.</p>
+    </div>
+    <div class="gal">
+      <figure class="verre carte reveal" style="margin:0">
+        <div class="vue"><svg viewBox="0 0 240 180" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset=".55" stop-color="#ffc94d"/><stop offset="1" stop-color="#20c4b4"/></linearGradient></defs><rect width="240" height="180" fill="url(#g1)"/><circle cx="190" cy="40" r="20" fill="#fff3c9"/><path d="M30 150V96l80-50 80 50v54z" fill="#f4f9ff"/><path d="M40 98l70-44 70 44z" fill="#0a2f52"/><path d="M58 88l52-32 52 32M74 78h72M90 68h40" stroke="#7fb8e0" stroke-width="1.4" fill="none"/><path d="M80 56l10 36M110 50v42M140 56l-10 36" stroke="#7fb8e0" stroke-width="1.4"/><rect x="96" y="112" width="28" height="38" rx="5" fill="#ff8a3d"/><rect x="0" y="150" width="240" height="30" fill="#0b4f7c"/></svg></div>
+        <figcaption><h3>Toiture photovoltaïque</h3><p>Panneaux intégrés ou en surimposition.</p></figcaption>
+      </figure>
+      <figure class="verre carte reveal" style="margin:0">
+        <div class="vue"><svg viewBox="0 0 240 180" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#20c4b4"/><stop offset="1" stop-color="#0b4f7c"/></linearGradient></defs><rect width="240" height="180" fill="url(#g2)"/><rect x="0" y="0" width="120" height="150" fill="#f4f9ff" opacity=".9"/><rect x="30" y="30" width="50" height="60" rx="6" fill="#0b4f7c"/><rect x="132" y="88" width="88" height="62" rx="10" fill="#f4f9ff"/><circle cx="164" cy="119" r="21" fill="#d8e6f3"/><path d="M164 98v42M143 119h42M149 104l30 30M179 104l-30 30" stroke="#0b4f7c" stroke-width="2"/><path d="M196 98v42M206 98v42" stroke="#9db8d1" stroke-width="3"/><path d="M120 120h12" stroke="#ffc94d" stroke-width="4"/><rect x="0" y="150" width="240" height="30" fill="#061a2e" opacity=".6"/></svg></div>
+        <figcaption><h3>Pompe à chaleur air/eau</h3><p>Unité extérieure et raccordement au chauffage.</p></figcaption>
+      </figure>
+      <figure class="verre carte reveal" style="margin:0">
+        <div class="vue"><svg viewBox="0 0 240 180" aria-hidden="true"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b4f7c"/><stop offset="1" stop-color="#061a2e"/></linearGradient></defs><rect width="240" height="180" fill="url(#g3)"/><rect x="92" y="34" width="56" height="130" rx="24" fill="#f4f9ff"/><rect x="100" y="16" width="40" height="22" rx="6" fill="#cfe0ef"/><circle cx="120" cy="27" r="5" fill="#0b4f7c"/><rect x="106" y="70" width="28" height="12" rx="3" fill="#20c4b4"/><path d="M148 60h40v-40M92 140H50v24" stroke="#ff8a3d" stroke-width="5" fill="none"/><path d="M190 110c6 3 10 3 16 0M190 122c6 3 10 3 16 0" stroke="#ffc94d" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+        <figcaption><h3>Ballon thermodynamique</h3><p>Eau chaude produite à partir de l'air.</p></figcaption>
+      </figure>
+      <figure class="verre carte reveal" style="margin:0">
+        <div class="vue"><svg viewBox="0 0 240 180" aria-hidden="true"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#0b4f7c"/></linearGradient></defs><rect width="240" height="180" fill="url(#g4)"/><rect x="80" y="24" width="80" height="116" rx="10" fill="#f4f9ff"/><rect x="92" y="38" width="56" height="20" rx="3" fill="#0b4f7c"/><text x="120" y="53" fill="#20c4b4" font-family="Sora, sans-serif" font-size="12" font-weight="700" text-anchor="middle">21°</text><circle cx="104" cy="80" r="6" fill="#ffc94d"/><circle cx="136" cy="80" r="6" fill="#cfe0ef"/><path d="M120 118c-8 0-10-5-10-8 0-6 6-7 6-14 4 3 5 6 4 9 2-.6 3-2.2 3-3.6 3 2.4 4 4.6 4 7 0 5-3 9.6-7 9.6z" fill="#ff8a3d"/><path d="M98 140v26M120 140v26M142 140v26" stroke="#ffc94d" stroke-width="5"/></svg></div>
+        <figcaption><h3>Chaudière gaz ou fioul</h3><p>Remplacement par un modèle performant.</p></figcaption>
+      </figure>
+    </div>
+    <div class="verre tarif reveal">
+      <div><span class="sur" style="margin:0">Tarifs</span><div class="prix">Sur devis</div></div>
+      <p>Chaque projet dépend de votre toiture, de votre logement et de vos besoins. Nous établissons un devis personnalisé après étude, en vous indiquant les aides auxquelles vous pourriez prétendre, sous conditions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AVIS ============ -->
+<section class="sec avis" id="avis">
+  <div class="wrap">
+    <div class="tete reveal">
+      <span class="sur">Avis clients</span>
+      <h2>Votre expérience compte</h2>
+    </div>
+    <div class="verre avis-box reveal">
+      <div class="etoiles" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z" fill="none" stroke="#ffc94d" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z" fill="none" stroke="#ffc94d" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z" fill="none" stroke="#ffc94d" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z" fill="none" stroke="#ffc94d" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z" fill="none" stroke="#ffc94d" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div>
+      <h3>Vos avis apparaîtront ici</h3>
+      <p>Vous avez confié votre installation photovoltaïque, votre pompe à chaleur ou votre chauffe-eau à R.O.H. ? Partagez votre expérience sur Google : vos avis seront affichés ici à la mise en ligne du site.</p>
+      <a class="btn btn-verre" href="https://www.google.com/search?q=R.O.H.+R%C3%A9gions+Ouest+Habitat+Dompierre-sur-Mer" target="_blank" rel="noopener">Laisser un avis sur Google</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <div class="tete reveal">
+      <span class="sur">FAQ</span>
+      <h2>Vos questions fréquentes</h2>
+    </div>
+    <div class="faq-list">
+      <div class="verre q reveal"><button aria-expanded="false" id="q1" aria-controls="r1">Des aides existent-elles pour une PAC ou des panneaux solaires ?<span class="pm"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="#f4f9ff" stroke-width="2" stroke-linecap="round"/></svg></span></button><div class="rep" id="r1" role="region" aria-labelledby="q1"><div><p>Selon votre situation, des dispositifs comme MaPrimeRénov', les primes CEE ou la prime à l'autoconsommation photovoltaïque peuvent s'appliquer, sous conditions. Le recours à un professionnel RGE est généralement requis. Nous vous invitons à vérifier votre éligibilité sur France Rénov'.</p></div></div></div>
+      <div class="verre q reveal"><button aria-expanded="false" id="q2" aria-controls="r2">Ma toiture convient-elle au photovoltaïque ?<span class="pm"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="#f4f9ff" stroke-width="2" stroke-linecap="round"/></svg></span></button><div class="rep" id="r2" role="region" aria-labelledby="q2"><div><p>L'orientation, l'inclinaison, l'ombrage et l'état de la couverture sont étudiés lors de la visite technique. Nous vous indiquons ensuite si une installation est pertinente et sous quelle forme.</p></div></div></div>
+      <div class="verre q reveal"><button aria-expanded="false" id="q3" aria-controls="r3">Faut-il entretenir une pompe à chaleur ?<span class="pm"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="#f4f9ff" stroke-width="2" stroke-linecap="round"/></svg></span></button><div class="rep" id="r3" role="region" aria-labelledby="q3"><div><p>Oui : un entretien régulier est recommandé, et un contrôle périodique est obligatoire pour certaines PAC selon leur puissance et leur fluide. En bord de mer, l'air salin rend aussi l'entretien de l'unité extérieure particulièrement utile.</p></div></div></div>
+      <div class="verre q reveal"><button aria-expanded="false" id="q4" aria-controls="r4">Quels sont les délais pour une installation ?<span class="pm"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="#f4f9ff" stroke-width="2" stroke-linecap="round"/></svg></span></button><div class="rep" id="r4" role="region" aria-labelledby="q4"><div><p>Ils varient selon l'équipement, les démarches administratives éventuelles (déclaration préalable pour le photovoltaïque, raccordement) et la période. Le délai prévisionnel figure sur votre devis.</p></div></div></div>
+      <div class="verre q reveal"><button aria-expanded="false" id="q5" aria-controls="r5">Intervenez-vous en dépannage ?<span class="pm"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="#f4f9ff" stroke-width="2" stroke-linecap="round"/></svg></span></button><div class="rep" id="r5" role="region" aria-labelledby="q5"><div><p>Appelez-nous au 05 46 44 84 65 en décrivant le problème : nous vous indiquerons si et quand une intervention est possible.</p></div></div></div>
+      <div class="verre q reveal"><button aria-expanded="false" id="q6" aria-controls="r6">Quelle est votre zone d'intervention ?<span class="pm"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="#f4f9ff" stroke-width="2" stroke-linecap="round"/></svg></span></button><div class="rep" id="r6" role="region" aria-labelledby="q6"><div><p>Depuis Dompierre-sur-Mer, nous intervenons à La Rochelle et dans l'agglomération. Pour un projet plus éloigné en Charente-Maritime, contactez-nous.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HORAIRES ============ -->
+<section class="sec horaires" id="horaires">
+  <span class="orbe o1" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="tete reveal">
+      <span class="sur">Horaires &amp; accès</span>
+      <h2>Nous rencontrer</h2>
+    </div>
+    <div class="h-grid">
+      <div class="verre h-carte reveal">
+        <h3>Horaires</h3>
+        <p class="note">Lundi–vendredi : sur rendez-vous · horaires à confirmer</p>
+        <table id="table-h"><tbody>
+          <tr data-j="1"><td>Lundi</td><td>Sur rendez-vous</td></tr>
+          <tr data-j="2"><td>Mardi</td><td>Sur rendez-vous</td></tr>
+          <tr data-j="3"><td>Mercredi</td><td>Sur rendez-vous</td></tr>
+          <tr data-j="4"><td>Jeudi</td><td>Sur rendez-vous</td></tr>
+          <tr data-j="5"><td>Vendredi</td><td>Sur rendez-vous</td></tr>
+          <tr data-j="6"><td>Samedi</td><td>À confirmer</td></tr>
+          <tr data-j="0"><td>Dimanche</td><td>Fermé</td></tr>
+        </tbody></table>
+      </div>
+      <div class="verre h-carte reveal">
+        <h3>Adresse</h3>
+        <address>5 rue Becquerel, 17139 Dompierre-sur-Mer</address>
+        <div class="plan"><svg viewBox="0 0 400 190" aria-hidden="true"><rect width="400" height="190" fill="#08304f"/><path d="M0 0h70c-14 40 10 70-8 110s6 60 0 80H0z" fill="#0b4f7c"/><path d="M20 50c8-4 16-4 24 0M14 120c8-4 16-4 24 0" stroke="#20c4b4" stroke-width="2" fill="none" opacity=".7"/><g stroke="rgba(244,249,255,.35)" stroke-width="3" fill="none" stroke-linecap="round"><path d="M70 120C150 110 200 90 300 60s80-20 100-22"/><path d="M90 30c50 30 90 70 120 160"/><path d="M200 0c10 50 40 80 120 110"/></g><g font-family="Plus Jakarta Sans, sans-serif" font-weight="600"><circle cx="110" cy="118" r="5" fill="#c4d6e8"/><text x="96" y="146" font-size="13" fill="#c4d6e8">La Rochelle</text><circle cx="270" cy="70" r="16" fill="rgba(255,201,77,.25)"/><circle cx="270" cy="70" r="8" fill="#ffc94d"/><text x="250" y="104" font-size="14" fill="#f4f9ff">Dompierre-sur-Mer</text><text x="18" y="88" font-size="12" fill="#bff3ee">Océan</text></g></svg></div>
+        <a class="btn btn-soleil" href="https://www.google.com/maps/search/?api=1&amp;query=5%20rue%20Becquerel%2017139%20Dompierre-sur-Mer" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Itinéraire</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec contact" id="contact">
+  <span class="orbe o1" aria-hidden="true"></span><span class="orbe o2" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="tete reveal">
+      <span class="sur">Contact</span>
+      <h2>Parlons de votre projet</h2>
+      <p>Photovoltaïque, pompe à chaleur, eau chaude ou chaudière : décrivez votre besoin, nous revenons vers vous.</p>
+    </div>
+    <div class="c-grid">
+      <div class="c-info reveal">
+        <a class="verre c-item" href="tel:+33546448465"><span class="ic"><svg aria-hidden="true" style="color:#061a2e"><use href="#i-tel"/></svg></span><span><small>Téléphone</small><b>05 46 44 84 65</b></span></a>
+        <a class="verre c-item" href="mailto:regionouesthabitat@gmail.com"><span class="ic"><svg aria-hidden="true" style="color:#061a2e"><use href="#i-mail"/></svg></span><span><small>E-mail</small><b>regionouesthabitat@gmail.com</b></span></a>
+        <a class="verre c-item" href="https://www.google.com/maps/search/?api=1&amp;query=5%20rue%20Becquerel%2017139%20Dompierre-sur-Mer" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true" style="color:#061a2e"><use href="#i-pin"/></svg></span><span><small>Adresse</small><b>5 rue Becquerel, 17139 Dompierre-sur-Mer</b></span></a>
+      </div>
+      <form class="verre form reveal" id="form" novalidate>
+        <h3>Demande de devis</h3>
+        <div class="f-row">
+          <div class="f"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" placeholder="Votre nom"></div>
+          <div class="f"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="06 …"></div>
+        </div>
+        <div class="f-row">
+          <div class="f"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr"></div>
+          <div class="f"><label for="ville">Commune</label><input id="ville" name="ville" placeholder="Dompierre-sur-Mer…"></div>
+        </div>
+        <div class="f"><label for="type">Votre projet</label>
+          <select id="type" name="type"><option>Panneaux photovoltaïques</option><option>Pompe à chaleur</option><option>Climatisation</option><option>Chauffe-eau thermodynamique</option><option>Chaudière gaz ou fioul</option><option>Autre</option></select>
+        </div>
+        <div class="f"><label for="msg">Message</label><textarea id="msg" name="msg" placeholder="Surface, type de toiture, chauffage actuel…"></textarea></div>
+        <button class="btn btn-soleil" type="submit">Envoyer ma demande</button>
+        <p class="f-msg" id="f-msg" role="status">Maquette de démonstration – le formulaire sera activé à la mise en ligne.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <svg class="vagues-pied" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c120-30 240-30 360 0s240 30 360 0 240-30 360 0 240 30 360 0v30H0z" fill="#0b4f7c" opacity=".5"/><path d="M0 52c120-22 240-22 360 0s240 22 360 0 240-22 360 0 240 22 360 0v18H0z" fill="#04121f"/></svg>
+  <div class="wrap foot-grid">
+    <div>
+      <a href="#accueil" class="logo" style="margin-bottom:14px"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>R.O.H.</b><small style="display:block">Régions Ouest Habitat</small></span></a>
+      <p>Photovoltaïque, pompe à chaleur, climatisation, chauffe-eau thermodynamique et chaudière à Dompierre-sur-Mer.</p>
+      <div class="foot-labels"><span>QualiPV Elec</span><span>QualiPAC Chauffage</span><span>QualiPAC CET</span></div>
+    </div>
+    <div>
+      <h4>Coordonnées</h4>
+      <ul>
+        <li>5 rue Becquerel<br>17139 Dompierre-sur-Mer</li>
+        <li><a href="tel:+33546448465">05 46 44 84 65</a></li>
+        <li><a href="mailto:regionouesthabitat@gmail.com">regionouesthabitat@gmail.com</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Horaires</h4>
+      <ul><li>Lundi–vendredi : sur rendez-vous</li><li>Horaires à confirmer</li></ul>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#realisations">Réalisations</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bas"><span>© R.O.H. – Régions Ouest Habitat · Dompierre-sur-Mer</span><a href="#accueil">Retour en haut ↑</a></div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="appel-flottant" href="tel:+33546448465" aria-label="Appeler le 05 46 44 84 65"><svg aria-hidden="true"><use href="#i-tel"/></svg></a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  function setMenu(o){menu.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');}
+  burger.addEventListener('click',function(){setMenu(burger.getAttribute('aria-expanded')!=='true');});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+  function onScroll(){nav.classList.toggle('solid',window.scrollY>30);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  document.querySelectorAll('.q button').forEach(function(b){
+    b.addEventListener('click',function(){var q=b.parentElement,o=!q.classList.contains('open');q.classList.toggle('open',o);b.setAttribute('aria-expanded',o);});
+  });
+
+  var row=document.querySelector('#table-h tr[data-j="'+new Date().getDay()+'"]');if(row)row.classList.add('auj');
+
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('f-msg').classList.add('show');});
+
+  var els=document.querySelectorAll('.reveal');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('visible');});}
+  else{var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});els.forEach(function(el){io.observe(el);});}
+})();
+</script>
+</body>
+</html>

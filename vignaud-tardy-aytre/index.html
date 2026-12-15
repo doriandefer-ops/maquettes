@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SARL Vignaud-Tardy – chauffagiste pompe à chaleur à Aytré</title>
+<meta name="description" content="SARL Vignaud-Tardy, chauffagiste RGE à Aytré (17440) : pompe à chaleur géothermique et air-eau, chaudières gaz et fioul à condensation, chauffe-eau thermodynamique. Chauffage+, QualiPAC Chauffage et CET.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#ffffff; --sand:#f4f2ee; --rule:#e3e0d9; --grey:#5c5a55; --ink:#121212; --blue:#0057b8; --blue-d:#00468f;
+  --gut:clamp(16px,3vw,40px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:"Work Sans",system-ui,sans-serif;background:var(--white);color:var(--ink);font-size:17px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4,.sg{font-family:"Space Grotesk",sans-serif;letter-spacing:-.02em;font-weight:500;line-height:1.08}
+a{color:inherit}
+svg{display:block;max-width:100%}
+.wrap{width:min(1280px,100% - 32px);margin-inline:auto}
+.mono{font-family:"Space Grotesk",sans-serif;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-weight:500}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--rule);backdrop-filter:blur(6px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{text-decoration:none;display:flex;align-items:baseline;gap:10px}
+.brand b{font-family:"Space Grotesk";font-weight:600;font-size:1.12rem;letter-spacing:-.01em}
+.brand span{font-size:.75rem;color:var(--grey);letter-spacing:.12em;text-transform:uppercase;font-family:"Space Grotesk"}
+.menu{display:flex;list-style:none;gap:2px;align-items:center}
+.menu a{display:block;text-decoration:none;font-size:.92rem;padding:8px 12px;position:relative}
+.menu a:not(.btn)::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.menu a:not(.btn):hover::after{transform:scaleX(1)}
+.menu .btn{margin-left:12px;padding:10px 16px}
+.burger{display:none;width:46px;height:46px;border:1px solid var(--ink);background:var(--white);cursor:pointer;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:1.5px;background:var(--ink);transition:.25s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded="true"] span:nth-child(1){top:22px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){top:22px;transform:rotate(-45deg)}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;gap:10px;justify-content:center;font-family:"Space Grotesk";font-weight:500;font-size:1rem;text-decoration:none;padding:15px 26px;border:1px solid var(--ink);background:var(--white);color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--ink);color:var(--white)}
+.btn-blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue-d);border-color:var(--blue-d);color:#fff}
+.btn .arr{transition:transform .2s}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* hero */
+.hero{padding:132px 0 0;text-align:center;position:relative}
+.hero .grid-bg{position:absolute;inset:68px 0 0;background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 64px;opacity:.55;pointer-events:none;-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
+.hero-in{position:relative}
+.hero .mono{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px}
+.hero .mono span::before{content:"";display:inline-block;width:6px;height:6px;background:var(--blue);margin-right:8px;vertical-align:middle}
+.hero h1{font-size:clamp(3.2rem,11.5vw,10.6rem);font-weight:500;letter-spacing:-.055em;line-height:.9;margin:28px 0 0}
+.hero h1 .dash{color:var(--blue)}
+.hero h1 small{display:block;font-size:clamp(.9rem,1.4vw,1.1rem);letter-spacing:.3em;font-weight:500;color:var(--grey);margin-bottom:18px}
+.hero .lead{max-width:680px;margin:30px auto 0;font-size:clamp(1.05rem,1.6vw,1.25rem);color:#2f2e2b}
+.hero .cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:34px}
+.band{margin-top:64px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);background:var(--white)}
+.band-art{overflow:hidden}.band svg{width:100%;height:auto}
+.band-legend{background:var(--sand);display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule);text-align:left}
+.band-legend div{padding:16px 20px;border-right:1px solid var(--rule);font-size:.9rem;color:var(--grey)}
+.band-legend div:last-child{border-right:0}
+.band-legend b{font-family:"Space Grotesk";color:var(--blue);font-weight:600;margin-right:8px}
+.draw path,.draw line,.draw circle,.draw rect,.draw polyline{vector-effect:non-scaling-stroke}
+
+/* sections */
+section{padding:112px 0;border-bottom:1px solid var(--rule)}
+.s-head{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;margin-bottom:56px;align-items:end}
+.s-head .idx{grid-column:1/3;font-family:"Space Grotesk";font-size:.9rem;color:var(--blue);font-weight:600;align-self:start;padding-top:12px;border-top:2px solid var(--blue)}
+.s-head h2{grid-column:3/9;font-size:clamp(2.1rem,4.6vw,3.8rem)}
+.s-head p{grid-column:9/13;color:var(--grey)}
+
+/* confiance */
+.trust{padding:0;background:var(--white)}
+.trust ul{list-style:none;display:grid;grid-template-columns:repeat(5,1fr)}
+.trust li{padding:28px 22px;border-right:1px solid var(--rule)}
+.trust li:last-child{border-right:0}
+.trust .k{font-family:"Space Grotesk";font-size:1.3rem;font-weight:500;display:block;line-height:1.15}
+.trust .k.blue{color:var(--blue)}
+.trust .v{font-size:.88rem;color:var(--grey);display:block;margin-top:4px}
+.trust a{color:var(--blue)}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-left:1px solid var(--rule)}
+.svc{padding:34px 30px 38px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);position:relative;transition:background .25s}
+.svc:hover{background:var(--sand)}
+.svc .no{font-family:"Space Grotesk";font-size:.85rem;color:var(--grey)}
+.svc svg{width:72px;height:72px;margin:22px 0 26px;transition:transform .3s}
+.svc:hover svg{transform:translateY(-4px)}
+.svc h3{font-size:1.45rem;margin-bottom:10px}
+.svc p{color:var(--grey);font-size:.98rem}
+.svc::before{content:"";position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--blue);transition:width .35s}
+.svc:hover::before{width:100%}
+
+/* pourquoi */
+.why{background:var(--sand)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.why-item{border-top:1px solid var(--ink);padding-top:22px}
+.why-item .no{font-family:"Space Grotesk";font-size:3.2rem;font-weight:400;color:var(--blue);line-height:1;letter-spacing:-.04em}
+.why-item h3{font-size:1.25rem;margin:18px 0 10px}
+.why-item p{color:var(--grey);font-size:.97rem}
+
+/* étapes */
+.steps-list{list-style:none;border-top:1px solid var(--ink)}
+.steps-list li{display:grid;grid-template-columns:2fr 4fr 6fr;gap:24px;padding:30px 0;border-bottom:1px solid var(--rule);align-items:baseline;transition:padding .25s}
+.steps-list li:hover{padding-left:14px}
+.steps-list .n{font-family:"Space Grotesk";font-size:clamp(2.4rem,5vw,4rem);line-height:1;color:var(--blue);letter-spacing:-.05em}
+.steps-list h3{font-size:1.45rem}
+.steps-list p{color:var(--grey)}
+
+/* à propos */
+.about-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.about-text{grid-column:3/8}
+.about-text p{margin-bottom:18px;font-size:1.08rem}
+.about-text p:first-child{font-family:"Space Grotesk";font-size:clamp(1.35rem,2.2vw,1.7rem);line-height:1.3;letter-spacing:-.015em}
+.facts{grid-column:9/13;border-top:1px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:.95rem}
+.facts dt{color:var(--grey);font-family:"Space Grotesk";font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;padding-top:3px}
+.facts a{color:var(--blue)}
+
+/* réalisations */
+.works{background:var(--sand)}
+.works-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.work{background:var(--white);border:1px solid var(--rule);transition:border-color .25s,transform .25s}
+.work:hover{border-color:var(--ink);transform:translateY(-4px)}
+.work svg{width:100%;height:auto;border-bottom:1px solid var(--rule)}
+.work figcaption{padding:18px 20px 22px}
+.work .no{font-family:"Space Grotesk";font-size:.8rem;color:var(--blue);font-weight:600;letter-spacing:.1em}
+.work h3{font-size:1.15rem;margin:6px 0 4px}
+.work p{font-size:.9rem;color:var(--grey)}
+.pricing{margin-top:40px;display:grid;grid-template-columns:2fr 5fr 3fr;gap:24px;align-items:center;border-top:1px solid var(--ink);padding-top:28px}
+.pricing .big{font-family:"Space Grotesk";font-size:2rem;letter-spacing:-.03em}
+.pricing p{color:var(--grey)}
+.pricing .btn{justify-self:end}
+
+/* avis */
+.reviews-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center}
+.score{grid-column:1/6;font-family:"Space Grotesk";font-size:clamp(6rem,16vw,13rem);letter-spacing:-.07em;line-height:.85;font-weight:400}
+.score span{color:var(--blue)}
+.score small{font-size:.3em;color:var(--grey);letter-spacing:-.02em}
+.rev-txt{grid-column:7/13;border-left:1px solid var(--rule);padding-left:32px}
+.rev-txt .stars{display:flex;gap:6px;margin-bottom:16px}
+.rev-txt .stars svg{width:22px;height:22px}
+.rev-txt h3{font-size:1.6rem;margin-bottom:10px}
+.rev-txt p{color:var(--grey);margin-bottom:22px}
+
+/* faq */
+.faq-wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.faq-list{grid-column:3/13;border-top:1px solid var(--ink)}
+.qa{border-bottom:1px solid var(--rule)}
+.qa button{width:100%;display:grid;grid-template-columns:56px 1fr 28px;gap:12px;align-items:center;background:none;border:0;font:inherit;text-align:left;padding:24px 0;cursor:pointer;color:var(--ink)}
+.qa button .q{font-family:"Space Grotesk";font-size:1.2rem;font-weight:500;letter-spacing:-.01em}
+.qa button .no{font-family:"Space Grotesk";color:var(--blue);font-size:.9rem;font-weight:600}
+.qa button .pm{width:22px;height:22px;position:relative;justify-self:end}
+.qa button .pm::before,.qa button .pm::after{content:"";position:absolute;left:50%;top:50%;background:var(--ink);transform:translate(-50%,-50%);transition:transform .25s}
+.qa button .pm::before{width:18px;height:1.5px}.qa button .pm::after{width:1.5px;height:18px}
+.qa button:hover .q{color:var(--blue)}
+.qa.open .pm::after{transform:translate(-50%,-50%) scaleY(0)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 40px 26px 68px;color:var(--grey)}
+.qa.open .ans{grid-template-rows:1fr}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.info{grid-column:1/6}
+.info h3,.form h3{font-size:1.4rem;margin-bottom:16px}
+.hours{width:100%;border-collapse:collapse;border-top:1px solid var(--ink);margin-bottom:10px}
+.hours td{padding:12px 0;border-bottom:1px solid var(--rule);font-size:.97rem}
+.hours td:last-child{text-align:right;color:var(--grey)}
+.hours tr.today td{color:var(--blue);font-weight:600}
+.hours tr.today td:first-child::before{content:"";display:inline-block;width:8px;height:8px;background:var(--blue);margin-right:10px;vertical-align:middle}
+.small{font-size:.86rem;color:var(--grey)}
+.addr{margin-top:36px;border-top:1px solid var(--ink);padding-top:20px}
+.addr p{margin-bottom:6px}
+.addr a{color:var(--blue)}
+.addr .btn{margin-top:18px}
+.form{grid-column:7/13;background:var(--sand);padding:36px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form label{display:block;font-family:"Space Grotesk";font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin:18px 0 6px}
+.form input,.form select,.form textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:10px 0;border-radius:0}
+.form select{background:var(--white);border:1px solid var(--rule);border-bottom-color:var(--ink);padding:10px}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-bottom:2px solid var(--blue)}
+.form textarea{min-height:110px;resize:vertical}
+.form .btn{margin-top:28px;width:100%}
+.form-msg{display:none;margin-top:18px;padding:14px 16px;border-left:3px solid var(--blue);background:var(--white);font-size:.95rem}
+.form-msg.show{display:block}
+
+/* footer */
+footer{background:var(--ink);color:#e9e7e2;padding:80px 0 0}
+.foot-name{font-family:"Space Grotesk";font-size:clamp(2.4rem,7vw,5.6rem);letter-spacing:-.05em;line-height:.95;padding-bottom:40px;border-bottom:1px solid #2e2d2a}
+.foot-name span{color:#5b9cf0}
+.foot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:40px 0 56px}
+footer h4{font-family:"Space Grotesk";font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#a9a6a0;margin-bottom:14px;font-weight:500}
+footer ul{list-style:none;display:grid;gap:6px}
+footer a{text-decoration:none}
+footer a:hover{color:#8fbaf5;text-decoration:underline}
+.demo{border-top:1px solid #2e2d2a;padding:18px 16px;text-align:center;font-size:.84rem;color:#a9a6a0}
+
+.fab{display:none;position:fixed;right:16px;bottom:16px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--blue);color:#fff;place-items:center;box-shadow:0 6px 20px rgba(0,40,90,.3)}
+.fab svg{width:26px;height:26px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.visible{opacity:1;transform:none}
+.draw .ln{stroke-dasharray:var(--len,2000);stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){
+  .band.anim .ln{animation:drawl 2.4s ease forwards;stroke-dashoffset:var(--len,2000)}
+  @keyframes drawl{to{stroke-dashoffset:0}}
+  .wave{animation:wv 6s ease-in-out infinite alternate}
+  @keyframes wv{to{transform:translateX(-18px)}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}*{transition:none!important}}
+
+/* responsive */
+@media (max-width:1080px){
+  .trust ul{grid-template-columns:repeat(3,1fr)}
+  .trust li{border-bottom:1px solid var(--rule)}
+  .trust li:nth-child(3){border-right:0}
+  .why-grid,.works-grid{grid-template-columns:repeat(2,1fr);row-gap:40px}
+  .s-head h2{grid-column:3/13}
+  .s-head p{grid-column:3/13;margin-top:18px}
+  .about-text{grid-column:1/8}
+  .facts{grid-column:8/13}
+  .faq-list{grid-column:1/13}
+  .pricing{grid-template-columns:1fr 2fr}
+  .pricing .btn{grid-column:1/-1;justify-self:start}
+}
+@media (max-width:900px){
+  .burger{display:block}
+  .menu{position:fixed;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--white);border-bottom:1px solid var(--ink);padding:8px 16px 20px;gap:0;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+  .menu.open{opacity:1;transform:none;visibility:visible}
+  .menu a{padding:15px 0;border-bottom:1px solid var(--rule);font-family:"Space Grotesk";font-size:1.3rem}
+  .menu a:not(.btn)::after{display:none}
+  .menu .btn{margin:16px 0 0;font-size:1rem}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .about-text,.facts,.info,.form{grid-column:1/-1}
+  .score,.rev-txt{grid-column:1/-1}
+  .rev-txt{border-left:0;border-top:1px solid var(--rule);padding:24px 0 0}
+  .contact-grid{row-gap:48px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .band-legend{grid-template-columns:repeat(2,1fr)}
+  .band-legend div:nth-child(2){border-right:0}
+  .band-legend div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+}
+@media (max-width:768px){
+  .fab{display:grid}
+  section{padding:76px 0}
+  .hero{padding-top:112px}
+  .demo{padding-bottom:90px}
+  .s-head{display:block;margin-bottom:36px}
+  .s-head .idx{display:inline-block;margin-bottom:18px}
+  .s-head p{margin-top:14px}
+  .steps-list li{grid-template-columns:72px 1fr;gap:6px 16px}
+  .steps-list li p{grid-column:2}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .hero .cta .btn{width:100%}
+  .band{margin-top:48px}
+  .band-art svg{width:250%;max-width:none;margin-left:-100%}
+  .band-legend div{padding:12px 14px;font-size:.84rem}
+  .trust ul{grid-template-columns:1fr 1fr}
+  .trust li{border-right:1px solid var(--rule)!important;padding:20px 14px}
+  .trust li:nth-child(2n){border-right:0!important}
+  .trust li:last-child{grid-column:1/-1}
+  .svc-grid,.why-grid,.works-grid{grid-template-columns:1fr}
+  .form{padding:24px 18px}
+  .form .row{grid-template-columns:1fr;gap:0}
+  .facts div{grid-template-columns:96px 1fr}
+  .qa button{grid-template-columns:36px 1fr 24px}
+  .qa .ans p{padding:0 0 22px 48px}
+  .pricing{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>Vignaud-Tardy</b><span>Aytré</span></a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#methode">Méthode</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#realisations">Installations</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="btn btn-blue" href="tel:+33546443216">05 46 44 32 16</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+<!-- 00 HERO -->
+<section class="hero" style="border-bottom:0;padding-bottom:0">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <p class="mono"><span>Chauffagiste RGE</span><span>Pompes à chaleur</span><span>Aytré · 17440</span></p>
+    <h1><small>SARL</small>Vignaud<span class="dash">-</span>Tardy</h1>
+    <p class="lead">Entre la plage d'Aytré et les tours de La Rochelle, nous installons des pompes à chaleur géothermiques et air-eau, et des chaudières à condensation, réglées avec précision pour le climat océanique.</p>
+    <div class="cta">
+      <a class="btn btn-blue" href="tel:+33546443216"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Appeler</a>
+      <a class="btn" href="#contact">Demander un devis <span class="arr">→</span></a>
+    </div>
+  </div>
+  <div class="band" id="band">
+    <div class="band-art"><svg class="draw" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Dessin au trait : horizon de la plage d'Aytré, maison équipée d'une pompe à chaleur et sonde géothermique verticale">
+      <path d="M0 300 C220 290 420 304 640 300 S900 296 1600 300 V420 H0Z" fill="#f4f2ee"/>
+      <g fill="none" stroke="#121212" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+        <!-- soleil -->
+        <circle class="ln" cx="1300" cy="120" r="38" stroke="#0057b8" style="--len:240"/>
+        <line class="ln" x1="0" y1="230" x2="1600" y2="230" style="--len:1600"/>
+        <!-- La Rochelle au loin -->
+        <g class="ln" style="--len:600">
+          <path d="M70 230v-46h18v46M66 184h26M74 184l5-10 5 10"/>
+          <path d="M110 230v-32h22v32M106 198h30M112 198v-6h18v6"/>
+          <path d="M150 230v-60h10v60M147 170h16M155 170v-26"/>
+          <path d="M180 230v-14h40v14M190 216v-6h20v6"/>
+        </g>
+        <text x="70" y="252" font-family="Space Grotesk,sans-serif" font-size="13" fill="#5c5a55" stroke="none" letter-spacing="2">LA ROCHELLE</text>
+        <!-- vagues -->
+        <g class="wave" stroke="#0057b8">
+          <path d="M260 246q20-6 40 0t40 0t40 0t40 0"/>
+          <path d="M520 262q20-6 40 0t40 0t40 0"/>
+          <path d="M300 282q20-6 40 0t40 0t40 0t40 0t40 0"/>
+          <path d="M1380 252q20-6 40 0t40 0t40 0t40 0"/>
+          <path d="M1420 278q20-6 40 0t40 0t40 0"/>
+        </g>
+        <!-- plage / sol -->
+        <path class="ln" d="M0 300 C220 290 420 304 640 300 S900 296 1600 300" style="--len:1700"/>
+        <!-- maison -->
+        <g class="ln" style="--len:1400">
+          <path d="M760 300V188l110-62 110 62v112"/>
+          <path d="M744 197l126-72 126 72"/>
+          <path d="M796 300v-62h40v62"/>
+          <rect x="890" y="220" width="50" height="38"/>
+          <path d="M915 220v38M890 239h50"/>
+          <path d="M800 150v-26h18v16"/>
+        </g>
+        <!-- PAC extérieure -->
+        <g class="ln" stroke="#0057b8" style="--len:600">
+          <rect x="1010" y="248" width="76" height="52"/>
+          <circle cx="1036" cy="274" r="16"/>
+          <path d="M1036 258v32M1020 274h32"/>
+          <path d="M1062 260h16M1062 268h16M1062 276h16M1062 284h16"/>
+          <path d="M1010 270h-30"/>
+        </g>
+        <!-- sonde géothermique -->
+        <g class="ln" stroke="#0057b8" style="--len:900">
+          <path d="M1160 300v112M1176 300v112M1160 412h16"/>
+          <path d="M1086 290h82v10"/>
+        </g>
+        <g stroke="#e3e0d9">
+          <path d="M1120 330h96M1110 360h116M1100 390h136"/>
+        </g>
+        <!-- cotes / légendes -->
+        <g stroke="#5c5a55" stroke-width="1">
+          <path d="M870 118v-26h0" /><circle cx="870" cy="84" r="9"/>
+          <path d="M1048 244v-46"/><circle cx="1048" cy="190" r="9"/>
+          <path d="M1196 380h40"/><circle cx="1246" cy="380" r="9"/>
+          <path d="M260 210v-40"/><circle cx="260" cy="162" r="9"/>
+        </g>
+        <g font-family="Space Grotesk,sans-serif" font-size="11" fill="#121212" stroke="none" text-anchor="middle">
+          <text x="870" y="88">01</text><text x="1048" y="194">02</text><text x="1246" y="384">03</text><text x="260" y="166">04</text>
+        </g>
+        <!-- dune / herbes -->
+        <g class="ln" style="--len:400">
+          <path d="M520 300q4-18 2-30M528 300q6-16 10-24M536 300q0-14-6-22"/>
+          <path d="M1400 300q4-18 2-30M1408 300q6-16 10-24M1416 300q0-14-6-22"/>
+        </g>
+      </g>
+    </svg></div>
+    <div class="band-legend wrap" style="width:100%">
+      <div><b>01</b>Maison charentaise</div>
+      <div><b>02</b>Pompe à chaleur air-eau</div>
+      <div><b>03</b>Sonde géothermique</div>
+      <div><b>04</b>Horizon d'Aytré</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIANCE -->
+<section class="trust" aria-label="Labels et informations">
+  <div class="wrap">
+    <ul>
+      <li><span class="k blue">Chauffage+</span><span class="v">Label RGE</span></li>
+      <li><span class="k">QualiPAC Chauffage</span><span class="v">Pompes à chaleur, RGE</span></li>
+      <li><span class="k">QualiPAC CET</span><span class="v">Chauffe-eau thermodynamique, RGE</span></li>
+      <li><span class="k">Partenaire Effy</span><span class="v"><a href="https://www.effy.fr/artisans/pro/1726-sarl-vignaud-tardy" target="_blank" rel="noopener">5/5 · 1 avis sur Effy</a></span></li>
+      <li><span class="k">Aytré</span><span class="v">et agglomération de La Rochelle</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 01 SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="s-head rv"><span class="idx">01 — Services</span><h2>Chaleur, eau chaude, fraîcheur.</h2><p>Six familles d'équipements, étudiées, posées et mises en service par la même équipe.</p></div>
+    <div class="svc-grid">
+      <article class="svc rv"><span class="no">1.1</span>
+        <svg viewBox="0 0 72 72" fill="none" stroke="#121212" stroke-width="1.4"><path d="M6 26h60"/><path d="M30 26v42M42 26v42M30 68h12" stroke="#0057b8"/><rect x="22" y="6" width="28" height="20"/><path d="M14 40h10M48 40h10M10 52h14M48 52h14" stroke="#e3e0d9"/></svg>
+        <h3>PAC géothermique</h3><p>Captage des calories du sol par sonde ou capteurs : une chaleur stable, été comme hiver.</p></article>
+      <article class="svc rv"><span class="no">1.2</span>
+        <svg viewBox="0 0 72 72" fill="none" stroke="#121212" stroke-width="1.4"><rect x="6" y="18" width="60" height="40"/><circle cx="28" cy="38" r="13" stroke="#0057b8"/><path d="M28 25v26M15 38h26" stroke="#0057b8"/><path d="M48 26h12M48 32h12M48 38h12M48 44h12M48 50h12"/></svg>
+        <h3>PAC air-eau</h3><p>Raccordée à vos radiateurs ou au plancher chauffant, elle remplace efficacement une chaudière ancienne.</p></article>
+      <article class="svc rv"><span class="no">1.3</span>
+        <svg viewBox="0 0 72 72" fill="none" stroke="#121212" stroke-width="1.4"><rect x="16" y="6" width="40" height="60"/><rect x="24" y="14" width="24" height="10"/><path d="M36 54c-8-6-6-14 0-20 0 6 6 6 6 12 0 4-3 7-6 8z" stroke="#0057b8"/></svg>
+        <h3>Chaudière gaz à condensation</h3><p>Récupère la chaleur des fumées pour consommer moins à confort égal. Pose et remplacement.</p></article>
+      <article class="svc rv"><span class="no">1.4</span>
+        <svg viewBox="0 0 72 72" fill="none" stroke="#121212" stroke-width="1.4"><rect x="10" y="10" width="52" height="46"/><rect x="18" y="18" width="20" height="10"/><circle cx="50" cy="23" r="5"/><path d="M18 40h36M18 46h36" stroke="#0057b8"/><path d="M18 56v8M54 56v8"/></svg>
+        <h3>Chaudière fioul à condensation</h3><p>Pour les maisons sans gaz de ville : une chaudière fioul de dernière génération, plus sobre.</p></article>
+      <article class="svc rv"><span class="no">1.5</span>
+        <svg viewBox="0 0 72 72" fill="none" stroke="#121212" stroke-width="1.4"><rect x="20" y="4" width="32" height="64" rx="16"/><path d="M20 20h32"/><path d="M36 34c-7 8-7 14 0 18 7-4 7-10 0-18z" stroke="#0057b8"/></svg>
+        <h3>Chauffe-eau thermodynamique</h3><p>Il chauffe l'eau sanitaire grâce aux calories de l'air. Installation qualifiée QualiPAC CET.</p></article>
+      <article class="svc rv"><span class="no">1.6</span>
+        <svg viewBox="0 0 72 72" fill="none" stroke="#121212" stroke-width="1.4"><rect x="6" y="14" width="60" height="22"/><path d="M12 30h48"/><path d="M20 44v14M36 44v18M52 44v14" stroke="#0057b8"/><path d="M14 50l6 8 6-8M30 56l6 8 6-8M46 50l6 8 6-8" stroke="#0057b8"/></svg>
+        <h3>Climatisation par PAC</h3><p>Certaines pompes à chaleur sont réversibles : de quoi rafraîchir la maison pendant l'été charentais.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 02 POURQUOI -->
+<section class="why" id="pourquoi">
+  <div class="wrap">
+    <div class="s-head rv"><span class="idx">02 — Atouts</span><h2>Pourquoi nous confier votre chauffage.</h2></div>
+    <div class="why-grid">
+      <div class="why-item rv"><span class="no">01</span><h3>Triple qualification</h3><p>Chauffage+, QualiPAC Chauffage et QualiPAC CET : des labels RGE qui encadrent nos installations.</p></div>
+      <div class="why-item rv"><span class="no">02</span><h3>Spécialistes PAC</h3><p>De la géothermie à l'air-eau, nous savons dimensionner la pompe à chaleur adaptée à votre maison.</p></div>
+      <div class="why-item rv"><span class="no">03</span><h3>Ancrés à Aytré</h3><p>Une entreprise locale, implantée rue de la Petite Courbe, qui connaît le bâti de l'agglomération.</p></div>
+      <div class="why-item rv"><span class="no">04</span><h3>Conseil sans détour</h3><p>Nous comparons avec vous les solutions possibles et leurs contraintes avant tout engagement.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 MÉTHODE -->
+<section id="methode">
+  <div class="wrap">
+    <div class="s-head rv"><span class="idx">03 — Méthode</span><h2>Quatre étapes, aucune surprise.</h2></div>
+    <ol class="steps-list">
+      <li class="rv"><span class="n">01</span><h3>Premier échange</h3><p>Par téléphone ou via le formulaire, vous nous décrivez votre logement et votre projet.</p></li>
+      <li class="rv"><span class="n">02</span><h3>Visite technique</h3><p>Nous relevons les surfaces, l'isolation, l'emplacement possible des équipements et le réseau existant.</p></li>
+      <li class="rv"><span class="n">03</span><h3>Devis détaillé</h3><p>Un devis clair, poste par poste, avec les pistes d'aides auxquelles vous pourriez prétendre, sous conditions.</p></li>
+      <li class="rv"><span class="n">04</span><h3>Pose et mise en service</h3><p>Installation, réglages, explications d'utilisation et conseils d'entretien.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 04 À PROPOS -->
+<section class="about" id="apropos">
+  <div class="wrap">
+    <div class="s-head rv"><span class="idx">04 — À propos</span><h2>Une entreprise d'Aytré.</h2></div>
+    <div class="about-grid">
+      <div class="about-text rv">
+        <p>La SARL Vignaud-Tardy est installée 22 B rue de la Petite Courbe, à Aytré, au sud de La Rochelle.</p>
+        <p>Elle est spécialisée dans les pompes à chaleur géothermiques et air-eau, les chaudières gaz et fioul à condensation et les chauffe-eau thermodynamiques.</p>
+        <p>Qualifiée RGE Chauffage+, QualiPAC Chauffage et QualiPAC CET, l'entreprise est également partenaire d'Effy pour les projets de rénovation énergétique.</p>
+      </div>
+      <dl class="facts rv">
+        <div><dt>Raison</dt><dd>SARL Vignaud-Tardy</dd></div>
+        <div><dt>Adresse</dt><dd>22 B rue de la Petite Courbe<br>17440 Aytré</dd></div>
+        <div><dt>Labels</dt><dd>Chauffage+, QualiPAC Chauffage, QualiPAC CET</dd></div>
+        <div><dt>Téléphone</dt><dd><a href="tel:+33546443216">05 46 44 32 16</a></dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:d.vignaud17@gmail.com">d.vignaud17@gmail.com</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 05 INSTALLATIONS -->
+<section class="works" id="realisations">
+  <div class="wrap">
+    <div class="s-head rv"><span class="idx">05 — Installations</span><h2>Schémas types.</h2><p>Principes des installations que nous réalisons, dessinés au trait. Chaque projet est ensuite adapté à la maison.</p></div>
+    <div class="works-grid">
+      <figure class="work rv"><svg viewBox="0 0 240 180" fill="none" stroke="#121212" stroke-width="1.2"><path d="M0 70h240"/><path d="M40 70V30l40-20 40 20v40"/><path d="M150 70v100M162 70v100M150 170h12" stroke="#0057b8"/><path d="M120 60h36v10" stroke="#0057b8"/><path d="M20 100h200M20 130h200" stroke="#e3e0d9"/></svg><figcaption><span class="no">5.1</span><h3>Géothermie verticale</h3><p>Sonde forée, PAC en chaufferie.</p></figcaption></figure>
+      <figure class="work rv"><svg viewBox="0 0 240 180" fill="none" stroke="#121212" stroke-width="1.2"><path d="M0 150h240"/><rect x="30" y="50" width="110" height="100"/><path d="M50 120h70" stroke="#0057b8"/><path d="M50 112v16M70 112v16M90 112v16M110 112v16" stroke="#0057b8"/><rect x="160" y="110" width="56" height="40" stroke="#0057b8"/><circle cx="180" cy="130" r="12" stroke="#0057b8"/><path d="M140 125h20" stroke="#0057b8"/></svg><figcaption><span class="no">5.2</span><h3>PAC air-eau</h3><p>Unité extérieure et radiateurs.</p></figcaption></figure>
+      <figure class="work rv"><svg viewBox="0 0 240 180" fill="none" stroke="#121212" stroke-width="1.2"><path d="M0 160h240"/><rect x="90" y="20" width="60" height="110"/><rect x="102" y="32" width="36" height="16"/><path d="M120 108c-12-10-8-22 0-32 0 8 10 10 10 20 0 6-5 10-10 12z" stroke="#0057b8"/><path d="M104 130v30M136 130v30"/><path d="M150 40h40v-30" stroke="#0057b8"/></svg><figcaption><span class="no">5.3</span><h3>Chaudière condensation</h3><p>Gaz ou fioul, ventouse.</p></figcaption></figure>
+      <figure class="work rv"><svg viewBox="0 0 240 180" fill="none" stroke="#121212" stroke-width="1.2"><path d="M0 165h240"/><rect x="95" y="15" width="50" height="150" rx="25"/><path d="M95 50h50"/><path d="M108 30h24" stroke="#0057b8"/><path d="M120 90c-10 12-10 22 0 28 10-6 10-16 0-28z" stroke="#0057b8"/><path d="M145 140h40M145 150h40" stroke="#0057b8"/></svg><figcaption><span class="no">5.4</span><h3>Chauffe-eau thermo</h3><p>Ballon sur air ambiant ou gainé.</p></figcaption></figure>
+    </div>
+    <div class="pricing rv"><span class="big">Tarifs<br>sur devis</span><p>Le prix d'une installation dépend de la surface, de l'isolation, de l'équipement choisi et des travaux annexes. Le devis est établi après visite.</p><a class="btn" href="#contact">Demander un devis <span class="arr">→</span></a></div>
+  </div>
+</section>
+
+<!-- 06 AVIS -->
+<section id="avis">
+  <div class="wrap">
+    <div class="s-head rv"><span class="idx">06 — Avis</span><h2>Note vérifiable.</h2></div>
+    <div class="reviews-grid rv">
+      <p class="score" aria-label="Note de 5 sur 5"><span>5</span>/5<br><small>sur Effy</small></p>
+      <div class="rev-txt">
+        <div class="stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="#0057b8"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><svg viewBox="0 0 24 24" fill="#0057b8"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><svg viewBox="0 0 24 24" fill="#0057b8"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><svg viewBox="0 0 24 24" fill="#0057b8"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><svg viewBox="0 0 24 24" fill="#0057b8"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg>
+        </div>
+        <h3>5/5 · 1 avis sur Effy</h3>
+        <p>La note est publiée sur la fiche de l'entreprise sur Effy, plateforme de rénovation énergétique dont la SARL Vignaud-Tardy est partenaire.</p>
+        <a class="btn" href="https://www.effy.fr/artisans/pro/1726-sarl-vignaud-tardy" target="_blank" rel="noopener">Voir l'avis sur Effy <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 FAQ -->
+<section class="why" id="faq">
+  <div class="wrap">
+    <div class="s-head rv"><span class="idx">07 — Questions</span><h2>Questions fréquentes.</h2></div>
+    <div class="faq-wrap">
+      <div class="faq-list">
+        <div class="qa"><button aria-expanded="false"><span class="no">7.1</span><span class="q">Ma pompe à chaleur doit-elle être entretenue ?</span><span class="pm"></span></button><div class="ans"><div><p>Oui. Un entretien régulier est recommandé, et il est obligatoire tous les deux ans pour les PAC de 4 à 70 kW. Les chaudières gaz et fioul doivent quant à elles être entretenues chaque année.</p></div></div></div>
+        <div class="qa"><button aria-expanded="false"><span class="no">7.2</span><span class="q">Quelles aides pour une PAC ou un chauffe-eau thermodynamique ?</span><span class="pm"></span></button><div class="ans"><div><p>MaPrimeRénov' et les primes CEE peuvent, sous conditions de ressources, de logement et d'équipement, réduire le reste à charge. Elles exigent un artisan RGE, ce qui est notre cas. Les montants évoluent : nous vous indiquons les démarches à vérifier avant signature.</p></div></div></div>
+        <div class="qa"><button aria-expanded="false"><span class="no">7.3</span><span class="q">La géothermie est-elle possible chez moi ?</span><span class="pm"></span></button><div class="ans"><div><p>Cela dépend du terrain, de son accessibilité et de la nature du sol. Une étude préalable permet de savoir si une sonde verticale ou des capteurs horizontaux sont envisageables.</p></div></div></div>
+        <div class="qa"><button aria-expanded="false"><span class="no">7.4</span><span class="q">Quels sont les délais d'installation ?</span><span class="pm"></span></button><div class="ans"><div><p>Ils varient selon l'équipement, la disponibilité du matériel et les démarches d'aides. Un délai indicatif est précisé dans le devis.</p></div></div></div>
+        <div class="qa"><button aria-expanded="false"><span class="no">7.5</span><span class="q">Intervenez-vous en dépannage ?</span><span class="pm"></span></button><div class="ans"><div><p>Contactez-nous au 05 46 44 32 16 en décrivant la panne : nous vous dirons si et quand une intervention est possible.</p></div></div></div>
+        <div class="qa"><button aria-expanded="false"><span class="no">7.6</span><span class="q">Le devis est-il gratuit ? Où intervenez-vous ?</span><span class="pm"></span></button><div class="ans"><div><p>Le devis d'installation est gratuit et sans engagement. Nous intervenons depuis Aytré dans l'agglomération de La Rochelle ; pour une autre commune, appelez-nous.</p></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 CONTACT -->
+<section id="contact" style="border-bottom:0">
+  <div class="wrap">
+    <div class="s-head rv"><span class="idx">08 — Contact</span><h2>Parlons de votre projet.</h2><p>Un appel ou quelques lignes suffisent pour commencer.</p></div>
+    <div class="contact-grid">
+      <div class="info rv">
+        <h3>Horaires</h3>
+        <table class="hours" id="hours">
+          <tr data-d="1"><td>Lundi</td><td>Sur rendez-vous</td></tr>
+          <tr data-d="2"><td>Mardi</td><td>Sur rendez-vous</td></tr>
+          <tr data-d="3"><td>Mercredi</td><td>Sur rendez-vous</td></tr>
+          <tr data-d="4"><td>Jeudi</td><td>Sur rendez-vous</td></tr>
+          <tr data-d="5"><td>Vendredi</td><td>Sur rendez-vous</td></tr>
+          <tr data-d="6"><td>Samedi</td><td>Fermé</td></tr>
+          <tr data-d="0"><td>Dimanche</td><td>Fermé</td></tr>
+        </table>
+        <p class="small">Lundi–vendredi : sur rendez-vous — horaires à confirmer.</p>
+        <div class="addr">
+          <p class="mono">Adresse</p>
+          <p>SARL Vignaud-Tardy<br>22 B rue de la Petite Courbe<br>17440 Aytré</p>
+          <p><a href="tel:+33546443216">05 46 44 32 16</a><br><a href="mailto:d.vignaud17@gmail.com">d.vignaud17@gmail.com</a></p>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=22+B+rue+de+la+Petite+Courbe+17440+Aytr%C3%A9" target="_blank" rel="noopener">Itinéraire <span class="arr">→</span></a>
+        </div>
+      </div>
+      <form class="form rv" id="form" novalidate>
+        <h3>Demande de devis</h3>
+        <div class="row">
+          <div><label for="n">Nom</label><input id="n" autocomplete="name"></div>
+          <div><label for="t">Téléphone</label><input id="t" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="row">
+          <div><label for="e">E-mail</label><input id="e" type="email" autocomplete="email"></div>
+          <div><label for="c">Commune</label><input id="c"></div>
+        </div>
+        <label for="s">Projet</label>
+        <select id="s"><option>Pompe à chaleur géothermique</option><option>Pompe à chaleur air-eau</option><option>Chaudière gaz à condensation</option><option>Chaudière fioul à condensation</option><option>Chauffe-eau thermodynamique</option><option>Entretien / autre</option></select>
+        <label for="m">Message</label>
+        <textarea id="m"></textarea>
+        <button class="btn btn-blue" type="submit">Envoyer la demande <span class="arr">→</span></button>
+        <p class="form-msg" id="formMsg" role="status">Maquette de démonstration – le formulaire sera activé à la mise en ligne.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-name">Vignaud<span>-</span>Tardy</p>
+    <div class="foot-grid">
+      <div><h4>Adresse</h4><p>SARL Vignaud-Tardy<br>22 B rue de la Petite Courbe<br>17440 Aytré</p></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+33546443216">05 46 44 32 16</a></li><li><a href="mailto:d.vignaud17@gmail.com">d.vignaud17@gmail.com</a></li></ul></div>
+      <div><h4>Horaires</h4><p>Lundi–vendredi : sur rendez-vous<br>Horaires à confirmer</p><h4 style="margin-top:18px">Labels</h4><p>Chauffage+, QualiPAC Chauffage, QualiPAC CET</p></div>
+      <div><h4>Plan du site</h4><ul><li><a href="#services">Services</a></li><li><a href="#methode">Méthode</a></li><li><a href="#apropos">À propos</a></li><li><a href="#realisations">Installations</a></li><li><a href="#avis">Avis</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    </div>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="fab" href="tel:+33546443216" aria-label="Appeler SARL Vignaud-Tardy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></a>
+
+<script>
+(function(){
+  var b=document.querySelector('.burger'),m=document.getElementById('menu');
+  function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');}
+  b.addEventListener('click',function(){set(!m.classList.contains('open'));});
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+  document.querySelectorAll('.qa button').forEach(function(btn){btn.addEventListener('click',function(){var q=btn.parentNode,o=!q.classList.contains('open');q.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);});});
+  var r=document.querySelector('#hours tr[data-d="'+new Date().getDay()+'"]');if(r)r.classList.add('today');
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('formMsg').classList.add('show');});
+  var band=document.getElementById('band');
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('visible');});return;}
+  band.classList.add('anim');
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target);}});},{threshold:.12});
+  els.forEach(function(e){io.observe(e);});
+})();
+</script>
+</body>
+</html>

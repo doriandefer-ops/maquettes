@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOS Plomberie Chauffage – plombier chauffagiste à La Rochelle</title>
+<meta name="description" content="SOS Plomberie Chauffage, plombier chauffagiste RGE QualiPAC à La Rochelle et dans l'agglomération : chaudière gaz ou fioul, pompe à chaleur, climatisation, chauffe-eau thermodynamique, poêle et insert bois, plomberie.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#e63946; --red-d:#c1121f; --navy:#1d3557; --yellow:#ffd23f; --foam:#f8f9fa; --ink:#111111;
+  --b:3px solid var(--ink); --sh:6px 6px 0 var(--ink); --sh-s:4px 4px 0 var(--ink);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:"Archivo",system-ui,sans-serif;background:var(--foam);color:var(--ink);line-height:1.55;font-size:17px;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:"Archivo Black","Archivo",sans-serif;font-weight:400;line-height:1.02;letter-spacing:-.01em}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+section{padding:88px 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 28px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(2.1rem,5vw,3.6rem);text-transform:uppercase}
+.sec-head p{max-width:520px;font-size:1.05rem}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:800;text-transform:uppercase;font-size:.78rem;letter-spacing:.12em;background:var(--ink);color:var(--yellow);padding:6px 12px;border:var(--b);margin-bottom:14px}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:1rem;padding:15px 22px;border:var(--b);box-shadow:var(--sh-s);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s;background:var(--foam);color:var(--ink)}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn-red{background:var(--red-d);color:#fff}
+.btn-yellow{background:var(--yellow)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* pavillons maritimes */
+.flags{display:flex;gap:6px}
+.flag{width:34px;height:24px;border:2px solid var(--ink);position:relative;flex:none}
+.flag-s{background:#fff}
+.flag-s::after{content:"";position:absolute;inset:25% 30%;background:var(--navy)}
+.flag-o{background:linear-gradient(135deg,var(--red) 50%,var(--yellow) 50%)}
+.flag-n{background:conic-gradient(var(--navy) 25%,#fff 0 50%,var(--navy) 0 75%,#fff 0);background-size:25% 33.33%}
+.flag-c{background:linear-gradient(var(--navy) 20%,#fff 20% 40%,var(--red) 40% 60%,#fff 60% 80%,var(--navy) 80%)}
+.flags.big .flag{width:56px;height:40px;border-width:3px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--foam);border-bottom:var(--b)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo .flags .flag{width:22px;height:16px}
+.logo b{font-family:"Archivo Black";font-weight:400;font-size:1.05rem;line-height:1;text-transform:uppercase}
+.logo small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#444}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+.nav-links a{display:block;text-decoration:none;font-weight:700;font-size:.92rem;padding:8px 11px;border:2px solid transparent}
+.nav-links a:hover{border-color:var(--ink);background:var(--yellow)}
+.nav-links .btn{padding:10px 14px;font-size:.88rem;margin-left:8px}
+.burger{display:none;width:48px;height:48px;border:var(--b);background:var(--yellow);box-shadow:3px 3px 0 var(--ink);cursor:pointer;position:relative}
+.burger span{position:absolute;left:10px;right:10px;height:3px;background:var(--ink);transition:.2s}
+.burger span:nth-child(1){top:13px}.burger span:nth-child(2){top:20.5px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded="true"] span:nth-child(1){top:20.5px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){top:20.5px;transform:rotate(-45deg)}
+
+/* hero bento */
+.hero{padding:104px 0 56px;background:var(--foam);background-image:radial-gradient(var(--ink) 1.2px,transparent 1.3px);background-size:22px 22px}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(0,auto);gap:18px}
+.tile{border:var(--b);box-shadow:var(--sh);padding:26px;position:relative;overflow:hidden;background:var(--foam)}
+.t-title{grid-column:1/8;grid-row:1/3;background:var(--red);color:#fff;padding:36px}
+.t-title .flags{margin-bottom:22px}
+.t-title h1{font-size:clamp(4.6rem,13vw,10.5rem);line-height:.82;color:var(--foam);text-shadow:6px 6px 0 var(--ink);letter-spacing:-.02em}
+.t-title h1 span{display:inline-block;font-size:.28em;letter-spacing:.01em;line-height:1.05;margin-top:18px;color:var(--ink);background:var(--yellow);border:var(--b);box-shadow:4px 4px 0 var(--ink);padding:8px 14px;text-shadow:none}
+.t-title p.lead{font-size:1.12rem;font-weight:600;max-width:600px;margin:24px 0 26px;color:var(--foam);background:var(--ink);padding:14px 16px;border-left:8px solid var(--yellow)}
+.t-title .cta{display:flex;flex-wrap:wrap;gap:14px}
+.t-title .btn-call{background:var(--ink);color:var(--yellow)}
+.t-art{grid-column:8/13;grid-row:1/2;background:var(--navy);padding:14px;min-height:300px;display:flex;align-items:center;justify-content:center}
+.t-art svg{width:100%;height:auto;max-height:330px}
+.t-phone{grid-column:8/13;grid-row:2/3;background:var(--yellow);display:flex;flex-direction:column;justify-content:center;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.t-phone:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.t-phone small{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
+.t-phone .num{font-family:"Archivo Black";font-size:clamp(2rem,4.2vw,3.3rem);line-height:1;margin:6px 0 8px;white-space:nowrap}
+.t-phone em{font-style:normal;font-weight:600;font-size:.95rem}
+.t-labels{grid-column:1/6;background:#fff;display:flex;gap:18px;align-items:center}
+.t-labels .seal{flex:none;width:92px;height:92px}
+.t-labels h3{font-size:1.3rem;text-transform:uppercase;margin-bottom:6px}
+.t-labels p{font-size:.95rem}
+.t-zone{grid-column:6/10;background:var(--navy);color:#fff}
+.t-zone h3{font-size:1.3rem;text-transform:uppercase;margin-bottom:8px;color:var(--yellow)}
+.t-zone p{font-size:.95rem}
+.t-flagkey{grid-column:10/13;background:var(--foam);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.t-flagkey p{font-size:.85rem;font-weight:600}
+.t-flagkey b{font-family:"Archivo Black";font-weight:400;font-size:1.25rem;text-transform:uppercase;display:block;line-height:1.05}
+
+/* ticker */
+.ticker{background:var(--ink);color:var(--yellow);border-block:var(--b);overflow:hidden;white-space:nowrap}
+.ticker-in{display:inline-flex;gap:40px;padding:14px 0;animation:tick 32s linear infinite;font-family:"Archivo Black";text-transform:uppercase;font-size:1.05rem}
+.ticker-in span{display:inline-flex;align-items:center;gap:40px}
+.ticker-in span::after{content:"";width:14px;height:14px;background:var(--red);border:2px solid var(--yellow);transform:rotate(45deg)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* confiance */
+.trust{padding:0;background:var(--yellow);border-bottom:var(--b)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust-item{padding:24px 20px;border-left:var(--b);display:flex;gap:14px;align-items:center}
+.trust-item:last-child{border-right:var(--b)}
+.trust-item svg{width:42px;height:42px;flex:none}
+.trust-item b{display:block;font-family:"Archivo Black";font-weight:400;text-transform:uppercase;font-size:1rem;line-height:1.1}
+.trust-item span{font-size:.9rem;font-weight:600}
+
+/* services */
+.services{background:var(--foam)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc{border:var(--b);box-shadow:var(--sh);background:#fff;padding:26px;transition:transform .15s,box-shadow .15s,background .15s;position:relative}
+.svc:hover{transform:translate(-4px,-4px);box-shadow:10px 10px 0 var(--ink)}
+.svc .ico{width:74px;height:74px;border:var(--b);display:grid;place-items:center;margin-bottom:18px;box-shadow:3px 3px 0 var(--ink)}
+.svc .ico svg{width:46px;height:46px}
+.svc h3{font-size:1.4rem;text-transform:uppercase;margin-bottom:10px}
+.svc p{font-size:.98rem}
+.svc .num{position:absolute;top:18px;right:20px;font-family:"Archivo Black";font-size:1.1rem;color:#555}
+.svc:nth-child(6n+1) .ico{background:var(--red)}
+.svc:nth-child(6n+2) .ico{background:var(--yellow)}
+.svc:nth-child(6n+3) .ico{background:#a8dadc}
+.svc:nth-child(6n+4) .ico{background:var(--yellow)}
+.svc:nth-child(6n+5) .ico{background:#a8dadc}
+.svc:nth-child(6n+6) .ico{background:var(--red)}
+.svc.dark{background:var(--navy);color:#fff}
+.svc.dark .num{color:#cfd8e3}
+
+/* pourquoi */
+.why{background:var(--navy);color:#fff;border-block:var(--b)}
+.why .tag{background:var(--yellow);color:var(--ink)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.why-card{border:var(--b);border-color:var(--ink);background:var(--foam);color:var(--ink);box-shadow:6px 6px 0 var(--yellow);padding:26px}
+.why-card .k{display:inline-block;font-family:"Archivo Black";font-size:2.6rem;line-height:1;background:var(--red);color:#fff;padding:4px 12px;border:var(--b);margin-bottom:16px}
+.why-card h3{font-size:1.25rem;text-transform:uppercase;margin-bottom:8px}
+
+/* étapes */
+.steps{background:var(--foam)}
+.steps-row{display:grid;grid-template-columns:repeat(4,1fr);border:var(--b);box-shadow:var(--sh);background:#fff}
+.step{padding:30px 24px;border-right:var(--b);position:relative}
+.step:last-child{border-right:0}
+.step .n{font-family:"Archivo Black";font-size:4.4rem;line-height:.9;color:var(--foam);-webkit-text-stroke:3px var(--ink);text-shadow:5px 5px 0 var(--red);margin-bottom:16px}
+.step h3{font-size:1.2rem;text-transform:uppercase;margin-bottom:8px}
+.step p{font-size:.96rem}
+.step:nth-child(2){background:var(--yellow)}
+.step:nth-child(3) .n{text-shadow:5px 5px 0 var(--navy)}
+
+/* à propos */
+.about{background:var(--red-d);color:#fff;border-block:var(--b)}
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.about h2{font-size:clamp(2.1rem,5vw,3.6rem);text-transform:uppercase;text-shadow:4px 4px 0 var(--ink);margin-bottom:22px}
+.about .tag{background:var(--ink);color:var(--yellow)}
+.about p{font-size:1.08rem;margin-bottom:14px;font-weight:500}
+.about-card{background:var(--foam);color:var(--ink);border:var(--b);box-shadow:8px 8px 0 var(--ink);padding:28px}
+.about-card dl{display:grid;grid-template-columns:auto 1fr;gap:12px 18px}
+.about-card dt{font-weight:800;text-transform:uppercase;font-size:.8rem;letter-spacing:.08em;padding-top:3px}
+.about-card dd{font-weight:600}
+.about-card a{font-weight:800}
+
+/* réalisations */
+.works{background:var(--foam)}
+.works-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.work{border:var(--b);box-shadow:var(--sh);background:#fff;transition:transform .15s,box-shadow .15s}
+.work:hover{transform:rotate(-1deg) translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.work .pic{border-bottom:var(--b);aspect-ratio:4/3}
+.work .pic svg{width:100%;height:100%}
+.work .cap{padding:16px 18px}
+.work h3{font-size:1.05rem;text-transform:uppercase;margin-bottom:4px}
+.work p{font-size:.9rem}
+.price{margin-top:30px;border:var(--b);box-shadow:var(--sh);background:var(--yellow);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding:24px 28px}
+.price b{font-family:"Archivo Black";font-weight:400;font-size:1.7rem;text-transform:uppercase}
+.price p{max-width:640px;font-weight:600}
+
+/* avis */
+.reviews{background:#a8dadc;border-block:var(--b)}
+.rev-box{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;border:var(--b);box-shadow:var(--sh);background:#fff;padding:34px}
+.rev-box svg{width:110px;height:110px}
+.rev-box h2{font-size:clamp(1.8rem,4vw,2.8rem);text-transform:uppercase;margin-bottom:10px}
+.stars{display:flex;gap:6px;margin-top:12px}
+.stars i{width:30px;height:30px;border:2px dashed var(--ink);display:block;transform:rotate(45deg) scale(.75)}
+
+/* faq */
+.faq{background:var(--foam)}
+.faq-list{display:grid;gap:14px;max-width:900px}
+.qa{border:var(--b);background:#fff;box-shadow:var(--sh-s)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:none;border:0;font:inherit;font-weight:800;font-size:1.08rem;padding:20px 22px;cursor:pointer;color:var(--ink)}
+.qa button:hover{background:var(--yellow)}
+.qa button .pm{flex:none;width:34px;height:34px;border:var(--b);background:var(--red);position:relative}
+.qa button .pm::before,.qa button .pm::after{content:"";position:absolute;background:#fff;left:50%;top:50%;transform:translate(-50%,-50%)}
+.qa button .pm::before{width:14px;height:3px}
+.qa button .pm::after{width:3px;height:14px;transition:.2s}
+.qa button[aria-expanded="true"]{background:var(--navy);color:#fff}
+.qa button[aria-expanded="true"] .pm::after{transform:translate(-50%,-50%) scaleY(0)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:18px 22px 22px;border-top:var(--b)}
+.qa.open .ans{grid-template-rows:1fr}
+
+/* horaires + contact */
+.contact{background:var(--navy);color:#fff;border-top:var(--b)}
+.contact .tag{background:var(--yellow);color:var(--ink)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;align-items:start}
+.panel{border:var(--b);border-color:var(--ink);background:var(--foam);color:var(--ink);box-shadow:8px 8px 0 var(--ink);padding:28px}
+.panel h3{font-size:1.5rem;text-transform:uppercase;margin-bottom:14px}
+.hours{width:100%;border-collapse:collapse;margin:8px 0 12px}
+.hours td{padding:9px 10px;border-bottom:2px solid var(--ink);font-weight:600}
+.hours td:last-child{text-align:right}
+.hours tr.today td{background:var(--yellow);font-weight:800}
+.hours tr.today td:first-child::after{content:" · aujourd'hui";font-size:.78rem;text-transform:uppercase}
+.note{font-size:.88rem;font-weight:600;background:#fff;border:2px dashed var(--ink);padding:10px 12px;margin-bottom:16px}
+.zone-box{margin-top:22px;border-top:var(--b);padding-top:18px}
+.zone-box p{margin-bottom:14px;font-weight:600}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form label{display:block;font-weight:800;text-transform:uppercase;font-size:.78rem;letter-spacing:.08em;margin:12px 0 6px}
+form input,form select,form textarea{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:var(--b);background:#fff;color:var(--ink);border-radius:0}
+form input:focus,form select:focus,form textarea:focus{outline:none;background:#fff7d1;box-shadow:4px 4px 0 var(--red)}
+form textarea{min-height:120px;resize:vertical}
+form .btn{margin-top:18px;width:100%}
+.form-msg{display:none;margin-top:16px;padding:14px;border:var(--b);background:var(--yellow);font-weight:800}
+.form-msg.show{display:block}
+
+/* footer */
+footer{background:var(--ink);color:#f1f1f1;padding:64px 0 0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-bottom:44px}
+footer h4{font-family:"Archivo Black";font-weight:400;text-transform:uppercase;color:var(--yellow);margin-bottom:14px;font-size:1rem}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--yellow);text-decoration:underline}
+footer .big{font-family:"Archivo Black";font-size:1.6rem;line-height:1.05;text-transform:uppercase;margin:14px 0 10px}
+.demo{border-top:2px solid #333;padding:16px 16px 20px;font-size:.85rem;color:#c9c9c9;text-align:center}
+
+/* flottant */
+.fab{display:none;position:fixed;right:16px;bottom:16px;z-index:60;width:64px;height:64px;border:var(--b);background:var(--red-d);box-shadow:4px 4px 0 var(--ink);place-items:center;color:#fff}
+.fab svg{width:30px;height:30px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.rv.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .ticker-in,.buoy-spin{animation:none!important}
+  *{transition:none!important}
+}
+.buoy-spin{transform-origin:200px 170px;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+
+/* responsive */
+@media (max-width:1100px){
+  .nav-links a{padding:8px 7px;font-size:.86rem}
+  .t-title{grid-column:1/-1;grid-row:auto}
+  .t-art{grid-column:1/7;grid-row:auto}
+  .t-phone{grid-column:7/13;grid-row:auto}
+  .t-labels{grid-column:1/7}.t-zone{grid-column:7/13}.t-flagkey{grid-column:1/-1;flex-direction:row;align-items:center;flex-wrap:wrap}
+  .why-grid,.works-grid{grid-template-columns:repeat(2,1fr)}
+  .steps-row{grid-template-columns:repeat(2,1fr)}
+  .step:nth-child(2){border-right:0}
+  .step:nth-child(-n+2){border-bottom:var(--b)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:960px){
+  .burger{display:block}
+  .nav-links{position:fixed;top:70px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--yellow);border-bottom:var(--b);padding:10px 16px 18px;transform:translateY(-120%);visibility:hidden;transition:transform .25s,visibility .25s}
+  .nav-links.open{transform:none;visibility:visible}
+  .nav-links a{font-size:1.15rem;padding:13px 6px;border:0;border-bottom:2px solid var(--ink)}
+  .nav-links .btn{margin:14px 0 0;font-size:1rem;padding:14px}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .trust .wrap{grid-template-columns:repeat(2,1fr)}
+  .trust-item:nth-child(2){border-right:var(--b)}
+  .trust-item:nth-child(-n+2){border-bottom:var(--b)}
+  .rev-box{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .fab{display:grid}
+  .demo{padding-bottom:92px}
+  section{padding:64px 0}
+  .hero{padding:90px 0 40px}
+  .bento{gap:14px}
+  .tile{padding:20px;box-shadow:5px 5px 0 var(--ink)}
+  .t-title{padding:24px 20px}
+  .t-art,.t-phone,.t-labels,.t-zone,.t-flagkey{grid-column:1/-1}
+  .t-title .cta .btn{flex:1 1 100%}
+  .t-phone .num{font-size:2.3rem}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .svc-grid,.why-grid,.works-grid,.steps-row{grid-template-columns:1fr}
+  .step{border-right:0;border-bottom:var(--b)}
+  .step:last-child{border-bottom:0}
+  .trust .wrap{grid-template-columns:1fr}
+  .trust-item{border-right:var(--b);border-bottom:var(--b)}
+  .trust-item:last-child{border-bottom:0}
+  form .row{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .t-labels{flex-direction:column;align-items:flex-start}
+  .logo small{display:none}
+  .rev-box{padding:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="SOS Plomberie Chauffage – accueil">
+      <span class="flags" aria-hidden="true"><i class="flag flag-s"></i><i class="flag flag-o"></i><i class="flag flag-s"></i></span>
+      <span><b>SOS Plomberie</b><small>Chauffage · La Rochelle</small></span>
+    </a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pourquoi">Atouts</a></li>
+      <li><a href="#etapes">Étapes</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="btn btn-red" href="tel:+33698293498">06 98 29 34 98</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO BENTO -->
+<section class="hero">
+  <div class="wrap bento">
+    <div class="tile t-title">
+      <div class="flags big" aria-label="Pavillons S, O, S du code international des signaux"><i class="flag flag-s"></i><i class="flag flag-o"></i><i class="flag flag-s"></i></div>
+      <h1>SOS<span>Plomberie Chauffage</span></h1>
+      <p class="lead">Fuite sous l'évier aux Minimes, chaudière muette un soir de tempête atlantique, pompe à chaleur qui souffre de l'air salin : à La Rochelle, on hisse le pavillon et on vient remettre votre maison à flot.</p>
+      <div class="cta">
+        <a class="btn btn-call" href="tel:+33698293498"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Appeler</a>
+        <a class="btn btn-yellow" href="#contact">Demander un devis</a>
+      </div>
+    </div>
+
+    <div class="tile t-art" aria-hidden="true">
+      <svg viewBox="0 0 400 330" role="img">
+        <!-- mer -->
+        <rect x="0" y="250" width="400" height="80" fill="#2b4c74"/>
+        <path d="M0 262 q25-14 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#f8f9fa" stroke-width="4"/>
+        <path d="M0 292 q25-12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#a8dadc" stroke-width="3"/>
+        <!-- chaudière -->
+        <g stroke="#111" stroke-width="4">
+          <rect x="34" y="70" width="120" height="170" fill="#f8f9fa"/>
+          <rect x="50" y="88" width="88" height="40" fill="#1d3557"/>
+          <circle cx="68" cy="108" r="9" fill="#ffd23f"/>
+          <rect x="86" y="100" width="40" height="16" fill="#e63946"/>
+          <rect x="54" y="146" width="80" height="70" fill="#ffd23f"/>
+          <path d="M80 200 q-12-18 6-36 q0 14 10 18 q4-10 0-20 q22 16 8 38 z" fill="#e63946"/>
+          <path d="M60 240 v18 M94 240 v18 M128 240 v18" stroke-width="6"/>
+        </g>
+        <!-- bouée -->
+        <g class="buoy-spin">
+          <circle cx="270" cy="160" r="92" fill="#f8f9fa" stroke="#111" stroke-width="5"/>
+          <circle cx="270" cy="160" r="44" fill="#1d3557" stroke="#111" stroke-width="5"/>
+          <g fill="#e63946" stroke="#111" stroke-width="4">
+            <path d="M270 68 A92 92 0 0 1 335 95 L301 129 A44 44 0 0 0 270 116 Z"/>
+            <path d="M362 160 A92 92 0 0 1 335 225 L301 191 A44 44 0 0 0 314 160 Z"/>
+            <path d="M270 252 A92 92 0 0 1 205 225 L239 191 A44 44 0 0 0 270 204 Z"/>
+            <path d="M178 160 A92 92 0 0 1 205 95 L239 129 A44 44 0 0 0 226 160 Z"/>
+          </g>
+          <path d="M215 88 q55-30 110 0 M215 232 q55 30 110 0" fill="none" stroke="#ffd23f" stroke-width="6" stroke-dasharray="10 8"/>
+          <!-- clé à molette -->
+          <g transform="rotate(-38 270 160)">
+            <rect x="200" y="150" width="140" height="20" fill="#ffd23f" stroke="#111" stroke-width="4"/>
+            <path d="M338 136 h26 a6 6 0 0 1 6 6 v8 h-16 v20 h16 v8 a6 6 0 0 1 -6 6 h-26 z" fill="#ffd23f" stroke="#111" stroke-width="4"/>
+            <circle cx="212" cy="160" r="5" fill="#111"/>
+          </g>
+        </g>
+        <!-- tuyau -->
+        <path d="M154 120 h22" stroke="#111" stroke-width="10"/>
+        <path d="M154 120 h22" stroke="#ffd23f" stroke-width="4"/>
+      </svg>
+    </div>
+
+    <a class="tile t-phone" href="tel:+33698293498">
+      <small>Ligne directe · touchez pour appeler</small>
+      <span class="num">06 98 29 34 98</span>
+      <em>Dépannage : appelez pour connaître les disponibilités.</em>
+    </a>
+
+    <div class="tile t-labels">
+      <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+        <polygon points="50,4 61,16 77,12 80,28 95,36 88,50 95,64 80,72 77,88 61,84 50,96 39,84 23,88 20,72 5,64 12,50 5,36 20,28 23,12 39,16" fill="#ffd23f" stroke="#111" stroke-width="3"/>
+        <circle cx="50" cy="50" r="26" fill="#1d3557" stroke="#111" stroke-width="3"/>
+        <text x="50" y="56" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="17" fill="#fff">RGE</text>
+      </svg>
+      <div>
+        <h3>QualiPAC Chauffage + CET</h3>
+        <p>Entreprise qualifiée RGE pour l'installation de pompes à chaleur et de chauffe-eau thermodynamiques.</p>
+      </div>
+    </div>
+
+    <div class="tile t-zone">
+      <h3>Zone d'intervention</h3>
+      <p>La Rochelle et agglomération : du Vieux-Port aux Minimes, de Lagord à Aytré, jusqu'aux portes de l'île de Ré.</p>
+    </div>
+
+    <div class="tile t-flagkey">
+      <div class="flags"><i class="flag flag-n"></i><i class="flag flag-c"></i></div>
+      <p><b>N + C</b>« En détresse, besoin d'assistance » en code maritime. Chez nous, ça veut dire : appelez.</p>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-in">
+    <span>Chaudière gaz &amp; fioul</span><span>Pompe à chaleur</span><span>Climatisation</span><span>Chauffe-eau thermodynamique</span><span>Poêle &amp; insert bois</span><span>Plomberie</span>
+    <span>Chaudière gaz &amp; fioul</span><span>Pompe à chaleur</span><span>Climatisation</span><span>Chauffe-eau thermodynamique</span><span>Poêle &amp; insert bois</span><span>Plomberie</span>
+  </div>
+</div>
+
+<!-- CONFIANCE -->
+<div class="trust">
+  <div class="wrap">
+    <div class="trust-item"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" fill="#e63946" stroke="#111" stroke-width="3"/><path d="M14 25l7 7 13-15" fill="none" stroke="#fff" stroke-width="5"/></svg><div><b>QualiPAC Chauffage</b><span>Qualification RGE</span></div></div>
+    <div class="trust-item"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" fill="#1d3557" stroke="#111" stroke-width="3"/><path d="M14 25l7 7 13-15" fill="none" stroke="#ffd23f" stroke-width="5"/></svg><div><b>QualiPAC CET</b><span>Chauffe-eau thermodynamique</span></div></div>
+    <div class="trust-item"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c-8 0-14 6-14 14 0 11 14 26 14 26s14-15 14-26c0-8-6-14-14-14z" fill="#f8f9fa" stroke="#111" stroke-width="3"/><circle cx="24" cy="18" r="5" fill="#e63946" stroke="#111" stroke-width="3"/></svg><div><b>La Rochelle</b><span>et son agglomération</span></div></div>
+    <div class="trust-item"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" fill="#f8f9fa" stroke="#111" stroke-width="3"/><path d="M4 10l20 16 20-16" fill="none" stroke="#111" stroke-width="3"/></svg><div><b>Devis</b><span>par téléphone ou e-mail</span></div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="tag">Nos interventions</span><h2>Six fronts,<br>un seul numéro</h2></div>
+      <p>Du chauffage à l'eau chaude en passant par la plomberie : un interlocuteur unique pour les installations, l'entretien et les pannes de votre logement.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc rv"><span class="num">01</span><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#111" stroke-width="3"><rect x="10" y="4" width="28" height="40" fill="#fff"/><rect x="15" y="9" width="18" height="8" fill="#1d3557"/><path d="M22 36q-5-6 1-12 0 5 4 6 1-4 0-7 7 6 1 13z" fill="#ffd23f"/></svg></div><h3>Chaudière gaz ou fioul</h3><p>Installation, remplacement par un modèle à condensation, entretien annuel et dépannage de votre chaudière.</p></article>
+      <article class="svc rv"><span class="num">02</span><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#111" stroke-width="3"><rect x="4" y="10" width="40" height="28" fill="#fff"/><circle cx="18" cy="24" r="9"/><path d="M18 15v18M9 24h18M12 18l12 12M24 18L12 30" stroke-width="2"/><path d="M32 16h8M32 22h8M32 28h8"/></svg></div><h3>Pompe à chaleur</h3><p>Pompe à chaleur air-eau ou air-air, dimensionnée pour votre maison et pensée pour le climat océanique.</p></article>
+      <article class="svc rv"><span class="num">03</span><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#111" stroke-width="3"><rect x="4" y="10" width="40" height="16" fill="#fff"/><path d="M8 20h32"/><path d="M12 32l-2 8M24 32v8M36 32l2 8" stroke="#1d3557"/></svg></div><h3>Climatisation</h3><p>Pose de climatiseurs réversibles pour garder le frais l'été et un appoint de chaleur à la mi-saison.</p></article>
+      <article class="svc rv"><span class="num">04</span><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#111" stroke-width="3"><rect x="13" y="4" width="22" height="40" rx="11" fill="#fff"/><path d="M24 14q-6 7 0 12 6-5 0-12z" fill="#1d3557"/><path d="M18 34h12"/></svg></div><h3>Chauffe-eau thermodynamique</h3><p>Un ballon qui puise les calories de l'air pour chauffer votre eau sanitaire, installé dans les règles QualiPAC CET.</p></article>
+      <article class="svc rv"><span class="num">05</span><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#111" stroke-width="3"><path d="M20 4h8v8" /><rect x="8" y="12" width="32" height="30" fill="#fff"/><rect x="14" y="18" width="20" height="16" fill="#111"/><path d="M24 32q-6-5 0-12 1 5 4 6-1 4-4 6z" fill="#e63946" stroke="#e63946" stroke-width="1"/><path d="M8 42h32" stroke-width="4"/></svg></div><h3>Poêle ou insert bois</h3><p>Pose et raccordement de poêles et d'inserts à bois pour une chaleur douce dans le séjour.</p></article>
+      <article class="svc dark rv"><span class="num">06</span><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#111" stroke-width="3"><path d="M6 14h18v10h10v18" fill="none" stroke-width="6" stroke="#111"/><path d="M6 14h18v10h10v18" fill="none" stroke-width="2" stroke="#fff"/><path d="M34 30q-4 6 0 9 4-3 0-9z" fill="#a8dadc"/></svg></div><h3>Plomberie</h3><p>Fuites, robinetterie, sanitaires, réseaux d'eau : les petites et grosses urgences de la maison.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI -->
+<section class="why" id="pourquoi">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="tag">Pourquoi nous appeler</span><h2>Ce qui compte<br>quand ça casse</h2></div></div>
+    <div class="why-grid">
+      <div class="why-card rv"><span class="k">A</span><h3>Qualifié RGE</h3><p>Les labels QualiPAC Chauffage et QualiPAC CET encadrent nos installations de pompes à chaleur et de chauffe-eau.</p></div>
+      <div class="why-card rv"><span class="k">B</span><h3>Un seul numéro</h3><p>Vous parlez directement à l'artisan : pas de standard, pas d'intermédiaire, une réponse claire.</p></div>
+      <div class="why-card rv"><span class="k">C</span><h3>Multi-énergies</h3><p>Gaz, fioul, électricité, bois : on vous conseille l'équipement adapté à votre logement, sans parti pris.</p></div>
+      <div class="why-card rv"><span class="k">D</span><h3>Conditions locales</h3><p>Air salin, humidité, vent d'ouest : on en tient compte dans le choix et l'emplacement du matériel.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉTAPES -->
+<section class="steps" id="etapes">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="tag">Comment ça se passe</span><h2>Du signal<br>au retour au calme</h2></div></div>
+    <div class="steps-row rv">
+      <div class="step"><div class="n">01</div><h3>Le signal</h3><p>Vous appelez ou écrivez : vous décrivez la panne ou le projet, on fixe ensemble un créneau.</p></div>
+      <div class="step"><div class="n">02</div><h3>Le diagnostic</h3><p>Sur place, on examine l'installation et on vous explique clairement la situation.</p></div>
+      <div class="step"><div class="n">03</div><h3>Le devis</h3><p>Un devis détaillé et gratuit, à valider avant tout travaux d'installation ou de remplacement.</p></div>
+      <div class="step"><div class="n">04</div><h3>L'intervention</h3><p>Réparation ou pose, mise en service, explications d'usage : vous repartez au chaud.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section class="about" id="apropos">
+  <div class="wrap about-grid">
+    <div class="rv">
+      <span class="tag">À propos</span>
+      <h2>Le dépanneur<br>du bord de mer</h2>
+      <p>SOS Plomberie Chauffage intervient à La Rochelle et dans son agglomération pour tout ce qui chauffe et tout ce qui coule dans la maison.</p>
+      <p>L'entreprise est qualifiée RGE QualiPAC Chauffage et QualiPAC CET : pompes à chaleur, climatisation et chauffe-eau thermodynamiques font partie de son quotidien, aux côtés des chaudières gaz ou fioul, des poêles et inserts bois et de la plomberie.</p>
+      <p>Maison charentaise en pierre ou appartement face à l'océan : chaque intervention est pensée pour durer malgré les embruns.</p>
+    </div>
+    <div class="about-card rv">
+      <dl>
+        <dt>Entreprise</dt><dd>SOS Plomberie Chauffage</dd>
+        <dt>Secteur</dt><dd>La Rochelle et agglomération</dd>
+        <dt>Labels</dt><dd>RGE QualiPAC Chauffage, QualiPAC CET</dd>
+        <dt>Téléphone</dt><dd><a href="tel:+33698293498">06 98 29 34 98</a></dd>
+        <dt>E-mail</dt><dd><a href="mailto:sospbch@gmail.com">sospbch@gmail.com</a></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- RÉALISATIONS -->
+<section class="works" id="realisations">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="tag">Types d'installations</span><h2>Ce qu'on<br>installe</h2></div><p>Illustrations des équipements que nous posons et entretenons couramment.</p></div>
+    <div class="works-grid">
+      <figure class="work rv"><div class="pic"><svg viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="#a8dadc"/><rect x="20" y="40" width="110" height="80" fill="#f8f9fa" stroke="#111" stroke-width="3"/><path d="M14 44l61-34 61 34" fill="#e63946" stroke="#111" stroke-width="3"/><rect x="138" y="88" width="50" height="34" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="155" cy="105" r="11" fill="#1d3557" stroke="#111" stroke-width="3"/><path d="M172 96h10M172 104h10M172 112h10" stroke="#111" stroke-width="2"/><path d="M130 105h8" stroke="#111" stroke-width="4"/><rect x="40" y="70" width="24" height="24" fill="#ffd23f" stroke="#111" stroke-width="3"/><rect x="84" y="80" width="24" height="40" fill="#1d3557" stroke="#111" stroke-width="3"/><rect x="0" y="122" width="200" height="28" fill="#1d3557"/></svg></div><figcaption class="cap"><h3>PAC air-eau</h3><p>Unité extérieure et module hydraulique.</p></figcaption></figure>
+      <figure class="work rv"><div class="pic"><svg viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="#ffd23f"/><rect x="70" y="14" width="60" height="100" fill="#f8f9fa" stroke="#111" stroke-width="3"/><rect x="80" y="24" width="40" height="18" fill="#1d3557" stroke="#111" stroke-width="3"/><circle cx="100" cy="72" r="16" fill="#e63946" stroke="#111" stroke-width="3"/><path d="M80 114v20M100 114v20M120 114v20" stroke="#111" stroke-width="5"/><path d="M0 140h200" stroke="#111" stroke-width="4"/></svg></div><figcaption class="cap"><h3>Chaudière condensation</h3><p>Remplacement d'un ancien générateur.</p></figcaption></figure>
+      <figure class="work rv"><div class="pic"><svg viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="#f8f9fa"/><rect x="74" y="10" width="52" height="124" rx="26" fill="#fff" stroke="#111" stroke-width="3"/><rect x="74" y="10" width="52" height="30" rx="14" fill="#1d3557" stroke="#111" stroke-width="3"/><path d="M86 22h28" stroke="#ffd23f" stroke-width="4"/><path d="M100 70q-12 14 0 26 12-12 0-26z" fill="#e63946" stroke="#111" stroke-width="3"/><path d="M0 138h200" stroke="#111" stroke-width="4"/></svg></div><figcaption class="cap"><h3>Chauffe-eau thermo</h3><p>Ballon sur pied en cellier ou garage.</p></figcaption></figure>
+      <figure class="work rv"><div class="pic"><svg viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="#e63946"/><rect x="92" y="0" width="16" height="36" fill="#111"/><rect x="60" y="36" width="80" height="90" fill="#1d3557" stroke="#111" stroke-width="3"/><rect x="72" y="50" width="56" height="48" fill="#111" stroke="#f8f9fa" stroke-width="3"/><path d="M100 94q-16-12 0-34 4 12 10 14-2 14-10 20z" fill="#ffd23f"/><path d="M78 94h44" stroke="#a8682a" stroke-width="6"/><rect x="50" y="126" width="100" height="10" fill="#f8f9fa" stroke="#111" stroke-width="3"/></svg></div><figcaption class="cap"><h3>Poêle à bois</h3><p>Pose et raccordement du conduit.</p></figcaption></figure>
+    </div>
+    <div class="price rv"><b>Tarifs : sur devis</b><p>Chaque logement est différent : le prix dépend de l'équipement, de l'accès et des travaux annexes. Le devis est établi après échange ou visite, sans engagement.</p><a class="btn btn-navy" href="#contact">Demander mon devis</a></div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section class="reviews" id="avis">
+  <div class="wrap">
+    <div class="rev-box rv">
+      <svg viewBox="0 0 110 110" aria-hidden="true"><rect x="6" y="6" width="98" height="78" fill="#ffd23f" stroke="#111" stroke-width="4"/><path d="M28 84v22l22-22" fill="#ffd23f" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M28 34h54M28 52h36" stroke="#111" stroke-width="6"/></svg>
+      <div>
+        <span class="tag">Avis clients</span>
+        <h2>Vos avis apparaîtront ici</h2>
+        <p>Vous avez fait appel à SOS Plomberie Chauffage ? Votre retour aide vos voisins rochelais à choisir leur artisan. Les avis Google seront affichés ici dès la mise en ligne du site.</p>
+        <div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&amp;query=SOS+Plomberie+Chauffage+La+Rochelle" target="_blank" rel="noopener">Laisser un avis Google</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="tag">Questions fréquentes</span><h2>Vos questions,<br>nos réponses</h2></div></div>
+    <div class="faq-list">
+      <div class="qa rv"><button aria-expanded="false">L'entretien annuel de ma chaudière est-il obligatoire ?<span class="pm"></span></button><div class="ans"><div><p>Oui, l'entretien annuel est obligatoire pour les chaudières gaz, fioul et bois de 4 à 400 kW. Il permet de vérifier la sécurité, de régler la combustion et de prolonger la durée de vie de l'appareil. Une attestation vous est remise.</p></div></div></div>
+      <div class="qa rv"><button aria-expanded="false">Puis-je bénéficier d'aides pour une pompe à chaleur ?<span class="pm"></span></button><div class="ans"><div><p>Des aides comme MaPrimeRénov' ou les primes CEE peuvent, sous conditions (revenus, logement, équipement), réduire le coût d'une pompe à chaleur ou d'un chauffe-eau thermodynamique. Elles nécessitent une entreprise RGE : c'est notre cas avec QualiPAC. Nous vous indiquons les démarches à vérifier avant de signer.</p></div></div></div>
+      <div class="qa rv"><button aria-expanded="false">Intervenez-vous en dépannage ?<span class="pm"></span></button><div class="ans"><div><p>Oui. Les disponibilités varient selon la période et l'agenda : appelez le 06 98 29 34 98 pour connaître le délai d'intervention possible.</p></div></div></div>
+      <div class="qa rv"><button aria-expanded="false">Quels sont les délais pour une installation ?<span class="pm"></span></button><div class="ans"><div><p>Ils dépendent de l'équipement choisi, de la disponibilité du matériel et des éventuelles démarches d'aides. Un délai indicatif vous est communiqué avec le devis.</p></div></div></div>
+      <div class="qa rv"><button aria-expanded="false">Dans quelles communes intervenez-vous ?<span class="pm"></span></button><div class="ans"><div><p>À La Rochelle et dans son agglomération. Pour une commune voisine, n'hésitez pas à appeler : nous vous dirons si nous pouvons intervenir.</p></div></div></div>
+      <div class="qa rv"><button aria-expanded="false">Le devis est-il gratuit ?<span class="pm"></span></button><div class="ans"><div><p>Le devis pour une installation ou un remplacement est gratuit et sans engagement. Pour un dépannage, les conditions vous sont précisées au téléphone avant le déplacement.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="tag">Contact &amp; horaires</span><h2>Envoyez<br>le signal</h2></div><p>Un projet, une panne, une question : appelez ou décrivez votre besoin, on revient vers vous rapidement.</p></div>
+    <div class="contact-grid">
+      <div class="panel rv" id="horaires">
+        <h3>Horaires</h3>
+        <p class="note">Lundi–vendredi : sur rendez-vous · horaires à confirmer. Dépannage : appelez pour connaître les disponibilités.</p>
+        <table class="hours" id="hours">
+          <tr data-d="1"><td>Lundi</td><td>Sur rendez-vous</td></tr>
+          <tr data-d="2"><td>Mardi</td><td>Sur rendez-vous</td></tr>
+          <tr data-d="3"><td>Mercredi</td><td>Sur rendez-vous</td></tr>
+          <tr data-d="4"><td>Jeudi</td><td>Sur rendez-vous</td></tr>
+          <tr data-d="5"><td>Vendredi</td><td>Sur rendez-vous</td></tr>
+          <tr data-d="6"><td>Samedi</td><td>Fermé</td></tr>
+          <tr data-d="0"><td>Dimanche</td><td>Fermé</td></tr>
+        </table>
+        <div class="zone-box">
+          <p>Zone : La Rochelle et agglomération<br><a href="tel:+33698293498">06 98 29 34 98</a> · <a href="mailto:sospbch@gmail.com">sospbch@gmail.com</a></p>
+          <a class="btn btn-yellow" href="https://www.google.com/maps/search/?api=1&amp;query=La+Rochelle" target="_blank" rel="noopener">Itinéraire</a>
+        </div>
+      </div>
+      <form class="panel rv" id="form" novalidate>
+        <h3>Demande de devis</h3>
+        <div class="row">
+          <div><label for="n">Nom</label><input id="n" name="nom" autocomplete="name"></div>
+          <div><label for="t">Téléphone</label><input id="t" name="tel" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="row">
+          <div><label for="e">E-mail</label><input id="e" name="email" type="email" autocomplete="email"></div>
+          <div><label for="c">Commune</label><input id="c" name="commune" placeholder="La Rochelle, Lagord…"></div>
+        </div>
+        <label for="s">Votre besoin</label>
+        <select id="s" name="besoin">
+          <option>Dépannage</option><option>Chaudière gaz ou fioul</option><option>Pompe à chaleur / climatisation</option><option>Chauffe-eau thermodynamique</option><option>Poêle ou insert bois</option><option>Plomberie</option><option>Entretien</option>
+        </select>
+        <label for="m">Message</label>
+        <textarea id="m" name="message" placeholder="Décrivez votre situation…"></textarea>
+        <button class="btn btn-red" type="submit">Envoyer la demande</button>
+        <p class="form-msg" id="formMsg" role="status">Maquette de démonstration – le formulaire sera activé à la mise en ligne.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <span class="flags"><i class="flag flag-s"></i><i class="flag flag-o"></i><i class="flag flag-s"></i></span>
+      <p class="big">SOS Plomberie Chauffage</p>
+      <p>Plombier chauffagiste RGE QualiPAC Chauffage et QualiPAC CET à La Rochelle et dans l'agglomération.</p>
+    </div>
+    <div><h4>Coordonnées</h4><ul><li><a href="tel:+33698293498">06 98 29 34 98</a></li><li><a href="mailto:sospbch@gmail.com">sospbch@gmail.com</a></li><li>La Rochelle et agglomération</li></ul></div>
+    <div><h4>Horaires</h4><ul><li>Lundi–vendredi : sur rendez-vous</li><li>Horaires à confirmer</li><li>Dépannage : appelez pour connaître les disponibilités</li></ul></div>
+    <div><h4>Navigation</h4><ul><li><a href="#services">Services</a></li><li><a href="#pourquoi">Atouts</a></li><li><a href="#etapes">Étapes</a></li><li><a href="#realisations">Réalisations</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="fab" href="tel:+33698293498" aria-label="Appeler SOS Plomberie Chauffage"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
+
+<script>
+(function(){
+  var b=document.querySelector('.burger'),m=document.getElementById('menu');
+  function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');}
+  b.addEventListener('click',function(){set(!m.classList.contains('open'));});
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+  document.querySelectorAll('.qa button').forEach(function(btn){
+    btn.addEventListener('click',function(){var q=btn.parentNode,o=!q.classList.contains('open');q.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);});
+  });
+  var d=new Date().getDay(),r=document.querySelector('#hours tr[data-d="'+d+'"]');if(r)r.classList.add('today');
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('formMsg').classList.add('show');});
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('visible');});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target);}});},{threshold:.12});
+  els.forEach(function(e){io.observe(e);});
+})();
+</script>
+</body>
+</html>

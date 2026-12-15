@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fedair – chauffagiste pompe à chaleur à La Rochelle</title>
+<meta name="description" content="Fedair, à La Rochelle, Lagord et environs : pompe à chaleur géothermique et air-eau, chauffe-eau thermodynamique, chaudière gaz ou fioul. Installateur référencé Qualit'EnR.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lagon:#8fd3e8;
+  --sable:#fdf1d6;
+  --corail:#ff9e8a;
+  --menthe:#b8ecd0;
+  --nuit:#243a5e;
+  --blanc:#ffffff;
+  --lagon-pale:#e4f5fa;
+  --corail-pale:#ffe9e3;
+  --menthe-pale:#e9f9f0;
+  --sable-fonce:#f6e2b6;
+  --texte-doux:#465a7a;
+  --f-titre:"Fredoka", "Trebuchet MS", sans-serif;
+  --f-texte:"Nunito", system-ui, sans-serif;
+  --nav-h:72px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{margin:0;font-family:var(--f-texte);font-size:17px;line-height:1.65;color:var(--nuit);background:var(--sable);overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--f-titre);line-height:1.12;margin:0;font-weight:600}
+p{margin:0 0 1em}
+svg{max-width:100%}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* boutons pilule */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;font-family:var(--f-titre);font-weight:600;font-size:1.08rem;padding:.9em 1.6em;border-radius:999px;border:0;text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s,background .25s;position:relative}
+.btn svg{width:22px;height:22px;flex:none}
+.btn:hover{transform:translateY(-4px) scale(1.03)}
+.btn-corail{background:var(--corail);color:var(--nuit);box-shadow:0 10px 24px -8px rgba(255,120,95,.7),inset 0 -4px 0 rgba(36,58,94,.12)}
+.btn-corail:hover{box-shadow:0 16px 30px -8px rgba(255,120,95,.8),inset 0 -4px 0 rgba(36,58,94,.12)}
+.btn-blanc{background:var(--blanc);color:var(--nuit);box-shadow:0 10px 24px -10px rgba(36,58,94,.35),inset 0 0 0 2.5px var(--lagon)}
+.btn-blanc:hover{background:var(--lagon-pale)}
+.btn-nuit{background:var(--nuit);color:var(--blanc);box-shadow:0 10px 24px -10px rgba(36,58,94,.6)}
+.btn-nuit:hover{background:#2f4b78}
+
+/* nav */
+.nav{position:fixed;top:10px;left:0;right:0;z-index:60;pointer-events:none}
+.nav-in{pointer-events:auto;height:calc(var(--nav-h) - 10px);display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;padding:0 8px 0 14px;box-shadow:0 10px 30px -14px rgba(36,58,94,.45)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:42px;height:42px;flex:none}
+.logo b{font-family:var(--f-titre);font-weight:700;font-size:1.35rem;line-height:1;letter-spacing:.02em}
+.logo small{display:block;font-size:.72rem;font-weight:700;color:var(--texte-doux)}
+.menu{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
+.menu a{display:block;padding:.5em .85em;border-radius:999px;font-weight:700;font-size:.93rem;text-decoration:none;transition:background .2s}
+.menu a:hover{background:var(--lagon-pale)}
+.menu .menu-cta a{background:var(--corail);margin-left:6px;font-family:var(--f-titre);font-weight:600}
+.menu .menu-cta a:hover{background:var(--menthe)}
+.burger{display:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--lagon);cursor:pointer;position:relative;flex:none}
+.burger span{position:absolute;left:13px;right:13px;height:3px;border-radius:3px;background:var(--nuit);transition:transform .3s,opacity .3s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:22.5px}.burger span:nth-child(3){top:30px}
+.burger[aria-expanded="true"]{background:var(--corail)}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;padding:calc(var(--nav-h) + 40px) 0 0;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#dff3fa 0%,#eef8f6 45%,var(--sable) 100%)}
+.nuage{position:absolute;z-index:-1;opacity:.95;animation:derive 38s linear infinite}
+.nuage.n1{top:110px;left:-8%;width:190px}
+.nuage.n2{top:200px;left:62%;width:140px;animation-duration:52s;animation-delay:-20s}
+.nuage.n3{top:70px;left:30%;width:110px;animation-duration:46s;animation-delay:-8s}
+@keyframes derive{from{transform:translateX(0)}to{transform:translateX(18vw)}}
+.blob{position:absolute;z-index:-1}
+.blob.b1{width:520px;top:-120px;right:-160px}
+.blob.b2{width:380px;bottom:120px;left:-140px}
+.blob path{animation:ondule 12s ease-in-out infinite alternate}
+@keyframes ondule{0%{d:path("M421,307Q395,414,288,440Q181,466,112,383Q43,300,90,196Q137,92,256,70Q375,48,411,174Q447,300,421,307Z")}100%{d:path("M436,300Q382,400,282,429Q182,458,104,379Q26,300,86,200Q146,100,250,82Q354,64,421,182Q488,300,436,300Z")}}
+.mouette{position:absolute;z-index:-1;width:44px;animation:plane 9s ease-in-out infinite}
+.mouette.m1{top:150px;left:16%}
+.mouette.m2{top:120px;left:78%;width:34px;animation-delay:-4s}
+.mouette.m3{top:230px;left:86%;width:26px;animation-delay:-2s}
+@keyframes plane{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-12px)}}
+
+.hero-top{text-align:center;position:relative}
+.pastille{display:inline-flex;align-items:center;gap:8px;background:var(--blanc);border-radius:999px;padding:6px 16px 6px 8px;font-weight:800;font-size:.86rem;box-shadow:0 6px 18px -10px rgba(36,58,94,.5)}
+.pastille i{width:24px;height:24px;border-radius:50%;background:var(--menthe);display:grid;place-items:center;font-style:normal}
+.pastille i svg{width:14px;height:14px}
+
+.geant-zone{position:relative;margin:clamp(70px,11vw,150px) auto 0;width:fit-content;max-width:100%}
+.geant{font-family:var(--f-titre);font-weight:700;font-size:clamp(5.2rem,21vw,19rem);line-height:.82;letter-spacing:.01em;margin:0;display:flex;justify-content:center;position:relative;z-index:2}
+.geant span{display:inline-block;color:var(--c);-webkit-text-stroke:.022em var(--nuit);paint-order:stroke fill;text-shadow:.045em .055em 0 var(--o);transition:transform .35s cubic-bezier(.3,1.6,.5,1);animation:flotte 5s ease-in-out infinite;animation-delay:var(--d)}
+.geant span:hover{transform:translateY(-.08em) rotate(-5deg)}
+@keyframes flotte{0%,100%{translate:0 0}50%{translate:0 -.03em}}
+.voilier{position:absolute;z-index:3;width:clamp(80px,17vw,230px);left:3%;bottom:96%;transform-origin:50% 100%;animation:tangue 5s ease-in-out infinite}
+@keyframes tangue{0%,100%{rotate:-3deg}50%{rotate:4deg}}
+.pac-hero{position:absolute;z-index:3;width:clamp(92px,18vw,250px);right:1%;bottom:93%}
+.pac-hero .bouffee{animation:bouffee 2.6s ease-out infinite;transform-box:fill-box;transform-origin:left center}
+.pac-hero .bouffee:nth-of-type(2){animation-delay:.85s}
+.pac-hero .bouffee:nth-of-type(3){animation-delay:1.7s}
+@keyframes bouffee{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(46px,-18px) scale(1.25)}}
+.pac-hero .helice{transform-box:fill-box;transform-origin:center;animation:tourne 1.8s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.orbite{position:absolute;z-index:1;inset:-14% -6%;pointer-events:none;animation:tourne 30s linear infinite}
+.orbite i{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff 0 18%,rgba(255,255,255,.35) 19% 45%,rgba(143,211,232,.55) 70%,rgba(143,211,232,.25));box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}
+.orbite i:nth-child(1){width:34px;height:34px;top:2%;left:48%}
+.orbite i:nth-child(2){width:20px;height:20px;top:48%;left:-1%}
+.orbite i:nth-child(3){width:26px;height:26px;bottom:2%;left:30%}
+.orbite i:nth-child(4){width:16px;height:16px;top:40%;right:0}
+.orbite i:nth-child(5){width:42px;height:42px;bottom:8%;right:14%}
+.vague-lettres{position:absolute;z-index:4;left:50%;width:130vw;transform:translateX(-50%);bottom:-6%;height:34%;pointer-events:none}
+.vague-lettres svg{width:100%;height:100%;display:block}
+.vague-lettres .v1{animation:houle 6s ease-in-out infinite alternate}
+.vague-lettres .v2{animation:houle 7.5s ease-in-out infinite alternate-reverse}
+@keyframes houle{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+
+.hero-bas{position:relative;z-index:5;background:var(--sable);padding:34px 0 70px;margin-top:-2px}
+.hero-bas-in{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.accroche{font-family:var(--f-titre);font-weight:600;font-size:clamp(1.6rem,3.2vw,2.5rem);line-height:1.15;margin:0 0 14px}
+.accroche em{font-style:normal;background:linear-gradient(transparent 58%,var(--menthe) 58% 92%,transparent 92%);padding:0 .1em}
+.hero-txt{font-size:1.08rem;color:var(--texte-doux);max-width:56ch}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-start}
+.hero-carte{background:var(--blanc);border-radius:32px;padding:24px 26px;box-shadow:0 20px 40px -24px rgba(36,58,94,.45);position:relative}
+.hero-carte h2{font-size:1.15rem;margin-bottom:10px}
+.hero-carte ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:9px}
+.hero-carte li{display:flex;align-items:center;gap:10px;font-weight:700}
+.hero-carte li b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
+.hero-carte li b svg{width:17px;height:17px}
+
+/* bandeau confiance */
+.confiance{background:var(--nuit);color:var(--blanc);padding:22px 0;position:relative}
+.confiance-in{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 18px}
+.puce{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:999px;padding:9px 18px 9px 9px;font-weight:700;font-size:.95rem}
+.puce i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+.puce i svg{width:19px;height:19px}
+.puce a{color:var(--blanc);text-decoration:none}
+.puce a:hover{text-decoration:underline}
+
+/* sections */
+section{position:relative}
+.sec{padding:96px 0}
+.sur-titre{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-titre);font-weight:600;font-size:.95rem;background:var(--blanc);border-radius:999px;padding:5px 14px;margin-bottom:14px;box-shadow:0 5px 14px -8px rgba(36,58,94,.4)}
+.sur-titre::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--corail)}
+.titre{font-size:clamp(2rem,4.4vw,3.2rem);margin-bottom:16px}
+.intro{font-size:1.08rem;color:var(--texte-doux);max-width:62ch}
+.entete{margin-bottom:46px}
+.entete.centre{text-align:center}
+.entete.centre .intro{margin-inline:auto}
+
+.vague-sep{display:block;width:100%;height:60px}
+
+/* services */
+.services{background:var(--blanc)}
+.grille-services{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.grille-services>*{grid-column:span 2}
+.grille-services>:nth-child(n+4){grid-column:span 3}
+.carte-service{background:var(--fond);border-radius:30px;padding:28px 24px 26px;transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .35s;position:relative;overflow:hidden}
+.carte-service::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.45);right:-40px;top:-40px;transition:transform .5s}
+.carte-service:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 24px 40px -24px rgba(36,58,94,.5)}
+.carte-service:hover::after{transform:scale(1.5)}
+.ico{width:78px;height:78px;border-radius:50%;background:var(--blanc);display:grid;place-items:center;margin-bottom:16px;position:relative;z-index:1}
+.ico svg{width:52px;height:52px}
+.carte-service h3{font-size:1.3rem;margin-bottom:8px;position:relative;z-index:1}
+.carte-service p{margin:0;color:#3a4d6c;position:relative;z-index:1}
+
+/* pourquoi */
+.pourquoi{background:var(--lagon-pale)}
+.grille-atouts{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.atout{background:var(--blanc);border-radius:28px;padding:26px 22px;text-align:center;transition:transform .3s}
+.atout:hover{transform:translateY(-6px)}
+.atout .rond{width:84px;height:84px;margin:0 auto 14px;border-radius:46% 54% 52% 48%/55% 45% 55% 45%;display:grid;place-items:center;animation:respire 6s ease-in-out infinite}
+.atout .rond svg{width:46px;height:46px}
+@keyframes respire{0%,100%{border-radius:46% 54% 52% 48%/55% 45% 55% 45%}50%{border-radius:56% 44% 42% 58%/45% 57% 43% 55%}}
+.atout h3{font-size:1.2rem;margin-bottom:6px}
+.atout p{margin:0;color:var(--texte-doux);font-size:.98rem}
+
+/* étapes */
+.etapes{background:var(--sable)}
+.liste-etapes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+.liste-etapes::before{content:"";position:absolute;top:36px;left:8%;right:8%;height:4px;background:repeating-linear-gradient(90deg,var(--lagon) 0 14px,transparent 14px 26px);border-radius:4px}
+.etape{position:relative;text-align:center;padding:0 6px}
+.etape .num{width:72px;height:72px;margin:0 auto 16px;border-radius:50%;background:var(--blanc);display:grid;place-items:center;font-family:var(--f-titre);font-weight:700;font-size:2rem;position:relative;box-shadow:0 0 0 8px var(--sable),0 12px 24px -10px rgba(36,58,94,.4)}
+.etape:nth-child(1) .num{background:var(--lagon)}
+.etape:nth-child(2) .num{background:var(--menthe)}
+.etape:nth-child(3) .num{background:var(--corail)}
+.etape:nth-child(4) .num{background:var(--blanc)}
+.etape h3{font-size:1.2rem;margin-bottom:6px}
+.etape p{color:var(--texte-doux);font-size:.98rem;margin:0}
+
+/* à propos */
+.apropos{background:var(--blanc)}
+.apropos-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.hublot{position:relative;aspect-ratio:1;max-width:440px;margin-inline:auto;width:100%}
+.hublot svg{width:100%;height:100%}
+.apropos p{color:#3a4d6c}
+.etiquettes{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.etiquettes span{background:var(--lagon-pale);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.9rem}
+
+/* réalisations */
+.realis{background:var(--menthe-pale)}
+.galerie{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.tableau{background:var(--blanc);border-radius:30px;overflow:hidden;transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .35s}
+.tableau:hover{transform:translateY(-8px) rotate(.8deg);box-shadow:0 26px 40px -26px rgba(36,58,94,.55)}
+.tableau svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.tableau div{padding:16px 20px 20px}
+.tableau h3{font-size:1.1rem;margin-bottom:4px}
+.tableau p{margin:0;font-size:.93rem;color:var(--texte-doux)}
+.tarif{margin-top:34px;background:var(--nuit);color:var(--blanc);border-radius:32px;padding:28px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.tarif h3{font-size:1.5rem;margin-bottom:4px}
+.tarif p{margin:0;color:#d6e3f2}
+.tarif .prix{font-family:var(--f-titre);font-weight:600;font-size:1.25rem;background:var(--corail);color:var(--nuit);border-radius:999px;padding:.45em 1.1em}
+
+/* avis */
+.avis{background:var(--sable)}
+.avis-bloc{background:var(--blanc);border-radius:36px;padding:44px 36px;text-align:center;max-width:780px;margin-inline:auto;position:relative;overflow:hidden}
+.avis-bloc .bulles-avis{position:absolute;inset:0;pointer-events:none}
+.etoiles{display:flex;justify-content:center;gap:8px;margin:0 0 18px}
+.etoiles svg{width:38px;height:38px}
+.avis-bloc h3{font-size:1.6rem;margin-bottom:10px}
+.avis-bloc p{color:var(--texte-doux);max-width:54ch;margin:0 auto 22px}
+
+/* faq */
+.faq{background:var(--blanc)}
+.faq-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:start}
+.faq-liste{display:grid;gap:14px}
+.faq-item{background:var(--lagon-pale);border-radius:26px;overflow:hidden;transition:background .25s}
+.faq-item.ouvert{background:var(--menthe-pale)}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:0;padding:18px 22px;font-family:var(--f-titre);font-weight:600;font-size:1.1rem;color:var(--nuit);text-align:left;cursor:pointer}
+.faq-q .plus{width:36px;height:36px;border-radius:50%;background:var(--blanc);flex:none;position:relative;transition:transform .3s,background .3s}
+.faq-q .plus::before,.faq-q .plus::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:3px;border-radius:2px;background:var(--nuit);transform:translate(-50%,-50%)}
+.faq-q .plus::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
+.faq-item.ouvert .plus{background:var(--corail);transform:rotate(180deg)}
+.faq-item.ouvert .plus::after{transform:translate(-50%,-50%) rotate(0)}
+.faq-r{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.faq-item.ouvert .faq-r{grid-template-rows:1fr}
+.faq-r>div{overflow:hidden}
+.faq-r p{padding:0 22px 20px;margin:0;color:#3a4d6c}
+
+/* horaires */
+.horaires{background:var(--lagon-pale)}
+.hor-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.boite{background:var(--blanc);border-radius:32px;padding:30px}
+.boite h3{font-size:1.4rem;margin-bottom:6px}
+.note-h{font-size:.9rem;color:var(--texte-doux);margin-bottom:16px}
+.table-h{width:100%;border-collapse:separate;border-spacing:0 6px}
+.table-h td{padding:9px 14px;background:var(--sable);font-weight:600}
+.table-h td:first-child{border-radius:999px 0 0 999px;font-weight:800}
+.table-h td:last-child{border-radius:0 999px 999px 0;text-align:right}
+.table-h tr.aujourdhui td{background:var(--corail)}
+.table-h tr.aujourdhui td:first-child::after{content:" · aujourd'hui";font-weight:700;font-size:.82rem}
+.zone-carte{border-radius:24px;overflow:hidden;margin:16px 0 20px;background:var(--lagon-pale)}
+.zone-carte svg{display:block;width:100%;height:auto}
+.adr{font-weight:700;margin-bottom:4px}
+
+/* contact */
+.contact{background:var(--sable)}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.coord{display:grid;gap:14px;margin-top:24px}
+.coord a,.coord div{display:flex;align-items:center;gap:14px;background:var(--blanc);border-radius:999px;padding:10px 20px 10px 10px;text-decoration:none;font-weight:700;transition:transform .25s;word-break:break-word}
+.coord a:hover{transform:translateX(6px)}
+.coord i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.coord i svg{width:22px;height:22px}
+.coord small{display:block;font-weight:600;color:var(--texte-doux);font-size:.8rem}
+.form{background:var(--blanc);border-radius:36px;padding:34px;box-shadow:0 24px 50px -30px rgba(36,58,94,.5)}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.champ{display:flex;flex-direction:column;gap:6px}
+.champ.large{grid-column:1/-1}
+.champ label{font-weight:800;font-size:.92rem}
+.champ input,.champ select,.champ textarea{font:inherit;font-size:1rem;color:var(--nuit);background:var(--lagon-pale);border:2px solid transparent;border-radius:20px;padding:12px 16px;transition:border-color .2s,background .2s;width:100%}
+.champ textarea{min-height:130px;resize:vertical;border-radius:24px}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-color:var(--lagon);background:var(--blanc)}
+.form .btn{margin-top:20px;width:100%}
+.msg-form{display:none;margin-top:16px;background:var(--menthe);border-radius:20px;padding:14px 18px;font-weight:700}
+.msg-form.vu{display:block}
+
+/* footer */
+footer{background:var(--nuit);color:#e3ecf7;padding:70px 0 0;position:relative}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:34px;padding-bottom:44px}
+footer h4{font-size:1.15rem;color:var(--blanc);margin-bottom:14px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{color:#e3ecf7;text-decoration:none}
+footer a:hover{color:var(--lagon);text-decoration:underline}
+.foot-logo{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.foot-logo b{font-family:var(--f-titre);font-size:1.6rem;color:var(--blanc)}
+.demo{background:#1b2d4a;color:#c9d6e8;text-align:center;font-size:.85rem;padding:14px 16px 16px}
+
+/* appel flottant */
+.appel-flottant{display:none;position:fixed;right:16px;bottom:16px;z-index:70;width:62px;height:62px;border-radius:50%;background:var(--corail);color:var(--nuit);place-items:center;box-shadow:0 12px 26px -8px rgba(36,58,94,.6)}
+.appel-flottant svg{width:28px;height:28px}
+.appel-flottant::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--corail);animation:onde 2s ease-out infinite}
+@keyframes onde{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+
+/* révélation */
+.anim{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.3,1.3,.5,1)}
+.anim.visible{opacity:1;transform:none}
+
+@media (max-width:1060px){
+  .grille-atouts,.galerie{grid-template-columns:repeat(2,1fr)}
+  .grille-services{grid-template-columns:repeat(2,1fr)}
+  .grille-services>*,.grille-services>:nth-child(n+4){grid-column:span 1}
+  .grille-services>:last-child{grid-column:1/-1}
+  .liste-etapes{grid-template-columns:repeat(2,1fr);row-gap:36px}
+  .liste-etapes::before{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .burger{display:block}
+  .menu{position:fixed;top:calc(var(--nav-h) + 6px);left:16px;right:16px;flex-direction:column;align-items:stretch;gap:4px;background:var(--blanc);border-radius:30px;padding:14px;box-shadow:0 24px 50px -20px rgba(36,58,94,.55);opacity:0;visibility:hidden;transform:translateY(-12px) scale(.98);transition:opacity .25s,transform .25s,visibility .25s}
+  .menu.ouvert{opacity:1;visibility:visible;transform:none}
+  .menu a{padding:.8em 1.1em;font-size:1.05rem}
+  .menu .menu-cta a{margin:6px 0 0;text-align:center}
+  .hero-bas-in,.apropos-grid,.faq-grid,.hor-grid,.contact-grid{grid-template-columns:1fr}
+  .apropos-grid{gap:30px}
+  .hublot{max-width:320px}
+}
+@media (max-width:768px){
+  .appel-flottant{display:grid}
+  .demo{padding-bottom:92px}
+  .sec{padding:70px 0}
+  .champs{grid-template-columns:1fr}
+  .form{padding:24px 18px}
+  .boite{padding:24px 18px}
+  .avis-bloc{padding:34px 20px}
+  .tarif{padding:24px 22px}
+  .nuage.n1{width:120px}.nuage.n2{width:90px}.nuage.n3{width:80px}
+  .blob.b1{width:340px;right:-170px;top:-60px}
+  .hero-btns .btn{flex:1 1 100%}
+  .confiance .puce{font-size:.88rem}
+}
+@media (max-width:560px){
+  .grille-atouts,.galerie,.liste-etapes,.foot-grid,.grille-services{grid-template-columns:1fr}
+  .logo small{display:none}
+  .geant{font-size:clamp(4rem,22vw,8rem)}
+  .geant-zone{margin-top:96px}
+  .mouette.m2,.mouette.m3{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .anim{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- symboles réutilisés -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 3.5h3.2l1.6 4.2-2 1.4a11 11 0 0 0 7.1 7.1l1.4-2 4.2 1.6V19a2 2 0 0 1-2 2C10.5 21 3 13.5 3 5.5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m4 7 8 6 8-6"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></g></symbol>
+    <symbol id="i-devis" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></g></symbol>
+    <symbol id="i-label" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m9 14-2 7 5-2.5L17 21l-2-7"/><path d="m9.5 9 1.8 1.8L15 7.5"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-nuage" viewBox="0 0 120 60"><path fill="#fff" d="M22 56C9 56 2 48 2 39c0-10 8-17 18-17 2-11 12-19 24-19 10 0 19 6 22 15 3-2 7-3 11-3 11 0 20 8 21 18h2c9 0 16 6 16 12s-6 11-15 11z"/></symbol>
+    <symbol id="i-mouette" viewBox="0 0 50 20"><path fill="none" stroke="#243a5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M3 12c6-7 13-8 22 0 9-8 16-7 22 0"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#accueil" class="logo" aria-label="Fedair, retour en haut">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#8fd3e8"/><path d="M24 9v24H12z" fill="#fff"/><path d="M27 14v19h10z" fill="#ff9e8a"/><path d="M9 35c5 4 10 4 15 0 5 4 10 4 15 0" fill="none" stroke="#243a5e" stroke-width="3" stroke-linecap="round"/></svg>
+      <span><b>Fedair</b><small>Chauffage &amp; pompes à chaleur</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#realisations">Installations</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#horaires">Horaires</a></li>
+      <li class="menu-cta"><a href="#contact">Demander un devis</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <svg class="blob b1" viewBox="0 0 500 500" aria-hidden="true"><path fill="#b8ecd0" opacity=".55" d="M421,307Q395,414,288,440Q181,466,112,383Q43,300,90,196Q137,92,256,70Q375,48,411,174Q447,300,421,307Z"/></svg>
+  <svg class="blob b2" viewBox="0 0 500 500" aria-hidden="true"><path fill="#ff9e8a" opacity=".22" d="M421,307Q395,414,288,440Q181,466,112,383Q43,300,90,196Q137,92,256,70Q375,48,411,174Q447,300,421,307Z"/></svg>
+  <svg class="nuage n1" aria-hidden="true" viewBox="0 0 120 60"><use href="#i-nuage"/></svg>
+  <svg class="nuage n2" aria-hidden="true" viewBox="0 0 120 60"><use href="#i-nuage"/></svg>
+  <svg class="nuage n3" aria-hidden="true" viewBox="0 0 120 60"><use href="#i-nuage"/></svg>
+  <svg class="mouette m1" aria-hidden="true" viewBox="0 0 50 20"><use href="#i-mouette"/></svg>
+  <svg class="mouette m2" aria-hidden="true" viewBox="0 0 50 20"><use href="#i-mouette"/></svg>
+  <svg class="mouette m3" aria-hidden="true" viewBox="0 0 50 20"><use href="#i-mouette"/></svg>
+
+  <div class="wrap hero-top">
+    <span class="pastille"><i><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg></i>La Rochelle, Lagord et environs</span>
+
+    <div class="geant-zone">
+      <div class="orbite" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+      <!-- voilier posé sur les lettres -->
+      <svg class="voilier" viewBox="0 0 160 170" aria-hidden="true">
+        <path d="M80 8v128" stroke="#243a5e" stroke-width="4" stroke-linecap="round"/>
+        <path d="M84 14c30 26 44 62 46 104H84z" fill="#fff" stroke="#243a5e" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M84 52h38M84 86h44" stroke="#8fd3e8" stroke-width="5"/>
+        <path d="M76 30c-20 24-30 52-32 88h32z" fill="#ff9e8a" stroke="#243a5e" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M80 8l18 6-18 6z" fill="#ff9e8a" stroke="#243a5e" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M22 132h116c-6 16-22 26-40 26H58c-18 0-30-10-36-26z" fill="#243a5e"/>
+        <path d="M34 140h92" stroke="#fdf1d6" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 7"/>
+      </svg>
+
+      <!-- PAC souriante posée sur les lettres -->
+      <svg class="pac-hero" viewBox="0 0 200 150" aria-hidden="true">
+        <g>
+          <ellipse class="bouffee" cx="150" cy="50" rx="13" ry="9" fill="#fff" stroke="#8fd3e8" stroke-width="3"/>
+          <ellipse class="bouffee" cx="152" cy="68" rx="10" ry="7" fill="#fff" stroke="#b8ecd0" stroke-width="3"/>
+          <ellipse class="bouffee" cx="150" cy="86" rx="12" ry="8" fill="#fff" stroke="#8fd3e8" stroke-width="3"/>
+        </g>
+        <rect x="12" y="22" width="132" height="106" rx="24" fill="#fff" stroke="#243a5e" stroke-width="4"/>
+        <rect x="12" y="22" width="132" height="20" rx="10" fill="#b8ecd0" opacity=".8"/>
+        <circle cx="96" cy="78" r="34" fill="#e4f5fa" stroke="#243a5e" stroke-width="3.5"/>
+        <g class="helice"><path d="M96 78c0-18 12-22 16-14s-8 14-16 14zM96 78c-18 0-22-12-14-16s14 8 14 16zM96 78c0 18-12 22-16 14s8-14 16-14zM96 78c18 0 22 12 14 16s-14-8-14-16z" fill="#8fd3e8" stroke="#243a5e" stroke-width="2.5" stroke-linejoin="round"/><circle cx="96" cy="78" r="5" fill="#243a5e"/></g>
+        <circle cx="34" cy="62" r="5" fill="#243a5e"/>
+        <circle cx="52" cy="62" r="5" fill="#243a5e"/>
+        <path d="M33 78c5 8 16 8 21 0" fill="none" stroke="#243a5e" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="27" cy="74" r="5" fill="#ff9e8a" opacity=".8"/>
+        <circle cx="59" cy="74" r="5" fill="#ff9e8a" opacity=".8"/>
+        <rect x="28" y="128" width="18" height="10" rx="3" fill="#243a5e"/>
+        <rect x="110" y="128" width="18" height="10" rx="3" fill="#243a5e"/>
+      </svg>
+
+      <h1 class="geant" aria-label="Fedair">
+        <span style="--c:#8fd3e8;--o:#ff9e8a;--d:0s" aria-hidden="true">F</span><span style="--c:#b8ecd0;--o:#8fd3e8;--d:.3s" aria-hidden="true">E</span><span style="--c:#ff9e8a;--o:#b8ecd0;--d:.6s" aria-hidden="true">D</span><span style="--c:#ffffff;--o:#8fd3e8;--d:.9s" aria-hidden="true">A</span><span style="--c:#8fd3e8;--o:#ff9e8a;--d:1.2s" aria-hidden="true">I</span><span style="--c:#b8ecd0;--o:#ff9e8a;--d:1.5s" aria-hidden="true">R</span>
+      </h1>
+
+      <div class="vague-lettres" aria-hidden="true">
+        <svg viewBox="0 0 1000 120" preserveAspectRatio="none">
+          <path class="v1" d="M-60 52c60-26 110-26 170 0s110 26 170 0 110-26 170 0 110 26 170 0 110-26 170 0 110 26 170 0V140H-60z" fill="#8fd3e8" opacity=".65"/>
+          <path class="v2" d="M-60 74c60-22 110-22 170 0s110 22 170 0 110-22 170 0 110 22 170 0 110-22 170 0 110 22 170 0V140H-60z" fill="#fdf1d6"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bas">
+    <div class="wrap hero-bas-in">
+      <div>
+        <p class="accroche">Entre le port des Minimes et les longères de Lagord, on vous apporte <em>une chaleur douce comme l'air du large</em>.</p>
+        <p class="hero-txt">Pompe à chaleur air-eau ou géothermique, chauffe-eau thermodynamique, chaudière gaz ou fioul : Fedair conçoit et installe un chauffage adapté aux maisons rochelaises, à l'air salin et aux hivers humides de l'Atlantique.</p>
+        <div class="hero-btns">
+          <a class="btn btn-corail" href="tel:+33658827200"><svg aria-hidden="true"><use href="#i-tel"/></svg>Appeler le 06 58 82 72 00</a>
+          <a class="btn btn-blanc" href="#contact"><svg aria-hidden="true"><use href="#i-devis"/></svg>Demander un devis</a>
+        </div>
+      </div>
+      <div class="hero-carte">
+        <h2>Ce que Fedair installe</h2>
+        <ul>
+          <li><b style="background:var(--lagon)"><svg><use href="#i-check"/></svg></b>Pompe à chaleur air-eau</li>
+          <li><b style="background:var(--menthe)"><svg><use href="#i-check"/></svg></b>Pompe à chaleur géothermique</li>
+          <li><b style="background:var(--corail)"><svg><use href="#i-check"/></svg></b>Chauffe-eau thermodynamique</li>
+          <li><b style="background:var(--sable-fonce)"><svg><use href="#i-check"/></svg></b>Chaudière gaz ou fioul</li>
+        </ul>
+        <a class="btn btn-nuit" href="mailto:stephane.fedair@gmail.com" style="width:100%"><svg aria-hidden="true"><use href="#i-mail"/></svg>Écrire un e-mail</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="confiance" aria-label="Informations de confiance">
+  <div class="wrap confiance-in">
+    <span class="puce"><i style="background:var(--menthe);color:var(--nuit)"><svg><use href="#i-label"/></svg></i>Installateur référencé Qualit'EnR (pompes à chaleur, chauffe-eau thermodynamiques)</span>
+    <span class="puce"><i style="background:var(--lagon);color:var(--nuit)"><svg><use href="#i-pin"/></svg></i>La Rochelle, Lagord et environs</span>
+    <span class="puce"><i style="background:var(--corail);color:var(--nuit)"><svg><use href="#i-tel"/></svg></i><a href="tel:+33658827200">06 58 82 72 00</a></span>
+  </div>
+</div>
+
+<section class="sec services" id="services">
+  <div class="wrap">
+    <div class="entete centre anim">
+      <span class="sur-titre">Nos services</span>
+      <h2 class="titre">Du chaud, de l'eau chaude, et un peu d'air marin</h2>
+      <p class="intro">Fedair accompagne les particuliers de l'agglomération rochelaise pour remplacer ou moderniser leur chauffage, avec des solutions pensées pour le climat océanique.</p>
+    </div>
+    <div class="grille-services">
+      <article class="carte-service anim" style="--fond:var(--lagon-pale)">
+        <div class="ico"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="6" y="14" width="40" height="32" rx="8" fill="#8fd3e8" stroke="#243a5e" stroke-width="2.5"/><circle cx="30" cy="30" r="10" fill="#fff" stroke="#243a5e" stroke-width="2.5"/><path d="M30 30c0-6 4-7 5-4s-3 4-5 4zm0 0c0 6-4 7-5 4s3-4 5-4z" fill="#243a5e"/><path d="M50 22c4 2 4 6 0 8m0 4c4 2 4 6 0 8" fill="none" stroke="#ff9e8a" stroke-width="2.5" stroke-linecap="round"/><path d="M12 46v4m28-4v4" stroke="#243a5e" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+        <h3>Pompe à chaleur air-eau</h3>
+        <p>Elle puise les calories de l'air extérieur pour alimenter radiateurs ou plancher chauffant. Un bon choix pour remplacer une vieille chaudière.</p>
+      </article>
+      <article class="carte-service anim" style="--fond:var(--menthe-pale)">
+        <div class="ico"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 24h44" stroke="#243a5e" stroke-width="2.5" stroke-linecap="round"/><path d="M8 24h44v28H8z" fill="#f6e2b6"/><path d="M16 24v22c0 4 6 4 6 0V24m8 0v22c0 4 6 4 6 0V24m8 0v20" fill="none" stroke="#ff9e8a" stroke-width="2.5" stroke-linecap="round"/><path d="M14 24 22 12h16l8 12" fill="#b8ecd0" stroke="#243a5e" stroke-width="2.5" stroke-linejoin="round"/><rect x="26" y="16" width="8" height="8" fill="#fff" stroke="#243a5e" stroke-width="2"/></svg></div>
+        <h3>Pompe à chaleur géothermique</h3>
+        <p>Les capteurs enterrés récupèrent la chaleur stable du sol. Une solution durable, à étudier selon votre terrain et votre projet.</p>
+      </article>
+      <article class="carte-service anim" style="--fond:var(--corail-pale)">
+        <div class="ico"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="16" y="8" width="28" height="46" rx="12" fill="#fff" stroke="#243a5e" stroke-width="2.5"/><path d="M16 34h28v8c0 7-5 12-12 12h-4c-7 0-12-5-12-12z" fill="#8fd3e8"/><rect x="16" y="8" width="28" height="46" rx="12" fill="none" stroke="#243a5e" stroke-width="2.5"/><path d="M24 22c0-3 3-4 3-7m6 7c0-3 3-4 3-7" fill="none" stroke="#ff9e8a" stroke-width="2.5" stroke-linecap="round"/><circle cx="30" cy="44" r="3" fill="#243a5e"/></svg></div>
+        <h3>Chauffe-eau thermodynamique</h3>
+        <p>Un ballon d'eau chaude couplé à une petite pompe à chaleur : il chauffe l'eau sanitaire en consommant moins qu'un cumulus classique.</p>
+      </article>
+      <article class="carte-service anim" style="--fond:#fff6e2">
+        <div class="ico"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="12" y="6" width="36" height="48" rx="8" fill="#fdf1d6" stroke="#243a5e" stroke-width="2.5"/><rect x="18" y="12" width="24" height="10" rx="3" fill="#fff" stroke="#243a5e" stroke-width="2"/><path d="M30 46c-6 0-8-5-5-9 1 3 3 3 3 1 0-4 4-6 4-9 4 4 6 8 6 11 0 4-3 6-8 6z" fill="#ff9e8a" stroke="#243a5e" stroke-width="2" stroke-linejoin="round"/><circle cx="22" cy="17" r="2" fill="#243a5e"/></svg></div>
+        <h3>Chaudière gaz ou fioul</h3>
+        <p>Installation et remplacement de chaudières gaz ou fioul, quand cette énergie reste la plus pertinente pour votre logement.</p>
+      </article>
+      <article class="carte-service anim" style="--fond:var(--lagon-pale)">
+        <div class="ico"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10 30 30 12l20 18" fill="none" stroke="#243a5e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 26v24h30V26" fill="#b8ecd0" stroke="#243a5e" stroke-width="2.5" stroke-linejoin="round"/><circle cx="30" cy="36" r="8" fill="#fff" stroke="#243a5e" stroke-width="2.5"/><path d="M30 31v5l3 2" fill="none" stroke="#ff9e8a" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+        <h3>Étude &amp; conseil</h3>
+        <p>Visite, écoute de vos besoins et comparaison des solutions possibles avant tout devis, pour choisir sans se tromper.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec pourquoi" id="pourquoi">
+  <div class="wrap">
+    <div class="entete centre anim">
+      <span class="sur-titre">Pourquoi Fedair</span>
+      <h2 class="titre">Un chauffagiste qui a le pied marin</h2>
+    </div>
+    <div class="grille-atouts">
+      <div class="atout anim"><div class="rond" style="background:var(--menthe)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="18" r="11" fill="#fff" stroke="#243a5e" stroke-width="2.5"/><path d="m19 18 4 4 7-7" fill="none" stroke="#243a5e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m17 27-3 15 10-5 10 5-3-15" fill="#ff9e8a" stroke="#243a5e" stroke-width="2.5" stroke-linejoin="round"/></svg></div><h3>Référencé Qualit'EnR</h3><p>Installateur référencé pour les pompes à chaleur et les chauffe-eau thermodynamiques.</p></div>
+      <div class="atout anim"><div class="rond" style="background:var(--lagon)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30c6-5 12-5 18 0s12 5 18 0" fill="none" stroke="#243a5e" stroke-width="2.5" stroke-linecap="round"/><path d="M6 38c6-5 12-5 18 0s12 5 18 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M24 6v18H12z" fill="#fff" stroke="#243a5e" stroke-width="2.5" stroke-linejoin="round"/></svg></div><h3>Pensé pour le littoral</h3><p>Choix du matériel et de son emplacement en tenant compte de l'air salin et du vent.</p></div>
+      <div class="atout anim"><div class="rond" style="background:var(--corail)"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="30" rx="8" fill="#fff" stroke="#243a5e" stroke-width="2.5"/><path d="M15 20h18M15 27h18M15 34h10" stroke="#243a5e" stroke-width="2.5" stroke-linecap="round"/></svg></div><h3>Un devis clair</h3><p>Une proposition détaillée et expliquée, pour comparer sereinement les solutions.</p></div>
+      <div class="atout anim"><div class="rond" style="background:var(--sable-fonce)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="16" r="8" fill="#fff" stroke="#243a5e" stroke-width="2.5"/><path d="M10 42c0-9 6-15 14-15s14 6 14 15" fill="#8fd3e8" stroke="#243a5e" stroke-width="2.5" stroke-linejoin="round"/></svg></div><h3>Un interlocuteur direct</h3><p>Vous échangez avec la personne qui suit votre projet, de la visite à la mise en service.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec etapes" id="etapes">
+  <div class="wrap">
+    <div class="entete centre anim">
+      <span class="sur-titre">Comment ça se passe</span>
+      <h2 class="titre">Quatre escales jusqu'à votre confort</h2>
+    </div>
+    <ol class="liste-etapes">
+      <li class="etape anim"><div class="num">1</div><h3>Prise de contact</h3><p>Par téléphone ou via le formulaire : vous décrivez votre logement et votre projet.</p></li>
+      <li class="etape anim"><div class="num">2</div><h3>Visite &amp; conseil</h3><p>Étude sur place : surface, isolation, émetteurs, emplacement possible du matériel.</p></li>
+      <li class="etape anim"><div class="num">3</div><h3>Devis détaillé</h3><p>Une proposition chiffrée et expliquée, avec les pistes d'aides éventuelles.</p></li>
+      <li class="etape anim"><div class="num">4</div><h3>Installation</h3><p>Pose, mise en service et explications pour bien utiliser votre nouvel équipement.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec apropos" id="apropos">
+  <div class="wrap apropos-grid">
+    <div class="hublot anim">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <defs><clipPath id="clipHub"><circle cx="200" cy="200" r="150"/></clipPath></defs>
+        <circle cx="200" cy="200" r="182" fill="#243a5e"/>
+        <circle cx="200" cy="200" r="168" fill="#8fd3e8"/>
+        <g clip-path="url(#clipHub)">
+          <rect x="40" y="40" width="320" height="320" fill="#e4f5fa"/>
+          <circle cx="282" cy="120" r="28" fill="#ffe3a3"/>
+          <use href="#i-nuage" x="70" y="90" width="110" height="55"/>
+          <!-- tours du Vieux-Port stylisées -->
+          <path d="M96 250v-88l14-14 14 14v88z" fill="#fdf1d6" stroke="#243a5e" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M92 162h36" stroke="#243a5e" stroke-width="4"/>
+          <path d="M260 250v-70h40v70z" fill="#fdf1d6" stroke="#243a5e" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M256 180h48M266 180v-10h8v10m10 0v-10h8v10" fill="none" stroke="#243a5e" stroke-width="4"/>
+          <rect x="108" y="196" width="6" height="14" rx="3" fill="#243a5e"/>
+          <rect x="276" y="206" width="8" height="14" rx="4" fill="#243a5e"/>
+          <!-- voilier -->
+          <path d="M190 160v80" stroke="#243a5e" stroke-width="4"/>
+          <path d="M194 166c18 18 26 40 26 66h-26z" fill="#fff" stroke="#243a5e" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M186 180c-12 14-18 32-18 52h18z" fill="#ff9e8a" stroke="#243a5e" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M160 240h66c-4 10-12 14-22 14h-24c-10 0-16-4-20-14z" fill="#243a5e"/>
+          <path d="M40 250c30-14 50-14 80 0s50 14 80 0 50-14 80 0 50 14 80 0V360H40z" fill="#8fd3e8"/>
+          <path d="M40 280c30-12 50-12 80 0s50 12 80 0 50-12 80 0 50 12 80 0V360H40z" fill="#b8ecd0"/>
+          <path d="M60 236c4-4 8-4 12 0 4-4 8-4 12 0" fill="none" stroke="#243a5e" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g fill="#fdf1d6" stroke="#243a5e" stroke-width="3">
+          <circle cx="200" cy="25" r="9"/><circle cx="200" cy="375" r="9"/><circle cx="25" cy="200" r="9"/><circle cx="375" cy="200" r="9"/>
+          <circle cx="76" cy="76" r="9"/><circle cx="324" cy="76" r="9"/><circle cx="76" cy="324" r="9"/><circle cx="324" cy="324" r="9"/>
+        </g>
+      </svg>
+    </div>
+    <div class="anim">
+      <span class="sur-titre">À propos</span>
+      <h2 class="titre">Fedair, le chauffage côté Atlantique</h2>
+      <p>Fedair intervient à La Rochelle, à Lagord et dans les communes voisines pour l'installation de systèmes de chauffage et de production d'eau chaude.</p>
+      <p>L'entreprise est référencée par Qualit'EnR comme installateur de pompes à chaleur et de chauffe-eau thermodynamiques. Ses spécialités : la pompe à chaleur géothermique, la pompe à chaleur air-eau, le chauffe-eau thermodynamique, ainsi que la chaudière gaz ou fioul.</p>
+      <p>Une maison charentaise près du port des Minimes, un pavillon à Lagord ou une maison de ville : chaque projet commence par une écoute attentive de vos besoins.</p>
+      <div class="etiquettes"><span>PAC géothermique</span><span>PAC air-eau</span><span>Chauffe-eau thermodynamique</span><span>Chaudière gaz ou fioul</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec realis" id="realisations">
+  <div class="wrap">
+    <div class="entete centre anim">
+      <span class="sur-titre">Types d'installations</span>
+      <h2 class="titre">Ce que l'on peut installer chez vous</h2>
+      <p class="intro">Illustrations des installations réalisées par Fedair, pour vous aider à vous projeter.</p>
+    </div>
+    <div class="galerie">
+      <figure class="tableau anim" style="margin:0">
+        <svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#e4f5fa"/><use href="#i-nuage" x="200" y="24" width="80" height="40"/><path d="M50 120 130 70l80 50" fill="#ff9e8a" stroke="#243a5e" stroke-width="4" stroke-linejoin="round"/><rect x="62" y="118" width="136" height="86" fill="#fff" stroke="#243a5e" stroke-width="4"/><rect x="82" y="140" width="28" height="28" rx="4" fill="#8fd3e8" stroke="#243a5e" stroke-width="3"/><rect x="150" y="150" width="28" height="54" rx="4" fill="#b8ecd0" stroke="#243a5e" stroke-width="3"/><rect x="216" y="160" width="64" height="44" rx="10" fill="#fff" stroke="#243a5e" stroke-width="4"/><circle cx="256" cy="182" r="14" fill="#e4f5fa" stroke="#243a5e" stroke-width="3"/><circle cx="230" cy="176" r="3" fill="#243a5e"/><path d="M226 188c3 4 7 4 10 0" fill="none" stroke="#243a5e" stroke-width="3" stroke-linecap="round"/><path d="M290 172c8 2 10 8 4 12" fill="none" stroke="#8fd3e8" stroke-width="4" stroke-linecap="round"/><path d="M0 204h320v36H0z" fill="#b8ecd0"/></svg>
+        <div><h3>PAC air-eau en maison charentaise</h3><p>Unité extérieure discrète, raccordée aux radiateurs existants.</p></div>
+      </figure>
+      <figure class="tableau anim" style="margin:0">
+        <svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#e4f5fa"/><rect y="110" width="320" height="130" fill="#f6e2b6"/><path d="M0 110h320" stroke="#243a5e" stroke-width="4"/><path d="M70 110 120 66l50 44" fill="#8fd3e8" stroke="#243a5e" stroke-width="4" stroke-linejoin="round"/><rect x="82" y="108" width="76" height="2" fill="#243a5e"/><path d="M100 110v100m20-100v110m20-110v100" stroke="#ff9e8a" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 0"/><path d="M190 140h100M190 160h100M190 180h100M190 200h100" stroke="#ff9e8a" stroke-width="4" stroke-linecap="round"/><path d="M190 140c-10 0-10 20 0 20m0 20c-10 0-10 20 0 20M290 160c10 0 10 20 0 20" fill="none" stroke="#ff9e8a" stroke-width="4"/><path d="M158 124h32v16" fill="none" stroke="#243a5e" stroke-width="3"/><circle cx="40" cy="150" r="6" fill="#fdf1d6"/><circle cx="60" cy="190" r="4" fill="#fdf1d6"/></svg>
+        <div><h3>Géothermie : capteurs enterrés</h3><p>Capteurs verticaux ou horizontaux selon le terrain.</p></div>
+      </figure>
+      <figure class="tableau anim" style="margin:0">
+        <svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#fdf1d6"/><path d="M0 200h320v40H0z" fill="#f6e2b6"/><rect x="120" y="40" width="80" height="160" rx="30" fill="#fff" stroke="#243a5e" stroke-width="4"/><rect x="120" y="40" width="80" height="44" rx="22" fill="#b8ecd0" stroke="#243a5e" stroke-width="4"/><circle cx="160" cy="62" r="12" fill="#fff" stroke="#243a5e" stroke-width="3"/><path d="M120 150h80v20c0 16-14 30-30 30h-20c-16 0-30-14-30-30z" fill="#8fd3e8"/><rect x="120" y="40" width="80" height="160" rx="30" fill="none" stroke="#243a5e" stroke-width="4"/><path d="M200 110h40v90M80 120h40" fill="none" stroke="#ff9e8a" stroke-width="5" stroke-linecap="round"/><path d="M60 100c0-8 8-8 8-16m14 16c0-8 8-8 8-16" fill="none" stroke="#ff9e8a" stroke-width="3" stroke-linecap="round"/></svg>
+        <div><h3>Chauffe-eau thermodynamique</h3><p>Installé en cellier, garage ou buanderie.</p></div>
+      </figure>
+      <figure class="tableau anim" style="margin:0">
+        <svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#ffe9e3"/><path d="M0 200h320v40H0z" fill="#f6e2b6"/><rect x="110" y="34" width="100" height="140" rx="16" fill="#fff" stroke="#243a5e" stroke-width="4"/><rect x="126" y="50" width="68" height="28" rx="6" fill="#e4f5fa" stroke="#243a5e" stroke-width="3"/><circle cx="140" cy="64" r="5" fill="#ff9e8a"/><path d="M156 64h26" stroke="#243a5e" stroke-width="3" stroke-linecap="round"/><path d="M160 150c-12 0-16-10-10-18 2 6 6 6 6 2 0-8 8-12 8-18 8 8 12 16 12 22 0 8-6 12-16 12z" fill="#ff9e8a" stroke="#243a5e" stroke-width="3" stroke-linejoin="round"/><path d="M130 174v26m20-26v26m20-26v26m20-26v26" stroke="#243a5e" stroke-width="4" stroke-linecap="round"/><path d="M190 200h-60" stroke="#243a5e" stroke-width="4"/></svg>
+        <div><h3>Chaudière gaz ou fioul</h3><p>Remplacement d'un ancien générateur, raccordements soignés.</p></div>
+      </figure>
+    </div>
+    <div class="tarif anim">
+      <div><h3>Tarifs</h3><p>Chaque logement est différent : le prix dépend du matériel, de la configuration et des travaux nécessaires.</p></div>
+      <span class="prix">Sur devis</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec avis" id="avis">
+  <div class="wrap">
+    <div class="avis-bloc anim">
+      <svg class="bulles-avis" viewBox="0 0 780 360" preserveAspectRatio="none" aria-hidden="true"><circle cx="60" cy="60" r="34" fill="#e4f5fa"/><circle cx="720" cy="300" r="50" fill="#e9f9f0"/><circle cx="700" cy="70" r="16" fill="#ffe9e3"/><circle cx="90" cy="310" r="20" fill="#fdf1d6"/></svg>
+      <div style="position:relative">
+        <div class="etoiles" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="#fdf1d6" stroke="#243a5e" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="#b8ecd0" stroke="#243a5e" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="#8fd3e8" stroke="#243a5e" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="#ff9e8a" stroke="#243a5e" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="#fdf1d6" stroke="#243a5e" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="sur-titre">Avis clients</span>
+        <h3>Vos avis apparaîtront ici</h3>
+        <p>Vous avez fait installer une pompe à chaleur ou un chauffe-eau par Fedair ? Votre retour aidera vos voisins rochelais à choisir leur chauffagiste. Les avis Google seront affichés ici dès la mise en ligne du site.</p>
+        <a class="btn btn-corail" href="https://www.google.com/maps/search/?api=1&amp;query=Fedair%20La%20Rochelle" target="_blank" rel="noopener">Laisser un avis sur Google</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="anim">
+      <span class="sur-titre">Questions fréquentes</span>
+      <h2 class="titre">On répond à vos questions, sans jargon</h2>
+      <p class="intro">Une autre question sur votre projet de chauffage ? Appelez simplement au <a href="tel:+33658827200"><strong>06 58 82 72 00</strong></a>.</p>
+    </div>
+    <div class="faq-liste anim">
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Une pompe à chaleur est-elle adaptée au climat de La Rochelle ?<span class="plus" aria-hidden="true"></span></button><div class="faq-r"><div><p>Le climat océanique, aux hivers plutôt doux, est généralement favorable aux pompes à chaleur. L'emplacement de l'unité extérieure et le choix du matériel tiennent compte de l'air salin et de l'exposition au vent ; une étude préalable permet de vérifier l'adéquation avec votre logement.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Puis-je bénéficier d'aides (MaPrimeRénov', CEE) ?<span class="plus" aria-hidden="true"></span></button><div class="faq-r"><div><p>Certains équipements peuvent ouvrir droit à des aides publiques, sous conditions (revenus, logement, type de matériel, recours à un professionnel qualifié). Les règles évoluent régulièrement : nous vous indiquons les pistes possibles, à vérifier sur France Rénov'.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Faut-il entretenir une pompe à chaleur ou une chaudière ?<span class="plus" aria-hidden="true"></span></button><div class="faq-r"><div><p>Oui. Un entretien régulier est recommandé pour préserver le rendement et la durée de vie de l'équipement, et il est obligatoire pour certains appareils selon leur puissance et leur énergie. Parlons-en lors de votre projet.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Quels sont les délais pour une installation ?<span class="plus" aria-hidden="true"></span></button><div class="faq-r"><div><p>Ils dépendent du type d'installation, de la disponibilité du matériel et de la période de l'année. Une date indicative vous est communiquée avec le devis.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Dans quel secteur intervenez-vous ?<span class="plus" aria-hidden="true"></span></button><div class="faq-r"><div><p>Fedair intervient à La Rochelle, à Lagord et dans les communes environnantes de l'agglomération. Pour une adresse plus éloignée, contactez-nous pour en discuter.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Le devis est-il payant ?<span class="plus" aria-hidden="true"></span></button><div class="faq-r"><div><p>Les modalités du devis vous sont précisées dès le premier échange, avant tout déplacement. N'hésitez pas à poser la question par téléphone ou via le formulaire.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec horaires" id="horaires">
+  <div class="wrap">
+    <div class="entete centre anim">
+      <span class="sur-titre">Horaires &amp; zone</span>
+      <h2 class="titre">Quand et où nous trouver</h2>
+    </div>
+    <div class="hor-grid">
+      <div class="boite anim">
+        <h3>Horaires</h3>
+        <p class="note-h">Lundi–vendredi : sur rendez-vous · horaires à confirmer</p>
+        <table class="table-h" id="tableH">
+          <tbody>
+            <tr data-j="1"><td>Lundi</td><td>Sur rendez-vous</td></tr>
+            <tr data-j="2"><td>Mardi</td><td>Sur rendez-vous</td></tr>
+            <tr data-j="3"><td>Mercredi</td><td>Sur rendez-vous</td></tr>
+            <tr data-j="4"><td>Jeudi</td><td>Sur rendez-vous</td></tr>
+            <tr data-j="5"><td>Vendredi</td><td>Sur rendez-vous</td></tr>
+            <tr data-j="6"><td>Samedi</td><td>Fermé</td></tr>
+            <tr data-j="0"><td>Dimanche</td><td>Fermé</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="boite anim">
+        <h3>Zone d'intervention</h3>
+        <div class="zone-carte">
+          <svg viewBox="0 0 400 200" aria-hidden="true"><rect width="400" height="200" fill="#e4f5fa"/><path d="M0 0h170c-10 30 10 50 0 80s20 50 0 70 10 30 0 50H0z" fill="#8fd3e8"/><path d="M40 60c20-10 50-6 70 4-20 8-50 8-70-4z" fill="#fdf1d6" stroke="#243a5e" stroke-width="2"/><circle cx="260" cy="90" r="64" fill="#b8ecd0" opacity=".7"/><circle cx="240" cy="110" r="9" fill="#ff9e8a" stroke="#243a5e" stroke-width="3"/><circle cx="262" cy="64" r="7" fill="#fff" stroke="#243a5e" stroke-width="3"/><text x="252" y="114" font-family="Nunito, sans-serif" font-weight="800" font-size="14" fill="#243a5e">La Rochelle</text><text x="274" y="68" font-family="Nunito, sans-serif" font-weight="800" font-size="14" fill="#243a5e">Lagord</text><text x="52" y="90" font-family="Nunito, sans-serif" font-weight="700" font-size="12" fill="#243a5e">Île de Ré</text><path d="M120 150l10-20 10 20z" fill="#fff" stroke="#243a5e" stroke-width="2"/><path d="M114 152h32" stroke="#243a5e" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+        <p class="adr">La Rochelle, Lagord et environs</p>
+        <p style="color:var(--texte-doux)">Interventions sur l'agglomération rochelaise. Adresse exacte communiquée lors de la prise de rendez-vous.</p>
+        <a class="btn btn-nuit" href="https://www.google.com/maps/search/?api=1&amp;query=Fedair%20La%20Rochelle" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Itinéraire</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="anim">
+      <span class="sur-titre">Contact &amp; devis</span>
+      <h2 class="titre">Parlons de votre projet</h2>
+      <p class="intro">Décrivez votre logement et votre besoin : nous revenons vers vous pour organiser une visite et établir votre devis.</p>
+      <div class="coord">
+        <a href="tel:+33658827200"><i style="background:var(--corail)"><svg><use href="#i-tel"/></svg></i><span><small>Téléphone</small>06 58 82 72 00</span></a>
+        <a href="mailto:stephane.fedair@gmail.com"><i style="background:var(--lagon)"><svg><use href="#i-mail"/></svg></i><span><small>E-mail</small>stephane.fedair@gmail.com</span></a>
+        <div><i style="background:var(--menthe)"><svg><use href="#i-pin"/></svg></i><span><small>Zone</small>La Rochelle, Lagord et environs</span></div>
+      </div>
+    </div>
+    <form class="form anim" id="form" novalidate>
+      <div class="champs">
+        <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" placeholder="Votre nom"></div>
+        <div class="champ"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="06 …"></div>
+        <div class="champ"><label for="mail">E-mail</label><input id="mail" name="mail" type="email" autocomplete="email" placeholder="vous@exemple.fr"></div>
+        <div class="champ"><label for="ville">Commune</label><input id="ville" name="ville" placeholder="La Rochelle, Lagord…"></div>
+        <div class="champ large"><label for="projet">Votre projet</label>
+          <select id="projet" name="projet"><option>Pompe à chaleur air-eau</option><option>Pompe à chaleur géothermique</option><option>Chauffe-eau thermodynamique</option><option>Chaudière gaz ou fioul</option><option>Je ne sais pas encore</option></select></div>
+        <div class="champ large"><label for="msg">Message</label><textarea id="msg" name="msg" placeholder="Surface, chauffage actuel, délais souhaités…"></textarea></div>
+      </div>
+      <button class="btn btn-corail" type="submit"><svg aria-hidden="true"><use href="#i-devis"/></svg>Envoyer ma demande de devis</button>
+      <p class="msg-form" id="msgForm" role="status">Maquette de démonstration – le formulaire sera activé à la mise en ligne.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <svg class="vague-sep" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;top:-59px;left:0;height:60px"><path d="M0 30c120-30 240-30 360 0s240 30 360 0 240-30 360 0 240 30 360 0v30H0z" fill="#243a5e"/></svg>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-logo"><svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#8fd3e8"/><path d="M24 9v24H12z" fill="#fff"/><path d="M27 14v19h10z" fill="#ff9e8a"/><path d="M9 35c5 4 10 4 15 0 5 4 10 4 15 0" fill="none" stroke="#243a5e" stroke-width="3" stroke-linecap="round"/></svg><b>Fedair</b></div>
+      <p>Pompes à chaleur, chauffe-eau thermodynamiques et chaudières à La Rochelle, Lagord et environs. Installateur référencé Qualit'EnR.</p>
+    </div>
+    <div>
+      <h4>Coordonnées</h4>
+      <ul>
+        <li><a href="tel:+33658827200">06 58 82 72 00</a></li>
+        <li><a href="mailto:stephane.fedair@gmail.com">stephane.fedair@gmail.com</a></li>
+        <li>La Rochelle, Lagord et environs</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Horaires</h4>
+      <ul><li>Lundi–vendredi : sur rendez-vous</li><li>Samedi, dimanche : fermé</li><li><em>Horaires à confirmer</em></li></ul>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <ul><li><a href="#services">Services</a></li><li><a href="#realisations">Installations</a></li><li><a href="#apropos">À propos</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Devis</a></li></ul>
+    </div>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="appel-flottant" href="tel:+33658827200" aria-label="Appeler Fedair"><svg aria-hidden="true"><use href="#i-tel"/></svg></a>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  function fermer(){menu.classList.remove('ouvert');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Ouvrir le menu');}
+  burger.addEventListener('click',function(){
+    var o=menu.classList.toggle('ouvert');
+    burger.setAttribute('aria-expanded',o?'true':'false');
+    burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');
+  });
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',fermer);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fermer();});
+
+  document.querySelectorAll('.faq-q').forEach(function(b){
+    b.addEventListener('click',function(){
+      var it=b.parentElement,o=it.classList.toggle('ouvert');
+      b.setAttribute('aria-expanded',o?'true':'false');
+    });
+  });
+
+  var j=new Date().getDay(),r=document.querySelector('#tableH tr[data-j="'+j+'"]');
+  if(r)r.classList.add('aujourdhui');
+
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();document.getElementById('msgForm').classList.add('vu');
+  });
+
+  var els=document.querySelectorAll('.anim');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){
+    els.forEach(function(el){el.classList.add('visible');});
+  }else{
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el);});
+  }
+})();
+</script>
+</body>
+</html>
