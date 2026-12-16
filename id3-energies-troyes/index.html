@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ID3 Énergies – Chauffagiste à Troyes</title>
+<meta name="description" content="ID3 Énergies, installateur de pompes à chaleur géothermiques et air-eau, chauffe-eau thermodynamiques et chaudières gaz/fioul à Troyes (Aube). QualiPAC Chauffage et CET. Devis sur demande.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#ffffff;
+  --pearl:#f4f4f6;
+  --rule:#e3e3e8;
+  --grey:#5d5d66;
+  --ink:#101014;
+  --violet:#5b3cff;
+  --violet-dark:#4526e0;
+  --sans:"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --mono:"Spline Sans Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --maxw:1320px;
+  --gut:24px;
+  --cols:12;
+  --nav-h:64px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 8px)}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut);position:relative}
+
+/* ---------- Grille visible ---------- */
+.gridlines{position:fixed;inset:0;pointer-events:none;z-index:60}
+.gridlines .wrap{height:100%}
+.gridlines .cols{height:100%;display:grid;grid-template-columns:repeat(var(--cols),1fr);border-left:1px solid rgba(16,16,20,.06);border-right:1px solid rgba(16,16,20,.06)}
+.gridlines .cols span{border-right:1px solid rgba(16,16,20,.045)}
+.gridlines .cols span:last-child{border-right:0}
+
+/* ---------- Navigation ---------- */
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--rule);z-index:50}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.brand i{width:12px;height:12px;background:var(--violet);display:inline-block}
+.brand small{font-family:var(--mono);font-weight:400;font-size:11px;color:var(--grey);letter-spacing:.06em}
+.nav-links{display:flex;gap:28px;align-items:center;list-style:none;margin:0;padding:0}
+.nav-links a{text-decoration:none;font-size:15px;font-weight:500;position:relative;padding:4px 0}
+.nav-links a .n{font-family:var(--mono);font-size:10px;color:var(--grey);margin-right:6px}
+.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:1px;background:var(--violet);transition:right .25s}
+.nav-links a:hover::after{right:0}
+.nav-cta{font-family:var(--mono);font-size:13px;text-decoration:none;border:1px solid var(--ink);padding:9px 14px;white-space:nowrap;transition:background .2s,color .2s}
+.nav-cta:hover{background:var(--ink);color:#fff}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--rule);background:#fff;cursor:pointer;padding:0;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:1.5px;background:var(--ink);transition:transform .25s,opacity .2s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:15px 22px;font-family:var(--sans);font-weight:600;font-size:16px;text-decoration:none;border:1px solid var(--ink);transition:background .2s,color .2s,border-color .2s,transform .2s;cursor:pointer;line-height:1.2}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{background:var(--violet);border-color:var(--violet);color:#fff}
+.btn-primary:hover{background:var(--violet-dark);border-color:var(--violet-dark);transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+
+/* ---------- Héro ---------- */
+.hero{padding-top:calc(var(--nav-h) + 20px);position:relative}
+.hero-top{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--gut);border-bottom:1px solid var(--rule);padding-bottom:12px;color:var(--grey)}
+.hero-top span:nth-child(1){grid-column:1/5}
+.hero-top span:nth-child(2){grid-column:5/9}
+.hero-top span:nth-child(3){grid-column:9/13;text-align:right}
+.figure{position:relative;margin-top:14px;--title-h:calc((100vw - 48px) * .3333)}
+@media (min-width:1368px){.figure{--title-h:calc(1272px * .3333)}}
+.title-svg{width:100%;height:auto;overflow:visible}
+.title-svg text{font-family:var(--sans);font-weight:800;fill:var(--ink)}
+.strata{position:relative;height:440px;border-top:2px solid var(--ink);display:grid;grid-template-rows:56px 96px 150px 1fr}
+.layer{position:relative;border-bottom:1px solid var(--rule)}
+.layer:last-child{border-bottom:0}
+.l1{background-image:radial-gradient(circle,#b9b9c2 1px,transparent 1.3px);background-size:9px 9px}
+.l2{background-image:repeating-linear-gradient(0deg,transparent 0 9px,#d3d3da 9px 10px);background-color:#fbfbfc}
+.l3{background-image:repeating-linear-gradient(45deg,transparent 0 10px,#d6d6dd 10px 11px);background-color:var(--pearl)}
+.l4{background-image:repeating-linear-gradient(-45deg,transparent 0 7px,#cfcfd7 7px 8px),repeating-linear-gradient(45deg,transparent 0 7px,#dcdce2 7px 8px);background-color:var(--pearl)}
+.layer .lab{position:absolute;left:44px;top:50%;transform:translateY(-50%);background:#fff;border:1px solid var(--rule);padding:4px 10px;color:var(--ink);font-size:11px}
+.layer .lab b{color:var(--violet);font-weight:500;margin-right:8px}
+.ruler{position:absolute;left:0;top:0;bottom:0;width:28px;border-right:1px solid var(--ink);background:repeating-linear-gradient(180deg,var(--ink) 0 1px,transparent 1px 20px) right top/8px 100% no-repeat,#fff}
+.probe{position:absolute;left:46.4%;top:-6px;bottom:28px;width:18px;margin-left:-9px;pointer-events:none;z-index:3;transform-origin:top;animation:drill 1.8s cubic-bezier(.6,.05,.3,1) .2s both}
+.probe .bore{position:absolute;inset:0;background:#fff;border-left:2px solid var(--violet);border-right:2px solid var(--violet);border-bottom:2px solid var(--violet);border-radius:0 0 9px 9px}
+.probe .flow{position:absolute;left:50%;top:0;bottom:10px;width:0;border-left:1px dashed var(--violet);transform:translateX(-.5px)}
+.probe .head{position:absolute;left:-9px;right:-9px;top:-14px;height:14px;background:var(--violet)}
+.probe .tip{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);color:var(--violet);font-size:10px;white-space:nowrap}
+@keyframes drill{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.hero-card{position:absolute;right:0;top:calc(var(--title-h) + 26px);width:41%;background:#fff;border:1px solid var(--ink);padding:28px 28px 24px;z-index:4}
+.hero-card .k{color:var(--violet);margin-bottom:14px;display:block}
+.hero-card h1{font-size:34px;line-height:1.08;letter-spacing:-.025em;margin:0 0 14px;font-weight:700}
+.hero-card p{margin:0 0 22px;color:var(--grey);font-size:16px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.hero-meta{margin-top:20px;padding-top:14px;border-top:1px solid var(--rule);color:var(--ink);display:flex;flex-wrap:wrap;gap:6px 10px}
+.hero-meta em{font-style:normal;color:var(--violet)}
+.fig-caption{display:flex;justify-content:space-between;gap:20px;padding:14px 0 0;color:var(--grey);border-top:1px solid var(--ink)}
+
+/* ---------- Sections ---------- */
+section{position:relative}
+.sec{padding:120px 0 0}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--gut);border-top:1px solid var(--ink);padding-top:18px;margin-bottom:56px}
+.sec-head .num{grid-column:1/4;color:var(--grey)}
+.sec-head .num b{color:var(--violet);font-weight:500}
+.sec-head h2{grid-column:4/10;margin:0;font-size:clamp(34px,4.4vw,60px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+.sec-head p{grid-column:10/13;margin:6px 0 0;color:var(--grey);font-size:15px}
+
+/* Confiance */
+.trust{margin-top:56px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:#fff}
+.trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr)}
+.trust li{padding:22px 18px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:6px}
+.trust li:first-child{padding-left:0}
+.trust li:last-child{border-right:0}
+.trust .mono{color:var(--grey);font-size:11px}
+.trust strong{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.trust a{color:var(--violet);text-decoration:none}
+.trust a:hover{text-decoration:underline}
+
+/* Services */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.card{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:30px 28px 32px;background:#fff;position:relative;transition:background .25s}
+.card:hover{background:var(--pearl)}
+.card .idx{position:absolute;top:24px;right:24px;color:var(--grey)}
+.card svg{width:64px;height:64px;margin-bottom:28px}
+.card svg .s{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.card svg .a{fill:none;stroke:var(--violet);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s}
+.card:hover svg .a{transform:translateY(-3px)}
+.card h3{margin:0 0 8px;font-size:22px;letter-spacing:-.02em;font-weight:700}
+.card p{margin:0;color:var(--grey);font-size:15.5px}
+
+/* Atouts */
+.assets{display:grid;grid-template-columns:repeat(4,1fr);gap:0 var(--gut)}
+.asset{border-top:2px solid var(--ink);padding-top:20px}
+.asset .big{font-family:var(--mono);font-size:44px;line-height:1;color:var(--violet);display:block;margin-bottom:22px;font-weight:400}
+.asset h3{margin:0 0 10px;font-size:21px;line-height:1.2;letter-spacing:-.02em}
+.asset p{margin:0;color:var(--grey);font-size:15.5px}
+
+/* Étapes */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);counter-reset:s}
+.steps li{padding:28px 24px 30px 0;border-right:1px solid var(--rule);position:relative}
+.steps li+li{padding-left:24px}
+.steps li:last-child{border-right:0}
+.steps .n{font-family:var(--mono);font-size:13px;color:var(--grey);display:flex;align-items:center;gap:10px;margin-bottom:40px}
+.steps .n::before{content:"";width:9px;height:9px;border:1.5px solid var(--violet);border-radius:50%}
+.steps li:first-child .n::before{background:var(--violet)}
+.steps h3{margin:0 0 8px;font-size:21px;letter-spacing:-.02em}
+.steps p{margin:0;color:var(--grey);font-size:15.5px}
+.steps-line{height:1px;background:var(--violet);transform-origin:left;transform:scaleX(0);transition:transform 1.4s ease .2s}
+.in .steps-line,.steps-line.in{transform:scaleX(1)}
+
+/* Installations */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gut)}
+.fig{margin:0;border:1px solid var(--rule);background:#fff;display:flex;flex-direction:column;transition:border-color .25s}
+.fig:hover{border-color:var(--ink)}
+.fig .draw{aspect-ratio:4/5;background:var(--pearl);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:center;padding:18px}
+.fig .draw svg{width:100%;height:100%}
+.fig svg .s{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.fig svg .t{fill:none;stroke:#9a9aa4;stroke-width:1}
+.fig svg .a{fill:none;stroke:var(--violet);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fig svg .fa{fill:var(--violet)}
+.fig figcaption{padding:16px 18px 18px}
+.fig figcaption .mono{color:var(--grey);display:block;margin-bottom:6px;font-size:11px}
+.fig figcaption strong{display:block;font-size:18px;letter-spacing:-.015em;margin-bottom:4px}
+.fig figcaption span.d{color:var(--grey);font-size:14.5px;display:block}
+.fig .price{margin-top:auto;border-top:1px solid var(--rule);padding:12px 18px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.fig .price b{color:var(--violet);font-weight:500}
+.quote-band{margin-top:var(--gut);border:1px solid var(--ink);display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;padding:24px 28px}
+.quote-band p{margin:0;font-size:19px;letter-spacing:-.01em}
+.quote-band p .mono{display:block;color:var(--violet);margin-bottom:6px;font-size:11px}
+
+/* À propos */
+.about{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--gut);align-items:start}
+.about .txt{grid-column:4/9}
+.about .txt p{margin:0 0 18px;font-size:19px;line-height:1.55}
+.about .txt p:first-child{font-size:26px;line-height:1.3;letter-spacing:-.02em;font-weight:500}
+.about .txt p:first-child::first-letter{color:var(--violet)}
+.idcard{grid-column:10/13;border:1px solid var(--rule)}
+.idcard dl{margin:0}
+.idcard div{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--rule);padding:12px 16px;gap:4px}
+.idcard div:last-child{border-bottom:0}
+.idcard dt{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--grey);padding-top:2px}
+.idcard dd{margin:0;font-size:15px;overflow-wrap:anywhere}
+.idcard .troyes{border-bottom:1px solid var(--rule);background:var(--pearl);padding:20px 16px 14px;display:block}
+.idcard .troyes svg{width:100%;height:auto}
+.idcard .troyes svg .s{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round}
+.idcard .troyes svg .a{fill:none;stroke:var(--violet);stroke-width:1.4}
+.about .side{grid-column:1/4;color:var(--grey)}
+
+/* Avis */
+.reviews{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--gut);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.score{grid-column:1/7;padding:40px 0;border-right:1px solid var(--rule);display:flex;align-items:flex-end;gap:28px}
+.score .val{font-size:clamp(96px,13vw,190px);line-height:.8;font-weight:800;letter-spacing:-.06em}
+.score .val sup{font-size:.28em;letter-spacing:-.02em;color:var(--grey);font-weight:500;vertical-align:top;margin-left:6px}
+.score .stars{display:flex;gap:4px;margin-bottom:12px}
+.score .stars svg{width:22px;height:22px}
+.score .stars path{fill:var(--violet)}
+.score .meta{color:var(--grey);font-size:15px}
+.rv-text{grid-column:7/13;padding:40px 0 40px 8px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.rv-text p{margin:0;font-size:19px;letter-spacing:-.01em}
+.rv-text .note{color:var(--grey);font-size:14px}
+.link-arrow{display:inline-flex;align-items:center;gap:10px;color:var(--violet);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px;align-self:flex-start}
+.link-arrow:hover{gap:16px}
+.link-arrow,.link-arrow:hover{transition:gap .2s}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--gut)}
+.faq-list{grid-column:4/13;border-top:1px solid var(--ink)}
+.faq-item{border-bottom:1px solid var(--rule)}
+.faq-q{width:100%;background:none;border:0;text-align:left;padding:22px 0;display:grid;grid-template-columns:56px 1fr 28px;align-items:center;cursor:pointer;font-family:var(--sans);font-size:20px;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+.faq-q .mono{color:var(--grey)}
+.faq-q .pm{width:20px;height:20px;position:relative;justify-self:end}
+.faq-q .pm::before,.faq-q .pm::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:var(--ink);transition:transform .25s,background .25s}
+.faq-q .pm::after{transform:rotate(90deg)}
+.faq-q[aria-expanded="true"] .pm::after{transform:rotate(0)}
+.faq-q[aria-expanded="true"] .pm::before,.faq-q[aria-expanded="true"] .pm::after{background:var(--violet)}
+.faq-q:hover{color:var(--violet)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.faq-a>div{overflow:hidden}
+.faq-a p{margin:0;padding:0 28px 24px 56px;color:var(--grey);max-width:760px}
+.faq-q[aria-expanded="true"]+.faq-a{grid-template-rows:1fr}
+.faq-side{grid-column:1/4;color:var(--grey);font-size:15px}
+
+/* Horaires */
+.hours{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--gut)}
+.days{grid-column:1/8;display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--rule)}
+.day{padding:18px 12px 20px;border-right:1px solid var(--rule);min-height:150px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.day:last-child{border-right:0}
+.day .mono{color:var(--grey)}
+.day strong{font-size:15px;font-weight:600}
+.day small{font-family:var(--mono);font-size:10.5px;color:var(--grey);text-transform:uppercase;letter-spacing:.03em}
+.day.today{background:var(--ink);color:#fff}
+.day.today .mono,.day.today small{color:#c9c9d2}
+.day.today::after{content:"Aujourd'hui";position:absolute;top:-1px;left:-1px;right:-1px;transform:translateY(-100%);background:var(--violet);color:#fff;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px}
+.hours-note{grid-column:1/8;margin-top:16px;color:var(--grey);font-size:15px}
+.place{grid-column:9/13;grid-row:1/3;align-self:start;border-top:2px solid var(--ink);padding-top:18px}
+.place address{font-style:normal;font-size:26px;line-height:1.2;letter-spacing:-.02em;font-weight:600;margin:0 0 6px}
+.place p{color:var(--grey);margin:0 0 22px;font-size:15px}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--gut)}
+.direct{grid-column:1/5;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--ink)}
+.direct a{display:block;text-decoration:none;padding:20px 0;border-bottom:1px solid var(--rule);transition:padding .2s}
+.direct a:hover{padding-left:10px}
+.direct a .mono{color:var(--grey);display:block;margin-bottom:6px}
+.direct a strong{font-size:22px;letter-spacing:-.02em;font-weight:600;word-break:break-word}
+.direct a:hover strong{color:var(--violet)}
+form{grid-column:6/13;display:grid;grid-template-columns:1fr 1fr;gap:0 var(--gut);border-top:1px solid var(--ink)}
+.field{display:flex;flex-direction:column;padding-top:18px}
+.field.full{grid-column:1/-1}
+.field label{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--grey);margin-bottom:6px}
+.field input,.field select,.field textarea{font:inherit;font-size:17px;border:0;border-bottom:1px solid #b9b9c2;padding:10px 0;background:transparent;color:var(--ink);border-radius:0;outline:none;transition:border-color .2s}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 12px) 50%,calc(100% - 7px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-bottom:2px solid var(--violet)}
+.form-foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:28px;flex-wrap:wrap}
+.form-foot small{color:var(--grey);font-size:13px;max-width:360px}
+.form-msg{grid-column:1/-1;margin-top:18px;padding:14px 16px;border:1px solid var(--violet);color:var(--ink);font-family:var(--mono);font-size:13px;display:none}
+.form-msg.show{display:block}
+
+/* Pied */
+footer{margin-top:140px;background:var(--ink);color:#fff;position:relative;z-index:61}
+footer .wrap{padding-top:64px;padding-bottom:40px}
+.f-big{font-size:clamp(80px,16vw,240px);font-weight:800;letter-spacing:-.06em;line-height:.8;margin:0 0 48px;display:flex;align-items:flex-end;gap:16px}
+.f-big i{width:.12em;height:.12em;background:var(--violet);display:inline-block;margin-bottom:.06em}
+.f-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px var(--gut);border-top:1px solid #34343c;padding-top:24px}
+.f-grid>div{grid-column:span 3}
+.f-grid h4{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#a7a7b1;font-weight:400;margin:0 0 12px}
+.f-grid p,.f-grid li{margin:0;font-size:15px;color:#e8e8ee;line-height:1.7}
+.f-grid ul{list-style:none;margin:0;padding:0}
+.f-grid a{text-decoration:none;word-break:break-word}
+.f-grid a:hover{color:#b3a4ff}
+.f-legal{display:flex;justify-content:space-between;gap:20px;margin-top:48px;color:#a7a7b1;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;flex-wrap:wrap}
+.demo{background:#000;color:#bdbdc6;text-align:center;font-size:13px;padding:12px 16px;border-top:1px solid #26262c}
+
+/* Appel flottant */
+.fab{display:none;position:fixed;transition:transform .3s,opacity .3s;right:16px;bottom:16px;z-index:70;background:var(--violet);color:#fff;text-decoration:none;align-items:center;gap:10px;padding:14px 18px;font-weight:600;font-size:15px;box-shadow:0 8px 24px rgba(91,60,255,.35)}
+.fab svg{width:18px;height:18px}
+
+/* Apparition */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.cards .rv:nth-child(2),.assets .rv:nth-child(2),.gallery .rv:nth-child(2){transition-delay:.08s}
+.cards .rv:nth-child(3),.assets .rv:nth-child(3),.gallery .rv:nth-child(3){transition-delay:.16s}
+.assets .rv:nth-child(4),.gallery .rv:nth-child(4){transition-delay:.24s}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .steps-line{transform:none}
+}
+
+/* ---------- Tablette ---------- */
+@media (max-width:1080px){
+  .nav-links{gap:18px}
+  .nav-links a .n{display:none}
+  .trust ul{grid-template-columns:repeat(3,1fr)}
+  .trust li:nth-child(3n){border-right:0}
+  .trust li:nth-child(n+4){border-top:1px solid var(--rule)}
+  .trust li:nth-child(3n+1){padding-left:0}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .assets{grid-template-columns:repeat(2,1fr);gap:40px var(--gut)}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .steps li:nth-child(2){border-right:0}
+  .steps li:nth-child(3){padding-left:0;border-top:1px solid var(--rule)}
+  .steps li:nth-child(4){border-top:1px solid var(--rule)}
+  .hero-card{width:48%}
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width:860px){
+  :root{--gut:16px;--cols:4;--nav-h:60px}
+  .gridlines .cols span:nth-child(n+5){display:none}
+  .nav-links{position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 32px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;border-top:1px solid var(--rule);overflow-y:auto}
+  .nav-links.open{opacity:1;visibility:visible;transform:none}
+  .nav-links li{border-bottom:1px solid var(--rule)}
+  .nav-links a{display:block;padding:18px 0;font-size:24px;font-weight:600;letter-spacing:-.02em}
+  .nav-links a .n{display:inline;font-size:12px;margin-right:14px;vertical-align:middle}
+  .nav-links a::after{display:none}
+  .nav-links .m-call{border-bottom:0;margin-top:20px}
+  .nav-links .m-call a{background:var(--violet);color:#fff;text-align:center;font-size:18px;padding:16px}
+  .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}
+  .nav-links{z-index:80}
+  .nav-cta{display:none}
+  .burger{display:block}
+  .hero-top span:nth-child(1){grid-column:1/8}
+  .hero-top span:nth-child(2){display:none}
+  .hero-top span:nth-child(3){grid-column:8/13}
+  .strata{height:250px;grid-template-rows:34px 60px 86px 1fr}
+  .layer .lab{font-size:9.5px;padding:3px 6px}
+  .layer .lab b{margin-right:4px}
+  .ruler{width:16px}
+  .probe{width:12px;margin-left:-6px;bottom:24px}
+  .probe .bore{border-radius:0 0 6px 6px;border-width:0 1.5px 1.5px}
+  .probe .head{left:-6px;right:-6px;height:10px;top:-10px}
+  .probe .tip{bottom:-21px;font-size:9px}
+  .hero-card{position:relative;left:auto;top:auto;width:auto;border:0;padding:30px 0 0}
+  .hero-card h1{font-size:32px}
+  .fig-caption{flex-direction:column;gap:4px;font-size:10.5px}
+  .sec{padding-top:88px}
+  .sec-head{grid-template-columns:1fr;margin-bottom:36px}
+  .sec-head .num,.sec-head h2,.sec-head p{grid-column:1/-1}
+  .sec-head h2{margin-top:14px;font-size:36px}
+  .sec-head p{margin-top:14px}
+  .trust ul{grid-template-columns:1fr 1fr}
+  .trust li{padding:16px 12px!important;border-right:1px solid var(--rule)!important;border-top:0!important;border-bottom:1px solid var(--rule)}
+  .trust li:nth-child(2n){border-right:0!important}
+  .trust li:nth-child(2n+1){padding-left:0!important}
+  .trust li:nth-last-child(-n+2){border-bottom:0}
+  .trust strong{font-size:15.5px}
+  .cards{grid-template-columns:1fr}
+  .card{padding:24px 20px 26px}
+  .card svg{width:52px;height:52px;margin-bottom:18px}
+  .assets{grid-template-columns:1fr;gap:36px}
+  .steps{grid-template-columns:1fr}
+  .steps li,.steps li+li{padding:24px 0;border-right:0;border-top:1px solid var(--rule)}
+  .steps li:first-child{border-top:0}
+  .steps .n{margin-bottom:16px}
+  .gallery{grid-template-columns:1fr 1fr;gap:12px}
+  .fig figcaption{padding:12px}
+  .fig figcaption strong{font-size:15.5px}
+  .fig figcaption span.d{display:none}
+  .fig .price{padding:10px 12px;font-size:10.5px;flex-direction:column;gap:2px}
+  .fig .draw{padding:10px}
+  .quote-band{grid-template-columns:1fr;padding:20px}
+  .about,.faq,.hours,.contact,.reviews{grid-template-columns:1fr}
+  .about>*,.faq>*,.hours>*,.contact>*,.reviews>*{grid-column:1/-1!important}
+  .about .side{margin-bottom:24px}
+  .about .txt p:first-child{font-size:22px}
+  .about .txt p{font-size:17px}
+  .idcard{margin-top:24px}
+  .score{border-right:0;border-bottom:1px solid var(--rule);padding:28px 0;flex-wrap:wrap;gap:16px}
+  .rv-text{padding:28px 0}
+  .faq-side{margin-bottom:24px}
+  .faq-q{grid-template-columns:40px 1fr 24px;font-size:17px;padding:18px 0}
+  .faq-a p{padding:0 0 20px 40px}
+  .days{grid-template-columns:1fr;margin-top:18px}
+  .day{min-height:0;flex-direction:row;align-items:center;padding:12px 14px;border-right:0;border-bottom:1px solid var(--rule);gap:12px}
+  .day:last-child{border-bottom:0}
+  .day .mono{width:44px}
+  .day strong{flex:1}
+  .day.today::after{position:static;transform:none;order:3}
+  .place{margin-top:40px}
+  .direct{margin-bottom:40px}
+  form{grid-template-columns:1fr}
+  .f-grid>div{grid-column:1/-1}
+  .f-grid{grid-template-columns:1fr}
+  .fab{display:inline-flex}
+  .fab:not(.show){transform:translateY(120%);opacity:0;pointer-events:none}
+  .layer .lab{left:24px}
+  .demo{padding-bottom:84px}
+}
+</style>
+</head>
+<body>
+
+<div class="gridlines" aria-hidden="true"><div class="wrap"><div class="cols"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="ID3 Énergies, retour en haut"><i></i>ID3 Énergies <small>TROYES</small></a>
+    <nav aria-label="Navigation principale">
+      <ul class="nav-links" id="menu">
+        <li><a href="#services"><span class="n">03</span>Services</a></li>
+        <li><a href="#methode"><span class="n">05</span>Méthode</a></li>
+        <li><a href="#installations"><span class="n">06</span>Installations</a></li>
+        <li><a href="#avis"><span class="n">08</span>Avis</a></li>
+        <li><a href="#faq"><span class="n">09</span>FAQ</a></li>
+        <li><a href="#contact"><span class="n">11</span>Contact</a></li>
+        <li class="m-call" hidden><a href="tel:+33645558464">Appeler le 06 45 55 84 64</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="tel:+33645558464">06 45 55 84 64</a>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<!-- 01 — En-tête -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-top mono"><span>01 — Coupe géothermique</span><span>ID3ENERGIES · PAC &amp; CET</span><span>Troyes · Aube (10)</span></div>
+
+    <div class="figure">
+      <svg class="title-svg" viewBox="0 20 1200 400" role="img" aria-label="ID3">
+        <text x="0" y="410" font-size="560" textLength="1200" lengthAdjust="spacingAndGlyphs">ID3</text>
+      </svg>
+
+      <div class="strata" aria-hidden="true">
+        <div class="layer l1"><span class="lab mono"><b>01</b>Terre végétale</span></div>
+        <div class="layer l2"><span class="lab mono"><b>02</b>Limons &amp; argiles</span></div>
+        <div class="layer l3"><span class="lab mono"><b>03</b>Craie</span></div>
+        <div class="layer l4"><span class="lab mono"><b>04</b>Roche saturée</span></div>
+        <div class="ruler"></div>
+      </div>
+
+      <div class="probe" aria-hidden="true"><div class="bore"></div><div class="flow"></div><div class="head"></div><span class="tip mono">Sonde ↓</span></div>
+
+      <div class="hero-card">
+        <span class="k mono">Pompes à chaleur · Troyes</span>
+        <h1 id="hero-title"><span class="sr-only">ID3 Énergies — </span>La chaleur du sous-sol troyen, captée pour votre maison.</h1>
+        <p>Pompes à chaleur géothermiques et air-eau, chauffe-eau thermodynamiques et chaudières gaz ou fioul : ID3 Énergies étudie et installe votre système de chauffage, depuis Troyes.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="tel:+33645558464"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Appeler</a>
+          <a class="btn btn-ghost" href="#contact">Demander un devis <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-meta mono"><span>QualiPAC</span><em>·</em><span>5,0/5 Effy</span><em>·</em><span>Troyes</span></div>
+      </div>
+    </div>
+    <div class="fig-caption mono"><span>Fig. 01 — Sonde géothermique verticale, coupe de principe</span><span>Schéma non à l'échelle</span></div>
+  </div>
+</section>
+
+<!-- 02 — Confiance -->
+<section class="trust" aria-label="Qualifications et avis">
+  <div class="wrap">
+    <ul>
+      <li><span class="mono">02.1 Qualification</span><strong>QualiPAC Chauffage</strong></li>
+      <li><span class="mono">02.2 Qualification</span><strong>QualiPAC CET</strong></li>
+      <li><span class="mono">02.3 Référencement</span><strong>Référencée Qualit'EnR</strong></li>
+      <li><span class="mono">02.4 Réseau</span><strong>Partenaire Effy</strong></li>
+      <li><span class="mono">02.5 Avis vérifiés</span><strong><a href="https://www.effy.fr/artisans/pro/1761-id3energies" target="_blank" rel="noopener">5,0/5 · 2 avis Effy</a></strong></li>
+      <li><span class="mono">02.6 Zone</span><strong>Troyes &amp; agglomération</strong></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 03 — Services -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="num mono"><b>03</b> — Services</span><h2>Six spécialités, un même fil : la chaleur bien dimensionnée.</h2><p>De la pompe à chaleur à la chaudière, chaque installation part d'une étude de votre logement.</p></div>
+    <div class="cards">
+      <article class="card rv"><span class="idx mono">03.1</span>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path class="s" d="M4 20h56"/><path class="s" d="M4 30h56M4 42h56" stroke-dasharray="2 4"/><path class="a" d="M28 8v46a4 4 0 0 0 8 0V8"/><path class="a" d="M24 8h16"/></svg>
+        <h3>PAC géothermique</h3><p>Captage de la chaleur du sol par sonde verticale ou capteurs horizontaux, pour un chauffage stable toute l'année.</p></article>
+      <article class="card rv"><span class="idx mono">03.2</span>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="s" x="6" y="14" width="52" height="36" rx="2"/><circle class="s" cx="24" cy="32" r="11"/><path class="a" d="M24 21v22M13 32h22M16 24l16 16M32 24 16 40"/><path class="s" d="M42 22h10M42 28h10M42 34h10M42 40h10"/><path class="s" d="M12 50v4M52 50v4"/></svg>
+        <h3>PAC air-eau</h3><p>Une unité extérieure puise les calories de l'air et alimente vos radiateurs ou votre plancher chauffant.</p></article>
+      <article class="card rv"><span class="idx mono">03.3</span>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="s" x="18" y="12" width="28" height="44" rx="12"/><path class="s" d="M24 4h16v8H24z"/><path class="a" d="M26 46c0-6 6-8 6-14 0 6 6 8 6 14"/><path class="s" d="M24 56v4M40 56v4"/></svg>
+        <h3>Chauffe-eau thermodynamique</h3><p>Un ballon équipé d'une petite pompe à chaleur pour produire votre eau chaude sanitaire.</p></article>
+      <article class="card rv"><span class="idx mono">03.4</span>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="s" x="14" y="6" width="36" height="46" rx="2"/><path class="s" d="M14 18h36"/><circle class="s" cx="40" cy="12" r="2"/><path class="a" d="M32 42c-6 0-7-6-4-10 1 3 3 3 3 0 0-4 3-6 5-8-1 4 3 6 3 11 0 4-3 7-7 7z"/><path class="s" d="M22 52v8M32 52v8M42 52v8"/></svg>
+        <h3>Chaudière gaz</h3><p>Installation et remplacement de chaudières gaz, avec raccordement à votre circuit de chauffage existant.</p></article>
+      <article class="card rv"><span class="idx mono">03.5</span>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="s" x="8" y="10" width="30" height="44" rx="2"/><path class="s" d="M8 22h30"/><path class="a" d="M23 44c-4 0-6-3-6-6 0-4 6-10 6-10s6 6 6 10c0 3-2 6-6 6z"/><path class="s" d="M38 30h8v-10h10v34H44"/><path class="s" d="M8 58h48"/></svg>
+        <h3>Chaudière fioul</h3><p>Pose et remplacement de chaudières fioul, ou réflexion sur un passage vers une pompe à chaleur.</p></article>
+      <article class="card rv"><span class="idx mono">03.6</span>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path class="s" d="M10 54V26L32 10l22 16v28z"/><path class="s" d="M10 54h44"/><path class="a" d="M20 44h24M20 44V30M26 44v-4M32 44v-8M38 44v-6"/><circle class="a" cx="46" cy="18" r="4"/></svg>
+        <h3>Étude de votre projet</h3><p>Visite, analyse du logement et des émetteurs, puis choix de la solution adaptée et devis détaillé.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 04 — Pourquoi nous choisir -->
+<section class="sec" id="atouts">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="num mono"><b>04</b> — Pourquoi nous choisir</span><h2>Des qualifications vérifiables, pas des promesses.</h2><p>Les qualifications QualiPAC se consultent auprès de Qualit'EnR.</p></div>
+    <div class="assets">
+      <div class="asset rv"><span class="big">A</span><h3>Double qualification QualiPAC</h3><p>Chauffage et chauffe-eau thermodynamique (CET) : les deux volets de la pompe à chaleur sont couverts.</p></div>
+      <div class="asset rv"><span class="big">B</span><h3>La géothermie comme spécialité</h3><p>Sonde verticale ou capteurs horizontaux : une technique exigeante, que l'entreprise place au cœur de son métier.</p></div>
+      <div class="asset rv"><span class="big">C</span><h3>Un interlocuteur à Troyes</h3><p>Une entreprise installée rue Trouvassot, joignable directement par téléphone, sans plateforme intermédiaire.</p></div>
+      <div class="asset rv"><span class="big">D</span><h3>Toutes les énergies</h3><p>PAC, CET, gaz ou fioul : un conseil qui part de votre maison, pas d'un seul produit à vendre.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 — Méthode -->
+<section class="sec" id="methode">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="num mono"><b>05</b> — Comment ça se passe</span><h2>Quatre étapes, du premier appel à la mise en service.</h2><p>Un déroulé clair, validé avec vous à chaque étape.</p></div>
+    <div class="steps-line rv"></div>
+    <ol class="steps">
+      <li class="rv"><span class="n">Étape 01</span><h3>Premier contact</h3><p>Vous appelez ou écrivez : nous échangeons sur votre logement, votre chauffage actuel et vos attentes.</p></li>
+      <li class="rv"><span class="n">Étape 02</span><h3>Visite &amp; étude</h3><p>Relevé sur place : surfaces, isolation, émetteurs, terrain disponible pour un éventuel captage.</p></li>
+      <li class="rv"><span class="n">Étape 03</span><h3>Devis détaillé</h3><p>Une proposition écrite, poste par poste, avec la solution recommandée et ses alternatives.</p></li>
+      <li class="rv"><span class="n">Étape 04</span><h3>Installation</h3><p>Pose, raccordements, réglages et mise en service, puis explications sur l'utilisation au quotidien.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 06 — Installations -->
+<section class="sec" id="installations">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="num mono"><b>06</b> — Types d'installations</span><h2>Quatre schémas de principe, quatre façons de chauffer.</h2><p>Illustrations techniques simplifiées. Chaque projet est chiffré sur devis.</p></div>
+    <div class="gallery">
+      <figure class="fig rv">
+        <div class="draw"><svg viewBox="0 0 200 250" aria-hidden="true">
+          <path class="s" d="M30 80V44l35-24 35 24v36"/><path class="s" d="M44 80V56h16v24M72 56h16v12H72z"/><path class="s" d="M0 80h200"/>
+          <path class="t" d="M0 100h200M0 140h200M0 200h200"/>
+          <path class="t" d="M10 160l10-10M30 180l10-10M150 170l10-10M170 190l10-10M20 220l10-10M160 230l10-10" />
+          <path class="a" d="M140 70V236a6 6 0 0 0 12 0V70"/><path class="a" d="M146 80v150" stroke-dasharray="3 4"/><path class="a" d="M88 70h52M88 66h64"/><rect class="fa" x="134" y="62" width="24" height="6"/>
+        </svg></div>
+        <figcaption><span class="mono">Fig. 06.1</span><strong>Sonde verticale</strong><span class="d">Forage profond, faible emprise au sol.</span></figcaption>
+        <div class="price"><span>Tarif</span><b>Sur devis</b></div>
+      </figure>
+      <figure class="fig rv">
+        <div class="draw"><svg viewBox="0 0 200 250" aria-hidden="true">
+          <path class="s" d="M20 110V74l35-24 35 24v36"/><path class="s" d="M34 110V86h16v24"/><path class="s" d="M0 110h200"/>
+          <path class="t" d="M0 130h200M0 200h200"/><path class="t" d="M20 220l10-10M60 230l10-10M120 225l10-10M170 220l10-10"/>
+          <path class="a" d="M80 100h10v60h100M90 166h100M190 160c6 0 6 6 0 6"/><path class="a" d="M90 172h100M90 178h100M190 172c6 0 6 6 0 6M90 184h100"/><path class="a" d="M90 166c-6 0-6 6 0 6M90 178c-6 0-6 6 0 6"/>
+          <path class="a" d="M80 100h-6"/><rect class="fa" x="66" y="96" width="10" height="10"/>
+        </svg></div>
+        <figcaption><span class="mono">Fig. 06.2</span><strong>Capteurs horizontaux</strong><span class="d">Réseau enterré sous le jardin.</span></figcaption>
+        <div class="price"><span>Tarif</span><b>Sur devis</b></div>
+      </figure>
+      <figure class="fig rv">
+        <div class="draw"><svg viewBox="0 0 200 250" aria-hidden="true">
+          <path class="s" d="M60 190V100l55-40 55 40v90"/><path class="s" d="M0 190h200"/>
+          <rect class="s" x="12" y="150" width="40" height="34" rx="2"/><circle class="s" cx="26" cy="167" r="10"/><path class="s" d="M26 157v20M16 167h20"/><path class="s" d="M42 158v18M46 158v18"/>
+          <path class="a" d="M52 160h20v-8M52 172h24v-20"/><rect class="fa" x="70" y="140" width="10" height="12"/>
+          <path class="s" d="M90 150h60M90 156h60"/><path class="a" d="M88 178h66M92 178v-6h4v6M104 178v-6h4v6M116 178v-6h4v6M128 178v-6h4v6M140 178v-6h4v6"/>
+          <path class="t" d="M14 130c6-6 12 6 18 0s12 6 18 0"/><path class="t" d="M14 122c6-6 12 6 18 0s12 6 18 0"/>
+        </svg></div>
+        <figcaption><span class="mono">Fig. 06.3</span><strong>PAC air-eau</strong><span class="d">Unité extérieure, émetteurs à eau.</span></figcaption>
+        <div class="price"><span>Tarif</span><b>Sur devis</b></div>
+      </figure>
+      <figure class="fig rv">
+        <div class="draw"><svg viewBox="0 0 200 250" aria-hidden="true">
+          <rect class="s" x="66" y="48" width="68" height="170" rx="30"/><rect class="s" x="76" y="20" width="48" height="28" rx="3"/><path class="s" d="M84 28h32M84 36h32"/>
+          <path class="a" d="M84 190c0-30 32-30 32-60s-32-30-32-60"/><path class="a" d="M100 110v-8"/>
+          <path class="s" d="M80 218v12M120 218v12M40 230h120"/><path class="t" d="M134 80h30M134 180h30"/><path class="t" d="M164 76v8M164 176v8"/>
+          <circle class="fa" cx="100" cy="140" r="4"/>
+        </svg></div>
+        <figcaption><span class="mono">Fig. 06.4</span><strong>Ballon thermodynamique</strong><span class="d">Eau chaude sanitaire par PAC intégrée.</span></figcaption>
+        <div class="price"><span>Tarif</span><b>Sur devis</b></div>
+      </figure>
+    </div>
+    <div class="quote-band rv">
+      <p><span class="mono">Tarifs</span>Chaque logement est différent : le prix dépend de l'étude. Votre devis est établi après visite.</p>
+      <a class="btn btn-primary" href="#contact">Demander un devis <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 07 — À propos -->
+<section class="sec" id="apropos">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="num mono"><b>07</b> — À propos</span><h2>ID3 Énergies, installateur à Troyes.</h2><p>Raison sociale : ID3ENERGIES.</p></div>
+    <div class="about">
+      <div class="side mono rv">Fiche d'identité</div>
+      <div class="txt rv">
+        <p>ID3 Énergies installe des pompes à chaleur géothermiques et air-eau, ainsi que des chauffe-eau thermodynamiques.</p>
+        <p>L'entreprise intervient également sur les chaudières gaz et fioul, ce qui permet de comparer honnêtement les solutions pour votre logement.</p>
+        <p>Elle est titulaire des qualifications QualiPAC Chauffage et QualiPAC CET, est référencée Qualit'EnR et travaille en partenariat avec Effy.</p>
+        <p>Ses bureaux sont situés au 13 B rue Trouvassot, à Troyes.</p>
+      </div>
+      <aside class="idcard rv" aria-label="Coordonnées">
+        <div class="troyes">
+          <svg viewBox="0 0 240 110" aria-hidden="true">
+            <path class="s" d="M10 104h220"/>
+            <path class="s" d="M20 104V44l30-26 30 26v60"/><path class="s" d="M20 44h60M20 64h60M20 84h60M40 44v60M60 44v60M20 44l20 20M40 64l20 20M60 44l20 20M60 64l-20 20"/>
+            <path class="s" d="M90 104V50l26-22 26 22v54"/><path class="s" d="M90 50h52M90 72h52M108 50v54M124 50v54M90 72l18-22M124 50l18 22"/>
+            <path class="a" d="M162 104V58l22-34 22 34v46"/><path class="a" d="M184 24V10"/><path class="a" d="M172 104V80a12 12 0 0 1 24 0v24"/><circle class="a" cx="184" cy="56" r="7"/>
+          </svg>
+          <span class="mono" style="color:var(--grey);display:block;margin-top:8px;font-size:10.5px">Troyes — pans de bois &amp; vitrail</span>
+        </div>
+        <dl>
+          <div><dt>Adresse</dt><dd>13 B rue Trouvassot<br>10000 Troyes</dd></div>
+          <div><dt>Téléphone</dt><dd><a href="tel:+33645558464">06 45 55 84 64</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:contact.id3energies@gmail.com">contact.id3energies@gmail.com</a></dd></div>
+          <div><dt>Labels</dt><dd>QualiPAC Chauffage, QualiPAC CET</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 08 — Avis -->
+<section class="sec" id="avis">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="num mono"><b>08</b> — Avis clients</span><h2>La note relevée sur Effy.</h2><p>Avis vérifiés publiés sur la fiche artisan Effy d'ID3ENERGIES.</p></div>
+    <div class="reviews rv">
+      <div class="score">
+        <span class="val">5,0<sup>/5</sup></span>
+        <div>
+          <div class="stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+          </div>
+          <span class="meta mono">2 avis clients vérifiés · Effy</span>
+        </div>
+      </div>
+      <div class="rv-text">
+        <p>Les clients d'ID3 Énergies ayant laissé un avis vérifié sur Effy lui attribuent la note maximale. Consultez leurs commentaires directement à la source.</p>
+        <a class="link-arrow" href="https://www.effy.fr/artisans/pro/1761-id3energies" target="_blank" rel="noopener">Lire les avis sur Effy <span aria-hidden="true">↗</span></a>
+        <span class="note">Vous avez fait appel à ID3 Énergies ? Votre retour aide les prochains clients à choisir.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 — FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="num mono"><b>09</b> — Questions fréquentes</span><h2>Ce que l'on nous demande souvent.</h2><p>Réponses générales : chaque situation est étudiée au cas par cas.</p></div>
+    <div class="faq">
+      <p class="faq-side rv">Une question qui n'apparaît pas ici ? Appelez le <a href="tel:+33645558464">06 45 55 84 64</a>.</p>
+      <div class="faq-list rv">
+        <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa1" id="fq1"><span class="mono">Q.01</span>Géothermie ou air-eau : comment choisir ?<span class="pm" aria-hidden="true"></span></button>
+          <div class="faq-a" id="fa1" role="region" aria-labelledby="fq1"><div><p>Tout dépend du terrain disponible, de la configuration du logement, de vos émetteurs et de votre budget. La géothermie demande des travaux de captage plus importants ; l'air-eau est plus simple à mettre en place. L'étude préalable permet de trancher.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa2" id="fq2"><span class="mono">Q.02</span>Faut-il un grand terrain pour une PAC géothermique ?<span class="pm" aria-hidden="true"></span></button>
+          <div class="faq-a" id="fa2" role="region" aria-labelledby="fq2"><div><p>Les capteurs horizontaux nécessitent une surface de jardin importante. La sonde verticale, elle, occupe très peu de place au sol, mais suppose un forage dont la faisabilité doit être vérifiée.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa3" id="fq3"><span class="mono">Q.03</span>Puis-je garder mes radiateurs actuels ?<span class="pm" aria-hidden="true"></span></button>
+          <div class="faq-a" id="fa3" role="region" aria-labelledby="fq3"><div><p>Souvent oui, selon leur type et la température d'eau dont ils ont besoin. Ce point fait partie de la visite technique, avant toute proposition.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa4" id="fq4"><span class="mono">Q.04</span>Qu'est-ce qu'un chauffe-eau thermodynamique ?<span class="pm" aria-hidden="true"></span></button>
+          <div class="faq-a" id="fa4" role="region" aria-labelledby="fq4"><div><p>C'est un ballon d'eau chaude associé à une petite pompe à chaleur qui récupère les calories de l'air ambiant ou extérieur pour chauffer l'eau sanitaire.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa5" id="fq5"><span class="mono">Q.05</span>Existe-t-il des aides pour une pompe à chaleur ?<span class="pm" aria-hidden="true"></span></button>
+          <div class="faq-a" id="fa5" role="region" aria-labelledby="fq5"><div><p>Des dispositifs d'aide peuvent exister selon votre situation et la réglementation en vigueur. Ils évoluent régulièrement : renseignez-vous sur les sites officiels et auprès de l'entreprise lors de l'établissement du devis.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa6" id="fq6"><span class="mono">Q.06</span>Intervenez-vous aussi sur les chaudières gaz et fioul ?<span class="pm" aria-hidden="true"></span></button>
+          <div class="faq-a" id="fa6" role="region" aria-labelledby="fq6"><div><p>Oui, ID3 Énergies travaille également sur les chaudières gaz et fioul. Contactez-nous pour décrire votre installation et votre besoin.</p></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 — Horaires & accès -->
+<section class="sec" id="horaires">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="num mono"><b>10</b> — Horaires &amp; accès</span><h2>Sur rendez-vous, à Troyes.</h2><p>Les horaires d'ouverture restent à confirmer avec l'entreprise.</p></div>
+    <div class="hours">
+      <div class="days rv" id="days">
+        <div class="day" data-d="1"><span class="mono">Lun</span><strong>Sur RDV</strong><small>À confirmer</small></div>
+        <div class="day" data-d="2"><span class="mono">Mar</span><strong>Sur RDV</strong><small>À confirmer</small></div>
+        <div class="day" data-d="3"><span class="mono">Mer</span><strong>Sur RDV</strong><small>À confirmer</small></div>
+        <div class="day" data-d="4"><span class="mono">Jeu</span><strong>Sur RDV</strong><small>À confirmer</small></div>
+        <div class="day" data-d="5"><span class="mono">Ven</span><strong>Sur RDV</strong><small>À confirmer</small></div>
+        <div class="day" data-d="6"><span class="mono">Sam</span><strong>Sur RDV</strong><small>À confirmer</small></div>
+        <div class="day" data-d="0"><span class="mono">Dim</span><strong>Sur RDV</strong><small>À confirmer</small></div>
+      </div>
+      <p class="hours-note">Horaires : sur rendez-vous – à confirmer. Le plus simple : un appel au 06 45 55 84 64.</p>
+      <div class="place rv">
+        <span class="mono" style="color:var(--grey);display:block;margin-bottom:12px">Adresse</span>
+        <address>13 B rue Trouvassot<br>10000 Troyes</address>
+        <p>Aube (10) — interventions à Troyes et dans son agglomération.</p>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=13%20B%20rue%20Trouvassot%2010000%20Troyes" target="_blank" rel="noopener">Itinéraire <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 — Contact -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="num mono"><b>11</b> — Contact &amp; devis</span><h2>Parlons de votre projet de chauffage.</h2><p>Décrivez votre logement en quelques lignes : nous revenons vers vous.</p></div>
+    <div class="contact">
+      <div class="direct rv">
+        <a href="tel:+33645558464"><span class="mono">Téléphone</span><strong>06 45 55 84 64</strong></a>
+        <a href="mailto:contact.id3energies@gmail.com"><span class="mono">Email</span><strong>contact.id3energies@gmail.com</strong></a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=13%20B%20rue%20Trouvassot%2010000%20Troyes" target="_blank" rel="noopener"><span class="mono">Adresse</span><strong>13 B rue Trouvassot, 10000 Troyes</strong></a>
+      </div>
+      <form id="form" class="rv" novalidate>
+        <div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email"></div>
+        <div class="field"><label for="f-ville">Commune</label><input id="f-ville" name="ville" type="text" placeholder="Troyes, Sainte-Savine…"></div>
+        <div class="field full"><label for="f-projet">Votre projet</label>
+          <select id="f-projet" name="projet"><option>Pompe à chaleur géothermique</option><option>Pompe à chaleur air-eau</option><option>Chauffe-eau thermodynamique</option><option>Chaudière gaz</option><option>Chaudière fioul</option><option>Je ne sais pas encore</option></select></div>
+        <div class="field full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Surface, chauffage actuel, type de radiateurs, terrain…"></textarea></div>
+        <div class="form-foot"><small>Vos informations servent uniquement à répondre à votre demande.</small><button class="btn btn-primary" type="submit">Envoyer la demande <span aria-hidden="true">→</span></button></div>
+        <p class="form-msg" id="form-msg" role="status">Maquette de démonstration – ce formulaire sera actif sur le site final</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="f-big" aria-hidden="true">ID3<i></i></p>
+    <div class="f-grid">
+      <div><h4>Entreprise</h4><p>ID3 Énergies<br>Raison sociale : ID3ENERGIES<br>Pompes à chaleur, CET, chaudières</p></div>
+      <div><h4>Coordonnées</h4><ul><li>13 B rue Trouvassot, 10000 Troyes</li><li><a href="tel:+33645558464">06 45 55 84 64</a></li><li><a href="mailto:contact.id3energies@gmail.com">contact.id3energies@gmail.com</a></li></ul></div>
+      <div><h4>Horaires</h4><p>Sur rendez-vous – à confirmer</p></div>
+      <div><h4>Qualifications</h4><ul><li>QualiPAC Chauffage</li><li>QualiPAC CET</li><li>Référencée Qualit'EnR</li><li>Partenaire Effy</li></ul></div>
+    </div>
+    <div class="f-legal"><span>ID3 Énergies · Troyes (10)</span><span>Fig. 12 — Fin de coupe</span></div>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="fab" href="tel:+33645558464" aria-label="Appeler ID3 Énergies au 06 45 55 84 64"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Appeler</a>
+
+<script>
+(function(){
+  // Menu burger
+  var burger=document.querySelector('.burger'), menu=document.getElementById('menu'), mcall=menu.querySelector('.m-call');
+  function setMenu(open){
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');
+    menu.classList.toggle('open',open);
+    document.body.style.overflow=open?'hidden':'';
+  }
+  var mq=window.matchMedia('(max-width:860px)');
+  function syncCall(){ mcall.hidden=!mq.matches; if(!mq.matches) setMenu(false); }
+  syncCall(); (mq.addEventListener?mq.addEventListener('change',syncCall):mq.addListener(syncCall));
+  burger.addEventListener('click',function(){setMenu(burger.getAttribute('aria-expanded')!=='true');});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+
+  // Bouton d'appel flottant
+  var fab=document.querySelector('.fab');
+  function onScroll(){fab.classList.toggle('show',window.scrollY>520);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // FAQ
+  document.querySelectorAll('.faq-q').forEach(function(b){
+    b.addEventListener('click',function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true');});
+  });
+
+  // Jour actuel
+  var d=new Date().getDay(), el=document.querySelector('.day[data-d="'+d+'"]');
+  if(el){el.classList.add('today');el.setAttribute('aria-current','date');}
+
+  // Formulaire
+  var form=document.getElementById('form'), msg=document.getElementById('form-msg');
+  form.addEventListener('submit',function(e){e.preventDefault();msg.classList.add('show');});
+
+  // Apparitions
+  var items=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    items.forEach(function(i){io.observe(i);});
+  } else { items.forEach(function(i){i.classList.add('in');}); }
+})();
+</script>
+</body>
+</html>

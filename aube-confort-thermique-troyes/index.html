@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aube Confort Thermique – Pompes à chaleur à Troyes</title>
+<meta name="description" content="Aube Confort Thermique, installateur de pompes à chaleur air-eau, climatisation réversible et chauffe-eau thermodynamiques à Troyes et dans l'agglomération troyenne. Référencée Qualit'EnR. Devis : 07 83 79 38 64.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#0c0f2a;
+  --nuit-2:#11153a;
+  --indigo:#232a6b;
+  --rubis:#e0435c;
+  --rubis-txt:#ff8496;
+  --saphir:#3d7bff;
+  --saphir-txt:#8fb3ff;
+  --emeraude:#2fc79a;
+  --or:#ffcf5a;
+  --blanc:#f5f6ff;
+  --texte:#d9dcf5;
+  --muted:#b3b8e0;
+  --plomb:#070918;
+  --verre:rgba(245,246,255,.07);
+  --verre-bord:rgba(245,246,255,.16);
+  --rayon:22px;
+  --ff-titre:'Unbounded',system-ui,sans-serif;
+  --ff-texte:'Albert Sans',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{
+  margin:0;font-family:var(--ff-texte);font-size:17px;line-height:1.6;color:var(--texte);
+  background:var(--nuit);
+  background-image:
+    radial-gradient(1200px 700px at 85% -10%, rgba(61,123,255,.28), transparent 60%),
+    radial-gradient(900px 600px at -10% 30%, rgba(224,67,92,.16), transparent 60%),
+    radial-gradient(900px 700px at 100% 70%, rgba(47,199,154,.12), transparent 60%),
+    linear-gradient(180deg, #0c0f2a 0%, #161b4c 45%, #0c0f2a 100%);
+  overflow-x:clip;
+}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--ff-titre);color:var(--blanc);line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,3.4vw,2.5rem);font-weight:700}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0 0 1em}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--or);color:var(--nuit);padding:8px 14px;z-index:200}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
+
+/* fond : lueurs */
+.glows{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.glows span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;animation:float 22s ease-in-out infinite alternate}
+.glows span:nth-child(1){width:420px;height:420px;background:var(--rubis);left:-120px;top:20%}
+.glows span:nth-child(2){width:380px;height:380px;background:var(--saphir);right:-120px;top:5%;animation-delay:-6s}
+.glows span:nth-child(3){width:340px;height:340px;background:var(--emeraude);left:40%;top:65%;opacity:.22;animation-delay:-12s}
+.glows span:nth-child(4){width:260px;height:260px;background:var(--or);right:10%;top:55%;opacity:.16;animation-delay:-3s}
+@keyframes float{to{transform:translate(60px,-40px) scale(1.12)}}
+
+/* verre */
+.glass{
+  position:relative;background:linear-gradient(145deg,rgba(245,246,255,.11),rgba(245,246,255,.04));
+  border:1px solid var(--verre-bord);border-radius:var(--rayon);
+  backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  box-shadow:0 20px 50px -20px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.glass::after{ /* plomb intérieur */
+  content:"";position:absolute;inset:6px;border-radius:calc(var(--rayon) - 6px);border:1.5px solid rgba(7,9,24,.55);pointer-events:none
+}
+.t-rubis{background:linear-gradient(145deg,rgba(224,67,92,.24),rgba(224,67,92,.06));border-color:rgba(224,67,92,.4)}
+.t-saphir{background:linear-gradient(145deg,rgba(61,123,255,.26),rgba(61,123,255,.06));border-color:rgba(61,123,255,.42)}
+.t-emeraude{background:linear-gradient(145deg,rgba(47,199,154,.22),rgba(47,199,154,.05));border-color:rgba(47,199,154,.4)}
+.t-or{background:linear-gradient(145deg,rgba(255,207,90,.2),rgba(255,207,90,.04));border-color:rgba(255,207,90,.4)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:100;padding:12px 0;transition:background .3s, box-shadow .3s}
+.nav.scrolled{background:rgba(12,15,42,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(245,246,255,.1)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--blanc);font-family:var(--ff-titre);font-weight:700;font-size:.95rem;line-height:1.1}
+.brand svg{width:34px;height:42px;flex:none}
+.brand small{display:block;font-family:var(--ff-texte);font-weight:500;font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.menu{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.menu a{display:block;padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:500;font-size:.95rem;color:var(--texte);transition:background .2s,color .2s}
+.menu a:hover{background:rgba(245,246,255,.08);color:var(--blanc)}
+.menu .cta{background:var(--or);color:var(--nuit);font-weight:700;margin-left:6px}
+.menu .cta:hover{background:#ffe08f;color:var(--nuit)}
+.burger{display:none;width:46px;height:46px;border-radius:14px;border:1px solid var(--verre-bord);background:rgba(245,246,255,.08);cursor:pointer;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:2px;background:var(--blanc);border-radius:2px;transition:transform .3s,opacity .3s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:29px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem;border:1px solid transparent;transition:transform .2s, box-shadow .2s, background .2s;cursor:pointer;font-family:var(--ff-texte)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-or{background:var(--or);color:var(--nuit);box-shadow:0 10px 30px -8px rgba(255,207,90,.55)}
+.btn-or:hover{transform:translateY(-2px);box-shadow:0 16px 36px -8px rgba(255,207,90,.7)}
+.btn-verre{background:rgba(245,246,255,.08);color:var(--blanc);border-color:rgba(245,246,255,.28);backdrop-filter:blur(8px)}
+.btn-verre:hover{background:rgba(245,246,255,.16);transform:translateY(-2px)}
+
+/* hero */
+.hero{padding:118px 0 60px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero-card{padding:44px 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-bottom:18px}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.9rem);font-weight:800;margin-bottom:.35em}
+.hero h1 .l2{display:block;background:linear-gradient(90deg,var(--rubis-txt),var(--or) 45%,#7fe6c4 75%,var(--saphir-txt));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:1.15rem;color:var(--texte);max-width:34em}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.hero-tags li{font-size:.85rem;padding:6px 12px;border-radius:999px;border:1px solid rgba(245,246,255,.18);background:rgba(7,9,24,.3);color:var(--texte)}
+.hero-tags li b{color:var(--blanc)}
+
+.verriere{position:relative;justify-self:center;width:min(440px,100%)}
+.verriere::before{content:"";position:absolute;inset:10% 5% 5%;background:conic-gradient(from 200deg,var(--rubis),var(--or),var(--emeraude),var(--saphir),var(--rubis));filter:blur(70px);opacity:.45;border-radius:50%;z-index:-1;animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.7;transform:scale(1.06)}}
+.verriere svg{width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
+.pane{opacity:.62;animation:glow 7s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes glow{0%,100%{opacity:.5}50%{opacity:.95}}
+.fan{transform-box:fill-box;transform-origin:center;animation:spin 3.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rays path{stroke-dasharray:6 8;animation:dash 2.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.sweep{animation:sweep 9s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(-420px)}60%,100%{transform:translateX(420px)}}
+.verriere figcaption{text-align:center;font-size:.8rem;color:var(--muted);margin-top:10px;letter-spacing:.04em}
+
+/* plomb séparateur */
+.leadline{height:28px;margin:0 auto;width:min(1180px,100% - 32px);opacity:.9}
+
+/* bandeau confiance */
+.trust{padding:18px 0 30px}
+.trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.trust li{display:flex;align-items:center;gap:14px;padding:18px 20px}
+.trust li svg{width:36px;height:36px;flex:none}
+.trust li strong{display:block;color:var(--blanc);font-size:.98rem;line-height:1.3}
+.trust li span{display:block;font-size:.87rem;line-height:1.4;color:var(--muted)}
+
+section{scroll-margin-top:80px}
+.sec{padding:84px 0}
+.sec-head{max-width:720px;margin-bottom:42px}
+.sec-head p{color:var(--muted);font-size:1.07rem}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--or);display:block;margin-bottom:12px}
+
+/* services */
+.grid-services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{padding:28px 26px;transition:transform .3s, box-shadow .3s}
+.svc:hover{transform:translateY(-6px);box-shadow:0 30px 60px -22px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.08), 0 0 40px -10px var(--halo,rgba(61,123,255,.5))}
+.svc .ico{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;margin-bottom:18px;background:rgba(7,9,24,.4);border:1px solid rgba(245,246,255,.14)}
+.svc .ico svg{width:34px;height:34px}
+.svc p{color:var(--texte);margin:0;font-size:.98rem}
+.t-rubis{--halo:rgba(224,67,92,.55)}.t-emeraude{--halo:rgba(47,199,154,.5)}.t-or{--halo:rgba(255,207,90,.45)}
+
+/* pourquoi */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why .glass{padding:28px 24px}
+.why .num{font-family:var(--ff-titre);font-size:.8rem;color:var(--or);letter-spacing:.1em;display:block;margin-bottom:12px}
+.why p{margin:0;font-size:.97rem}
+
+/* étapes */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s;position:relative}
+.steps li{padding:30px 24px 26px;counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--ff-titre);font-weight:800;font-size:2.1rem;display:block;margin-bottom:12px;background:linear-gradient(135deg,var(--or),var(--rubis-txt));-webkit-background-clip:text;background-clip:text;color:transparent}
+.steps p{margin:0;font-size:.97rem}
+
+/* à propos */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.about-card{padding:40px 38px}
+.about-card p:last-child{margin:0}
+.about-rose{max-width:340px;justify-self:center;width:100%}
+.about-rose .pet{animation:glow 6s ease-in-out infinite;animation-delay:var(--d)}
+
+/* réalisations */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.real{overflow:hidden;display:flex;flex-direction:column}
+.real .ill{aspect-ratio:4/3;background:linear-gradient(160deg,#1a2160,#0d1133);border-bottom:1px solid rgba(245,246,255,.12)}
+.real .ill svg{width:100%;height:100%}
+.real .txt{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.real .txt p{margin:0;font-size:.94rem;color:var(--texte)}
+.price{margin-top:auto;display:inline-flex;align-self:flex-start;font-size:.82rem;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,207,90,.14);color:var(--or);border:1px solid rgba(255,207,90,.35)}
+.note-tarif{margin-top:26px;padding:20px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.note-tarif p{margin:0}
+
+/* avis */
+.reviews{padding:44px 40px;text-align:center;max-width:820px;margin:0 auto}
+.stars{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
+.stars svg{width:30px;height:30px}
+.reviews p{color:var(--texte);max-width:36em;margin-inline:auto}
+
+/* faq */
+.faq{max-width:860px;display:grid;gap:12px}
+.faq details{padding:0;border-radius:18px}
+.faq details::after{border-radius:12px}
+.faq summary{list-style:none;cursor:pointer;padding:20px 60px 20px 24px;font-weight:600;color:var(--blanc);font-size:1.03rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:24px;top:50%;width:12px;height:12px;border-right:2px solid var(--or);border-bottom:2px solid var(--or);transform:translateY(-70%) rotate(45deg);transition:transform .3s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq .ans{padding:0 24px 22px;color:var(--texte)}
+.faq .ans p{margin:0}
+
+/* horaires + contact */
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;align-items:start}
+.info{padding:32px 30px}
+.info h3{margin-top:4px}
+.hours{list-style:none;padding:0;margin:0 0 10px}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:10px;font-size:.95rem;border-bottom:1px solid rgba(245,246,255,.07)}
+.hours li span:last-child{color:var(--muted);text-align:right}
+.hours li.today{background:rgba(255,207,90,.14);border-color:transparent;box-shadow:inset 3px 0 0 var(--or)}
+.hours li.today span:first-child{color:var(--or);font-weight:700}
+.hours li.today span:last-child{color:var(--blanc)}
+.small{font-size:.86rem;color:var(--muted)}
+.coord{list-style:none;padding:0;margin:20px 0 22px;display:grid;gap:12px}
+.coord li{display:flex;gap:12px;align-items:flex-start}
+.coord svg{width:22px;height:22px;flex:none;margin-top:2px;color:var(--or)}
+.coord a{color:var(--blanc);text-decoration-color:rgba(255,207,90,.5);text-underline-offset:3px;word-break:break-word}
+.form{padding:34px 32px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:.88rem;font-weight:600;color:var(--blanc)}
+.field input,.field select,.field textarea{font:inherit;font-size:1rem;color:var(--blanc);background:rgba(7,9,24,.45);border:1px solid rgba(245,246,255,.2);border-radius:12px;padding:12px 14px;width:100%;transition:border-color .2s, box-shadow .2s}
+.field select option{background:var(--nuit)}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px rgba(255,207,90,.2)}
+.field input::placeholder,.field textarea::placeholder{color:#8d92bf}
+.form-msg{display:none;margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(47,199,154,.16);border:1px solid rgba(47,199,154,.45);color:var(--blanc);font-weight:600}
+.form-msg.show{display:block}
+
+/* footer */
+footer{padding:60px 0 0;margin-top:40px;border-top:1px solid rgba(245,246,255,.1);background:linear-gradient(180deg,rgba(7,9,24,.2),rgba(7,9,24,.7))}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px;padding-bottom:40px}
+.foot h4{font-family:var(--ff-titre);font-size:.85rem;color:var(--blanc);margin:0 0 14px;font-weight:600;letter-spacing:.02em}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:.94rem}
+.foot a{text-decoration:none;color:var(--texte)}
+.foot a:hover{color:var(--or)}
+.foot p{font-size:.94rem;color:var(--texte)}
+.legal{border-top:1px solid rgba(245,246,255,.08);padding:18px 0;font-size:.85rem;color:var(--muted)}
+.demo{background:var(--plomb);color:#c3c7ea;text-align:center;font-size:.8rem;padding:10px 16px}
+
+/* bouton flottant */
+.fab{position:fixed;right:16px;bottom:16px;z-index:90;display:none;width:60px;height:60px;border-radius:50%;background:var(--or);color:var(--nuit);place-items:center;box-shadow:0 12px 30px -6px rgba(255,207,90,.6), 0 0 0 6px rgba(255,207,90,.15)}
+.fab svg{width:26px;height:26px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease, transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .grid-services{grid-template-columns:repeat(2,1fr)}
+  .why,.steps,.gallery{grid-template-columns:repeat(2,1fr)}
+  .trust ul{grid-template-columns:repeat(2,1fr)}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .burger{display:block}
+  .menu{position:fixed;top:70px;left:16px;right:16px;flex-direction:column;align-items:stretch;gap:2px;padding:14px;border-radius:20px;background:rgba(17,21,58,.96);border:1px solid var(--verre-bord);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s, transform .25s, visibility .25s}
+  .menu.open{opacity:1;visibility:visible;transform:none}
+  .menu a{padding:13px 16px;font-size:1.02rem}
+  .menu .cta{margin:8px 0 0;text-align:center}
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .verriere{width:min(360px,88%)}
+  .about,.contact-grid{grid-template-columns:1fr}
+  .about-rose{max-width:260px;order:-1}
+  .fab{display:grid}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .hero{padding-top:96px}
+  .hero-card{padding:30px 22px}
+  .hero-btns .btn{width:100%}
+  .grid-services,.why,.steps,.gallery,.trust ul{grid-template-columns:1fr}
+  .sec{padding:64px 0}
+  .form .row{grid-template-columns:1fr}
+  .form,.info,.about-card,.reviews{padding:28px 22px}
+  .foot{grid-template-columns:1fr}
+  .demo{padding-bottom:86px}
+  .hours li{font-size:.88rem;padding:9px 10px}
+  .hours li span:last-child{white-space:nowrap}
+  .brand{font-size:.85rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="glows" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#accueil" aria-label="Aube Confort Thermique – accueil">
+      <svg viewBox="0 0 34 42" aria-hidden="true"><path d="M2 40V18A15 15 0 0 1 17 2a15 15 0 0 1 15 16v22z" fill="#232a6b" stroke="#070918" stroke-width="2"/><path d="M4 39V18A13 13 0 0 1 17 4v35z" fill="#e0435c" opacity=".85"/><path d="M17 4a13 13 0 0 1 13 14v21H17z" fill="#3d7bff" opacity=".85"/><path d="M4 26h26M17 4v35" stroke="#070918" stroke-width="2"/><circle cx="17" cy="18" r="5" fill="#ffcf5a" stroke="#070918" stroke-width="2"/><path d="M4 32h13v7H4z" fill="#2fc79a" opacity=".85"/></svg>
+      <span>Aube Confort<br>Thermique<small>Troyes · PAC &amp; CET</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#methode">Méthode</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#installations">Installations</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a class="cta" href="#contact">Devis gratuit</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="wrap">
+    <div class="glass hero-card reveal">
+      <span class="eyebrow">Pompes à chaleur · Troyes</span>
+      <h1>Aube Confort <span class="l2">Thermique</span></h1>
+      <p class="lead">Dans la capitale du vitrail, nous faisons entrer une autre lumière chez vous&nbsp;: une chaleur douce et maîtrisée, grâce aux pompes à chaleur air-eau, à la climatisation réversible et aux chauffe-eau thermodynamiques, posés à Troyes et dans toute l'agglomération.</p>
+      <div class="hero-btns">
+        <a class="btn btn-or" href="tel:+33783793864">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          Appeler le 07 83 79 38 64
+        </a>
+        <a class="btn btn-verre" href="#contact">Demander un devis</a>
+      </div>
+      <ul class="hero-tags">
+        <li><b>Référencée Qualit'EnR</b></li>
+        <li>PAC air-eau</li>
+        <li>Clim réversible</li>
+        <li>Chauffe-eau thermodynamique</li>
+      </ul>
+    </div>
+
+    <figure class="verriere reveal" style="margin:0">
+      <svg viewBox="0 0 400 640" role="img" aria-labelledby="vtitle">
+        <title id="vtitle">Verrière gothique en vitrail, avec une pompe à chaleur stylisée en médaillon et des maisons à pans de bois troyennes</title>
+        <defs>
+          <clipPath id="ogive"><path d="M48,604 L48,300 A304,304 0 0 1 200,36.7 A304,304 0 0 1 352,300 L352,604 Z"/></clipPath>
+          <linearGradient id="pierre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a427f"/><stop offset=".5" stop-color="#1b2156"/><stop offset="1" stop-color="#2c3373"/></linearGradient>
+          <linearGradient id="sweepG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <radialGradient id="halo" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="#ffcf5a" stop-opacity=".35"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="casing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1ff"/><stop offset="1" stop-color="#b9c4f2"/></linearGradient>
+        </defs>
+        <!-- cadre pierre -->
+        <path d="M30,624 L30,300 A340,340 0 0 1 200,5.6 A340,340 0 0 1 370,300 L370,624 Z" fill="url(#pierre)" stroke="#070918" stroke-width="3"/>
+        <g clip-path="url(#ogive)">
+          <rect x="40" y="20" width="320" height="600" fill="#0c0f2a"/>
+          <polygon class="pane" points="40.0,20.0 87.7,20.0 76.2,66.0 40.0,69.2" fill="#3d7bff" style="--d:-2.83s"/>
+<polygon class="pane" points="87.7,20.0 129.4,20.0 126.6,59.5 76.2,66.0" fill="#e0435c" style="--d:-2.44s"/>
+<polygon class="pane" points="129.4,20.0 179.3,20.0 189.8,77.5 126.6,59.5" fill="#3d7bff" style="--d:-3.38s"/>
+<polygon class="pane" points="179.3,20.0 214.6,20.0 210.1,74.2 189.8,77.5" fill="#3d7bff" style="--d:-5.97s"/>
+<polygon class="pane" points="214.6,20.0 277.3,20.0 271.5,62.7 210.1,74.2" fill="#3d7bff" style="--d:-0.59s"/>
+<polygon class="pane" points="277.3,20.0 323.3,20.0 308.2,69.7 271.5,62.7" fill="#2fc79a" style="--d:-5.04s"/>
+<polygon class="pane" points="323.3,20.0 360.0,20.0 360.0,64.5 308.2,69.7" fill="#6a5cff" style="--d:-6.38s"/>
+<polygon class="pane" points="40.0,69.2 76.2,66.0 90.2,102.3 40.0,115.5" fill="#2fc79a" style="--d:-6.75s"/>
+<polygon class="pane" points="76.2,66.0 126.6,59.5 138.9,122.7 90.2,102.3" fill="#6a5cff" style="--d:-5.04s"/>
+<polygon class="pane" points="126.6,59.5 189.8,77.5 190.3,113.8 138.9,122.7" fill="#3d7bff" style="--d:-4.17s"/>
+<polygon class="pane" points="189.8,77.5 210.1,74.2 210.1,99.2 190.3,113.8" fill="#3d7bff" style="--d:-0.11s"/>
+<polygon class="pane" points="210.1,74.2 271.5,62.7 258.3,121.7 210.1,99.2" fill="#e0435c" style="--d:-4.56s"/>
+<polygon class="pane" points="271.5,62.7 308.2,69.7 308.8,107.9 258.3,121.7" fill="#3d7bff" style="--d:-5.18s"/>
+<polygon class="pane" points="308.2,69.7 360.0,64.5 360.0,120.6 308.8,107.9" fill="#e0435c" style="--d:-1.98s"/>
+<polygon class="pane" points="40.0,115.5 90.2,102.3 87.1,155.1 40.0,152.2" fill="#2fc79a" style="--d:-1.69s"/>
+<polygon class="pane" points="90.2,102.3 138.9,122.7 119.2,158.6 87.1,155.1" fill="#3d7bff" style="--d:-0.67s"/>
+<polygon class="pane" points="138.9,122.7 190.3,113.8 186.8,148.4 119.2,158.6" fill="#e0435c" style="--d:-1.54s"/>
+<polygon class="pane" points="190.3,113.8 210.1,99.2 215.1,154.5 186.8,148.4" fill="#3d7bff" style="--d:-6.66s"/>
+<polygon class="pane" points="210.1,99.2 258.3,121.7 255.6,156.5 215.1,154.5" fill="#ffcf5a" style="--d:-3.99s"/>
+<polygon class="pane" points="258.3,121.7 308.8,107.9 323.2,160.4 255.6,156.5" fill="#3d7bff" style="--d:-6.4s"/>
+<polygon class="pane" points="308.8,107.9 360.0,120.6 360.0,157.4 323.2,160.4" fill="#e0435c" style="--d:-2.75s"/>
+<polygon class="pane" points="40.0,152.2 87.1,155.1 75.9,203.8 40.0,210.7" fill="#e0435c" style="--d:-5.94s"/>
+<polygon class="pane" points="87.1,155.1 119.2,158.6 127.9,204.6 75.9,203.8" fill="#ffcf5a" style="--d:-3.66s"/>
+<polygon class="pane" points="119.2,158.6 186.8,148.4 166.3,208.8 127.9,204.6" fill="#e0435c" style="--d:-6.09s"/>
+<polygon class="pane" points="186.8,148.4 215.1,154.5 211.6,194.1 166.3,208.8" fill="#e0435c" style="--d:-0.26s"/>
+<polygon class="pane" points="215.1,154.5 255.6,156.5 277.2,212.9 211.6,194.1" fill="#e0435c" style="--d:-6.02s"/>
+<polygon class="pane" points="255.6,156.5 323.2,160.4 312.4,200.1 277.2,212.9" fill="#6a5cff" style="--d:-2.27s"/>
+<polygon class="pane" points="323.2,160.4 360.0,157.4 360.0,196.0 312.4,200.1" fill="#2fc79a" style="--d:-5.41s"/>
+<polygon class="pane" points="40.0,210.7 75.9,203.8 89.0,240.0 40.0,242.3" fill="#3d7bff" style="--d:-4.24s"/>
+<polygon class="pane" points="75.9,203.8 127.9,204.6 120.8,246.6 89.0,240.0" fill="#e0435c" style="--d:-7.0s"/>
+<polygon class="pane" points="127.9,204.6 166.3,208.8 167.8,251.3 120.8,246.6" fill="#e0435c" style="--d:-5.06s"/>
+<polygon class="pane" points="166.3,208.8 211.6,194.1 231.8,254.4 167.8,251.3" fill="#2fc79a" style="--d:-3.58s"/>
+<polygon class="pane" points="211.6,194.1 277.2,212.9 268.0,244.0 231.8,254.4" fill="#e0435c" style="--d:-0.62s"/>
+<polygon class="pane" points="277.2,212.9 312.4,200.1 312.5,235.8 268.0,244.0" fill="#3d7bff" style="--d:-4.05s"/>
+<polygon class="pane" points="312.4,200.1 360.0,196.0 360.0,252.8 312.5,235.8" fill="#e0435c" style="--d:-0.42s"/>
+<polygon class="pane" points="40.0,242.3 89.0,240.0 80.7,283.1 40.0,289.2" fill="#3d7bff" style="--d:-4.95s"/>
+<polygon class="pane" points="89.0,240.0 120.8,246.6 130.0,295.2 80.7,283.1" fill="#3d7bff" style="--d:-5.06s"/>
+<polygon class="pane" points="120.8,246.6 167.8,251.3 174.1,302.1 130.0,295.2" fill="#2fc79a" style="--d:-2.48s"/>
+<polygon class="pane" points="167.8,251.3 231.8,254.4 227.7,287.0 174.1,302.1" fill="#6a5cff" style="--d:-5.76s"/>
+<polygon class="pane" points="231.8,254.4 268.0,244.0 269.3,303.1 227.7,287.0" fill="#e0435c" style="--d:-6.69s"/>
+<polygon class="pane" points="268.0,244.0 312.5,235.8 314.8,295.7 269.3,303.1" fill="#2fc79a" style="--d:-3.21s"/>
+<polygon class="pane" points="312.5,235.8 360.0,252.8 360.0,282.7 314.8,295.7" fill="#ffcf5a" style="--d:-0.68s"/>
+<polygon class="pane" points="40.0,289.2 80.7,283.1 84.6,336.4 40.0,338.5" fill="#2fc79a" style="--d:-0.29s"/>
+<polygon class="pane" points="80.7,283.1 130.0,295.2 129.2,340.8 84.6,336.4" fill="#2fc79a" style="--d:-4.48s"/>
+<polygon class="pane" points="130.0,295.2 174.1,302.1 178.2,338.5 129.2,340.8" fill="#ffcf5a" style="--d:-3.99s"/>
+<polygon class="pane" points="174.1,302.1 227.7,287.0 213.5,337.4 178.2,338.5" fill="#e0435c" style="--d:-3.91s"/>
+<polygon class="pane" points="227.7,287.0 269.3,303.1 281.7,336.7 213.5,337.4" fill="#e0435c" style="--d:-4.24s"/>
+<polygon class="pane" points="269.3,303.1 314.8,295.7 301.3,326.8 281.7,336.7" fill="#2fc79a" style="--d:-2.18s"/>
+<polygon class="pane" points="314.8,295.7 360.0,282.7 360.0,339.6 301.3,326.8" fill="#ffcf5a" style="--d:-0.35s"/>
+<polygon class="pane" points="40.0,338.5 84.6,336.4 74.3,374.9 40.0,373.5" fill="#2fc79a" style="--d:-0.7s"/>
+<polygon class="pane" points="84.6,336.4 129.2,340.8 130.1,396.1 74.3,374.9" fill="#e0435c" style="--d:-5.85s"/>
+<polygon class="pane" points="129.2,340.8 178.2,338.5 176.7,383.3 130.1,396.1" fill="#3d7bff" style="--d:-6.63s"/>
+<polygon class="pane" points="178.2,338.5 213.5,337.4 221.1,384.3 176.7,383.3" fill="#e0435c" style="--d:-2.77s"/>
+<polygon class="pane" points="213.5,337.4 281.7,336.7 267.1,389.7 221.1,384.3" fill="#6a5cff" style="--d:-0.54s"/>
+<polygon class="pane" points="281.7,336.7 301.3,326.8 325.4,389.1 267.1,389.7" fill="#ffcf5a" style="--d:-3.44s"/>
+<polygon class="pane" points="301.3,326.8 360.0,339.6 360.0,382.5 325.4,389.1" fill="#2fc79a" style="--d:-2.84s"/>
+<polygon class="pane" points="40.0,373.5 74.3,374.9 97.2,421.5 40.0,433.4" fill="#3d7bff" style="--d:-6.59s"/>
+<polygon class="pane" points="74.3,374.9 130.1,396.1 124.1,432.7 97.2,421.5" fill="#e0435c" style="--d:-6.15s"/>
+<polygon class="pane" points="130.1,396.1 176.7,383.3 182.4,433.3 124.1,432.7" fill="#2fc79a" style="--d:-5.83s"/>
+<polygon class="pane" points="176.7,383.3 221.1,384.3 225.3,437.8 182.4,433.3" fill="#2fc79a" style="--d:-4.07s"/>
+<polygon class="pane" points="221.1,384.3 267.1,389.7 268.0,437.2 225.3,437.8" fill="#6a5cff" style="--d:-1.07s"/>
+<polygon class="pane" points="267.1,389.7 325.4,389.1 327.2,428.3 268.0,437.2" fill="#6a5cff" style="--d:-6.78s"/>
+<polygon class="pane" points="325.4,389.1 360.0,382.5 360.0,438.5 327.2,428.3" fill="#6a5cff" style="--d:-6.72s"/>
+<polygon class="pane" points="40.0,433.4 97.2,421.5 96.6,464.5 40.0,480.6" fill="#3d7bff" style="--d:-1.65s"/>
+<polygon class="pane" points="97.2,421.5 124.1,432.7 143.0,481.8 96.6,464.5" fill="#6a5cff" style="--d:-5.05s"/>
+<polygon class="pane" points="124.1,432.7 182.4,433.3 190.1,486.9 143.0,481.8" fill="#3d7bff" style="--d:-5.06s"/>
+<polygon class="pane" points="182.4,433.3 225.3,437.8 216.9,479.5 190.1,486.9" fill="#2fc79a" style="--d:-4.55s"/>
+<polygon class="pane" points="225.3,437.8 268.0,437.2 258.5,477.7 216.9,479.5" fill="#3d7bff" style="--d:-2.42s"/>
+<polygon class="pane" points="268.0,437.2 327.2,428.3 326.0,468.0 258.5,477.7" fill="#2fc79a" style="--d:-4.34s"/>
+<polygon class="pane" points="327.2,428.3 360.0,438.5 360.0,471.8 326.0,468.0" fill="#ffcf5a" style="--d:-3.73s"/>
+<polygon class="pane" points="40.0,480.6 96.6,464.5 77.2,513.9 40.0,510.8" fill="#e0435c" style="--d:-4.66s"/>
+<polygon class="pane" points="96.6,464.5 143.0,481.8 120.1,532.9 77.2,513.9" fill="#6a5cff" style="--d:-4.85s"/>
+<polygon class="pane" points="143.0,481.8 190.1,486.9 188.0,520.1 120.1,532.9" fill="#3d7bff" style="--d:-3.57s"/>
+<polygon class="pane" points="190.1,486.9 216.9,479.5 229.7,525.6 188.0,520.1" fill="#3d7bff" style="--d:-0.7s"/>
+<polygon class="pane" points="216.9,479.5 258.5,477.7 269.2,519.1 229.7,525.6" fill="#6a5cff" style="--d:-4.08s"/>
+<polygon class="pane" points="258.5,477.7 326.0,468.0 318.9,522.3 269.2,519.1" fill="#3d7bff" style="--d:-2.49s"/>
+<polygon class="pane" points="326.0,468.0 360.0,471.8 360.0,515.3 318.9,522.3" fill="#ffcf5a" style="--d:-4.36s"/>
+<polygon class="pane" points="40.0,510.8 77.2,513.9 89.3,569.5 40.0,563.2" fill="#2fc79a" style="--d:-3.72s"/>
+<polygon class="pane" points="77.2,513.9 120.1,532.9 123.3,569.1 89.3,569.5" fill="#3d7bff" style="--d:-2.8s"/>
+<polygon class="pane" points="120.1,532.9 188.0,520.1 187.6,575.4 123.3,569.1" fill="#e0435c" style="--d:-0.12s"/>
+<polygon class="pane" points="188.0,520.1 229.7,525.6 227.1,556.1 187.6,575.4" fill="#6a5cff" style="--d:-2.37s"/>
+<polygon class="pane" points="229.7,525.6 269.2,519.1 266.4,556.6 227.1,556.1" fill="#2fc79a" style="--d:-5.09s"/>
+<polygon class="pane" points="269.2,519.1 318.9,522.3 301.8,560.6 266.4,556.6" fill="#e0435c" style="--d:-2.27s"/>
+<polygon class="pane" points="318.9,522.3 360.0,515.3 360.0,565.4 301.8,560.6" fill="#3d7bff" style="--d:-6.91s"/>
+<polygon class="pane" points="40.0,563.2 89.3,569.5 93.0,612.0 40.0,612.0" fill="#2fc79a" style="--d:-0.13s"/>
+<polygon class="pane" points="89.3,569.5 123.3,569.1 135.0,612.0 93.0,612.0" fill="#2fc79a" style="--d:-2.02s"/>
+<polygon class="pane" points="123.3,569.1 187.6,575.4 171.1,612.0 135.0,612.0" fill="#ffcf5a" style="--d:-1.73s"/>
+<polygon class="pane" points="187.6,575.4 227.1,556.1 228.3,612.0 171.1,612.0" fill="#ffcf5a" style="--d:-2.7s"/>
+<polygon class="pane" points="227.1,556.1 266.4,556.6 268.8,612.0 228.3,612.0" fill="#2fc79a" style="--d:-4.09s"/>
+<polygon class="pane" points="266.4,556.6 301.8,560.6 314.5,612.0 268.8,612.0" fill="#6a5cff" style="--d:-6.12s"/>
+<polygon class="pane" points="301.8,560.6 360.0,565.4 360.0,612.0 314.5,612.0" fill="#e0435c" style="--d:-0.88s"/>
+
+          <g fill="none" stroke="#070918" stroke-width="3.2" stroke-linejoin="round">
+            <polygon points="40.0,20.0 87.7,20.0 76.2,66.0 40.0,69.2"/>
+<polygon points="87.7,20.0 129.4,20.0 126.6,59.5 76.2,66.0"/>
+<polygon points="129.4,20.0 179.3,20.0 189.8,77.5 126.6,59.5"/>
+<polygon points="179.3,20.0 214.6,20.0 210.1,74.2 189.8,77.5"/>
+<polygon points="214.6,20.0 277.3,20.0 271.5,62.7 210.1,74.2"/>
+<polygon points="277.3,20.0 323.3,20.0 308.2,69.7 271.5,62.7"/>
+<polygon points="323.3,20.0 360.0,20.0 360.0,64.5 308.2,69.7"/>
+<polygon points="40.0,69.2 76.2,66.0 90.2,102.3 40.0,115.5"/>
+<polygon points="76.2,66.0 126.6,59.5 138.9,122.7 90.2,102.3"/>
+<polygon points="126.6,59.5 189.8,77.5 190.3,113.8 138.9,122.7"/>
+<polygon points="189.8,77.5 210.1,74.2 210.1,99.2 190.3,113.8"/>
+<polygon points="210.1,74.2 271.5,62.7 258.3,121.7 210.1,99.2"/>
+<polygon points="271.5,62.7 308.2,69.7 308.8,107.9 258.3,121.7"/>
+<polygon points="308.2,69.7 360.0,64.5 360.0,120.6 308.8,107.9"/>
+<polygon points="40.0,115.5 90.2,102.3 87.1,155.1 40.0,152.2"/>
+<polygon points="90.2,102.3 138.9,122.7 119.2,158.6 87.1,155.1"/>
+<polygon points="138.9,122.7 190.3,113.8 186.8,148.4 119.2,158.6"/>
+<polygon points="190.3,113.8 210.1,99.2 215.1,154.5 186.8,148.4"/>
+<polygon points="210.1,99.2 258.3,121.7 255.6,156.5 215.1,154.5"/>
+<polygon points="258.3,121.7 308.8,107.9 323.2,160.4 255.6,156.5"/>
+<polygon points="308.8,107.9 360.0,120.6 360.0,157.4 323.2,160.4"/>
+<polygon points="40.0,152.2 87.1,155.1 75.9,203.8 40.0,210.7"/>
+<polygon points="87.1,155.1 119.2,158.6 127.9,204.6 75.9,203.8"/>
+<polygon points="119.2,158.6 186.8,148.4 166.3,208.8 127.9,204.6"/>
+<polygon points="186.8,148.4 215.1,154.5 211.6,194.1 166.3,208.8"/>
+<polygon points="215.1,154.5 255.6,156.5 277.2,212.9 211.6,194.1"/>
+<polygon points="255.6,156.5 323.2,160.4 312.4,200.1 277.2,212.9"/>
+<polygon points="323.2,160.4 360.0,157.4 360.0,196.0 312.4,200.1"/>
+<polygon points="40.0,210.7 75.9,203.8 89.0,240.0 40.0,242.3"/>
+<polygon points="75.9,203.8 127.9,204.6 120.8,246.6 89.0,240.0"/>
+<polygon points="127.9,204.6 166.3,208.8 167.8,251.3 120.8,246.6"/>
+<polygon points="166.3,208.8 211.6,194.1 231.8,254.4 167.8,251.3"/>
+<polygon points="211.6,194.1 277.2,212.9 268.0,244.0 231.8,254.4"/>
+<polygon points="277.2,212.9 312.4,200.1 312.5,235.8 268.0,244.0"/>
+<polygon points="312.4,200.1 360.0,196.0 360.0,252.8 312.5,235.8"/>
+<polygon points="40.0,242.3 89.0,240.0 80.7,283.1 40.0,289.2"/>
+<polygon points="89.0,240.0 120.8,246.6 130.0,295.2 80.7,283.1"/>
+<polygon points="120.8,246.6 167.8,251.3 174.1,302.1 130.0,295.2"/>
+<polygon points="167.8,251.3 231.8,254.4 227.7,287.0 174.1,302.1"/>
+<polygon points="231.8,254.4 268.0,244.0 269.3,303.1 227.7,287.0"/>
+<polygon points="268.0,244.0 312.5,235.8 314.8,295.7 269.3,303.1"/>
+<polygon points="312.5,235.8 360.0,252.8 360.0,282.7 314.8,295.7"/>
+<polygon points="40.0,289.2 80.7,283.1 84.6,336.4 40.0,338.5"/>
+<polygon points="80.7,283.1 130.0,295.2 129.2,340.8 84.6,336.4"/>
+<polygon points="130.0,295.2 174.1,302.1 178.2,338.5 129.2,340.8"/>
+<polygon points="174.1,302.1 227.7,287.0 213.5,337.4 178.2,338.5"/>
+<polygon points="227.7,287.0 269.3,303.1 281.7,336.7 213.5,337.4"/>
+<polygon points="269.3,303.1 314.8,295.7 301.3,326.8 281.7,336.7"/>
+<polygon points="314.8,295.7 360.0,282.7 360.0,339.6 301.3,326.8"/>
+<polygon points="40.0,338.5 84.6,336.4 74.3,374.9 40.0,373.5"/>
+<polygon points="84.6,336.4 129.2,340.8 130.1,396.1 74.3,374.9"/>
+<polygon points="129.2,340.8 178.2,338.5 176.7,383.3 130.1,396.1"/>
+<polygon points="178.2,338.5 213.5,337.4 221.1,384.3 176.7,383.3"/>
+<polygon points="213.5,337.4 281.7,336.7 267.1,389.7 221.1,384.3"/>
+<polygon points="281.7,336.7 301.3,326.8 325.4,389.1 267.1,389.7"/>
+<polygon points="301.3,326.8 360.0,339.6 360.0,382.5 325.4,389.1"/>
+<polygon points="40.0,373.5 74.3,374.9 97.2,421.5 40.0,433.4"/>
+<polygon points="74.3,374.9 130.1,396.1 124.1,432.7 97.2,421.5"/>
+<polygon points="130.1,396.1 176.7,383.3 182.4,433.3 124.1,432.7"/>
+<polygon points="176.7,383.3 221.1,384.3 225.3,437.8 182.4,433.3"/>
+<polygon points="221.1,384.3 267.1,389.7 268.0,437.2 225.3,437.8"/>
+<polygon points="267.1,389.7 325.4,389.1 327.2,428.3 268.0,437.2"/>
+<polygon points="325.4,389.1 360.0,382.5 360.0,438.5 327.2,428.3"/>
+<polygon points="40.0,433.4 97.2,421.5 96.6,464.5 40.0,480.6"/>
+<polygon points="97.2,421.5 124.1,432.7 143.0,481.8 96.6,464.5"/>
+<polygon points="124.1,432.7 182.4,433.3 190.1,486.9 143.0,481.8"/>
+<polygon points="182.4,433.3 225.3,437.8 216.9,479.5 190.1,486.9"/>
+<polygon points="225.3,437.8 268.0,437.2 258.5,477.7 216.9,479.5"/>
+<polygon points="268.0,437.2 327.2,428.3 326.0,468.0 258.5,477.7"/>
+<polygon points="327.2,428.3 360.0,438.5 360.0,471.8 326.0,468.0"/>
+<polygon points="40.0,480.6 96.6,464.5 77.2,513.9 40.0,510.8"/>
+<polygon points="96.6,464.5 143.0,481.8 120.1,532.9 77.2,513.9"/>
+<polygon points="143.0,481.8 190.1,486.9 188.0,520.1 120.1,532.9"/>
+<polygon points="190.1,486.9 216.9,479.5 229.7,525.6 188.0,520.1"/>
+<polygon points="216.9,479.5 258.5,477.7 269.2,519.1 229.7,525.6"/>
+<polygon points="258.5,477.7 326.0,468.0 318.9,522.3 269.2,519.1"/>
+<polygon points="326.0,468.0 360.0,471.8 360.0,515.3 318.9,522.3"/>
+<polygon points="40.0,510.8 77.2,513.9 89.3,569.5 40.0,563.2"/>
+<polygon points="77.2,513.9 120.1,532.9 123.3,569.1 89.3,569.5"/>
+<polygon points="120.1,532.9 188.0,520.1 187.6,575.4 123.3,569.1"/>
+<polygon points="188.0,520.1 229.7,525.6 227.1,556.1 187.6,575.4"/>
+<polygon points="229.7,525.6 269.2,519.1 266.4,556.6 227.1,556.1"/>
+<polygon points="269.2,519.1 318.9,522.3 301.8,560.6 266.4,556.6"/>
+<polygon points="318.9,522.3 360.0,515.3 360.0,565.4 301.8,560.6"/>
+<polygon points="40.0,563.2 89.3,569.5 93.0,612.0 40.0,612.0"/>
+<polygon points="89.3,569.5 123.3,569.1 135.0,612.0 93.0,612.0"/>
+<polygon points="123.3,569.1 187.6,575.4 171.1,612.0 135.0,612.0"/>
+<polygon points="187.6,575.4 227.1,556.1 228.3,612.0 171.1,612.0"/>
+<polygon points="227.1,556.1 266.4,556.6 268.8,612.0 228.3,612.0"/>
+<polygon points="266.4,556.6 301.8,560.6 314.5,612.0 268.8,612.0"/>
+<polygon points="301.8,560.6 360.0,565.4 360.0,612.0 314.5,612.0"/>
+          </g>
+          <rect width="320" height="600" x="40" y="20" fill="url(#halo)"/>
+
+          <!-- rosace -->
+          <g transform="translate(200 172)">
+            <circle r="66" fill="#0c0f2a" stroke="#070918" stroke-width="5"/>
+            <g stroke="#070918" stroke-width="3">
+              <g class="pane" style="--d:-1s"><ellipse rx="15" ry="27" cy="-34" fill="#e0435c"/></g>
+              <g class="pane" style="--d:-2s" transform="rotate(45)"><ellipse rx="15" ry="27" cy="-34" fill="#3d7bff"/></g>
+              <g class="pane" style="--d:-3s" transform="rotate(90)"><ellipse rx="15" ry="27" cy="-34" fill="#2fc79a"/></g>
+              <g class="pane" style="--d:-4s" transform="rotate(135)"><ellipse rx="15" ry="27" cy="-34" fill="#3d7bff"/></g>
+              <g class="pane" style="--d:-5s" transform="rotate(180)"><ellipse rx="15" ry="27" cy="-34" fill="#e0435c"/></g>
+              <g class="pane" style="--d:-6s" transform="rotate(225)"><ellipse rx="15" ry="27" cy="-34" fill="#3d7bff"/></g>
+              <g class="pane" style="--d:-2.5s" transform="rotate(270)"><ellipse rx="15" ry="27" cy="-34" fill="#2fc79a"/></g>
+              <g class="pane" style="--d:-3.5s" transform="rotate(315)"><ellipse rx="15" ry="27" cy="-34" fill="#3d7bff"/></g>
+              <circle r="14" fill="#ffcf5a"/>
+            </g>
+            <circle r="66" fill="none" stroke="#3a427f" stroke-width="3"/>
+          </g>
+
+          <!-- médaillon PAC -->
+          <g>
+            <rect x="86" y="292" width="228" height="166" rx="26" fill="#0c0f2a" stroke="#070918" stroke-width="5"/>
+            <rect x="94" y="300" width="212" height="150" rx="20" fill="#232a6b"/>
+            <path class="pane" style="--d:-1.5s" d="M94 320a20 20 0 0 1 20-20h86v150h-86a20 20 0 0 1-20-20z" fill="#3d7bff" opacity=".6"/>
+            <path class="pane" style="--d:-4.5s" d="M200 300h86a20 20 0 0 1 20 20v110a20 20 0 0 1-20 20h-86z" fill="#e0435c" opacity=".55"/>
+            <path d="M200 300v150" stroke="#070918" stroke-width="3"/>
+            <!-- rayons de chaleur -->
+            <g class="rays" fill="none" stroke="#ffcf5a" stroke-width="3" stroke-linecap="round">
+              <path d="M242 344c8-8 0-14 8-22"/><path d="M260 344c8-8 0-14 8-22"/><path d="M278 344c8-8 0-14 8-22"/>
+            </g>
+            <!-- unité PAC -->
+            <rect x="112" y="352" width="176" height="84" rx="10" fill="url(#casing)" stroke="#070918" stroke-width="3.5"/>
+            <circle cx="160" cy="394" r="32" fill="#1b2156" stroke="#070918" stroke-width="3.5"/>
+            <circle cx="160" cy="394" r="26" fill="none" stroke="#3d7bff" stroke-width="2" opacity=".7"/>
+            <g class="fan">
+              <path d="M160 394c-4-12 0-22 8-24 6 6 2 18-8 24z" fill="#ffcf5a"/>
+              <path d="M160 394c12-3 21 4 21 12-8 3-17-4-21-12z" fill="#2fc79a"/>
+              <path d="M160 394c-8 9-19 9-23 2 4-7 15-8 23-2z" fill="#e0435c"/>
+              <circle cx="160" cy="394" r="5" fill="#f5f6ff" stroke="#070918" stroke-width="2"/>
+            </g>
+            <g stroke="#070918" stroke-width="2.4" stroke-linecap="round"><path d="M210 368h60M210 380h60M210 392h60M210 404h60M210 416h60"/></g>
+            <circle cx="272" cy="426" r="3.5" fill="#2fc79a"/>
+            <path d="M126 436v10M274 436v10" stroke="#070918" stroke-width="4" stroke-linecap="round"/>
+          </g>
+
+          <!-- maisons à pans de bois -->
+          <g stroke="#070918" stroke-width="3" stroke-linejoin="round">
+            <path d="M40 620V532l50-46 50 46v88z" fill="#0c0f2a"/>
+            <path class="pane" style="--d:-2s" d="M58 620V534l32-30 32 30v86z" fill="#ffcf5a"/>
+            <path d="M58 534h64M58 568h64M90 504v116M58 534l32 34 32-34M58 568l32 26 32-26" fill="none"/>
+            <rect x="68" y="544" width="12" height="16" fill="#3d7bff"/><rect x="100" y="544" width="12" height="16" fill="#3d7bff"/>
+
+            <path d="M130 620V520l70-62 70 62v100z" fill="#0c0f2a"/>
+            <path class="pane" style="--d:-5s" d="M148 620V522l52-46 52 46v98z" fill="#e0435c"/>
+            <path d="M148 522h104M148 562h104M174 522v98M226 522v98M200 476v46M148 562l26-40M174 562l-26 40M226 562l26-40M252 562l-26 40M174 562l26 30 26-30" fill="none"/>
+            <rect x="184" y="532" width="32" height="22" fill="#ffcf5a"/><path d="M200 532v22" fill="none"/>
+            <path d="M188 620v-26h24v26" fill="#2fc79a"/>
+
+            <path d="M260 620V538l50-44 50 44v82z" fill="#0c0f2a"/>
+            <path class="pane" style="--d:-3s" d="M278 620V540l32-28 32 28v80z" fill="#2fc79a"/>
+            <path d="M278 540h64M278 576h64M310 512v108M278 576l32-36 32 36M278 610l32-34 32 34" fill="none"/>
+            <rect x="288" y="550" width="12" height="16" fill="#ffcf5a"/><rect x="320" y="550" width="12" height="16" fill="#ffcf5a"/>
+          </g>
+
+          <rect class="sweep" x="0" y="0" width="160" height="640" fill="url(#sweepG)" transform="skewX(-12)" style="mix-blend-mode:screen"/>
+        </g>
+        <!-- plomb du contour -->
+        <path d="M48,604 L48,300 A304,304 0 0 1 200,36.7 A304,304 0 0 1 352,300 L352,604 Z" fill="none" stroke="#070918" stroke-width="6"/>
+        <path d="M30,624 L30,300 A340,340 0 0 1 200,5.6 A340,340 0 0 1 370,300 L370,624" fill="none" stroke="#5a64b0" stroke-width="1.5" opacity=".6"/>
+        <rect x="20" y="604" width="360" height="30" rx="6" fill="url(#pierre)" stroke="#070918" stroke-width="3"/>
+      </svg>
+      <figcaption>Vitrail de lumière et de chaleur – clin d'œil aux verrières troyennes</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- CONFIANCE -->
+<section class="trust" aria-label="Informations clés">
+  <div class="wrap">
+    <ul>
+      <li class="glass t-saphir reveal">
+        <svg viewBox="0 0 36 36" fill="none" stroke="#ffcf5a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3l12 5v9c0 8-5.4 13.6-12 16-6.6-2.4-12-8-12-16V8z"/><path d="M12 18l4 4 8-8"/></svg>
+        <div><strong>Référencée Qualit'EnR</strong><span>Compétences PAC et chauffe-eau thermodynamique</span></div>
+      </li>
+      <li class="glass t-rubis reveal">
+        <svg viewBox="0 0 36 36" fill="none" stroke="#ffcf5a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 33s-11-9.5-11-18a11 11 0 0 1 22 0c0 8.5-11 18-11 18z"/><circle cx="18" cy="15" r="4"/></svg>
+        <div><strong>Basée à Troyes</strong><span>6 rue Suzanne Bernard</span></div>
+      </li>
+      <li class="glass t-emeraude reveal">
+        <svg viewBox="0 0 36 36" fill="none" stroke="#ffcf5a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="14"/><path d="M4 18h28M18 4c4 4 6 9 6 14s-2 10-6 14c-4-4-6-9-6-14s2-10 6-14z"/></svg>
+        <div><strong>Troyes &amp; agglomération</strong><span>Zone d'intervention</span></div>
+      </li>
+      <li class="glass t-or reveal">
+        <svg viewBox="0 0 36 36" fill="none" stroke="#ffcf5a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4" width="22" height="28" rx="3"/><path d="M12 12h12M12 18h12M12 24h7"/></svg>
+        <div><strong>Devis sur mesure</strong><span>Après étude de votre logement</span></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<svg class="leadline" viewBox="0 0 1180 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14H520l20-12 20 24 20-24 20 24 20-12H1180" fill="none" stroke="#3a427f" stroke-width="2"/><circle cx="590" cy="14" r="5" fill="#ffcf5a"/></svg>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Nos services</span>
+      <h2>Chaque équipement, posé comme une pièce de vitrail</h2>
+      <p>Une spécialité claire : produire chaleur, fraîcheur et eau chaude à partir de l'énergie de l'air, avec des installations dimensionnées pour votre logement.</p>
+    </div>
+    <div class="grid-services">
+      <article class="glass svc t-saphir reveal">
+        <div class="ico"><svg viewBox="0 0 34 34" fill="none" stroke="#8fb3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="9" width="30" height="18" rx="3"/><circle cx="12" cy="18" r="6"/><path d="M12 18l3-4M12 18l-4-1M12 18l1 4M21 13h7M21 17h7M21 21h7"/></svg></div>
+        <h3>Pompe à chaleur air-eau</h3>
+        <p>Installation d'une PAC qui alimente vos radiateurs ou votre plancher chauffant et, selon le modèle, votre eau chaude sanitaire.</p>
+      </article>
+      <article class="glass svc t-emeraude reveal">
+        <div class="ico"><svg viewBox="0 0 34 34" fill="none" stroke="#7fe6c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="28" height="11" rx="3"/><path d="M7 12h20M10 21v8M17 21v8M24 21v8M8 25l2-2 2 2M15 25l2-2 2 2M22 25l2-2 2 2"/></svg></div>
+        <h3>Climatisation réversible</h3>
+        <p>Pose de PAC air-air : rafraîchissement l'été, chauffage d'appoint ou principal l'hiver, avec des unités intérieures discrètes.</p>
+      </article>
+      <article class="glass svc t-rubis reveal">
+        <div class="ico"><svg viewBox="0 0 34 34" fill="none" stroke="#ff8496" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="16" height="30" rx="8"/><path d="M17 12c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8z"/><path d="M13 6h8"/></svg></div>
+        <h3>Chauffe-eau thermodynamique</h3>
+        <p>Remplacement de votre cumulus par un ballon qui capte les calories de l'air pour chauffer l'eau sanitaire.</p>
+      </article>
+      <article class="glass svc t-or reveal">
+        <div class="ico"><svg viewBox="0 0 34 34" fill="none" stroke="#ffcf5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h20l-5-5M29 22H9l5 5"/><path d="M5 12v0M29 22v0"/></svg></div>
+        <h3>Remplacement de chaudière</h3>
+        <p>Passage d'une ancienne chaudière fioul ou gaz à une pompe à chaleur, en conservant si possible votre réseau de chauffage.</p>
+      </article>
+      <article class="glass svc t-saphir reveal">
+        <div class="ico"><svg viewBox="0 0 34 34" fill="none" stroke="#8fb3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16L17 5l13 11"/><path d="M7 14v16h20V14"/><path d="M17 26v-9"/><circle cx="17" cy="26" r="2.5"/></svg></div>
+        <h3>Étude et dimensionnement</h3>
+        <p>Visite, relevé de votre logement et de vos besoins pour choisir une puissance adaptée, ni trop juste, ni surdimensionnée.</p>
+      </article>
+      <article class="glass svc t-emeraude reveal">
+        <div class="ico"><svg viewBox="0 0 34 34" fill="none" stroke="#7fe6c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5a7 7 0 0 0-8 9L4 23a3 3 0 0 0 4 4l9-9a7 7 0 0 0 9-8l-4 4-4-1-1-4z"/></svg></div>
+        <h3>Mise en service et entretien</h3>
+        <p>Réglages, explications à la mise en route puis visites d'entretien pour garder une installation performante dans la durée.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI -->
+<section class="sec" id="pourquoi" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Pourquoi nous choisir</span>
+      <h2>Un artisan local, un savoir-faire ciblé</h2>
+    </div>
+    <div class="why">
+      <div class="glass t-saphir reveal"><span class="num">I.</span><h3>Spécialiste des thermodynamiques</h3><p>PAC, climatisation réversible et chauffe-eau thermodynamiques : un périmètre précis que nous maîtrisons.</p></div>
+      <div class="glass t-rubis reveal"><span class="num">II.</span><h3>Référencée Qualit'EnR</h3><p>L'entreprise figure dans l'annuaire Qualit'EnR pour les pompes à chaleur et les chauffe-eau thermodynamiques.</p></div>
+      <div class="glass t-emeraude reveal"><span class="num">III.</span><h3>Proximité troyenne</h3><p>Basés à Troyes, nous intervenons dans l'agglomération : un interlocuteur joignable et des déplacements courts.</p></div>
+      <div class="glass t-or reveal"><span class="num">IV.</span><h3>Un devis lisible</h3><p>Matériel, pose et options détaillés ligne par ligne, pour décider sereinement et sans surprise.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTHODE -->
+<section class="sec" id="methode" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Comment ça se passe</span>
+      <h2>Quatre étapes, du premier appel à la première chaleur</h2>
+    </div>
+    <ol class="steps">
+      <li class="glass reveal"><h3>Prise de contact</h3><p>Par téléphone ou par le formulaire : vous décrivez votre logement et votre projet.</p></li>
+      <li class="glass reveal"><h3>Visite et étude</h3><p>Nous venons sur place évaluer le bâti, l'emplacement des unités et vos besoins.</p></li>
+      <li class="glass reveal"><h3>Devis détaillé</h3><p>Une proposition claire, avec le matériel conseillé et les éventuelles options.</p></li>
+      <li class="glass reveal"><h3>Pose et mise en service</h3><p>Installation soignée, réglages, puis prise en main expliquée pas à pas.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section class="sec" id="apropos">
+  <div class="wrap about">
+    <svg class="about-rose reveal" viewBox="0 0 300 300" aria-hidden="true">
+      <circle cx="150" cy="150" r="140" fill="#232a6b" stroke="#070918" stroke-width="6"/>
+      <g transform="translate(150 150)" stroke="#070918" stroke-width="4">
+        <g class="pet" style="--d:-1s"><path d="M0-128a40 40 0 0 1 36 52L0-40l-36-36a40 40 0 0 1 36-52z" fill="#e0435c"/></g>
+        <g class="pet" style="--d:-2s" transform="rotate(60)"><path d="M0-128a40 40 0 0 1 36 52L0-40l-36-36a40 40 0 0 1 36-52z" fill="#3d7bff"/></g>
+        <g class="pet" style="--d:-3s" transform="rotate(120)"><path d="M0-128a40 40 0 0 1 36 52L0-40l-36-36a40 40 0 0 1 36-52z" fill="#2fc79a"/></g>
+        <g class="pet" style="--d:-4s" transform="rotate(180)"><path d="M0-128a40 40 0 0 1 36 52L0-40l-36-36a40 40 0 0 1 36-52z" fill="#e0435c"/></g>
+        <g class="pet" style="--d:-5s" transform="rotate(240)"><path d="M0-128a40 40 0 0 1 36 52L0-40l-36-36a40 40 0 0 1 36-52z" fill="#3d7bff"/></g>
+        <g class="pet" style="--d:-6s" transform="rotate(300)"><path d="M0-128a40 40 0 0 1 36 52L0-40l-36-36a40 40 0 0 1 36-52z" fill="#2fc79a"/></g>
+        <circle r="40" fill="#ffcf5a"/>
+        <path d="M-14 6a14 14 0 1 0 28 0c0-10-14-24-14-24S-14-4-14 6z" fill="#e0435c"/>
+      </g>
+    </svg>
+    <div class="glass about-card reveal">
+      <span class="kicker">À propos</span>
+      <h2>Aube Confort Thermique, à Troyes</h2>
+      <p>Aube Confort Thermique est une entreprise troyenne installée au 6 rue Suzanne Bernard, à Troyes. Elle se consacre à l'installation de pompes à chaleur air-eau, de climatisations réversibles et de chauffe-eau thermodynamiques.</p>
+      <p>L'entreprise est référencée dans l'annuaire Qualit'EnR pour ses compétences en pompes à chaleur et en chauffe-eau thermodynamiques. Elle accompagne les particuliers de Troyes et de l'agglomération troyenne, de l'étude du logement jusqu'à la mise en service.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALLATIONS -->
+<section class="sec" id="installations">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Types d'installations</span>
+      <h2>Des solutions pour chaque logement troyen</h2>
+      <p>Maison à colombages du centre, pavillon de l'agglomération ou appartement : voici les configurations que nous mettons en œuvre. Illustrations indicatives.</p>
+    </div>
+    <div class="gallery">
+      <article class="glass real reveal">
+        <div class="ill"><svg viewBox="0 0 240 180" aria-hidden="true">
+          <rect width="240" height="180" fill="#151a4d"/><circle cx="196" cy="34" r="16" fill="#ffcf5a" opacity=".5"/>
+          <g stroke="#070918" stroke-width="3" stroke-linejoin="round">
+            <path d="M40 156V86l50-42 50 42v70z" fill="#ffcf5a" opacity=".9"/>
+            <path d="M40 86h100M40 120h100M73 86v70M107 86v70M40 120l33-34M73 120l-33 36M107 120l33-34M140 156l-33-36M90 44v42" fill="none"/>
+            <rect x="80" y="96" width="20" height="16" fill="#3d7bff"/>
+            <rect x="150" y="124" width="64" height="32" rx="4" fill="#eef1ff"/>
+            <circle cx="170" cy="140" r="11" fill="#232a6b"/><path d="M188 132h18M188 140h18M188 148h18" fill="none"/>
+            <path d="M150 140h-10" fill="none" stroke="#e0435c"/>
+          </g>
+          <path d="M0 158h240" stroke="#2fc79a" stroke-width="4"/>
+        </svg></div>
+        <div class="txt"><h3>PAC air-eau en maison</h3><p>Unité extérieure reliée au circuit de radiateurs existant.</p><span class="price">Tarif : sur devis</span></div>
+      </article>
+      <article class="glass real reveal">
+        <div class="ill"><svg viewBox="0 0 240 180" aria-hidden="true">
+          <rect width="240" height="180" fill="#151a4d"/>
+          <g stroke="#070918" stroke-width="3" stroke-linejoin="round">
+            <rect x="24" y="20" width="192" height="140" rx="8" fill="#232a6b"/>
+            <rect x="50" y="40" width="140" height="34" rx="8" fill="#eef1ff"/>
+            <path d="M60 64h120" fill="none"/>
+          </g>
+          <g fill="none" stroke-width="3" stroke-linecap="round">
+            <path d="M80 88c-6 10 6 16 0 26M120 88c-6 10 6 16 0 26M160 88c-6 10 6 16 0 26" stroke="#3d7bff"/>
+          </g>
+          <g transform="translate(60 136)" stroke="#8fb3ff" stroke-width="2.5" stroke-linecap="round"><path d="M0-10v20M-9-5l18 10M-9 5l18-10"/></g>
+          <g transform="translate(180 136)" fill="#ffcf5a"><circle r="7"/><g stroke="#ffcf5a" stroke-width="2.5" stroke-linecap="round"><path d="M0-14v-4M0 14v4M-14 0h-4M14 0h4"/></g></g>
+        </svg></div>
+        <div class="txt"><h3>Climatisation réversible</h3><p>Split mural pour rafraîchir l'été et chauffer l'hiver.</p><span class="price">Tarif : sur devis</span></div>
+      </article>
+      <article class="glass real reveal">
+        <div class="ill"><svg viewBox="0 0 240 180" aria-hidden="true">
+          <rect width="240" height="180" fill="#151a4d"/>
+          <g stroke="#070918" stroke-width="3" stroke-linejoin="round">
+            <path d="M20 160V40h200v120" fill="#1b2156"/>
+            <rect x="92" y="34" width="56" height="124" rx="26" fill="#eef1ff"/>
+            <rect x="100" y="28" width="40" height="14" rx="4" fill="#b9c4f2"/>
+            <rect x="106" y="60" width="28" height="16" rx="3" fill="#232a6b"/>
+          </g>
+          <circle cx="114" cy="68" r="3" fill="#2fc79a"/>
+          <path d="M120 96c-8 11-10 16-10 20a10 10 0 0 0 20 0c0-4-2-9-10-20z" fill="#3d7bff" stroke="#070918" stroke-width="2.5"/>
+          <g fill="none" stroke="#e0435c" stroke-width="3" stroke-linecap="round"><path d="M160 130c6-6 0-12 6-18M176 130c6-6 0-12 6-18"/></g>
+          <g fill="none" stroke="#8fb3ff" stroke-width="3" stroke-linecap="round"><path d="M58 112c6-6 0-12 6-18M74 112c6-6 0-12 6-18"/></g>
+        </svg></div>
+        <div class="txt"><h3>Chauffe-eau thermodynamique</h3><p>Ballon installé au cellier, au garage ou en buanderie.</p><span class="price">Tarif : sur devis</span></div>
+      </article>
+      <article class="glass real reveal">
+        <div class="ill"><svg viewBox="0 0 240 180" aria-hidden="true">
+          <rect width="240" height="180" fill="#151a4d"/>
+          <g stroke="#070918" stroke-width="3" stroke-linejoin="round">
+            <rect x="22" y="50" width="70" height="94" rx="6" fill="#4a3a3a"/>
+            <circle cx="57" cy="84" r="14" fill="#e0435c" opacity=".7"/>
+            <path d="M40 120h34" fill="none"/>
+            <rect x="148" y="88" width="72" height="56" rx="6" fill="#eef1ff"/>
+            <circle cx="172" cy="116" r="14" fill="#232a6b"/><path d="M194 104h18M194 116h18M194 128h18" fill="none"/>
+          </g>
+          <g fill="none" stroke="#ffcf5a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M100 104h38l-8-8M138 104l-8 8"/></g>
+          <path d="M57 84m-20 0a20 20 0 1 0 40 0" fill="none" stroke="#070918" stroke-width="0"/>
+          <path d="M30 40l54 104M84 40L30 144" stroke="#ff8496" stroke-width="3" opacity=".8"/>
+          <path d="M0 146h240" stroke="#2fc79a" stroke-width="4"/>
+        </svg></div>
+        <div class="txt"><h3>Remplacement de chaudière</h3><p>De la chaudière fioul ou gaz vers une pompe à chaleur.</p><span class="price">Tarif : sur devis</span></div>
+      </article>
+    </div>
+    <div class="glass t-or note-tarif reveal">
+      <p><strong style="color:var(--blanc)">Tous nos tarifs sont établis sur devis</strong>, après visite : chaque logement, chaque réseau de chauffage est différent.</p>
+      <a class="btn btn-or" href="#contact">Demander mon devis</a>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section class="sec" id="avis" style="padding-top:20px">
+  <div class="wrap">
+    <div class="glass t-saphir reviews reveal">
+      <div class="stars" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.2l1.4-7L2 9.4l7-.8z" fill="none" stroke="#ffcf5a" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.2l1.4-7L2 9.4l7-.8z" fill="none" stroke="#ffcf5a" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.2l1.4-7L2 9.4l7-.8z" fill="none" stroke="#ffcf5a" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.2l1.4-7L2 9.4l7-.8z" fill="none" stroke="#ffcf5a" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.2l1.4-7L2 9.4l7-.8z" fill="none" stroke="#ffcf5a" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="kicker">Avis clients</span>
+      <h2>Les avis de vos clients apparaîtront ici</h2>
+      <p>Vous avez fait installer une pompe à chaleur, une climatisation ou un chauffe-eau thermodynamique par Aube Confort Thermique&nbsp;? Votre retour aidera d'autres foyers troyens à faire leur choix.</p>
+      <a class="btn btn-verre" href="#contact">Partager votre expérience</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Questions fréquentes</span>
+      <h2>Vos questions, nos réponses</h2>
+    </div>
+    <div class="faq">
+      <details class="glass reveal"><summary>Une pompe à chaleur air-eau fonctionne-t-elle avec mes radiateurs actuels&nbsp;?</summary><div class="ans"><p>Souvent oui, mais cela dépend du type de radiateurs, de l'isolation du logement et de la température d'eau nécessaire. C'est précisément ce que nous vérifions lors de la visite, avant de vous conseiller un modèle adapté.</p></div></details>
+      <details class="glass reveal"><summary>Puis-je bénéficier d'aides financières&nbsp;?</summary><div class="ans"><p>Des dispositifs d'aide existent pour certains équipements, sous conditions qui évoluent régulièrement (ressources, logement, matériel, professionnel). Nous vous conseillons de vérifier votre situation auprès d'un conseiller France Rénov'. Nous pouvons vous fournir les documents techniques utiles à vos démarches.</p></div></details>
+      <details class="glass reveal"><summary>Quelle est la différence entre climatisation réversible et PAC air-eau&nbsp;?</summary><div class="ans"><p>La climatisation réversible (PAC air-air) souffle de l'air chaud ou frais directement dans les pièces. La PAC air-eau chauffe l'eau de votre circuit de radiateurs ou de plancher chauffant, et parfois votre eau chaude sanitaire.</p></div></details>
+      <details class="glass reveal"><summary>Où installer un chauffe-eau thermodynamique&nbsp;?</summary><div class="ans"><p>Généralement dans un local non chauffé et suffisamment volumineux : garage, cellier, buanderie, sous-sol. Selon les modèles, il peut aussi être raccordé à l'extérieur par des gaines. Nous étudions l'emplacement le plus pertinent avec vous.</p></div></details>
+      <details class="glass reveal"><summary>L'entretien d'une pompe à chaleur est-il obligatoire&nbsp;?</summary><div class="ans"><p>Un entretien régulier est vivement recommandé pour préserver les performances et la durée de vie de l'appareil. Selon la puissance et la quantité de fluide frigorigène, un contrôle périodique peut aussi être imposé par la réglementation. Nous vous indiquons ce qui s'applique à votre installation.</p></div></details>
+      <details class="glass reveal"><summary>Une PAC est-elle bruyante pour le voisinage&nbsp;?</summary><div class="ans"><p>Les appareils récents sont conçus pour être discrets, mais l'emplacement de l'unité extérieure compte beaucoup. Nous choisissons avec vous un positionnement qui limite la gêne pour vous et pour vos voisins, particulièrement en centre-ville.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Contact &amp; devis</span>
+      <h2>Parlons de votre projet</h2>
+      <p>Décrivez-nous votre logement et votre équipement actuel : nous revenons vers vous pour organiser une visite.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="glass t-saphir info reveal">
+        <h3>Horaires</h3>
+        <ul class="hours" id="hours">
+          <li data-day="1"><span>Lundi</span><span>Sur rendez-vous – à confirmer</span></li>
+          <li data-day="2"><span>Mardi</span><span>Sur rendez-vous – à confirmer</span></li>
+          <li data-day="3"><span>Mercredi</span><span>Sur rendez-vous – à confirmer</span></li>
+          <li data-day="4"><span>Jeudi</span><span>Sur rendez-vous – à confirmer</span></li>
+          <li data-day="5"><span>Vendredi</span><span>Sur rendez-vous – à confirmer</span></li>
+          <li data-day="6"><span>Samedi</span><span>À confirmer</span></li>
+          <li data-day="0"><span>Dimanche</span><span>À confirmer</span></li>
+        </ul>
+        <p class="small">Horaires : sur rendez-vous – à confirmer.</p>
+        <ul class="coord">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>6 rue Suzanne Bernard<br>10000 Troyes</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+33783793864">07 83 79 38 64</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><a href="mailto:aubeconfortthermique10@outlook.fr">aubeconfortthermique10@outlook.fr</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg><span>Troyes et agglomération troyenne</span></li>
+        </ul>
+        <a class="btn btn-or" href="https://www.google.com/maps/search/?api=1&amp;query=6%20rue%20Suzanne%20Bernard%2010000%20Troyes" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8z"/></svg>
+          Itinéraire
+        </a>
+      </div>
+      <form class="glass form reveal" id="form" novalidate>
+        <div class="row">
+          <div class="field"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" placeholder="Votre nom"></div>
+          <div class="field"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="06 00 00 00 00"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr"></div>
+          <div class="field"><label for="commune">Commune</label><input id="commune" name="commune" placeholder="Troyes, Sainte-Savine…"></div>
+        </div>
+        <div class="field"><label for="projet">Votre projet</label>
+          <select id="projet" name="projet">
+            <option>Pompe à chaleur air-eau</option>
+            <option>Climatisation réversible</option>
+            <option>Chauffe-eau thermodynamique</option>
+            <option>Remplacement de chaudière</option>
+            <option>Entretien / autre demande</option>
+          </select>
+        </div>
+        <div class="field"><label for="msg">Message</label><textarea id="msg" name="msg" placeholder="Surface, chauffage actuel, délai souhaité…"></textarea></div>
+        <button class="btn btn-or" type="submit">Envoyer ma demande</button>
+        <p class="form-msg" id="formMsg" role="status">Maquette de démonstration – ce formulaire sera actif sur le site final.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#accueil" style="margin-bottom:14px">
+        <svg viewBox="0 0 34 42" aria-hidden="true"><path d="M2 40V18A15 15 0 0 1 17 2a15 15 0 0 1 15 16v22z" fill="#232a6b" stroke="#070918" stroke-width="2"/><path d="M4 39V18A13 13 0 0 1 17 4v35z" fill="#e0435c" opacity=".85"/><path d="M17 4a13 13 0 0 1 13 14v21H17z" fill="#3d7bff" opacity=".85"/><path d="M4 26h26M17 4v35" stroke="#070918" stroke-width="2"/><circle cx="17" cy="18" r="5" fill="#ffcf5a" stroke="#070918" stroke-width="2"/><path d="M4 32h13v7H4z" fill="#2fc79a" opacity=".85"/></svg>
+        <span>Aube Confort<br>Thermique</span>
+      </a>
+      <p>Installateur de pompes à chaleur air-eau, climatisation réversible et chauffe-eau thermodynamiques à Troyes. Référencée Qualit'EnR.</p>
+    </div>
+    <div>
+      <h4>Coordonnées</h4>
+      <ul>
+        <li>6 rue Suzanne Bernard, 10000 Troyes</li>
+        <li><a href="tel:+33783793864">07 83 79 38 64</a></li>
+        <li><a href="mailto:aubeconfortthermique10@outlook.fr" style="word-break:break-all">aubeconfortthermique10@outlook.fr</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Horaires</h4>
+      <ul><li>Sur rendez-vous – à confirmer</li><li>Zone : Troyes et agglomération</li></ul>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#installations">Installations</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact &amp; devis</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal"><div class="wrap">© <span id="year">2026</span> Aube Confort Thermique – Troyes (Aube)</div></div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="fab" href="tel:+33783793864" aria-label="Appeler Aube Confort Thermique au 07 83 79 38 64">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+</a>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu'),nav=document.getElementById('nav');
+  function setMenu(open){menu.classList.toggle('open',open);burger.setAttribute('aria-expanded',open?'true':'false');burger.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');}
+  burger.addEventListener('click',function(){setMenu(burger.getAttribute('aria-expanded')!=='true');});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>20);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var els=document.querySelectorAll('.reveal');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in');});}
+  else{
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el);});
+  }
+
+  var d=new Date().getDay();
+  var li=document.querySelector('#hours li[data-day="'+d+'"]');
+  if(li){li.classList.add('today');li.setAttribute('aria-current','date');li.title='Aujourd’hui';}
+  document.getElementById('year').textContent=new Date().getFullYear();
+
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('formMsg').classList.add('show');});
+})();
+</script>
+</body>
+</html>
