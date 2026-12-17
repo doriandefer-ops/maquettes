@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Hérisson – installateur de chauffage au bois à Bayonne</title>
+<meta name="description" content="SARL Le Hérisson, installateur de poêles et inserts à bois à Bayonne (64100) : chauffage et eau chaude au bois à Bayonne, Anglet et au Pays basque. Entreprise RGE Qualibois module Air.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lin:#f3ead8;
+  --creme:#fbf7ef;
+  --rouge:#a3262a;
+  --vert:#1f5a3a;
+  --bois:#7a4b2a;
+  --encre:#2a221c;
+  --encre-douce:#5b4a3c;
+  --lin-fonce:#e6d9bf;
+  --braise:#e0812f;
+  --main:"Gochi Hand", "Comic Sans MS", cursive;
+  --texte:"Bitter", Georgia, serif;
+  --nav-h:70px;
+  --max:1200px;
+  --ombre:0 18px 40px -18px rgba(42,34,28,.35);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 14px)}
+body{margin:0;background:var(--lin);color:var(--encre);font-family:var(--texte);font-size:17px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+/* texture lin : trame croisée très légère */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background-image:
+   repeating-linear-gradient(0deg,rgba(122,75,42,.045) 0 1px,transparent 1px 3px),
+   repeating-linear-gradient(90deg,rgba(122,75,42,.04) 0 1px,transparent 1px 4px);}
+main,footer,header,.nav{position:relative;z-index:1}
+svg{display:block;max-width:100%}
+a{color:inherit}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--main);font-weight:400;margin:0;line-height:1.05;letter-spacing:.01em}
+h2{font-size:clamp(38px,5vw,58px);color:var(--encre)}
+h3{font-size:27px}
+p{margin:0 0 1em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.sur{display:inline-flex;align-items:center;gap:10px;font-family:var(--texte);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--rouge);margin-bottom:12px}
+.sur::before{content:"";width:28px;height:2px;background:var(--rouge);border-radius:2px}
+.intro{max-width:620px;color:var(--encre-douce);font-size:18px}
+section{padding:96px 0}
+.tete{margin-bottom:46px}
+.souligne{position:relative;white-space:nowrap}
+.souligne svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.35em;overflow:visible}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--texte);font-weight:600;font-size:16px;text-decoration:none;padding:14px 22px;border-radius:14px 18px 12px 16px;border:2px solid var(--encre);transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;line-height:1.2}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-rouge{background:var(--rouge);color:#fff;box-shadow:3px 4px 0 var(--encre)}
+.btn-rouge:hover{transform:translate(-2px,-2px) rotate(-.6deg);box-shadow:5px 6px 0 var(--encre)}
+.btn-clair{background:var(--creme);color:var(--encre);box-shadow:3px 4px 0 var(--bois)}
+.btn-clair:hover{transform:translate(-2px,-2px) rotate(.6deg);box-shadow:5px 6px 0 var(--bois);background:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px dashed var(--vert);outline-offset:3px}
+
+/* Navigation */
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:60;background:rgba(251,247,239,.94);backdrop-filter:blur(6px);border-bottom:2px dashed rgba(122,75,42,.35)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:46px;height:34px}
+.logo b{font-family:var(--main);font-weight:400;font-size:27px;line-height:1}
+.logo small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--encre-douce);font-weight:600}
+.menu{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
+.menu a{display:block;text-decoration:none;font-size:15px;font-weight:500;padding:8px 12px;border-radius:10px;transition:background .2s,color .2s}
+.menu a:not(.btn):hover{background:var(--lin);color:var(--rouge)}
+.menu .btn{padding:10px 16px;margin-left:8px;font-size:15px}
+.burger{display:none;width:46px;height:46px;border:2px solid var(--encre);border-radius:12px;background:var(--creme);cursor:pointer;position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:2.5px;background:var(--encre);border-radius:2px;transition:transform .3s,opacity .3s}
+.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:20.5px}.burger span:nth-child(3){top:27px}
+.nav.ouvert .burger span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.nav.ouvert .burger span:nth-child(2){opacity:0}
+.nav.ouvert .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* En-tête */
+.hero{position:relative;margin-top:var(--nav-h);padding:0 0 120px;overflow-x:clip}
+.panorama{position:relative;height:clamp(460px,44vw,640px);overflow:hidden;border-bottom:4px solid var(--bois)}
+.panorama svg{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.carte{position:absolute;left:max(28px,calc((100vw - var(--max))/2 + 28px));bottom:30px;width:min(500px,44vw);background:var(--creme);padding:34px 36px 30px;border-radius:6px;transform:rotate(-2.2deg);box-shadow:0 26px 50px -20px rgba(42,34,28,.55),0 0 0 1px rgba(122,75,42,.18);
+  background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.8),transparent 60%),repeating-linear-gradient(0deg,rgba(122,75,42,.035) 0 1px,transparent 1px 26px)}
+.carte::before{content:"";position:absolute;top:-14px;left:50%;width:120px;height:28px;margin-left:-60px;background:rgba(224,129,47,.35);transform:rotate(3deg);border-radius:2px}
+.carte .lieu{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--vert);margin-bottom:6px}
+.carte h1{font-size:clamp(54px,6vw,84px);color:var(--rouge);line-height:.95;margin-bottom:6px}
+.carte h1 span{display:block;font-size:.36em;color:var(--encre);letter-spacing:.02em;margin-top:6px}
+.carte p.accroche{font-size:17.5px;margin:12px 0 20px;color:var(--encre)}
+.carte .actions{display:flex;flex-wrap:wrap;gap:12px}
+.badge-rge{position:absolute;right:-34px;top:-40px;width:122px;height:122px;transform:rotate(9deg);filter:drop-shadow(0 8px 10px rgba(42,34,28,.3))}
+.flamme{transform-origin:50% 100%;transform-box:fill-box;animation:danse 1.3s ease-in-out infinite alternate}
+.flamme.f2{animation-duration:.95s;animation-delay:-.4s}
+.flamme.f3{animation-duration:1.6s;animation-delay:-.8s}
+@keyframes danse{0%{transform:scale(1,1) skewX(0)}40%{transform:scale(.92,1.12) skewX(3deg)}100%{transform:scale(1.05,.9) skewX(-3deg)}}
+.lueur{animation:lueur 2.2s ease-in-out infinite alternate}
+@keyframes lueur{from{opacity:.55}to{opacity:.95}}
+.fumee circle{transform-box:fill-box;transform-origin:center;animation:fumee 6s linear infinite;opacity:0}
+.fumee circle:nth-child(2){animation-delay:-2s}.fumee circle:nth-child(3){animation-delay:-4s}
+@keyframes fumee{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:.6}100%{transform:translate(60px,-150px) scale(2.2);opacity:0}}
+.pique{transform-origin:50% 90%;transform-box:fill-box;animation:respire 3s ease-in-out infinite}
+@keyframes respire{50%{transform:scale(1.02,.97)}}
+
+/* Bandeau de confiance */
+.confiance{padding:0;margin-top:-40px;position:relative;z-index:2}
+.confiance .bande{background:var(--vert);color:var(--creme);border-radius:22px 30px 18px 26px;padding:26px 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;box-shadow:var(--ombre)}
+.confiance .item{display:flex;gap:14px;align-items:flex-start}
+.confiance svg{width:40px;height:40px;flex:none}
+.confiance b{display:block;font-family:var(--main);font-weight:400;font-size:23px;line-height:1.1}
+.confiance span{font-size:14.5px;opacity:.92}
+
+/* Services */
+.services{padding-top:110px}
+.grille-services{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.service{background:var(--creme);border-radius:18px 24px 16px 22px;padding:28px 26px 24px;border:2px solid rgba(122,75,42,.22);position:relative;transition:transform .25s,box-shadow .25s,border-color .25s}
+.service:nth-child(even){transform:rotate(.5deg)}
+.service:nth-child(odd){transform:rotate(-.4deg)}
+.service:hover{transform:translateY(-6px) rotate(0);box-shadow:var(--ombre);border-color:var(--bois)}
+.service .ico{width:68px;height:68px;border-radius:50%;background:var(--lin);display:grid;place-items:center;margin-bottom:16px;border:2px dashed rgba(163,38,42,.45)}
+.service .ico svg{width:42px;height:42px}
+.service h3{color:var(--rouge);margin-bottom:8px}
+.service p{margin:0;color:var(--encre-douce);font-size:16px}
+
+/* Pourquoi */
+.pourquoi{background:var(--creme);border-top:2px dashed rgba(122,75,42,.3);border-bottom:2px dashed rgba(122,75,42,.3)}
+.pourquoi .cols{display:grid;grid-template-columns:5fr 7fr;gap:60px;align-items:center}
+.atouts{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.atout{padding:22px 22px 18px;border-radius:16px;background:var(--lin);position:relative}
+.atout .num{font-family:var(--main);font-size:46px;color:var(--rouge);line-height:1;position:absolute;right:16px;top:8px;opacity:.25}
+.atout h3{font-size:25px;color:var(--vert);margin-bottom:6px;padding-right:30px}
+.atout p{margin:0;font-size:15.5px;color:var(--encre-douce)}
+.mascotte-box{position:relative;background:var(--lin);border-radius:50% 46% 48% 52%/52% 50% 50% 48%;padding:30px;aspect-ratio:1/1;max-width:440px;display:grid;place-items:center}
+.bulle{position:absolute;top:2%;right:-4%;background:#fff;border:2px solid var(--encre);border-radius:20px;padding:12px 16px;font-family:var(--main);font-size:20px;line-height:1.15;max-width:210px;transform:rotate(3deg);box-shadow:3px 4px 0 var(--bois)}
+.bulle::after{content:"";position:absolute;left:30px;bottom:-14px;width:22px;height:22px;background:#fff;border-right:2px solid var(--encre);border-bottom:2px solid var(--encre);transform:rotate(35deg) skew(10deg)}
+
+/* Étapes */
+.etapes ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;counter-reset:e;position:relative}
+.etapes ol::before{content:"";position:absolute;left:6%;right:6%;top:42px;border-top:3px dashed rgba(163,38,42,.4)}
+.etapes li{position:relative;text-align:center;padding:0 6px}
+.etapes .rond{width:86px;height:86px;margin:0 auto 18px;border-radius:50%;background:var(--creme);border:3px solid var(--rouge);display:grid;place-items:center;font-family:var(--main);font-size:44px;color:var(--rouge);position:relative;box-shadow:0 0 0 8px var(--lin)}
+.etapes h3{font-size:26px;margin-bottom:6px}
+.etapes p{font-size:15.5px;color:var(--encre-douce);margin:0}
+
+/* À propos */
+.apropos{background:var(--bois);color:var(--creme);position:relative;overflow:hidden}
+.apropos::before{content:"";position:absolute;inset:0;opacity:.18;background:repeating-radial-gradient(ellipse at 10% 120%,transparent 0 14px,rgba(0,0,0,.5) 14px 15px)}
+.apropos .cols{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:center;position:relative}
+.apropos h2{color:var(--creme)}
+.apropos .sur{color:#f6c9a0}.apropos .sur::before{background:#f6c9a0}
+.apropos p{font-size:18px}
+.apropos .note{font-family:var(--main);font-size:25px;line-height:1.25;color:#fbe3c7;border-left:3px solid #f6c9a0;padding-left:18px;margin-top:22px}
+.brosse-carte{background:var(--creme);color:var(--encre);border-radius:18px;padding:26px;transform:rotate(2deg);box-shadow:0 24px 40px -20px rgba(0,0,0,.6)}
+.brosse-carte h3{color:var(--rouge);margin:12px 0 6px}
+.brosse-carte p{font-size:15.5px;margin:0;color:var(--encre-douce)}
+
+/* Réalisations */
+.galerie{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cadre{background:var(--creme);padding:12px 12px 16px;border-radius:6px;box-shadow:0 14px 30px -16px rgba(42,34,28,.45);transition:transform .3s}
+.cadre:nth-child(1){transform:rotate(-1.6deg)}.cadre:nth-child(2){transform:rotate(1.2deg)}.cadre:nth-child(3){transform:rotate(-.8deg)}.cadre:nth-child(4){transform:rotate(1.8deg)}
+.cadre:hover{transform:rotate(0) scale(1.03)}
+.cadre svg{width:100%;height:auto;border-radius:3px}
+.cadre figcaption{font-family:var(--main);font-size:21px;line-height:1.15;margin-top:10px}
+.cadre figcaption small{display:block;font-family:var(--texte);font-style:italic;font-size:13px;color:var(--encre-douce);margin-top:2px}
+.tarifs{margin-top:54px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:var(--creme);border:2px dashed var(--rouge);border-radius:20px;padding:26px 30px}
+.tarifs .etiquette{font-family:var(--main);font-size:30px;color:#fff;background:var(--rouge);padding:10px 22px 12px;border-radius:6px 16px 6px 16px;transform:rotate(-3deg);white-space:nowrap}
+.tarifs p{margin:0;color:var(--encre-douce)}
+.tarifs strong{color:var(--encre)}
+
+/* Avis */
+.avis{padding-top:20px}
+.avis-box{background:var(--creme);border-radius:26px;padding:44px 40px;display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center;border:2px solid rgba(122,75,42,.22)}
+.avis-box svg{width:110px;height:110px}
+.avis-box h2{font-size:clamp(32px,4vw,44px);margin-bottom:8px}
+.avis-box p{margin:0;color:var(--encre-douce)}
+
+/* FAQ */
+.faq .cols{display:grid;grid-template-columns:4fr 7fr;gap:56px;align-items:start}
+.faq details{background:var(--creme);border-radius:16px;margin-bottom:14px;border:2px solid rgba(122,75,42,.2);overflow:hidden;transition:border-color .2s}
+.faq details[open]{border-color:var(--rouge)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 58px 18px 22px;font-weight:600;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:20px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:var(--lin);display:grid;place-items:center;font-family:var(--main);font-size:26px;color:var(--rouge);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 22px 20px;margin:0;color:var(--encre-douce)}
+
+/* Horaires & contact */
+.contact{background:var(--creme);border-top:2px dashed rgba(122,75,42,.3)}
+.contact .cols{display:grid;grid-template-columns:5fr 7fr;gap:44px;align-items:start}
+.fiche{background:var(--lin);border-radius:20px;padding:28px}
+.fiche h3{color:var(--vert);margin-bottom:12px}
+table.horaires{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:15.5px}
+.horaires td{padding:8px 10px;border-bottom:1px dashed rgba(122,75,42,.35)}
+.horaires td:last-child{text-align:right;color:var(--encre-douce)}
+.horaires tr.auj td{background:var(--rouge);color:#fff;font-weight:600}
+.horaires tr.auj td:first-child{border-radius:10px 0 0 10px}.horaires tr.auj td:last-child{border-radius:0 10px 10px 0;color:#fff}
+.horaires tr.auj td:first-child::after{content:" · aujourd'hui";font-weight:400;font-size:13px}
+.note-h{font-size:14.5px;color:var(--encre-douce);font-style:italic}
+.coord{list-style:none;padding:0;margin:20px 0}
+.coord li{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;word-break:break-word}
+.coord svg{width:22px;height:22px;flex:none;margin-top:3px}
+.coord a{font-weight:600}
+form{background:#fff;border-radius:22px;padding:32px;border:2px solid rgba(122,75,42,.2);box-shadow:var(--ombre)}
+form h3{font-size:32px;color:var(--rouge);margin-bottom:4px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.champ{display:flex;flex-direction:column;gap:6px}
+.champ.large{grid-column:1/-1}
+label{font-weight:600;font-size:14.5px}
+input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid #cdbb9c;background:var(--creme);color:var(--encre);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--vert);background:#fff}
+textarea{min-height:120px;resize:vertical}
+.envoi{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:20px}
+.envoi small{color:var(--encre-douce);font-size:13.5px}
+.message{display:none;margin-top:18px;padding:16px 18px;border-radius:14px;background:#e4efe6;color:var(--vert);font-weight:600;border:2px solid var(--vert)}
+.message.on{display:block}
+
+/* Pied */
+footer{background:var(--encre);color:#e9dfcf;padding:64px 0 0}
+footer .cols{display:grid;grid-template-columns:5fr 4fr 4fr;gap:40px}
+footer h3{color:#fff;font-size:28px;margin-bottom:12px}
+footer p,footer li{font-size:15.5px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:8px}
+footer a{color:#f6c9a0}
+.frise{margin-top:50px;height:22px;background:repeating-linear-gradient(90deg,var(--rouge) 0 26px,var(--creme) 26px 30px,var(--vert) 30px 56px,var(--creme) 56px 60px)}
+.demo{background:#1a1410;color:#cbbba5;text-align:center;font-size:13px;padding:12px 16px}
+
+/* Bouton flottant */
+.flottant{display:none;position:fixed;right:16px;bottom:16px;z-index:70;width:62px;height:62px;border-radius:50%;background:var(--rouge);color:#fff;place-items:center;box-shadow:0 10px 24px -6px rgba(42,34,28,.6),0 0 0 4px var(--creme)}
+.flottant svg{width:28px;height:28px}
+
+/* Révélation */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.vu{opacity:1;transform:none}
+.tout-visible .rv{opacity:1;transform:none;transition:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .flamme,.lueur,.fumee circle,.pique{animation:none}
+  .fumee circle{opacity:.4}
+}
+
+/* Responsive */
+@media (max-width:1020px){
+  .menu{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;background:var(--creme);padding:14px 20px 24px;border-bottom:3px solid var(--bois);gap:4px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:.25s}
+  .nav.ouvert .menu{transform:none;opacity:1;visibility:visible}
+  .menu a{padding:12px 14px;font-size:17px}
+  .menu .btn{margin:8px 0 0}
+  .burger{display:block}
+  .grille-services{grid-template-columns:1fr 1fr}
+  .confiance .bande{grid-template-columns:1fr 1fr}
+  .pourquoi .cols,.apropos .cols,.faq .cols,.contact .cols{grid-template-columns:1fr}
+  .mascotte-box{margin:0 auto;max-width:360px}
+  .galerie{grid-template-columns:1fr 1fr}
+  .etapes ol{grid-template-columns:1fr 1fr;row-gap:40px}
+  .etapes ol::before{display:none}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .carte{width:min(480px,60vw)}
+}
+@media (max-width:720px){
+  body{font-size:16.5px}
+  .wrap{padding:0 16px}
+  section{padding:72px 0}
+  .hero{padding-bottom:70px}
+  .panorama{height:360px}
+  .carte{position:relative;left:auto;bottom:auto;width:auto;margin:-34px 16px 0;padding:30px 22px 24px;transform:rotate(-1.4deg)}
+  .badge-rge{width:92px;height:92px;right:-6px;top:-46px}
+  .carte .actions .btn{flex:1 1 100%}
+  .confiance{margin-top:-20px}
+  .confiance .bande{grid-template-columns:1fr;padding:24px 22px;gap:18px}
+  .grille-services{grid-template-columns:1fr}
+  .atouts{grid-template-columns:1fr}
+  .galerie{grid-template-columns:1fr 1fr;gap:16px}
+  .cadre figcaption{font-size:18px}
+  .tarifs{grid-template-columns:1fr;text-align:left;padding:24px 20px}
+  .tarifs .etiquette{justify-self:start}
+  .avis-box{grid-template-columns:1fr;padding:30px 22px;text-align:left;gap:18px}
+  .avis-box svg{width:84px;height:84px}
+  .etapes ol{grid-template-columns:1fr}
+  .etapes li{display:grid;grid-template-columns:70px 1fr;gap:4px 16px;text-align:left;align-items:start}
+  .etapes .rond{width:64px;height:64px;font-size:34px;margin:0;grid-row:span 2;box-shadow:none}
+  .champs{grid-template-columns:1fr}
+  form{padding:24px 18px}
+  footer .cols{grid-template-columns:1fr}
+  .flottant{display:grid}
+  .demo{padding-bottom:92px}
+  .bulle{right:0;font-size:18px;max-width:170px}
+  .logo small{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Navigation ===== -->
+<nav class="nav" id="nav" aria-label="Navigation principale">
+  <div class="wrap">
+    <a href="#accueil" class="logo" aria-label="Le Hérisson – accueil">
+      <svg viewBox="0 0 92 68" aria-hidden="true"><path d="M8 52 C10 30 28 14 50 14 C70 14 84 28 86 46 L86 54 Z" fill="#7a4b2a"/><path d="M14 40l-8-6 10 0-6-9 11 4-2-11 9 8 2-12 6 10 5-11 3 12 7-9 0 12 9-6-3 11 10-2-6 9 9 2-8 6" fill="none" stroke="#2a221c" stroke-width="3" stroke-linejoin="round"/><ellipse cx="76" cy="50" rx="13" ry="10" fill="#e6c9a0"/><circle cx="88" cy="50" r="3.4" fill="#2a221c"/><circle cx="76" cy="45" r="2.2" fill="#2a221c"/><path d="M16 56h64" stroke="#2a221c" stroke-width="3" stroke-linecap="round"/></svg>
+      <span><b>Le Hérisson</b><small>Chauffage au bois · Bayonne</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Nos poêles</a></li>
+      <li><a href="#pourquoi">Pourquoi nous</a></li>
+      <li><a href="#etapes">Déroulé</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#faq">Questions</a></li>
+      <li><a href="#contact" class="btn btn-rouge">Demander un devis</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="accueil">
+  <div class="panorama">
+    <svg viewBox="0 0 1440 640" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Illustration : maison basque à colombages rouges, un poêle à bois allumé derrière la fenêtre, la Rhune au loin et un petit hérisson devant la porte">
+      <defs>
+        <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dcc0"/><stop offset=".55" stop-color="#f7e8d2"/><stop offset="1" stop-color="#f3ead8"/></linearGradient>
+        <radialGradient id="soleil" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3dc"/><stop offset="1" stop-color="#fff3dc" stop-opacity="0"/></radialGradient>
+        <radialGradient id="foyer" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#ffcf7a"/><stop offset=".45" stop-color="#e0812f"/><stop offset="1" stop-color="#5c2a14"/></radialGradient>
+        <linearGradient id="interieur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b3a1e"/><stop offset="1" stop-color="#3a1f12"/></linearGradient>
+        <pattern id="tuiles" width="26" height="14" patternUnits="userSpaceOnUse"><rect width="26" height="14" fill="#9a3b22"/><path d="M0 13 Q6.5 4 13 13 Q19.5 4 26 13" fill="none" stroke="#7a2c18" stroke-width="2"/></pattern>
+        <pattern id="crepi" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fbf7ef"/><circle cx="2" cy="3" r=".7" fill="#eadfca"/><circle cx="6" cy="6" r=".6" fill="#efe5d2"/></pattern>
+      </defs>
+      <rect width="1440" height="640" fill="url(#ciel)"/>
+      <circle cx="520" cy="150" r="190" fill="url(#soleil)"/>
+      <circle cx="520" cy="150" r="46" fill="#f8d9a8" opacity=".8"/>
+      <!-- nuages -->
+      <g fill="#fffaf0" opacity=".85"><path d="M120 120c10-24 46-26 58-6 16-10 40 0 38 18H112c-6 0-4-12 8-12z"/><path d="M820 90c8-18 36-20 46-4 12-8 32 0 30 14h-84c-4 0-2-10 8-10z"/></g>
+      <!-- montagnes : la Rhune et les collines -->
+      <path d="M0 380 L120 330 L230 352 L360 260 L430 228 L470 236 L560 300 L660 286 L760 330 L900 300 L1040 330 L1180 296 L1300 318 L1440 290 L1440 640 L0 640Z" fill="#b8b49a"/>
+      <path d="M418 236 l14-10 12 6-6 8z" fill="#8f8b74"/>
+      <path d="M0 430 Q180 360 360 410 T720 400 T1080 400 T1440 380 L1440 640 L0 640Z" fill="#7f9a6e"/>
+      <path d="M0 480 Q220 430 460 470 T900 462 T1440 450 L1440 640 L0 640Z" fill="#5e8257"/>
+      <!-- haie et arbres à gauche -->
+      <g fill="#1f5a3a"><ellipse cx="120" cy="470" rx="70" ry="46"/><ellipse cx="200" cy="486" rx="56" ry="36"/><ellipse cx="660" cy="478" rx="60" ry="40"/><ellipse cx="720" cy="496" rx="46" ry="30"/></g>
+      <rect x="114" y="490" width="10" height="60" fill="#5a3820"/>
+      <!-- tas de bûches -->
+      <g transform="translate(560 498)">
+        <rect x="-6" y="-8" width="150" height="10" rx="3" fill="#5a3820"/>
+        <g stroke="#5a3820" stroke-width="2">
+          <circle cx="14" cy="20" r="13" fill="#d9a46a"/><circle cx="42" cy="20" r="13" fill="#caa070"/><circle cx="70" cy="20" r="13" fill="#d9a46a"/><circle cx="98" cy="20" r="13" fill="#c99158"/><circle cx="126" cy="20" r="13" fill="#d9a46a"/>
+          <circle cx="28" cy="44" r="13" fill="#c99158"/><circle cx="56" cy="44" r="13" fill="#d9a46a"/><circle cx="84" cy="44" r="13" fill="#caa070"/><circle cx="112" cy="44" r="13" fill="#d9a46a"/>
+        </g>
+        <g fill="none" stroke="#8a5a30" stroke-width="1.3"><circle cx="14" cy="20" r="6"/><circle cx="70" cy="20" r="6"/><circle cx="126" cy="20" r="6"/><circle cx="56" cy="44" r="6"/><circle cx="112" cy="44" r="6"/></g>
+      </g>
+      <!-- sol -->
+      <path d="M0 560 Q720 540 1440 560 L1440 640 L0 640Z" fill="#c9b48e"/>
+      <path d="M0 586 Q720 570 1440 588 L1440 640 L0 640Z" fill="#b79d72"/>
+
+      <!-- ===== Etxe basque ===== -->
+      <g>
+        <!-- fumée -->
+        <g class="fumee" fill="#e9e1d4"><circle cx="1200" cy="214" r="14"/><circle cx="1200" cy="214" r="14"/><circle cx="1200" cy="214" r="14"/></g>
+        <rect x="1182" y="212" width="36" height="58" fill="#e8dcc6" stroke="#2a221c" stroke-width="3"/>
+        <rect x="1176" y="204" width="48" height="12" fill="#a3262a" stroke="#2a221c" stroke-width="3"/>
+        <!-- façade -->
+        <path d="M790 562 L790 312 L1050 196 L1310 312 L1310 562Z" fill="url(#crepi)" stroke="#2a221c" stroke-width="3"/>
+        <!-- toit asymétrique -->
+        <path d="M740 326 L1050 176 L1366 330 L1360 344 L1050 196 L746 340Z" fill="url(#tuiles)" stroke="#2a221c" stroke-width="3" stroke-linejoin="round"/>
+        <!-- colombages rouges -->
+        <g fill="#a3262a" stroke="#2a221c" stroke-width="1.5">
+          <rect x="790" y="320" width="520" height="12"/>
+          <rect x="790" y="430" width="520" height="14"/>
+          <rect x="1044" y="200" width="12" height="122"/>
+          <path d="M1050 220 L1056 226 L940 320 L922 320Z"/><path d="M1050 220 L1044 226 L1160 320 L1178 320Z"/>
+          <rect x="980" y="258" width="140" height="10"/>
+          <rect x="792" y="332" width="12" height="98"/><rect x="896" y="332" width="12" height="98"/><rect x="1044" y="332" width="12" height="98"/><rect x="1192" y="332" width="12" height="98"/><rect x="1296" y="332" width="12" height="98"/>
+          <path d="M808 334 L820 334 L892 428 L880 428Z"/><path d="M1292 334 L1280 334 L1208 428 L1220 428Z"/>
+          <path d="M1060 334 L1072 334 L1100 380 L1088 380Z"/><path d="M1040 334 L1028 334 L1000 380 L1012 380Z"/>
+        </g>
+        <!-- fenêtres étage avec volets -->
+        <g>
+          <rect x="924" y="352" width="44" height="58" fill="#3d3a36" stroke="#2a221c" stroke-width="3"/>
+          <path d="M946 352v58M924 380h44" stroke="#fbf7ef" stroke-width="3"/>
+          <rect x="904" y="350" width="20" height="62" fill="#a3262a" stroke="#2a221c" stroke-width="2"/><rect x="968" y="350" width="20" height="62" fill="#a3262a" stroke="#2a221c" stroke-width="2"/>
+          <rect x="1104" y="352" width="44" height="58" fill="#3d3a36" stroke="#2a221c" stroke-width="3"/>
+          <path d="M1126 352v58M1104 380h44" stroke="#fbf7ef" stroke-width="3"/>
+          <rect x="1084" y="350" width="20" height="62" fill="#a3262a" stroke="#2a221c" stroke-width="2"/><rect x="1148" y="350" width="20" height="62" fill="#a3262a" stroke="#2a221c" stroke-width="2"/>
+          <rect x="1224" y="356" width="40" height="52" fill="#3d3a36" stroke="#2a221c" stroke-width="3"/>
+          <path d="M1244 356v52" stroke="#fbf7ef" stroke-width="3"/>
+          <rect x="828" y="356" width="40" height="52" fill="#3d3a36" stroke="#2a221c" stroke-width="3"/>
+          <path d="M848 356v52" stroke="#fbf7ef" stroke-width="3"/>
+          <rect x="1030" y="276" width="40" height="34" fill="#3d3a36" stroke="#2a221c" stroke-width="3"/>
+          <!-- linge / géraniums -->
+          <g fill="#a3262a"><circle cx="932" cy="414" r="4"/><circle cx="942" cy="412" r="4"/><circle cx="952" cy="414" r="4"/><circle cx="962" cy="412" r="4"/></g>
+          <rect x="922" y="416" width="48" height="8" fill="#1f5a3a"/>
+        </g>
+        <!-- porte cintrée -->
+        <path d="M960 562 L960 492 Q1000 452 1040 492 L1040 562Z" fill="#1f5a3a" stroke="#2a221c" stroke-width="3"/>
+        <path d="M1000 470 L1000 562" stroke="#163f29" stroke-width="3"/>
+        <circle cx="990" cy="522" r="3" fill="#e0b465"/><circle cx="1010" cy="522" r="3" fill="#e0b465"/>
+        <path d="M950 564 L950 490 Q1000 436 1050 490 L1050 564" fill="none" stroke="#a3262a" stroke-width="8"/>
+        <!-- petite fenêtre gauche -->
+        <rect x="836" y="476" width="54" height="56" fill="#3d3a36" stroke="#2a221c" stroke-width="3"/>
+        <path d="M863 476v56M836 504h54" stroke="#fbf7ef" stroke-width="3"/>
+        <rect x="830" y="532" width="66" height="8" fill="#a3262a" stroke="#2a221c" stroke-width="2"/>
+
+        <!-- grande fenêtre avec poêle allumé -->
+        <g>
+          <rect x="1128" y="458" width="150" height="96" fill="url(#interieur)" stroke="#2a221c" stroke-width="4"/>
+          <ellipse class="lueur" cx="1203" cy="530" rx="80" ry="44" fill="#e0812f" opacity=".6"/>
+          <!-- poêle -->
+          <rect x="1196" y="466" width="12" height="28" fill="#1d1916"/>
+          <rect x="1170" y="492" width="64" height="58" rx="6" fill="#1d1916"/>
+          <rect x="1179" y="500" width="46" height="36" rx="3" fill="url(#foyer)"/>
+          <path class="flamme" d="M1202 534 C1186 534 1186 516 1196 506 C1196 516 1202 516 1202 508 C1208 516 1218 520 1212 534Z" fill="#ffb347"/>
+          <path class="flamme f2" d="M1203 534 C1194 534 1194 524 1199 518 C1200 524 1205 524 1205 518 C1210 524 1212 530 1209 534Z" fill="#fff1b8"/>
+          <path class="flamme f3" d="M1188 534 C1182 530 1184 522 1188 518 C1189 524 1192 526 1194 534Z" fill="#ffcf6a"/>
+          <rect x="1179" y="532" width="46" height="4" fill="#5c2a14"/>
+          <rect x="1166" y="548" width="72" height="5" fill="#1d1916"/>
+          <!-- croisillons -->
+          <path d="M1203 458 v96" stroke="#fbf7ef" stroke-width="4" opacity=".9"/>
+          <path d="M1128 490 h150" stroke="#fbf7ef" stroke-width="3" opacity=".75"/>
+          <!-- volets ouverts -->
+          <rect x="1100" y="456" width="28" height="100" fill="#a3262a" stroke="#2a221c" stroke-width="2"/>
+          <rect x="1278" y="456" width="28" height="100" fill="#a3262a" stroke="#2a221c" stroke-width="2"/>
+          <path d="M1104 470h20M1104 490h20M1104 510h20M1104 530h20M1282 470h20M1282 490h20M1282 510h20M1282 530h20" stroke="#7d1b1f" stroke-width="2"/>
+          <rect x="1120" y="554" width="166" height="8" fill="#e8dcc6" stroke="#2a221c" stroke-width="2"/>
+        </g>
+        <!-- soubassement -->
+        <rect x="786" y="558" width="528" height="10" fill="#b8ad98" stroke="#2a221c" stroke-width="2"/>
+      </g>
+
+      <!-- mascotte hérisson devant la porte -->
+      <g transform="translate(876 548)">
+        <ellipse cx="34" cy="28" rx="42" ry="6" fill="#000" opacity=".15"/>
+        <g class="pique">
+          <path d="M0 24 C0 2 18 -14 40 -14 C58 -14 70 0 72 16 L72 26 L0 26Z" fill="#7a4b2a"/>
+          <path d="M4 10 l-8 -4 9 -3 -5 -8 10 2 -1 -10 8 6 3 -10 5 9 6 -9 2 10 8 -6 -1 10 9 -3 -4 9 9 2 -7 6" fill="none" stroke="#2a221c" stroke-width="2.4" stroke-linejoin="round"/>
+        </g>
+        <ellipse cx="66" cy="18" rx="13" ry="10" fill="#e6c9a0"/>
+        <circle cx="79" cy="19" r="3" fill="#2a221c"/>
+        <circle cx="67" cy="13" r="2" fill="#2a221c"/>
+        <path d="M60 22 q4 3 8 0" stroke="#a3262a" stroke-width="1.6" fill="none"/>
+        <circle cx="60" cy="18" r="3" fill="#e9a3a0" opacity=".7"/>
+        <path d="M18 26 v4 M52 26 v4" stroke="#2a221c" stroke-width="4" stroke-linecap="round"/>
+        <!-- béret basque -->
+        <path d="M54 6 Q66 -4 80 6 Q68 10 54 6Z" fill="#2a221c"/><path d="M67 -1 l2 -4" stroke="#2a221c" stroke-width="2"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="carte">
+    <svg class="badge-rge" viewBox="0 0 120 120" role="img" aria-label="Entreprise RGE Qualibois module Air">
+      <circle cx="60" cy="60" r="56" fill="#1f5a3a"/>
+      <circle cx="60" cy="60" r="48" fill="none" stroke="#fbf7ef" stroke-width="1.5" stroke-dasharray="3 4"/>
+      <defs><path id="arcRge" d="M60 60 m-38 0 a38 38 0 1 1 76 0"/></defs>
+      <text font-family="Bitter, serif" font-size="11" font-weight="700" fill="#fbf7ef" letter-spacing="2"><textPath href="#arcRge" startOffset="50%" text-anchor="middle">QUALIBOIS AIR</textPath></text>
+      <text x="60" y="72" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="34" fill="#fbf7ef">RGE</text>
+      <path d="M52 86 c-6-6 0-12 4-14 0 5 3 6 4 2 4 4 7 8 2 12z" fill="#e0812f"/>
+    </svg>
+    <div class="lieu">Bayonne · Anglet · Pays basque</div>
+    <h1>Le Hérisson<span>poêles &amp; inserts à bois</span></h1>
+    <p class="accroche">Quand le vent d'hiver descend de la Rhune, il fait bon rentrer à l'etxea. Nous installons le poêle ou l'insert qui réchauffera votre maison, de Bayonne aux villages du Pays basque.</p>
+    <div class="actions">
+      <a class="btn btn-rouge" href="tel:+33559579307"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Appeler · 05 59 57 93 07</a>
+      <a class="btn btn-clair" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 13h6M9 17h4"/></svg>Demander un devis</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ===== Bandeau de confiance ===== -->
+<section class="confiance" aria-label="Nos engagements">
+  <div class="wrap">
+    <div class="bande rv">
+      <div class="item"><svg viewBox="0 0 40 40" fill="none" stroke="#fbf7ef" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4l13 5v10c0 8-6 14-13 17C13 33 7 27 7 19V9z"/><path d="M14 20l4 4 8-9"/></svg><div><b>RGE Qualibois</b><span>module Air : poêles et inserts</span></div></div>
+      <div class="item"><svg viewBox="0 0 40 40" fill="none" stroke="#fbf7ef" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 36s-11-10-11-19a11 11 0 0 1 22 0c0 9-11 19-11 19z"/><circle cx="20" cy="17" r="4"/></svg><div><b>Bayonne &amp; Anglet</b><span>et alentours au Pays basque</span></div></div>
+      <div class="item"><svg viewBox="0 0 40 40" fill="none" stroke="#fbf7ef" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 34c-7 0-11-5-11-10 0-7 7-9 6-17 5 3 9 8 8 13 2-1 3-3 3-5 3 3 5 6 5 10 0 5-4 9-11 9z"/><path d="M20 34c-3 0-5-2-5-5 0-3 3-4 4-8 3 2 6 5 6 8 0 3-2 5-5 5z"/></svg><div><b>Chauffage au bois</b><span>chauffage et/ou eau chaude</span></div></div>
+      <div class="item"><svg viewBox="0 0 40 40" fill="none" stroke="#fbf7ef" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h18l6 6v22H8z"/><path d="M13 17h14M13 23h14M13 29h8"/></svg><div><b>Devis personnalisé</b><span>étude de votre logement</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Services ===== -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="tete rv">
+      <div class="sur">Nos savoir-faire</div>
+      <h2>Le feu de bois, <span class="souligne">bien installé<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C50 2 120 2 198 7" stroke="#a3262a" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span></h2>
+      <p class="intro" style="margin-top:18px">De la première visite au premier feu, nous vous accompagnons pour choisir et poser un appareil adapté à votre maison et à votre façon de vivre.</p>
+    </div>
+    <div class="grille-services">
+      <article class="service rv">
+        <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#2a221c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h6v10h-6z"/><rect x="11" y="14" width="26" height="26" rx="3"/><rect x="16" y="19" width="16" height="12" rx="1" fill="#f3c27a"/><path d="M24 30c-3 0-3-4-1-6 0 2 2 2 2 0 2 2 2 6-1 6z" fill="#a3262a" stroke="none"/><path d="M13 40v4M35 40v4"/></svg></div>
+        <h3>Poêles à bois</h3>
+        <p>Pose de poêles à bûches, conseils sur la puissance et l'emplacement pour bien répartir la chaleur dans la pièce.</p>
+      </article>
+      <article class="service rv">
+        <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#2a221c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 42V14h36v28"/><path d="M4 14h40"/><rect x="13" y="22" width="22" height="16" rx="1" fill="#f3c27a"/><path d="M24 36c-4 0-4-5-1-8 0 3 3 3 3 0 3 3 2 8-2 8z" fill="#a3262a" stroke="none"/><path d="M10 6h28v8H10z"/></svg></div>
+        <h3>Inserts &amp; foyers fermés</h3>
+        <p>Votre cheminée ouverte transformée en vrai chauffage : un insert posé dans le foyer existant, plus sûr et plus économe.</p>
+      </article>
+      <article class="service rv">
+        <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#2a221c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22L24 8l18 14"/><path d="M10 19v23h28V19"/><path d="M24 38c-5 0-7-3-7-6 0-5 5-6 4-11 4 2 6 5 6 8 1-1 2-2 2-3 2 2 3 4 3 6 0 4-3 6-8 6z" fill="#f3c27a"/></svg></div>
+        <h3>Chauffage au bois</h3>
+        <p>Étude d'une solution de chauffage au bois pour toute la maison, selon la surface, l'isolation et l'usage.</p>
+      </article>
+      <article class="service rv">
+        <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#2a221c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6c-6 9-12 15-12 22a12 12 0 0 0 24 0c0-7-6-13-12-22z" fill="#cfe1ea"/><path d="M18 30a6 6 0 0 0 6 6"/><path d="M30 14c2-3 6-3 8 0" stroke="#a3262a"/></svg></div>
+        <h3>Eau chaude au bois</h3>
+        <p>Pour certains projets, le bois peut aussi participer à la production d'eau chaude : nous étudions la faisabilité avec vous.</p>
+      </article>
+      <article class="service rv">
+        <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#2a221c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4h8v8h-8z"/><path d="M22 12v10h-8v22"/><path d="M26 12v14h-8v18"/><path d="M8 44h32"/><circle cx="34" cy="20" r="5" stroke="#a3262a"/></svg></div>
+        <h3>Raccordement des fumées</h3>
+        <p>Le conduit fait partie de l'installation : raccordement de l'appareil soigné et adapté à la configuration de votre maison.</p>
+      </article>
+      <article class="service rv">
+        <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#2a221c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="22" r="13"/><path d="M31.5 31.5L42 42"/><path d="M16 22h12M22 16v12" stroke="#a3262a"/></svg></div>
+        <h3>Conseil &amp; étude sur place</h3>
+        <p>Visite chez vous pour comprendre la maison : volumes, conduit existant, emplacement possible, budget et attentes.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Pourquoi nous choisir ===== -->
+<section class="pourquoi" id="pourquoi">
+  <div class="wrap cols">
+    <div class="rv">
+      <div class="mascotte-box">
+        <div class="bulle">Le hérisson, c'est aussi la brosse du ramoneur !</div>
+        <svg viewBox="0 0 300 240" role="img" aria-label="Mascotte : un petit hérisson coiffé d'un béret basque, assis à côté d'un poêle">
+          <ellipse cx="150" cy="214" rx="120" ry="12" fill="#2a221c" opacity=".12"/>
+          <g transform="translate(34 0)"><!-- poêle -->
+          <rect x="196" y="40" width="20" height="70" fill="#2a221c"/>
+          <rect x="176" y="108" width="72" height="96" rx="10" fill="#2a221c"/>
+          <rect x="187" y="122" width="50" height="50" rx="4" fill="#5c2a14"/>
+          <path class="flamme" d="M212 170 C194 170 192 148 204 134 C204 146 212 146 212 136 C220 146 230 152 224 170Z" fill="#e0812f"/>
+          <path class="flamme f2" d="M212 170 C204 170 203 158 208 152 C209 158 214 158 214 152 C220 158 220 166 217 170Z" fill="#ffe2a0"/>
+          <rect x="182" y="204" width="8" height="8" fill="#2a221c"/><rect x="234" y="204" width="8" height="8" fill="#2a221c"/></g>
+          <!-- hérisson -->
+          <g class="pique">
+            <path d="M30 204 C24 140 70 96 120 98 C160 100 176 140 172 190 L172 206 L30 206Z" fill="#7a4b2a"/>
+            <g fill="none" stroke="#2a221c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M40 170 l-18 -6 16 -8 -14 -14 20 0 -8 -20 18 8 0 -22 16 14 8 -20 10 18 14 -16 4 20 16 -10 -2 20 18 -2"/>
+              <path d="M60 180 l12 -14 M84 176 l10 -16 M108 174 l8 -16 M130 176 l6 -16 M74 148 l10 -14 M100 140 l8 -14 M124 142 l6 -14 M150 156 l6 -12"/>
+            </g>
+          </g>
+          <ellipse cx="160" cy="176" rx="28" ry="22" fill="#e6c9a0"/>
+          <circle cx="186" cy="178" r="6" fill="#2a221c"/>
+          <circle cx="164" cy="166" r="4.5" fill="#2a221c"/><circle cx="165.5" cy="164.5" r="1.4" fill="#fff"/>
+          <circle cx="150" cy="180" r="6" fill="#e9a3a0" opacity=".7"/>
+          <path d="M160 188 q8 6 16 0" stroke="#2a221c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M60 204 v10 M140 204 v10" stroke="#2a221c" stroke-width="8" stroke-linecap="round"/>
+          <path d="M132 148 Q156 124 186 146 Q160 156 132 148Z" fill="#a3262a" stroke="#2a221c" stroke-width="2"/><path d="M160 134 l3 -8" stroke="#2a221c" stroke-width="3" stroke-linecap="round"/>
+          <!-- bûche -->
+          <rect x="96" y="200" width="70" height="14" rx="7" fill="#c99158" stroke="#5a3820" stroke-width="2"/><circle cx="102" cy="207" r="5" fill="#d9a46a" stroke="#5a3820" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </div>
+    <div>
+      <div class="tete rv">
+        <div class="sur">Pourquoi nous choisir</div>
+        <h2>Un artisan qui connaît vos maisons</h2>
+      </div>
+      <div class="atouts">
+        <div class="atout rv"><span class="num">1</span><h3>Le bois, notre métier</h3><p>Nous nous consacrons au chauffage au bois : poêles, inserts et solutions bois pour le chauffage et l'eau chaude.</p></div>
+        <div class="atout rv"><span class="num">2</span><h3>Qualification RGE</h3><p>Entreprise RGE Qualibois module Air, une qualification souvent demandée pour certaines aides à la rénovation.</p></div>
+        <div class="atout rv"><span class="num">3</span><h3>Tout près de chez vous</h3><p>Installés rue de la Tour de Sault à Bayonne, nous intervenons à Bayonne, Anglet et dans les environs.</p></div>
+        <div class="atout rv"><span class="num">4</span><h3>Un devis clair</h3><p>Chaque maison est différente : nous préférons venir voir avant de chiffrer, sans engagement de votre part.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Étapes ===== -->
+<section class="etapes" id="etapes">
+  <div class="wrap">
+    <div class="tete rv" style="text-align:center">
+      <div class="sur">Comment ça se passe</div>
+      <h2>Du premier appel au premier feu</h2>
+    </div>
+    <ol>
+      <li class="rv"><div class="rond">1</div><h3>On en parle</h3><p>Par téléphone ou par email, vous nous décrivez votre maison et votre projet.</p></li>
+      <li class="rv"><div class="rond">2</div><h3>On vient voir</h3><p>Visite sur place : pièce, conduit, emplacement, puissance utile à prévoir.</p></li>
+      <li class="rv"><div class="rond">3</div><h3>Le devis</h3><p>Une proposition détaillée, avec l'appareil conseillé et les travaux à réaliser.</p></li>
+      <li class="rv"><div class="rond">4</div><h3>La pose</h3><p>Installation, raccordement, mise en service et conseils pour bien utiliser votre appareil.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== À propos ===== -->
+<section class="apropos" id="apropos">
+  <div class="wrap cols">
+    <div class="rv">
+      <div class="sur">L'entreprise</div>
+      <h2>La SARL Le Hérisson</h2>
+      <p style="margin-top:20px">Le Hérisson est une SARL installée au 8 rue de la Tour de Sault, à Bayonne. Son métier : l'installation de chauffage au bois, avec la pose de poêles et d'inserts, et l'étude de solutions bois pour le chauffage et/ou l'eau chaude.</p>
+      <p>L'entreprise est qualifiée RGE Qualibois module Air et intervient à Bayonne, à Anglet et plus largement au Pays basque.</p>
+      <p class="note">Un nom qui sent bon la suie et la bonne humeur : chez nous, le hérisson n'est jamais loin du feu.</p>
+    </div>
+    <div class="rv">
+      <div class="brosse-carte">
+        <svg viewBox="0 0 320 120" role="img" aria-label="Dessin d'une brosse de ramoneur appelée hérisson">
+          <rect x="10" y="57" width="190" height="6" rx="3" fill="#7a4b2a"/>
+          <circle cx="16" cy="60" r="7" fill="none" stroke="#7a4b2a" stroke-width="3"/>
+          <rect x="196" y="52" width="16" height="16" rx="3" fill="#2a221c"/>
+          <g stroke="#2a221c" stroke-width="3" stroke-linecap="round">
+            <path d="M260 60 L318 60M260 60 L314 38M260 60 L314 82M260 60 L300 18M260 60 L300 102M260 60 L278 10M260 60 L278 110M260 60 L252 10M260 60 L252 110M260 60 L230 16M260 60 L230 104M260 60 L214 32M260 60 L214 88"/>
+          </g>
+          <circle cx="260" cy="60" r="8" fill="#a3262a"/>
+        </svg>
+        <h3>Le saviez-vous ?</h3>
+        <p>En fumisterie, on appelle « hérisson » la brosse ronde hérissée de poils que le ramoneur fait passer dans le conduit. Un clin d'œil tout trouvé pour un spécialiste du feu de bois.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Réalisations ===== -->
+<section class="realisations" id="realisations">
+  <div class="wrap">
+    <div class="tete rv">
+      <div class="sur">Carnet de chantier</div>
+      <h2>Quelques idées d'installations</h2>
+      <p class="intro" style="margin-top:14px">Illustrations d'exemples de prestations : chaque projet est conçu pour la maison qui l'accueille.</p>
+    </div>
+    <div class="galerie">
+      <figure class="cadre rv" style="margin:0">
+        <svg viewBox="0 0 240 180" role="img" aria-label="Poêle à bois dans un salon">
+          <rect width="240" height="180" fill="#f3e2c4"/><rect y="140" width="240" height="40" fill="#b88a5a"/><path d="M0 150h240M0 162h240" stroke="#9a6f44" stroke-width="1.5"/>
+          <rect x="18" y="30" width="56" height="70" fill="#cfe1ea" stroke="#2a221c" stroke-width="3"/><path d="M46 30v70M18 64h56" stroke="#2a221c" stroke-width="2"/>
+          <rect x="132" y="0" width="14" height="76" fill="#2a221c"/>
+          <rect x="112" y="74" width="54" height="66" rx="6" fill="#2a221c"/><rect x="120" y="84" width="38" height="34" rx="3" fill="#5c2a14"/>
+          <path class="flamme" d="M139 116c-11 0-12-13-5-21 0 7 5 7 5 1 5 5 11 9 7 20z" fill="#e0812f"/>
+          <path d="M190 140v-28h30v28" fill="#a3262a"/><rect x="186" y="104" width="38" height="10" rx="3" fill="#7a2020"/>
+        </svg>
+        <figcaption>Poêle à bûches au salon<small>Exemple de prestation</small></figcaption>
+      </figure>
+      <figure class="cadre rv" style="margin:0">
+        <svg viewBox="0 0 240 180" role="img" aria-label="Insert dans une cheminée en pierre">
+          <rect width="240" height="180" fill="#efe3cc"/><rect y="150" width="240" height="30" fill="#9a6f44"/>
+          <path d="M50 150V40h140v110" fill="#d8cbb2" stroke="#2a221c" stroke-width="3"/>
+          <g fill="none" stroke="#b5a68b" stroke-width="2"><path d="M50 62h140M50 86h140M50 110h140M50 134h140M90 40v22M140 62v24M80 86v24M150 110v24M110 134v16"/></g>
+          <rect x="38" y="30" width="164" height="14" fill="#7a4b2a" stroke="#2a221c" stroke-width="3"/>
+          <rect x="82" y="88" width="76" height="56" rx="3" fill="#2a221c"/><rect x="90" y="96" width="60" height="40" fill="#5c2a14"/>
+          <path class="flamme f2" d="M120 134c-14 0-15-16-6-26 0 9 6 9 6 1 7 6 14 12 9 25z" fill="#e0812f"/><path class="flamme" d="M120 134c-6 0-7-7-3-11 0 4 3 4 3 0 3 3 6 6 4 11z" fill="#ffe2a0"/>
+        </svg>
+        <figcaption>Insert dans une cheminée existante<small>Exemple de prestation</small></figcaption>
+      </figure>
+      <figure class="cadre rv" style="margin:0">
+        <svg viewBox="0 0 240 180" role="img" aria-label="Poêle d'angle dans une maison à poutres apparentes">
+          <rect width="240" height="180" fill="#f6ead4"/><path d="M0 0h240v18H0z" fill="#7a4b2a"/><path d="M30 18v20M120 18v20M210 18v20" stroke="#7a4b2a" stroke-width="10"/>
+          <path d="M120 40 L240 70 L240 180 L120 180Z" fill="#ead9bb"/><path d="M0 150 L120 160 L240 150 L240 180 L0 180Z" fill="#a87a4c"/>
+          <path d="M120 40v124" stroke="#d9c6a5" stroke-width="2"/>
+          <rect x="114" y="38" width="12" height="62" fill="#2a221c"/>
+          <path d="M98 98h44l-4 64h-36z" fill="#2a221c"/><ellipse cx="120" cy="124" rx="14" ry="18" fill="#5c2a14"/>
+          <path class="flamme f3" d="M120 140c-9 0-10-11-4-17 0 6 4 6 4 1 4 4 8 8 6 16z" fill="#e0812f"/>
+          <rect x="20" y="110" width="50" height="40" rx="4" fill="#1f5a3a"/><rect x="24" y="96" width="42" height="18" rx="4" fill="#2d7550"/>
+        </svg>
+        <figcaption>Poêle d'angle sous les poutres<small>Exemple de prestation</small></figcaption>
+      </figure>
+      <figure class="cadre rv" style="margin:0">
+        <svg viewBox="0 0 240 180" role="img" aria-label="Schéma de chauffage et eau chaude au bois avec ballon">
+          <rect width="240" height="180" fill="#eef0e6"/><rect y="152" width="240" height="28" fill="#b9b39b"/>
+          <rect x="30" y="70" width="70" height="82" rx="6" fill="#2a221c"/><rect x="40" y="82" width="50" height="40" rx="3" fill="#5c2a14"/>
+          <path class="flamme" d="M65 120c-11 0-12-13-5-21 0 7 5 7 5 1 5 5 11 9 7 20z" fill="#e0812f"/>
+          <rect x="150" y="40" width="56" height="112" rx="26" fill="#fbf7ef" stroke="#2a221c" stroke-width="3"/>
+          <path d="M100 96 C124 96 124 70 150 70" stroke="#a3262a" stroke-width="5" fill="none"/>
+          <path d="M100 132 C124 132 124 128 150 128" stroke="#2b6f9a" stroke-width="5" fill="none"/>
+          <path d="M178 68c-6 8-10 12-10 18a10 10 0 0 0 20 0c0-6-4-10-10-18z" fill="#cfe1ea" stroke="#2a221c" stroke-width="2"/>
+          <text x="178" y="30" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="18" fill="#a3262a">eau chaude</text>
+        </svg>
+        <figcaption>Chauffage et eau chaude au bois<small>Exemple de prestation</small></figcaption>
+      </figure>
+    </div>
+    <div class="tarifs rv">
+      <div class="etiquette">Sur devis</div>
+      <p><strong>Nos tarifs sont établis sur devis, après visite.</strong> Le prix d'une installation dépend de l'appareil choisi, du conduit existant ou à créer, de la configuration de la pièce et des travaux annexes. Nous vous remettons une proposition détaillée, sans engagement.</p>
+      <a href="#contact" class="btn btn-rouge">Demander mon devis</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Avis ===== -->
+<section class="avis" id="avis" aria-label="Avis clients">
+  <div class="wrap">
+    <div class="avis-box rv">
+      <svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="52" fill="#f3ead8"/><path d="M26 34h58a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8H50l-16 14v-14h-8a8 8 0 0 1-8-8V42a8 8 0 0 1 8-8z" fill="#fff" stroke="#2a221c" stroke-width="3" stroke-linejoin="round"/><path d="M55 70c-9-6-14-10-14-16a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 6-5 10-14 16z" fill="#a3262a"/></svg>
+      <div>
+        <h2>Les avis de nos clients arriveront ici</h2>
+        <p>Vous avez fait installer un poêle ou un insert par Le Hérisson ? Votre retour aidera d'autres familles du Pays basque à se lancer. N'hésitez pas à nous le partager.</p>
+      </div>
+      <a class="btn btn-clair" href="mailto:entrepriseleherisson@hotmail.fr?subject=Mon%20avis%20sur%20Le%20H%C3%A9risson">Laisser un avis</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq" id="faq">
+  <div class="wrap cols">
+    <div class="tete rv">
+      <div class="sur">Questions fréquentes</div>
+      <h2>Au coin du feu, on se pose des questions</h2>
+      <p class="intro" style="margin-top:16px">Voici quelques réponses générales. Pour votre cas précis, le plus simple reste de nous appeler.</p>
+    </div>
+    <div class="rv" id="accordeon">
+      <details open><summary>Poêle ou insert : comment choisir ?</summary><p>Si vous avez déjà une cheminée ouverte, l'insert permet souvent de la transformer en véritable chauffage. Sans cheminée, le poêle offre plus de liberté d'emplacement. La visite sur place permet de trancher selon votre maison.</p></details>
+      <details><summary>Faut-il obligatoirement un conduit de cheminée ?</summary><p>Un appareil à bois doit toujours être raccordé à un conduit d'évacuation des fumées conforme. S'il existe déjà, son état et ses dimensions sont vérifiés ; sinon, la création d'un conduit est étudiée dans le devis.</p></details>
+      <details><summary>À quoi sert la qualification RGE Qualibois ?</summary><p>La qualification RGE est généralement exigée pour que certains travaux puissent prétendre à des aides publiques à la rénovation énergétique. Les conditions évoluent : renseignez-vous sur les dispositifs en vigueur au moment de votre projet.</p></details>
+      <details><summary>Quel bois faut-il utiliser ?</summary><p>Un bois bien sec, stocké à l'abri et ventilé, brûle mieux, chauffe davantage et encrasse moins le conduit. Les essences dures sont souvent appréciées pour leur combustion longue. Nous vous donnons les bons réflexes à la mise en service.</p></details>
+      <details><summary>Combien de temps durent les travaux ?</summary><p>Cela dépend de l'appareil et des travaux sur le conduit. Une pose simple peut se faire rapidement, un projet plus complet demande davantage de temps : le délai vous est indiqué avec le devis.</p></details>
+      <details><summary>Faut-il entretenir son installation ?</summary><p>Oui : le ramonage du conduit est obligatoire et un entretien régulier de l'appareil est recommandé pour la sécurité et le rendement. C'est là que le vrai hérisson du ramoneur entre en scène !</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact & horaires ===== -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="tete rv">
+      <div class="sur">Contact &amp; devis</div>
+      <h2>Parlons de votre futur feu de bois</h2>
+    </div>
+    <div class="cols">
+      <div class="fiche rv">
+        <h3>Horaires</h3>
+        <table class="horaires" id="horaires" aria-label="Horaires d'ouverture">
+          <tbody>
+            <tr data-j="1"><td>Lundi</td><td>Sur rendez-vous</td></tr>
+            <tr data-j="2"><td>Mardi</td><td>Sur rendez-vous</td></tr>
+            <tr data-j="3"><td>Mercredi</td><td>Sur rendez-vous</td></tr>
+            <tr data-j="4"><td>Jeudi</td><td>Sur rendez-vous</td></tr>
+            <tr data-j="5"><td>Vendredi</td><td>Sur rendez-vous</td></tr>
+            <tr data-j="6"><td>Samedi</td><td>Nous contacter</td></tr>
+            <tr data-j="0"><td>Dimanche</td><td>Nous contacter</td></tr>
+          </tbody>
+        </table>
+        <p class="note-h">Sur rendez-vous, du lundi au vendredi – nous contacter.</p>
+        <ul class="coord">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#a3262a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-8-7-8-13a8 8 0 0 1 16 0c0 6-8 13-8 13z"/><circle cx="12" cy="9" r="3"/></svg><span>SARL Le Hérisson<br>8 rue de la Tour de Sault<br>64100 Bayonne</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#a3262a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+33559579307">05 59 57 93 07</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#a3262a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><a href="mailto:entrepriseleherisson@hotmail.fr">entrepriseleherisson@hotmail.fr</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#a3262a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span>Bayonne, Anglet et Pays basque</span></li>
+        </ul>
+        <a class="btn btn-clair" href="https://www.google.com/maps/search/?api=1&amp;query=8+rue+de+la+Tour+de+Sault+64100+Bayonne" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>Itinéraire</a>
+      </div>
+
+      <form id="formulaire" class="rv" novalidate>
+        <h3>Demande de devis</h3>
+        <p style="color:var(--encre-douce);margin:0">Quelques mots sur votre projet, nous vous recontactons.</p>
+        <div class="champs">
+          <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" required></div>
+          <div class="champ"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+          <div class="champ"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+          <div class="champ"><label for="commune">Commune</label><input id="commune" name="commune" placeholder="Bayonne, Anglet…"></div>
+          <div class="champ large"><label for="projet">Votre projet</label>
+            <select id="projet" name="projet"><option>Poêle à bois</option><option>Insert dans une cheminée existante</option><option>Chauffage et/ou eau chaude au bois</option><option>Autre / je ne sais pas encore</option></select></div>
+          <div class="champ large"><label for="msg">Message</label><textarea id="msg" name="msg" placeholder="Surface à chauffer, cheminée existante ou non, délai souhaité…"></textarea></div>
+        </div>
+        <div class="envoi">
+          <button class="btn btn-rouge" type="submit">Envoyer ma demande</button>
+          <small>Ou directement : <a href="mailto:entrepriseleherisson@hotmail.fr">entrepriseleherisson@hotmail.fr</a></small>
+        </div>
+        <div class="message" id="message" role="status">Maquette de démonstration – ce formulaire sera actif sur le site final.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <h3>Le Hérisson</h3>
+      <p>SARL Le Hérisson, installateur de chauffage au bois : poêles, inserts, chauffage et eau chaude au bois. Entreprise RGE Qualibois module Air.</p>
+      <p>Bayonne, Anglet et Pays basque.</p>
+    </div>
+    <div>
+      <h3>Coordonnées</h3>
+      <ul>
+        <li>8 rue de la Tour de Sault, 64100 Bayonne</li>
+        <li><a href="tel:+33559579307">05 59 57 93 07</a></li>
+        <li><a href="mailto:entrepriseleherisson@hotmail.fr">entrepriseleherisson@hotmail.fr</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Horaires</h3>
+      <ul>
+        <li>Sur rendez-vous, du lundi au vendredi</li>
+        <li>Nous contacter pour convenir d'une visite</li>
+        <li><a href="#contact">Demander un devis</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="frise" aria-hidden="true"></div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="flottant" href="tel:+33559579307" aria-label="Appeler Le Hérisson au 05 59 57 93 07"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',function(){
+    var o=nav.classList.toggle('ouvert');
+    burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');
+  });
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('ouvert');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Ouvrir le menu');});});
+
+  var els=document.querySelectorAll('.rv');
+  var reduit=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!('IntersectionObserver' in window)||reduit){els.forEach(function(e){e.classList.add('vu');});}
+  else{
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(e){io.observe(e);});
+  }
+
+  var j=new Date().getDay();
+  var tr=document.querySelector('#horaires tr[data-j="'+j+'"]');if(tr)tr.classList.add('auj');
+
+  var acc=document.querySelectorAll('#accordeon details');
+  acc.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)acc.forEach(function(x){if(x!==d)x.open=false;});});});
+
+  document.getElementById('formulaire').addEventListener('submit',function(e){e.preventDefault();document.getElementById('message').classList.add('on');});
+})();
+</script>
+</body>
+</html>

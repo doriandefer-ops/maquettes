@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air Elec – pompes à chaleur et climatisation à Anglet</title>
+<meta name="description" content="SARL Air Elec, 113 avenue de l'Adour à Anglet (64600) : fourniture et installation de pompes à chaleur air-eau et air-air, climatisation, chauffe-eau thermodynamiques. Entreprise référencée Qualit'EnR (QualiPAC).">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --citron:#ffe66d;
+  --lavande:#c3b1e1;
+  --menthe:#98e2c6;
+  --bleu:#3a6ff0;
+  --encre:#2b2d42;
+  --creme:#fffdf7;
+  /* dérivés (mêmes teintes, éclaircies / assombries pour fonds et contrastes) */
+  --citron-pale:#fff6c4;
+  --lavande-pale:#ece5f7;
+  --menthe-pale:#ddf6ec;
+  --bleu-pale:#e3ebfd;
+  --bleu-texte:#2654d1;
+  --encre-doux:#4a4c63;
+  --titre:"Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --texte:"Quicksand", "Segoe UI", system-ui, sans-serif;
+  --max:1240px;
+  --nav-h:76px;
+  --r:28px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 10px)}
+body{margin:0;background:var(--creme);color:var(--encre);font-family:var(--texte);font-size:17px;line-height:1.65;font-weight:500;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--titre);margin:0;line-height:1.05;font-weight:800;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px;position:relative}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Boutons pilule */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 30px;border-radius:999px;font-family:var(--titre);font-weight:700;font-size:19px;text-decoration:none;border:3px solid var(--encre);cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s;box-shadow:0 5px 0 var(--encre);line-height:1}
+.btn svg{width:22px;height:22px;flex:none}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--encre)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--encre)}
+.btn-b{background:var(--bleu);color:#fff}
+.btn-c{background:var(--citron);color:var(--encre)}
+.btn-w{background:#fff;color:var(--encre)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--bleu);outline-offset:3px}
+
+/* Navigation */
+.nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:60;transition:background .3s,box-shadow .3s}
+.nav.scrolled{background:rgba(255,253,247,.95);box-shadow:0 2px 0 rgba(43,45,66,.08)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .bulle{width:48px;height:48px;border-radius:50%;background:var(--lavande);border:3px solid var(--encre);display:grid;place-items:center;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.logo:hover .bulle{transform:rotate(-12deg) scale(1.06)}
+.logo .bulle svg{width:30px;height:30px}
+.logo b{font-family:var(--titre);font-weight:800;font-size:26px;letter-spacing:-.01em;line-height:1}
+.logo small{display:block;font-size:12px;font-weight:600;color:var(--encre-doux);line-height:1.1}
+.menu{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.menu a{display:block;text-decoration:none;font-weight:700;font-size:16px;padding:9px 15px;border-radius:999px;transition:background .2s}
+.menu a:not(.btn):hover{background:var(--citron)}
+.menu a.btn{display:inline-flex;min-height:46px;padding:0 20px;font-size:17px;margin-left:8px;box-shadow:0 4px 0 var(--encre)}
+.burger{display:none;width:50px;height:50px;border-radius:50%;border:3px solid var(--encre);background:var(--citron);cursor:pointer;position:relative;padding:0}
+.burger span{position:absolute;left:12px;right:12px;height:3px;border-radius:3px;background:var(--encre);transition:transform .3s,opacity .2s}
+.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:28px}
+body.menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0}
+body.menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* En-tête en orbite */
+.hero{position:relative;min-height:100vh;padding:calc(var(--nav-h) + 20px) 0 90px;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 38%,#fff 0%,var(--creme) 55%)}
+.deco{position:absolute;pointer-events:none}
+.blob-c{width:520px;top:-140px;left:-160px;opacity:.9}
+.blob-m{width:560px;bottom:-200px;right:-180px;opacity:.9}
+.nuage{width:150px;animation:derive 26s ease-in-out infinite alternate}
+.n1{top:18%;left:7%}
+.n2{top:12%;right:9%;width:110px;animation-duration:32s;animation-delay:-8s}
+.n3{bottom:22%;left:12%;width:90px;animation-duration:22s;animation-delay:-4s}
+@keyframes derive{to{transform:translateX(60px)}}
+.mini{width:30px;animation:flotte 6s ease-in-out infinite}
+.mi1{top:30%;left:20%}.mi2{top:24%;right:22%;animation-delay:-2s}.mi3{bottom:30%;right:12%;animation-delay:-4s}.mi4{top:56%;left:5%;width:24px;animation-delay:-1s}
+@keyframes flotte{50%{transform:translateY(-14px) rotate(20deg)}}
+.orbite{position:relative;width:540px;height:540px;margin:0 auto 26px;--rayon:250px}
+.anneau{position:absolute;inset:20px;border-radius:50%;border:3px dashed rgba(43,45,66,.22)}
+.anneau.a2{inset:78px;border:2px dotted rgba(43,45,66,.18)}
+.gros-blob{position:absolute;left:50%;top:50%;width:360px;height:360px;margin:-180px 0 0 -180px;background:var(--lavande);border:4px solid var(--encre);border-radius:42% 58% 63% 37% / 41% 44% 56% 59%;animation:morph 12s ease-in-out infinite;box-shadow:12px 14px 0 rgba(43,45,66,.12)}
+@keyframes morph{
+  33%{border-radius:58% 42% 38% 62% / 55% 38% 62% 45%}
+  66%{border-radius:38% 62% 55% 45% / 38% 58% 42% 62%}
+}
+.mascotte{position:absolute;left:50%;top:50%;width:290px;margin:-120px 0 0 -145px;animation:rebond 3.4s ease-in-out infinite}
+@keyframes rebond{50%{transform:translateY(-10px)}}
+.helice{transform-box:fill-box;transform-origin:center;animation:tourne 1.6s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.yeux{transform-box:fill-box;transform-origin:center;animation:cligne 5s infinite}
+@keyframes cligne{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.piste{position:absolute;inset:0;animation:tourne 36s linear infinite}
+.pastille{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a)) translateX(var(--rayon)) rotate(calc(-1 * var(--a)))}
+.pastille .in{position:absolute;left:-52px;top:-52px;width:104px;height:104px;border-radius:50%;border:3px solid var(--encre);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:tourne 36s linear infinite reverse;box-shadow:0 5px 0 var(--encre)}
+.pastille .in svg{width:42px;height:42px}
+.pastille .in span{font-family:var(--titre);font-weight:700;font-size:14px;line-height:1;margin-top:3px}
+.p-soleil{--a:-90deg}.p-soleil .in{background:var(--citron)}
+.p-flocon{--a:30deg}.p-flocon .in{background:var(--menthe)}
+.p-goutte{--a:150deg}.p-goutte .in{background:#fff}
+.hero-txt{position:relative;z-index:2;max-width:760px;margin:0 auto}
+.surtitre{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--encre);border-radius:999px;padding:5px 16px 5px 6px;font-weight:700;font-size:14.5px;margin-bottom:14px}
+.surtitre i{width:26px;height:26px;border-radius:50%;background:var(--menthe);display:grid;place-items:center;font-style:normal}
+.surtitre i svg{width:16px;height:16px}
+.hero h1{font-size:clamp(64px,9vw,120px);line-height:.9;letter-spacing:-.02em;margin-bottom:14px}
+.hero h1 .tiret{color:var(--bleu)}
+.hero .accroche{font-size:clamp(18px,1.8vw,22px);font-weight:600;color:var(--encre-doux);max-width:620px;margin:0 auto 30px;line-height:1.5}
+.hero .accroche mark{background:linear-gradient(transparent 58%,var(--citron) 58%);color:var(--encre);padding:0 2px}
+.ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:16px}
+
+/* Vagues */
+.vague{display:block;width:100%;height:60px}
+.vague.inv{transform:scaleY(-1)}
+
+/* Bandeau de confiance */
+.confiance{background:var(--encre);color:var(--creme);padding:34px 0;position:relative}
+.conf-g{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.conf{display:flex;align-items:center;gap:14px;background:rgba(255,253,247,.06);border:2px solid rgba(255,253,247,.14);border-radius:22px;padding:14px 16px;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .25s}
+.conf:hover{transform:translateY(-4px) rotate(-1deg);background:rgba(255,253,247,.1)}
+.conf .ic{width:50px;height:50px;border-radius:50%;flex:none;display:grid;place-items:center;border:2px solid var(--creme)}
+.conf .ic svg{width:28px;height:28px}
+.conf b{display:block;font-family:var(--titre);font-size:18px;line-height:1.15;font-weight:700}
+.conf span{font-size:14px;color:#dcdce6;line-height:1.35;display:block}
+
+/* Sections */
+section{position:relative}
+.sec{padding:110px 0}
+.sec-h{text-align:center;max-width:720px;margin:0 auto 60px}
+.etiquette{display:inline-block;font-family:var(--titre);font-weight:700;font-size:15px;background:var(--lavande);border:2px solid var(--encre);border-radius:999px;padding:3px 16px;margin-bottom:16px;transform:rotate(-2deg)}
+.sec-h h2{font-size:clamp(38px,4.6vw,60px);letter-spacing:-.015em;margin-bottom:14px}
+.sec-h p{color:var(--encre-doux);font-size:18.5px;margin:0}
+.souligne{background:linear-gradient(transparent 68%,var(--menthe) 68%,var(--menthe) 90%,transparent 90%);padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* Services */
+.srv-g{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.srv{border-radius:var(--r);border:3px solid var(--encre);padding:30px 28px 32px;position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s;box-shadow:0 7px 0 var(--encre)}
+.srv:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 13px 0 var(--encre)}
+.srv:nth-child(even):hover{transform:translateY(-6px) rotate(.6deg)}
+.srv.c{background:var(--citron-pale)}.srv.l{background:var(--lavande-pale)}.srv.m{background:var(--menthe-pale)}.srv.b{background:var(--bleu-pale)}
+.srv .ic{width:84px;height:84px;border-radius:50%;background:#fff;border:3px solid var(--encre);display:grid;place-items:center;margin-bottom:22px;position:relative;z-index:1}
+.srv .ic svg{width:52px;height:52px}
+.srv h3{font-size:26px;margin-bottom:8px;position:relative;z-index:1}
+.srv p{color:var(--encre-doux);font-size:16px;margin:0;position:relative;z-index:1}
+.srv .rond{position:absolute;width:170px;height:170px;border-radius:50%;right:-50px;top:-50px;opacity:.75;transition:transform .5s}
+.srv:hover .rond{transform:scale(1.15)}
+.srv.c .rond{background:var(--citron)}.srv.l .rond{background:var(--lavande)}.srv.m .rond{background:var(--menthe)}.srv.b .rond{background:#bcd0fb}
+
+/* Pourquoi */
+.pourquoi{background:var(--lavande-pale)}
+.at-g{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.at{background:#fff;border:3px solid var(--encre);border-radius:var(--r);padding:28px 24px;text-align:center;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.at:hover{transform:translateY(-6px) scale(1.02)}
+.at .pic{width:96px;height:96px;margin:-62px auto 16px;border-radius:50%;border:3px solid var(--encre);display:grid;place-items:center;box-shadow:0 5px 0 var(--encre)}
+.at .pic svg{width:50px;height:50px}
+.at:nth-child(1) .pic{background:var(--menthe)}.at:nth-child(2) .pic{background:var(--citron)}.at:nth-child(3) .pic{background:var(--lavande)}.at:nth-child(4) .pic{background:#bcd0fb}
+.at h3{font-size:23px;margin-bottom:8px}
+.at p{color:var(--encre-doux);font-size:15.5px;margin:0}
+.at-g{margin-top:50px}
+
+/* Étapes */
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;position:relative}
+.etapes::before{content:"";position:absolute;top:44px;left:12%;right:12%;border-top:4px dashed var(--lavande);z-index:0}
+.etape{text-align:center;position:relative;z-index:1}
+.etape .num{width:90px;height:90px;margin:0 auto 18px;border-radius:50%;border:3px solid var(--encre);background:var(--citron);display:grid;place-items:center;font-family:var(--titre);font-weight:800;font-size:40px;line-height:1;box-shadow:0 6px 0 var(--encre);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.etape:nth-child(2) .num{background:var(--menthe)}.etape:nth-child(3) .num{background:var(--lavande)}.etape:nth-child(4) .num{background:var(--bleu);color:#fff}
+.etape:hover .num{transform:rotate(-10deg) scale(1.08)}
+.etape h3{font-size:24px;margin-bottom:6px}
+.etape p{color:var(--encre-doux);font-size:16px;margin:0 auto;max-width:28ch}
+
+/* À propos */
+.apropos{background:var(--menthe-pale)}
+.ap-g{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+.ap-ill{overflow:hidden;background:#fff;border:3px solid var(--encre);border-radius:40% 60% 55% 45% / 50% 45% 55% 50%;aspect-ratio:1/1;display:grid;place-items:center;padding:40px;box-shadow:10px 12px 0 var(--encre)}
+.ap-txt h2{font-size:clamp(36px,4vw,52px);margin-bottom:20px}
+.ap-txt p{font-size:18px;color:var(--encre-doux)}
+.ap-txt p strong{color:var(--encre)}
+.puces{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.puces span{background:#fff;border:2px solid var(--encre);border-radius:999px;padding:6px 16px;font-weight:700;font-size:15px}
+.puces span:nth-child(1){background:var(--citron)}.puces span:nth-child(3){background:var(--lavande)}
+
+/* Réalisations */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.gal figure{margin:0;border:3px solid var(--encre);border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 7px 0 var(--encre);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.gal figure:hover{transform:translateY(-5px) rotate(-.5deg)}
+.gal .scene{aspect-ratio:16/10;position:relative}
+.gal .scene svg{width:100%;height:100%}
+.gal figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-top:3px solid var(--encre)}
+.gal figcaption b{font-family:var(--titre);font-size:21px;font-weight:700;line-height:1.15}
+.gal figcaption span{font-size:13px;font-weight:700;background:var(--creme);border:2px solid var(--encre);border-radius:999px;padding:3px 12px;white-space:nowrap}
+.tarifs{margin-top:70px;background:var(--citron);border:3px solid var(--encre);border-radius:36px;padding:42px 44px;display:grid;grid-template-columns:1fr 1.5fr;gap:40px;align-items:center;box-shadow:0 8px 0 var(--encre);position:relative;overflow:hidden}
+.tarifs h3{font-size:40px;margin-bottom:10px}
+.tarifs p{margin:0;font-size:16.5px}
+.tickets{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
+.ticket{background:#fff;border:2px solid var(--encre);border-radius:999px;padding:9px 10px 9px 18px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:15.5px}
+.ticket em{font-style:normal;background:var(--encre);color:var(--citron);border-radius:999px;padding:3px 12px;font-size:13.5px;font-family:var(--titre)}
+
+/* Avis */
+.avis-box{max-width:860px;margin:0 auto;background:#fff;border:3px dashed var(--encre);border-radius:40px;padding:52px 40px;text-align:center;position:relative}
+.avis-box .bulles{display:flex;justify-content:center;gap:12px;margin-bottom:20px}
+.avis-box .bulles span{width:56px;height:56px;border-radius:50%;border:3px solid var(--encre);display:grid;place-items:center}
+.avis-box .bulles span:nth-child(1){background:var(--citron)}.avis-box .bulles span:nth-child(2){background:var(--menthe);transform:translateY(-8px)}.avis-box .bulles span:nth-child(3){background:var(--lavande)}
+.avis-box .bulles svg{width:28px;height:28px}
+.avis-box h3{font-size:clamp(28px,3vw,38px);margin-bottom:12px}
+.avis-box p{color:var(--encre-doux);max-width:54ch;margin:0 auto 26px}
+
+/* FAQ */
+.faq{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.q{background:#fff;border:3px solid var(--encre);border-radius:26px;overflow:hidden;transition:background .25s,box-shadow .25s}
+.q.open{background:var(--bleu-pale);box-shadow:0 6px 0 var(--encre)}
+.q button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px 20px 26px;cursor:pointer;font-family:var(--titre);font-weight:700;font-size:20px;line-height:1.25}
+.q button:focus-visible{outline:3px solid var(--bleu);outline-offset:-6px;border-radius:24px}
+.q .pm{width:40px;height:40px;flex:none;border-radius:50%;background:var(--citron);border:2px solid var(--encre);position:relative;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .2s}
+.q .pm::before,.q .pm::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:3px;border-radius:3px;background:var(--encre);transform:translate(-50%,-50%)}
+.q .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+.q.open .pm{transform:rotate(135deg);background:var(--menthe)}
+.a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.q.open .a{grid-template-rows:1fr}
+.a > div{overflow:hidden}
+.a p{padding:0 26px 22px;margin:0;color:var(--encre-doux)}
+
+/* Horaires */
+.horaires{background:var(--citron-pale)}
+.h-g{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.carte-h{background:#fff;border:3px solid var(--encre);border-radius:var(--r);padding:28px 28px 22px;box-shadow:0 7px 0 var(--encre)}
+.carte-h h3{font-size:30px;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.carte-h h3 i{width:44px;height:44px;border-radius:50%;background:var(--menthe);border:2px solid var(--encre);display:grid;place-items:center;flex:none}
+.carte-h h3 i svg{width:26px;height:26px}
+.carte-h table{width:100%;border-collapse:separate;border-spacing:0 6px}
+.carte-h td{padding:10px 16px;font-weight:600}
+.carte-h td:first-child{border-radius:999px 0 0 999px}
+.carte-h td:last-child{text-align:right;border-radius:0 999px 999px 0;color:var(--encre-doux)}
+.carte-h tr:nth-child(odd) td{background:var(--creme)}
+.carte-h tr.ferme td:last-child{color:#6a6c80}
+.carte-h tr.today td{background:var(--bleu);color:#fff;font-weight:700}
+.carte-h tr.today td:last-child{color:#fff}
+.carte-h tr.today td:first-child::after{content:"aujourd’hui";background:var(--citron);color:var(--encre);border-radius:999px;font-size:12px;padding:2px 9px;margin-left:8px;font-family:var(--titre);vertical-align:1px}
+.adresse p{font-size:17px}
+.adresse address{font-style:normal;font-family:var(--titre);font-size:26px;font-weight:700;line-height:1.2;margin:4px 0 16px}
+.mini-carte{border-radius:22px;border:3px solid var(--encre);overflow:hidden;margin:18px 0 22px;background:var(--menthe-pale)}
+.mini-carte svg{width:100%;height:auto}
+
+/* Contact */
+.c-g{display:grid;grid-template-columns:.9fr 1.3fr;gap:40px;align-items:start}
+.c-info{background:var(--lavande);border:3px solid var(--encre);border-radius:var(--r);padding:32px 30px;box-shadow:0 7px 0 var(--encre)}
+.c-info h3{font-size:32px;margin-bottom:18px}
+.c-l{display:flex;gap:14px;align-items:center;background:#fff;border:2px solid var(--encre);border-radius:20px;padding:12px 14px;margin-bottom:12px;text-decoration:none;transition:transform .2s}
+a.c-l:hover{transform:translateX(5px)}
+.c-l i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid var(--encre)}
+.c-l i svg{width:22px;height:22px}
+.c-l small{display:block;font-size:12.5px;color:var(--encre-doux);font-weight:700;line-height:1.2}
+.c-l b{display:block;font-size:16px;line-height:1.3;word-break:break-word}
+form{background:#fff;border:3px solid var(--encre);border-radius:var(--r);padding:32px 30px;box-shadow:0 7px 0 var(--encre)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{margin-bottom:16px}
+.f label,.f .lab{display:block;font-family:var(--titre);font-weight:700;font-size:16px;margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;border:2px solid var(--encre);border-radius:18px;background:var(--creme);font-family:var(--texte);font-weight:600;font-size:16px;padding:13px 16px;color:var(--encre);transition:box-shadow .2s,background .2s}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;background:#fff;box-shadow:0 0 0 4px var(--menthe)}
+.f textarea{min-height:120px;resize:vertical}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
+.choix label{margin:0;cursor:pointer;font-family:var(--texte);font-size:15px;font-weight:700}
+.choix input{position:absolute;opacity:0;width:1px;height:1px}
+.choix span{display:inline-block;border:2px solid var(--encre);border-radius:999px;padding:7px 15px;background:#fff;transition:background .2s,transform .2s}
+.choix label:hover span{transform:translateY(-2px)}
+.choix input:checked + span{background:var(--menthe)}
+.choix input:focus-visible + span{outline:3px solid var(--bleu);outline-offset:2px}
+.f-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+.f-foot p{font-size:13.5px;color:var(--encre-doux);margin:0;max-width:34ch}
+.msg{display:none;margin-top:18px;background:var(--citron);border:2px solid var(--encre);border-radius:20px;padding:14px 18px;font-weight:700}
+.msg.show{display:block;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+
+/* Pied de page */
+footer{background:var(--encre);color:#e8e8ef;padding:0 0 0;position:relative}
+footer .vague{background:var(--creme)}
+.f-in{padding-top:50px;padding-bottom:30px}
+.f-g{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:34px}
+.f-g h4{font-size:20px;color:var(--citron);margin-bottom:12px;font-weight:700}
+.f-g p,.f-g li{font-size:15px;margin:0 0 6px}
+.f-g ul{list-style:none;margin:0;padding:0}
+.f-g a{text-decoration:none;transition:color .2s}
+.f-g a:hover{color:var(--menthe)}
+.f-logo{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.f-logo .bulle{width:56px;height:56px;border-radius:50%;background:var(--lavande);border:3px solid var(--creme);display:grid;place-items:center}
+.f-logo .bulle svg{width:36px;height:36px}
+.f-logo b{font-family:var(--titre);font-size:34px;font-weight:800;line-height:1}
+.badge-q{display:inline-block;background:var(--menthe);color:var(--encre);border-radius:999px;padding:3px 14px;font-weight:700;font-size:13.5px;margin-top:6px}
+.f-bas{border-top:2px solid rgba(255,255,255,.12);margin-top:36px;padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:#c9c9d6}
+.f-bas a{text-decoration:none}
+.demo{background:#1d1e2e;color:#c9c9d6;text-align:center;font-size:13px;padding:12px 16px}
+
+/* Bouton flottant */
+.fab{display:none;position:fixed;right:16px;bottom:16px;z-index:55;width:64px;height:64px;border-radius:50%;background:var(--bleu);color:#fff;border:3px solid var(--encre);box-shadow:0 5px 0 var(--encre);place-items:center;animation:sonne 4s ease-in-out infinite}
+.fab svg{width:28px;height:28px}
+@keyframes sonne{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-12deg)}94%{transform:rotate(12deg)}97%{transform:rotate(-6deg)}}
+
+/* Révélations */
+.rv{opacity:0;transform:translateY(26px) scale(.98);transition:opacity .7s ease,transform .7s cubic-bezier(.3,1.4,.5,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
+
+/* Responsive */
+@media (max-width:1100px){
+  .menu a{padding:9px 10px;font-size:15px}
+  .srv-g{grid-template-columns:repeat(2,1fr)}
+  .at-g{grid-template-columns:repeat(2,1fr);row-gap:76px}
+  .conf-g{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:920px){
+  .burger{display:block}
+  .menu{position:fixed;top:calc(var(--nav-h) + 4px);left:14px;right:14px;flex-direction:column;align-items:stretch;gap:4px;background:#fff;border:3px solid var(--encre);border-radius:28px;padding:14px;box-shadow:0 7px 0 var(--encre);visibility:hidden;opacity:0;transform:translateY(-12px) scale(.97);transition:opacity .25s,transform .3s cubic-bezier(.3,1.5,.5,1),visibility .25s}
+  body.menu-open .menu{visibility:visible;opacity:1;transform:none}
+  body.menu-open .nav{background:var(--creme)}
+  .menu a{font-size:19px;padding:12px 18px}
+  .menu a.btn{display:flex;margin:8px 0 0;min-height:54px}
+  .orbite{width:440px;height:440px;--rayon:200px}
+  .gros-blob{width:290px;height:290px;margin:-145px 0 0 -145px}
+  .mascotte{width:230px;margin:-96px 0 0 -115px}
+  .etapes{grid-template-columns:repeat(2,1fr);row-gap:40px}
+  .etapes::before{display:none}
+  .ap-g,.h-g,.c-g{grid-template-columns:1fr}
+  .ap-ill{max-width:420px;margin:0 auto;width:100%}
+  .gal{grid-template-columns:1fr}
+  .tarifs{grid-template-columns:1fr;gap:24px}
+  .f-g{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  :root{--nav-h:68px;--r:24px}
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .logo b{font-size:23px}
+  .logo .bulle{width:44px;height:44px}
+  .hero{padding-top:calc(var(--nav-h) + 6px);padding-bottom:60px;min-height:0}
+  .orbite{width:340px;height:340px;--rayon:150px;margin-bottom:28px}
+  .mini{display:none}
+  .anneau{inset:14px}.anneau.a2{inset:56px}
+  .gros-blob{width:220px;height:220px;margin:-110px 0 0 -110px;border-width:3px}
+  .mascotte{width:178px;margin:-74px 0 0 -89px}
+  .pastille .in{left:-38px;top:-38px;width:76px;height:76px;border-width:2px;box-shadow:0 3px 0 var(--encre)}
+  .pastille .in svg{width:30px;height:30px}
+  .pastille .in span{font-size:11.5px}
+  .nuage{width:90px}.n2{width:70px}.n3{display:none}
+  .blob-c{width:340px}.blob-m{width:360px}
+  .hero h1{font-size:clamp(56px,17vw,76px)}
+  .ctas .btn{width:100%}
+  .conf-g{grid-template-columns:1fr;gap:12px}
+  .sec{padding:76px 0}
+  .sec-h{margin-bottom:44px}
+  .srv-g{grid-template-columns:1fr;gap:22px}
+  .at-g{grid-template-columns:1fr;row-gap:70px}
+  .etapes{grid-template-columns:1fr}
+  .ap-ill{padding:26px}
+  .gal figcaption{flex-direction:column;align-items:flex-start}
+  .tarifs{padding:30px 22px;border-radius:28px}
+  .tarifs h3{font-size:32px}
+  .avis-box{padding:38px 22px;border-radius:30px}
+  .q button{font-size:18px;padding:16px 16px 16px 20px}
+  .a p{padding:0 20px 18px}
+  .carte-h,.c-info,form{padding:24px 18px}
+  .c-l{padding:10px 12px;gap:10px}
+  .c-l b{font-size:14.5px;word-break:normal;overflow-wrap:anywhere}
+  .carte-h td{padding:9px 12px}
+  .f-row{grid-template-columns:1fr;gap:0}
+  .f-foot .btn{width:100%}
+  .f-g{grid-template-columns:1fr;gap:26px}
+  .fab{display:grid}
+  .demo{padding-bottom:96px}
+}
+</style>
+</head>
+<body>
+
+<!-- Symboles réutilisables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-soleil" viewBox="0 0 48 48"><circle cx="24" cy="24" r="9" fill="#ffe66d" stroke="#2b2d42" stroke-width="3"/><g stroke="#2b2d42" stroke-width="3" stroke-linecap="round"><path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M9.9 38.1l4.2-4.2M33.9 14.1l4.2-4.2"/></g></symbol>
+    <symbol id="i-flocon" viewBox="0 0 48 48"><g stroke="#2b2d42" stroke-width="3" stroke-linecap="round" fill="none"><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20"/><path d="M18 7l6 5 6-5M18 41l6-5 6 5M5 21l8-1-3-7M43 27l-8 1 3 7M5 27l8 1-3 7M43 21l-8-1 3-7"/></g></symbol>
+    <symbol id="i-goutte" viewBox="0 0 48 48"><path d="M24 5c-8 11-13 18-13 25a13 13 0 0 0 26 0c0-7-5-14-13-25z" fill="#3a6ff0" stroke="#2b2d42" stroke-width="3" stroke-linejoin="round"/><path d="M18 30a6 6 0 0 0 6 6" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6 3h3.5l1.7 4.5-2.4 1.5a11 11 0 0 0 5.2 5.2l1.5-2.4L20 13.5V17a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+    <symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-fleche" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="nuage" viewBox="0 0 150 80"><path d="M30 70h92a24 24 0 0 0 0-48 34 34 0 0 0-62-6A26 26 0 0 0 30 70z" fill="#fff" stroke="#2b2d42" stroke-width="3" stroke-linejoin="round"/></symbol>
+    <!-- mini-mascotte pour le logo -->
+    <symbol id="mini-pac" viewBox="0 0 40 40"><rect x="3" y="8" width="34" height="24" rx="6" fill="#fffdf7" stroke="#2b2d42" stroke-width="2.6"/><circle cx="15" cy="20" r="7" fill="#e3ebfd" stroke="#2b2d42" stroke-width="2"/><path d="M15 20l0-5M15 20l4.3 2.5M15 20l-4.3 2.5" stroke="#3a6ff0" stroke-width="2.2" stroke-linecap="round"/><circle cx="27" cy="18" r="1.6" fill="#2b2d42"/><circle cx="32" cy="18" r="1.6" fill="#2b2d42"/><path d="M27 23q2.5 2.5 5 0" stroke="#2b2d42" stroke-width="1.8" fill="none" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Air Elec, retour en haut">
+      <span class="bulle"><svg><use href="#mini-pac"/></svg></span>
+      <span><b>Air Elec</b><small>Anglet · Pays basque</small></span>
+    </a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#etapes">Étapes</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#horaires">Horaires</a></li>
+      <li><a href="#contact" class="btn btn-c">Devis</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- ============ EN-TÊTE ============ -->
+<section class="hero" aria-labelledby="titre">
+  <svg class="deco blob-c" viewBox="0 0 200 200" aria-hidden="true"><path fill="#ffe66d" d="M44.7,-58.6C57.1,-50.9,65.5,-36.1,70.2,-20C74.9,-3.9,75.9,13.5,69.3,27.4C62.7,41.3,48.5,51.7,33.4,58.9C18.3,66.1,2.3,70.1,-15.6,69.4C-33.5,68.7,-53.2,63.3,-63.9,50.4C-74.6,37.5,-76.3,17.1,-73.1,-1.6C-69.9,-20.3,-61.8,-37.3,-49.2,-45.2C-36.6,-53.1,-19.5,-51.9,-1.9,-49.5C15.7,-47.1,32.3,-66.3,44.7,-58.6Z" transform="translate(100 100)"/></svg>
+  <svg class="deco blob-m" viewBox="0 0 200 200" aria-hidden="true"><path fill="#98e2c6" d="M39.5,-49.8C52.6,-41.4,65.2,-28.9,69.6,-13.7C74,1.5,70.1,19.4,60.7,32.9C51.3,46.4,36.4,55.5,20.4,61.4C4.4,67.3,-12.7,70,-28.5,64.8C-44.3,59.6,-58.8,46.5,-66.2,30.2C-73.6,13.9,-73.9,-5.6,-67,-21.6C-60.1,-37.6,-46,-50.1,-31.2,-57.9C-16.4,-65.7,-0.9,-68.8,12.6,-65.2C26.1,-61.6,26.4,-58.2,39.5,-49.8Z" transform="translate(100 100)"/></svg>
+  <svg class="deco nuage n1" aria-hidden="true" viewBox="0 0 150 80"><use href="#nuage"/></svg>
+  <svg class="deco nuage n2" aria-hidden="true" viewBox="0 0 150 80"><use href="#nuage"/></svg>
+  <svg class="deco nuage n3" aria-hidden="true" viewBox="0 0 150 80"><use href="#nuage"/></svg>
+  <svg class="deco mini mi1" aria-hidden="true"><use href="#i-flocon"/></svg>
+  <svg class="deco mini mi2" aria-hidden="true"><use href="#i-soleil"/></svg>
+  <svg class="deco mini mi3" aria-hidden="true"><use href="#i-flocon"/></svg>
+  <svg class="deco mini mi4" aria-hidden="true"><use href="#i-soleil"/></svg>
+
+  <div class="wrap">
+    <div class="orbite" role="img" aria-label="Illustration : une pompe à chaleur souriante au centre, entourée d’un soleil pour le chauffage, d’un flocon pour la climatisation et d’une goutte pour l’eau chaude">
+      <div class="anneau"></div><div class="anneau a2"></div>
+      <div class="gros-blob"></div>
+      <svg class="mascotte" viewBox="0 0 290 240" aria-hidden="true">
+        <ellipse cx="145" cy="226" rx="110" ry="10" fill="#2b2d42" opacity=".18"/>
+        <rect x="56" y="186" width="34" height="30" rx="8" fill="#2b2d42"/>
+        <rect x="200" y="186" width="34" height="30" rx="8" fill="#2b2d42"/>
+        <rect x="18" y="26" width="254" height="170" rx="34" fill="#fffdf7" stroke="#2b2d42" stroke-width="6"/>
+        <path d="M52 30h186" stroke="#ffe66d" stroke-width="8" stroke-linecap="round" opacity="0"/>
+        <rect x="34" y="40" width="222" height="12" rx="6" fill="#98e2c6"/>
+        <circle cx="100" cy="116" r="60" fill="#e3ebfd" stroke="#2b2d42" stroke-width="6"/>
+        <circle cx="100" cy="116" r="46" fill="none" stroke="#2b2d42" stroke-width="2.5" opacity=".35"/>
+        <circle cx="100" cy="116" r="32" fill="none" stroke="#2b2d42" stroke-width="2.5" opacity=".25"/>
+        <g class="helice">
+          <path d="M100 116 C92 96 96 76 108 68 C118 80 114 100 100 116Z" fill="#3a6ff0" stroke="#2b2d42" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M100 116 C92 96 96 76 108 68 C118 80 114 100 100 116Z" fill="#3a6ff0" stroke="#2b2d42" stroke-width="3" stroke-linejoin="round" transform="rotate(120 100 116)"/>
+          <path d="M100 116 C92 96 96 76 108 68 C118 80 114 100 100 116Z" fill="#3a6ff0" stroke="#2b2d42" stroke-width="3" stroke-linejoin="round" transform="rotate(240 100 116)"/>
+        </g>
+        <circle cx="100" cy="116" r="9" fill="#ffe66d" stroke="#2b2d42" stroke-width="3"/>
+        <path d="M100 56v120M40 116h120" stroke="#2b2d42" stroke-width="2.5" opacity=".3"/>
+        <!-- visage -->
+        <g class="yeux">
+          <ellipse cx="190" cy="104" rx="9" ry="12" fill="#2b2d42"/>
+          <ellipse cx="232" cy="104" rx="9" ry="12" fill="#2b2d42"/>
+          <circle cx="193" cy="99" r="3.4" fill="#fff"/><circle cx="235" cy="99" r="3.4" fill="#fff"/>
+        </g>
+        <ellipse cx="178" cy="132" rx="11" ry="7" fill="#c3b1e1"/>
+        <ellipse cx="244" cy="132" rx="11" ry="7" fill="#c3b1e1"/>
+        <path d="M194 128 q17 22 34 0" fill="#fff" stroke="#2b2d42" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M180 166h56M180 176h40" stroke="#2b2d42" stroke-width="4" stroke-linecap="round" opacity=".25"/>
+      </svg>
+      <div class="piste">
+        <div class="pastille p-soleil"><div class="in"><svg><use href="#i-soleil"/></svg><span>Chauffage</span></div></div>
+        <div class="pastille p-flocon"><div class="in"><svg><use href="#i-flocon"/></svg><span>Clim</span></div></div>
+        <div class="pastille p-goutte"><div class="in"><svg><use href="#i-goutte"/></svg><span>Eau chaude</span></div></div>
+      </div>
+    </div>
+
+    <div class="hero-txt">
+      <span class="surtitre"><i><svg><use href="#i-flocon"/></svg></i>Référencée Qualit’EnR · QualiPAC</span>
+      <h1 id="titre">Air<span class="tiret">-</span>Elec</h1>
+      <p class="accroche">Au bord de l’Adour, on installe <mark>la petite brise qui change tout</mark>&nbsp;: pompes à chaleur, climatisation et chauffe-eau thermodynamiques pour les maisons d’Anglet et du Pays basque.</p>
+      <div class="ctas">
+        <a href="tel:+33688642694" class="btn btn-b"><svg><use href="#i-tel"/></svg>Appeler</a>
+        <a href="#contact" class="btn btn-w">Demander un devis<svg><use href="#i-fleche"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BANDEAU DE CONFIANCE ============ -->
+<section class="confiance" aria-label="En bref">
+  <div class="wrap">
+    <div class="conf-g">
+      <div class="conf rv"><span class="ic" style="background:#98e2c6"><svg viewBox="0 0 28 28"><path d="M14 3l3 6.5 7 .8-5.2 4.8 1.4 7L14 18.6 7.8 22.1l1.4-7L4 10.3l7-.8z" fill="#fff" stroke="#2b2d42" stroke-width="2.2" stroke-linejoin="round"/></svg></span><div><b>Qualit’EnR · QualiPAC</b><span>Entreprise référencée</span></div></div>
+      <div class="conf rv d1"><span class="ic" style="background:#ffe66d;color:#2b2d42"><svg><use href="#i-pin"/></svg></span><div><b>113 av. de l’Adour</b><span>64600 Anglet</span></div></div>
+      <div class="conf rv d2"><span class="ic" style="background:#c3b1e1;color:#2b2d42"><svg><use href="#i-horloge"/></svg></span><div><b>Lun → ven, 8 h – 18 h</b><span>Fermé le week-end</span></div></div>
+      <div class="conf rv d3"><span class="ic" style="background:#fff"><svg><use href="#mini-pac"/></svg></span><div><b>PAC · Clim · CET</b><span>Fourniture et installation</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <span class="etiquette">Nos services</span>
+      <h2>Du chaud, du frais, de l’eau chaude… <span class="souligne">et le sourire</span>.</h2>
+      <p>Air Elec fournit et installe les équipements qui rendent votre maison agréable en toute saison.</p>
+    </div>
+    <div class="srv-g">
+      <article class="srv c rv"><span class="rond"></span>
+        <div class="ic"><svg viewBox="0 0 52 52"><rect x="4" y="12" width="44" height="30" rx="8" fill="#fffdf7" stroke="#2b2d42" stroke-width="3"/><circle cx="20" cy="27" r="10" fill="#e3ebfd" stroke="#2b2d42" stroke-width="2.6"/><path d="M20 27v-7M20 27l6 3.5M20 27l-6 3.5" stroke="#3a6ff0" stroke-width="3" stroke-linecap="round"/><path d="M36 21h7M36 27h7M36 33h7" stroke="#2b2d42" stroke-width="2.6" stroke-linecap="round"/><path d="M12 42v5M40 42v5" stroke="#2b2d42" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <h3>Pompe à chaleur air-eau</h3>
+        <p>Elle capte les calories de l’air pour chauffer vos radiateurs ou votre plancher, et souvent votre eau chaude.</p>
+      </article>
+      <article class="srv m rv d1"><span class="rond"></span>
+        <div class="ic"><svg viewBox="0 0 52 52"><rect x="5" y="10" width="42" height="16" rx="6" fill="#fffdf7" stroke="#2b2d42" stroke-width="3"/><path d="M11 21h30" stroke="#2b2d42" stroke-width="2.4" stroke-linecap="round"/><path d="M15 32q-3 5 0 10M26 32q-3 5 0 10M37 32q-3 5 0 10" stroke="#3a6ff0" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="41" cy="16" r="1.8" fill="#2b2d42"/></svg></div>
+        <h3>Pompe à chaleur air-air</h3>
+        <p>Des unités murales qui soufflent un air doux l’hiver et rafraîchissent l’été, pièce par pièce.</p>
+      </article>
+      <article class="srv l rv d2"><span class="rond"></span>
+        <div class="ic"><svg viewBox="0 0 52 52"><use href="#i-flocon" x="6" y="6" width="40" height="40"/></svg></div>
+        <h3>Climatisation</h3>
+        <p>Quand la chaleur colle à la côte basque, une clim bien dimensionnée et bien placée change vos nuits d’été.</p>
+      </article>
+      <article class="srv b rv"><span class="rond"></span>
+        <div class="ic"><svg viewBox="0 0 52 52"><rect x="15" y="4" width="22" height="42" rx="11" fill="#fffdf7" stroke="#2b2d42" stroke-width="3"/><path d="M15 15h22" stroke="#2b2d42" stroke-width="2.6"/><circle cx="26" cy="10" r="2" fill="#2b2d42"/><path d="M26 22c-4 5-5 8-5 10a5 5 0 0 0 10 0c0-2-1-5-5-10z" fill="#3a6ff0" stroke="#2b2d42" stroke-width="2.2"/><path d="M20 46v3M32 46v3" stroke="#2b2d42" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <h3>Chauffe-eau thermodynamique</h3>
+        <p>Un ballon malin qui chauffe l’eau sanitaire en puisant l’énergie de l’air, plutôt qu’avec une simple résistance.</p>
+      </article>
+      <article class="srv c rv d1"><span class="rond"></span>
+        <div class="ic"><svg viewBox="0 0 52 52"><rect x="12" y="5" width="28" height="36" rx="6" fill="#fffdf7" stroke="#2b2d42" stroke-width="3"/><rect x="18" y="11" width="16" height="7" rx="2" fill="#98e2c6" stroke="#2b2d42" stroke-width="2"/><path d="M26 35c-6-5 1-9-1-14 7 4 8 10 1 14z" fill="#ffe66d" stroke="#2b2d42" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 41v7M34 41v7" stroke="#2b2d42" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <h3>Chaudière gaz ou fioul</h3>
+        <p>Également référencée pour les chaudières gaz ou fioul&nbsp;: parlons de votre installation existante.</p>
+      </article>
+      <article class="srv m rv d2"><span class="rond"></span>
+        <div class="ic"><svg viewBox="0 0 52 52"><path d="M8 22l18-13 18 13v22H8z" fill="#fffdf7" stroke="#2b2d42" stroke-width="3" stroke-linejoin="round"/><path d="M20 44V32h12v12" fill="#c3b1e1" stroke="#2b2d42" stroke-width="2.6" stroke-linejoin="round"/><path d="M36 6l2.5 4.5L43 13l-4.5 2.5L36 20l-2.5-4.5L29 13l4.5-2.5z" fill="#ffe66d" stroke="#2b2d42" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <h3>Fourniture &amp; pose</h3>
+        <p>Le matériel et l’installation par la même équipe&nbsp;: un seul interlocuteur du conseil à la mise en route.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POURQUOI ============ -->
+<section class="sec pourquoi" id="pourquoi">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <span class="etiquette" style="background:var(--citron)">Pourquoi Air Elec&nbsp;?</span>
+      <h2>Quatre bonnes raisons de nous appeler.</h2>
+    </div>
+    <div class="at-g">
+      <div class="at rv"><div class="pic"><svg viewBox="0 0 50 50"><path d="M25 5l5 10.5 11.5 1.3-8.5 7.8 2.3 11.4L25 30.3 14.7 36l2.3-11.4-8.5-7.8L20 15.5z" fill="#fff" stroke="#2b2d42" stroke-width="3" stroke-linejoin="round"/></svg></div><h3>Référencée QualiPAC</h3><p>Air Elec est référencée Qualit’EnR au titre de la qualification QualiPAC pour les pompes à chaleur.</p></div>
+      <div class="at rv d1"><div class="pic"><svg viewBox="0 0 50 50" style="color:#2b2d42"><use href="#i-pin" x="5" y="5" width="40" height="40"/></svg></div><h3>Vraiment d’ici</h3><p>Une adresse à Anglet, avenue de l’Adour&nbsp;: une entreprise de proximité, facile à joindre.</p></div>
+      <div class="at rv d2"><div class="pic"><svg viewBox="0 0 50 50" style="color:#2b2d42"><use href="#i-horloge" x="5" y="5" width="40" height="40"/></svg></div><h3>Horaires clairs</h3><p>Joignable du lundi au vendredi, de 8 h à 18 h, pour parler de votre projet.</p></div>
+      <div class="at rv d3"><div class="pic"><svg viewBox="0 0 50 50"><path d="M10 34c0-10 7-18 15-18s15 8 15 18" fill="none" stroke="#2b2d42" stroke-width="3" stroke-linecap="round"/><circle cx="25" cy="12" r="5" fill="#ffe66d" stroke="#2b2d42" stroke-width="3"/><path d="M6 38h38" stroke="#2b2d42" stroke-width="3" stroke-linecap="round"/><path d="M18 30l5 4 9-9" fill="none" stroke="#2b2d42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Des conseils sur-mesure</h3><p>Pas de solution toute faite&nbsp;: l’équipement est choisi selon votre maison et vos habitudes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ÉTAPES ============ -->
+<section class="sec" id="etapes">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <span class="etiquette" style="background:var(--menthe)">Comment ça se passe</span>
+      <h2>Simple comme un coup de fil.</h2>
+    </div>
+    <div class="etapes">
+      <div class="etape rv"><div class="num">1</div><h3>On s’appelle</h3><p>Vous nous expliquez votre besoin&nbsp;: chauffage, clim, eau chaude… ou les trois&nbsp;!</p></div>
+      <div class="etape rv d1"><div class="num">2</div><h3>On passe voir</h3><p>Visite chez vous pour regarder la maison, les pièces et les emplacements possibles.</p></div>
+      <div class="etape rv d2"><div class="num">3</div><h3>On chiffre</h3><p>Un devis détaillé, clair et sans jargon, avec le matériel proposé.</p></div>
+      <div class="etape rv d3"><div class="num">4</div><h3>On installe</h3><p>Pose, mise en route et explications&nbsp;: vous profitez de votre nouvel équipement.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ À PROPOS ============ -->
+<section class="sec apropos" id="apropos">
+  <div class="wrap">
+    <div class="ap-g">
+      <div class="ap-ill rv" aria-hidden="true">
+        <svg viewBox="0 0 320 300">
+          <path d="M0 250 q40 -16 80 0 t80 0 t80 0 t80 0 V300 H0z" fill="#3a6ff0" opacity=".25"/>
+          <path d="M0 262 q40 -14 80 0 t80 0 t80 0 t80 0" fill="none" stroke="#2b2d42" stroke-width="3" stroke-linecap="round"/>
+          <path d="M70 230V130l70-52 70 52v100z" fill="#fffdf7" stroke="#2b2d42" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M52 138l88-70 88 70" fill="none" stroke="#2b2d42" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M60 130l80-62 80 62" fill="none" stroke="#c3b1e1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="88" y="146" width="34" height="32" rx="6" fill="#98e2c6" stroke="#2b2d42" stroke-width="3"/>
+          <rect x="158" y="146" width="34" height="32" rx="6" fill="#98e2c6" stroke="#2b2d42" stroke-width="3"/>
+          <path d="M124 230v-34a16 16 0 0 1 32 0v34" fill="#ffe66d" stroke="#2b2d42" stroke-width="3"/>
+          <rect x="220" y="186" width="70" height="46" rx="10" fill="#fffdf7" stroke="#2b2d42" stroke-width="3.5"/>
+          <circle cx="242" cy="209" r="14" fill="#e3ebfd" stroke="#2b2d42" stroke-width="2.6"/>
+          <g class="helice"><path d="M242 209v-10M242 209l8.7 5M242 209l-8.7 5" stroke="#3a6ff0" stroke-width="3.2" stroke-linecap="round"/></g>
+          <circle cx="268" cy="204" r="2.4" fill="#2b2d42"/><circle cx="280" cy="204" r="2.4" fill="#2b2d42"/>
+          <path d="M267 213q7 6 14 0" fill="none" stroke="#2b2d42" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M228 232v8M282 232v8" stroke="#2b2d42" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="262" cy="64" r="26" fill="#ffe66d" stroke="#2b2d42" stroke-width="3.5"/>
+          <use href="#nuage" x="20" y="30" width="96" height="52"/>
+        </svg>
+      </div>
+      <div class="ap-txt rv d1">
+        <span class="etiquette">À propos</span>
+        <h2>Air Elec, la brise d’Anglet.</h2>
+        <p><strong>SARL Air Elec</strong> est installée au <strong>113 avenue de l’Adour, à Anglet</strong>. Son métier&nbsp;: la fourniture et l’installation de <strong>pompes à chaleur air-eau et air-air</strong>, de <strong>climatisation</strong> et de <strong>chauffe-eau thermodynamiques</strong>.</p>
+        <p>L’entreprise est référencée <strong>Qualit’EnR (QualiPAC)</strong> et figure aussi parmi les installateurs de chaudières gaz ou fioul. Vous pouvez la joindre du lundi au vendredi, de 8 h à 18 h.</p>
+        <div class="puces"><span>PAC air-eau</span><span>PAC air-air</span><span>Climatisation</span><span>Chauffe-eau thermo.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RÉALISATIONS ============ -->
+<section class="sec" id="realisations">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <span class="etiquette" style="background:var(--menthe)">Réalisations</span>
+      <h2>Le genre d’installations qu’on aime faire.</h2>
+      <p>Des illustrations de nos types de prestations, en attendant les photos de chantiers sur le site final.</p>
+    </div>
+    <div class="gal">
+      <figure class="rv">
+        <div class="scene" style="background:var(--citron-pale)">
+          <svg viewBox="0 0 400 250" aria-hidden="true">
+            <circle cx="340" cy="56" r="26" fill="#ffe66d" stroke="#2b2d42" stroke-width="3"/>
+            <path d="M0 214h400v36H0z" fill="#98e2c6"/><path d="M0 214h400" stroke="#2b2d42" stroke-width="3"/>
+            <path d="M60 214V110l70-48 70 48v104z" fill="#fff" stroke="#2b2d42" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M46 116l84-60 84 60" fill="none" stroke="#2b2d42" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="82" y="128" width="30" height="28" rx="5" fill="#c3b1e1" stroke="#2b2d42" stroke-width="2.6"/>
+            <rect x="148" y="128" width="30" height="28" rx="5" fill="#c3b1e1" stroke="#2b2d42" stroke-width="2.6"/>
+            <rect x="80" y="176" width="58" height="22" rx="5" fill="#fff" stroke="#2b2d42" stroke-width="2.6"/>
+            <path d="M88 181v12M96 181v12M104 181v12M112 181v12M120 181v12M128 181v12" stroke="#2b2d42" stroke-width="2"/>
+            <rect x="236" y="160" width="96" height="54" rx="12" fill="#fffdf7" stroke="#2b2d42" stroke-width="3.5"/>
+            <circle cx="266" cy="187" r="17" fill="#e3ebfd" stroke="#2b2d42" stroke-width="2.6"/>
+            <g class="helice"><path d="M266 187v-12M266 187l10.4 6M266 187l-10.4 6" stroke="#3a6ff0" stroke-width="3.4" stroke-linecap="round"/></g>
+            <circle cx="300" cy="182" r="2.6" fill="#2b2d42"/><circle cx="314" cy="182" r="2.6" fill="#2b2d42"/>
+            <path d="M299 192q8 7 16 0" fill="none" stroke="#2b2d42" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M236 190H200" stroke="#3a6ff0" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/>
+          </svg>
+        </div>
+        <figcaption><b>Pompe à chaleur air-eau</b><span>Exemple de prestation</span></figcaption>
+      </figure>
+      <figure class="rv d1">
+        <div class="scene" style="background:var(--menthe-pale)">
+          <svg viewBox="0 0 400 250" aria-hidden="true">
+            <rect x="40" y="30" width="320" height="190" rx="18" fill="#fff" stroke="#2b2d42" stroke-width="3.5"/>
+            <rect x="130" y="50" width="140" height="36" rx="12" fill="#fffdf7" stroke="#2b2d42" stroke-width="3.5"/>
+            <path d="M144 74h112" stroke="#2b2d42" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="252" cy="62" r="3" fill="#98e2c6" stroke="#2b2d42" stroke-width="1.5"/>
+            <path d="M156 100q-6 10 0 20M184 100q-6 10 0 20M212 100q-6 10 0 20M240 100q-6 10 0 20" fill="none" stroke="#3a6ff0" stroke-width="4" stroke-linecap="round"/>
+            <use href="#i-flocon" x="80" y="96" width="34" height="34"/>
+            <use href="#i-flocon" x="292" y="110" width="26" height="26"/>
+            <rect x="80" y="160" width="130" height="44" rx="16" fill="#c3b1e1" stroke="#2b2d42" stroke-width="3"/>
+            <rect x="92" y="148" width="42" height="22" rx="10" fill="#fff" stroke="#2b2d42" stroke-width="2.6"/>
+            <path d="M260 204v-40h60v40" fill="#ffe66d" stroke="#2b2d42" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M290 164v-20" stroke="#2b2d42" stroke-width="3"/><path d="M276 144h28l-6-16h-16z" fill="#fff" stroke="#2b2d42" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <figcaption><b>Climatisation d’un séjour</b><span>Exemple de prestation</span></figcaption>
+      </figure>
+      <figure class="rv">
+        <div class="scene" style="background:var(--lavande-pale)">
+          <svg viewBox="0 0 400 250" aria-hidden="true">
+            <path d="M0 214h400" stroke="#2b2d42" stroke-width="3"/>
+            <rect x="160" y="30" width="80" height="180" rx="40" fill="#fffdf7" stroke="#2b2d42" stroke-width="3.5"/>
+            <path d="M160 74h80" stroke="#2b2d42" stroke-width="3"/>
+            <path d="M178 48h44M178 58h44" stroke="#2b2d42" stroke-width="2.6" stroke-linecap="round"/>
+            <rect x="184" y="88" width="32" height="18" rx="6" fill="#98e2c6" stroke="#2b2d42" stroke-width="2.4"/>
+            <use href="#i-goutte" x="176" y="120" width="48" height="48"/>
+            <path d="M178 210v6M222 210v6" stroke="#2b2d42" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M120 60q-14 -10 -28 0M120 76q-14 -10 -28 0" fill="none" stroke="#3a6ff0" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M240 160h56v54" fill="none" stroke="#3a6ff0" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/>
+            <rect x="282" y="150" width="68" height="64" rx="10" fill="#fff" stroke="#2b2d42" stroke-width="3"/>
+            <path d="M296 166h40M296 180h40M296 194h40" stroke="#c3b1e1" stroke-width="5" stroke-linecap="round"/>
+            <use href="#i-soleil" x="50" y="120" width="44" height="44"/>
+          </svg>
+        </div>
+        <figcaption><b>Chauffe-eau thermodynamique</b><span>Exemple de prestation</span></figcaption>
+      </figure>
+      <figure class="rv d1">
+        <div class="scene" style="background:var(--bleu-pale)">
+          <svg viewBox="0 0 400 250" aria-hidden="true">
+            <path d="M0 214h400" stroke="#2b2d42" stroke-width="3"/>
+            <rect x="40" y="50" width="150" height="164" rx="12" fill="#fff" stroke="#2b2d42" stroke-width="3.5"/>
+            <rect x="58" y="70" width="114" height="34" rx="8" fill="#98e2c6" stroke="#2b2d42" stroke-width="2.6"/>
+            <rect x="210" y="40" width="150" height="38" rx="12" fill="#fffdf7" stroke="#2b2d42" stroke-width="3.5"/>
+            <path d="M224 64h122" stroke="#2b2d42" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M236 92q-5 9 0 18M266 92q-5 9 0 18M296 92q-5 9 0 18M326 92q-5 9 0 18" fill="none" stroke="#3a6ff0" stroke-width="4" stroke-linecap="round"/>
+            <rect x="230" y="150" width="110" height="64" rx="14" fill="#c3b1e1" stroke="#2b2d42" stroke-width="3"/>
+            <rect x="244" y="132" width="40" height="26" rx="10" fill="#fff" stroke="#2b2d42" stroke-width="2.6"/>
+            <rect x="290" y="132" width="40" height="26" rx="10" fill="#fff" stroke="#2b2d42" stroke-width="2.6"/>
+            <path d="M58 130h114M58 150h114M58 170h114M58 190h114" stroke="#e3ebfd" stroke-width="6" stroke-linecap="round"/>
+            <use href="#i-soleil" x="92" y="118" width="46" height="46"/>
+          </svg>
+        </div>
+        <figcaption><b>PAC air-air dans une chambre</b><span>Exemple de prestation</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="tarifs rv">
+      <div>
+        <h3>Tarifs&nbsp;? Sur devis&nbsp;!</h3>
+        <p>Chaque maison est différente&nbsp;: surface, isolation, pièces à équiper, matériel choisi… Le prix est donc établi après échange et visite.</p>
+      </div>
+      <div class="tickets">
+        <span class="ticket">PAC air-eau <em>sur devis</em></span>
+        <span class="ticket">PAC air-air <em>sur devis</em></span>
+        <span class="ticket">Climatisation <em>sur devis</em></span>
+        <span class="ticket">Chauffe-eau thermodynamique <em>sur devis</em></span>
+        <span class="ticket">Chaudière gaz ou fioul <em>sur devis</em></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AVIS ============ -->
+<section class="sec" id="avis" style="padding-top:20px">
+  <div class="wrap">
+    <div class="avis-box rv">
+      <div class="bulles" aria-hidden="true">
+        <span><svg><use href="#i-soleil"/></svg></span>
+        <span><svg viewBox="0 0 28 28"><path d="M5 6h18a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-9l-6 4v-4H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z" fill="#fff" stroke="#2b2d42" stroke-width="2.4" stroke-linejoin="round"/></svg></span>
+        <span><svg><use href="#i-flocon"/></svg></span>
+      </div>
+      <h3>Les avis de nos clients arriveront ici.</h3>
+      <p>Pas encore de témoignage publié sur ce site — et nous n’en inventerons pas. Vous avez fait installer une pompe à chaleur ou une clim par Air Elec&nbsp;? Racontez-nous comment ça s’est passé&nbsp;!</p>
+      <a href="mailto:entreprise.air.elec@gmail.com?subject=Mon%20avis%20sur%20Air%20Elec" class="btn btn-c"><svg><use href="#i-mail"/></svg>Laisser un avis</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec" id="faq" style="background:var(--creme);padding-top:40px">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <span class="etiquette">FAQ</span>
+      <h2>Vos questions, nos réponses.</h2>
+      <p>Des réponses générales&nbsp;: pour votre cas précis, le plus simple reste de nous appeler.</p>
+    </div>
+    <div class="faq rv">
+      <div class="q"><button aria-expanded="false">PAC air-eau ou air-air&nbsp;: quelle différence&nbsp;?<span class="pm"></span></button><div class="a"><div><p>La PAC air-eau chauffe l’eau de vos radiateurs ou de votre plancher chauffant (et souvent l’eau sanitaire). La PAC air-air souffle directement de l’air chaud ou frais dans les pièces, comme une climatisation réversible.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Que signifie la qualification QualiPAC&nbsp;?<span class="pm"></span></button><div class="a"><div><p>QualiPAC est une qualification délivrée par Qualit’EnR aux entreprises qui installent des pompes à chaleur. Elle est souvent demandée pour accéder à certaines aides publiques à la rénovation énergétique.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Une clim, est-ce bruyant&nbsp;?<span class="pm"></span></button><div class="a"><div><p>Les appareils récents sont généralement discrets. L’emplacement des unités, intérieure comme extérieure, joue beaucoup&nbsp;: c’est un point que l’on regarde avec vous lors de la visite.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Où installer un chauffe-eau thermodynamique&nbsp;?<span class="pm"></span></button><div class="a"><div><p>Le plus souvent dans un garage, un cellier ou une buanderie, avec assez de volume d’air, ou relié à l’extérieur par des gaines. Le bon emplacement dépend de votre logement.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Existe-t-il des aides pour une pompe à chaleur&nbsp;?<span class="pm"></span></button><div class="a"><div><p>Des aides existent selon votre situation et l’équipement choisi&nbsp;; leurs conditions évoluent régulièrement. Consultez le site officiel France Rénov’ et parlons-en au moment du devis.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Quand peut-on vous joindre&nbsp;?<span class="pm"></span></button><div class="a"><div><p>Du lundi au vendredi, de 8 h à 18 h, au 06 88 64 26 94, ou à tout moment par email à entreprise.air.elec@gmail.com.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HORAIRES ============ -->
+<section class="sec horaires" id="horaires">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <span class="etiquette" style="background:var(--menthe)">Horaires &amp; adresse</span>
+      <h2>Passez nous voir au bord de l’Adour.</h2>
+    </div>
+    <div class="h-g">
+      <div class="carte-h rv">
+        <h3><i><svg style="color:#2b2d42"><use href="#i-horloge"/></svg></i>Horaires</h3>
+        <table aria-label="Horaires d’ouverture">
+          <tbody>
+            <tr data-day="1"><td>Lundi</td><td>08:00 – 18:00</td></tr>
+            <tr data-day="2"><td>Mardi</td><td>08:00 – 18:00</td></tr>
+            <tr data-day="3"><td>Mercredi</td><td>08:00 – 18:00</td></tr>
+            <tr data-day="4"><td>Jeudi</td><td>08:00 – 18:00</td></tr>
+            <tr data-day="5"><td>Vendredi</td><td>08:00 – 18:00</td></tr>
+            <tr data-day="6" class="ferme"><td>Samedi</td><td>Fermé</td></tr>
+            <tr data-day="0" class="ferme"><td>Dimanche</td><td>Fermé</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="carte-h adresse rv d1">
+        <h3><i style="background:var(--citron)"><svg style="color:#2b2d42"><use href="#i-pin"/></svg></i>Adresse</h3>
+        <address>SARL Air Elec<br>113 avenue de l’Adour<br>64600 Anglet</address>
+        <div class="mini-carte" aria-hidden="true">
+          <svg viewBox="0 0 400 170">
+            <rect width="400" height="170" fill="#ddf6ec"/>
+            <path d="M0 40 C80 60 140 20 220 44 S340 70 400 48 V0 H0z" fill="#3a6ff0" opacity=".28"/>
+            <path d="M0 40 C80 60 140 20 220 44 S340 70 400 48" fill="none" stroke="#2b2d42" stroke-width="3" stroke-linecap="round"/>
+            <path d="M0 96 C100 90 180 110 400 92" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+            <path d="M120 170 C140 130 150 110 170 60" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+            <path d="M280 170 L300 92" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+            <g transform="translate(206 58)"><path d="M0 40s-20-18-20-32a20 20 0 0 1 40 0c0 14-20 32-20 32z" fill="#3a6ff0" stroke="#2b2d42" stroke-width="3"/><circle cy="8" r="7" fill="#fff" stroke="#2b2d42" stroke-width="2.4"/></g>
+            <text x="16" y="24" font-family="Baloo 2, sans-serif" font-weight="700" font-size="16" fill="#2b2d42">L’Adour</text>
+            <text x="250" y="140" font-family="Quicksand, sans-serif" font-weight="700" font-size="13" fill="#2b2d42">Anglet</text>
+          </svg>
+        </div>
+        <a class="btn btn-b" href="https://www.google.com/maps/search/?api=1&amp;query=113%20avenue%20de%20l%27Adour%2064600%20Anglet" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Itinéraire</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <span class="etiquette" style="background:var(--citron)">Contact &amp; devis</span>
+      <h2>On en parle&nbsp;? <span class="souligne">On vous écoute</span>.</h2>
+      <p>Racontez-nous votre projet, on revient vers vous pour en discuter.</p>
+    </div>
+    <div class="c-g">
+      <div class="c-info rv">
+        <h3>Air Elec</h3>
+        <a class="c-l" href="tel:+33688642694"><i style="background:var(--citron)"><svg><use href="#i-tel"/></svg></i><span><small>Téléphone</small><b>06 88 64 26 94</b></span></a>
+        <a class="c-l" href="mailto:entreprise.air.elec@gmail.com"><i style="background:var(--menthe)"><svg><use href="#i-mail"/></svg></i><span><small>Email</small><b>entreprise.air.elec@gmail.com</b></span></a>
+        <div class="c-l"><i style="background:#fff"><svg><use href="#i-pin"/></svg></i><span><small>Adresse</small><b>113 avenue de l’Adour, 64600 Anglet</b></span></div>
+        <div class="c-l"><i style="background:#bcd0fb"><svg><use href="#i-horloge"/></svg></i><span><small>Horaires</small><b>Lundi – vendredi, 08:00 – 18:00</b></span></div>
+      </div>
+      <form id="form" class="rv d1" novalidate>
+        <div class="f-row">
+          <div class="f"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" placeholder="Votre nom"></div>
+          <div class="f"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="06 …"></div>
+        </div>
+        <div class="f-row">
+          <div class="f"><label for="mail">Email</label><input id="mail" name="mail" type="email" autocomplete="email" placeholder="vous@exemple.fr"></div>
+          <div class="f"><label for="ville">Commune</label><select id="ville" name="ville"><option>Anglet</option><option>Bayonne</option><option>Biarritz</option><option>Autre commune</option></select></div>
+        </div>
+        <div class="f"><span class="lab">Votre projet</span>
+          <div class="choix">
+            <label><input type="checkbox" name="p" value="pac-eau"><span>PAC air-eau</span></label>
+            <label><input type="checkbox" name="p" value="pac-air"><span>PAC air-air</span></label>
+            <label><input type="checkbox" name="p" value="clim"><span>Climatisation</span></label>
+            <label><input type="checkbox" name="p" value="cet"><span>Chauffe-eau thermo.</span></label>
+            <label><input type="checkbox" name="p" value="chaudiere"><span>Chaudière</span></label>
+          </div>
+        </div>
+        <div class="f"><label for="message">Message</label><textarea id="message" name="message" placeholder="Surface, nombre de pièces, équipement actuel…"></textarea></div>
+        <div class="f-foot">
+          <p>Vos coordonnées servent uniquement à vous recontacter.</p>
+          <button type="submit" class="btn btn-b">Envoyer<svg><use href="#i-fleche"/></svg></button>
+        </div>
+        <div class="msg" id="msg" role="status" aria-live="polite">Maquette de démonstration – ce formulaire sera actif sur le site final.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <svg class="vague" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C240 70 480 -10 720 30 S1200 70 1440 30 V60 H0z" fill="#2b2d42"/></svg>
+  <div class="wrap f-in">
+    <div class="f-g">
+      <div>
+        <div class="f-logo"><span class="bulle"><svg><use href="#mini-pac"/></svg></span><b>Air Elec</b></div>
+        <p>Pompes à chaleur, climatisation et chauffe-eau thermodynamiques à Anglet.</p>
+        <span class="badge-q">Référencée Qualit’EnR · QualiPAC</span>
+      </div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+33688642694">06 88 64 26 94</a></li><li><a href="mailto:entreprise.air.elec@gmail.com" style="word-break:break-all">entreprise.air.elec@gmail.com</a></li><li>113 avenue de l’Adour<br>64600 Anglet</li></ul></div>
+      <div><h4>Horaires</h4><p>Lundi – vendredi<br>08:00 – 18:00</p><p>Samedi, dimanche&nbsp;: fermé</p></div>
+      <div><h4>Services</h4><ul><li><a href="#services">PAC air-eau &amp; air-air</a></li><li><a href="#services">Climatisation</a></li><li><a href="#services">Chauffe-eau thermodynamique</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=113%20avenue%20de%20l%27Adour%2064600%20Anglet" target="_blank" rel="noopener">Itinéraire →</a></li></ul></div>
+    </div>
+    <div class="f-bas"><span>© SARL Air Elec — Anglet</span><a href="#top">Retour en haut ↑</a></div>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n’est pas encore en ligne officiellement</div>
+</footer>
+
+<a href="tel:+33688642694" class="fab" aria-label="Appeler Air Elec"><svg><use href="#i-tel"/></svg></a>
+
+<script>
+(function(){
+  var body=document.body, burger=document.querySelector('.burger'), menu=document.getElementById('menu');
+  function setMenu(open){body.classList.toggle('menu-open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');}
+  burger.addEventListener('click',function(){setMenu(!body.classList.contains('menu-open'));});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+
+  var nav=document.querySelector('.nav');
+  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>20);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var els=document.querySelectorAll('.rv');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});}
+  else{
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(e){io.observe(e);});
+  }
+
+  document.querySelectorAll('.q button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var q=b.parentElement, open=!q.classList.contains('open');
+      document.querySelectorAll('.q.open').forEach(function(o){if(o!==q){o.classList.remove('open');o.querySelector('button').setAttribute('aria-expanded','false');}});
+      q.classList.toggle('open',open);b.setAttribute('aria-expanded',open);
+    });
+  });
+
+  var d=new Date().getDay();
+  var row=document.querySelector('.carte-h tr[data-day="'+d+'"]');
+  if(row)row.classList.add('today');
+
+  var form=document.getElementById('form'), msg=document.getElementById('msg');
+  form.addEventListener('submit',function(e){e.preventDefault();msg.classList.add('show');msg.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});});
+})();
+</script>
+</body>
+</html>

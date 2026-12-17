@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SARL Brasseur – chauffagiste à Biarritz</title>
+<meta name="description" content="SARL Brasseur, chauffagiste à Biarritz (64200) : chaudières gaz ou fioul, remplacement de chaudière avec la qualification Qualibat. Interventions à Biarritz, Anglet, Bidart et environs. Demande de devis par email.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rouge:#d7262e;
+  --rouge-texte:#b71c24;
+  --vert:#0f7b45;
+  --creme:#fbf8f1;
+  --soleil:#ffd400;
+  --noir:#111111;
+  --gris:#4a4a46;
+  --b:4px solid var(--noir);
+  --b2:3px solid var(--noir);
+  --ombre:8px 8px 0 var(--noir);
+  --ombre-l:12px 12px 0 var(--noir);
+  --titre:"Anton", Impact, "Arial Narrow", sans-serif;
+  --texte:"Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --max:1280px;
+  --nav-h:74px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{margin:0;background:var(--creme);color:var(--noir);font-family:var(--texte);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--titre);font-weight:400;margin:0;line-height:.95;text-transform:uppercase;letter-spacing:.01em}
+p{margin:0 0 1em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 40px}
+::selection{background:var(--soleil);color:var(--noir)}
+
+/* ---------- Navigation ---------- */
+.nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:60;background:var(--creme);border-bottom:var(--b)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo .pastille{width:46px;height:46px;background:var(--rouge);border:var(--b2);border-radius:50%;display:grid;place-items:center;box-shadow:3px 3px 0 var(--noir);transition:transform .5s}
+.logo:hover .pastille{transform:rotate(90deg)}
+.logo .pastille svg{width:30px;height:30px}
+.logo b{font-family:var(--titre);font-weight:400;font-size:28px;line-height:1;letter-spacing:.02em}
+.logo small{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--vert)}
+.menu{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.menu a{display:block;text-decoration:none;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.04em;padding:8px 12px;border:2px solid transparent;transition:background .15s,border-color .15s,transform .15s}
+.menu a:not(.btn):hover{background:var(--soleil);border-color:var(--noir);transform:rotate(-2deg)}
+.menu .btn{margin-left:10px;padding:10px 16px;font-size:15px;box-shadow:4px 4px 0 var(--noir)}
+.burger{display:none;width:50px;height:50px;border:var(--b2);background:var(--soleil);cursor:pointer;position:relative;box-shadow:3px 3px 0 var(--noir)}
+.burger span{position:absolute;left:11px;right:11px;height:4px;background:var(--noir);transition:transform .25s,opacity .2s}
+.burger span:nth-child(1){top:12px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:18px 26px;font-family:var(--texte);font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;cursor:pointer;line-height:1.1;border:var(--b2);box-shadow:6px 6px 0 var(--noir);transition:transform .15s,box-shadow .15s,background .15s}
+.btn svg{width:22px;height:22px;flex:none}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--noir)}
+.btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--noir)}
+.btn-rouge{background:var(--rouge);color:#fff}
+.btn-vert{background:var(--vert);color:#fff}
+.btn-jaune{background:var(--soleil);color:var(--noir)}
+.btn-blanc{background:#fff;color:var(--noir)}
+
+/* ---------- Héros : texte géant superposé ---------- */
+.hero{position:relative;padding-top:var(--nav-h);background:var(--creme);border-bottom:var(--b);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:auto minmax(0,1fr);min-height:calc(100vh - var(--nav-h));min-height:calc(100svh - var(--nav-h))}
+.nom-vertical{margin:0;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--titre);font-size:clamp(120px,21vh,210px);line-height:.86;color:var(--rouge);text-align:center;padding:0 22px;background:var(--noir);border-left:var(--b);display:flex;align-items:center;justify-content:center;letter-spacing:.01em;position:relative;-webkit-text-stroke:0}
+.nom-vertical span{color:var(--soleil);font-size:.28em;letter-spacing:.2em;margin-bottom:.4em;line-height:1}
+.hero-droite{position:relative;padding:48px 48px 56px 56px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;background-image:radial-gradient(var(--noir) 1.3px,transparent 1.6px);background-size:22px 22px;background-color:var(--creme)}
+.compo{position:relative;aspect-ratio:1/1.05;max-width:560px;width:100%;justify-self:center}
+.compo .aplat{position:absolute;border:var(--b);box-shadow:var(--ombre)}
+.compo .a-rouge{inset:6% 18% 30% 0;background:var(--rouge)}
+.compo .a-vert{width:46%;aspect-ratio:1;right:0;bottom:4%;background:var(--vert);border-radius:50%}
+.compo .a-jaune{width:34%;height:18%;left:8%;bottom:0;background:var(--soleil);transform:rotate(-6deg)}
+.compo .a-rayures{width:40%;height:12%;right:6%;top:0;background:repeating-linear-gradient(-45deg,var(--noir) 0 8px,var(--creme) 8px 16px)}
+.compo .chaudiere{position:absolute;left:14%;top:12%;width:50%;z-index:3;filter:drop-shadow(8px 8px 0 var(--noir))}
+.compo .lauburu-g{position:absolute;right:4%;bottom:8%;width:38%;z-index:4}
+.compo .lauburu-g svg{width:100%;height:auto;animation:tourne 22s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.compo .piments{position:absolute;right:16%;top:-2%;width:22%;z-index:5;transform-origin:50% 0;animation:balance 4s ease-in-out infinite}
+@keyframes balance{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.compo .badge{position:absolute;left:-4%;bottom:22%;z-index:6;background:#fff;border:var(--b2);box-shadow:5px 5px 0 var(--noir);padding:10px 14px;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em;transform:rotate(-8deg);line-height:1.15}
+.compo .badge b{display:block;font-family:var(--titre);font-weight:400;font-size:24px;color:var(--rouge-texte);letter-spacing:.02em}
+
+.bloc{background:#fff;border:var(--b);box-shadow:var(--ombre-l);padding:38px 36px 36px;position:relative}
+.bloc .etiquette{position:absolute;top:-20px;left:24px;background:var(--soleil);border:var(--b2);padding:6px 14px;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em;transform:rotate(-3deg)}
+.bloc .metier{font-family:var(--titre);font-size:clamp(40px,4.4vw,66px);line-height:.92;margin:10px 0 18px}
+.bloc .metier em{font-style:normal;color:var(--rouge-texte)}
+.bloc .accroche{font-size:19px;line-height:1.5;margin-bottom:26px}
+.bloc .accroche strong{background:linear-gradient(transparent 58%,var(--soleil) 58%);font-weight:700}
+.bloc .zone{display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px;margin:0 0 24px;padding:10px 12px;border:2px dashed var(--noir)}
+.bloc .zone svg{width:20px;height:20px;flex:none;color:var(--vert)}
+.hero-btns{display:flex;flex-wrap:wrap;gap:16px}
+
+/* ---------- Bandeau défilant ---------- */
+.marquee{background:var(--noir);color:var(--soleil);border-bottom:var(--b);overflow:hidden;white-space:nowrap;padding:16px 0}
+.marquee .piste{display:inline-flex;animation:defile 32s linear infinite}
+.marquee span{font-family:var(--titre);font-size:30px;text-transform:uppercase;letter-spacing:.03em;padding:0 22px;display:inline-flex;align-items:center;gap:22px}
+.marquee span::after{content:"";width:22px;height:22px;background:var(--rouge);border:2px solid var(--creme);border-radius:50%;flex:none}
+.marquee span:nth-child(3n+2){color:var(--creme)}
+.marquee span:nth-child(3n+2)::after{background:var(--vert)}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* ---------- Bandeau confiance ---------- */
+.confiance{background:var(--vert);border-bottom:var(--b);padding:44px 0}
+.confiance ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.confiance li{background:var(--creme);border:var(--b2);box-shadow:6px 6px 0 var(--noir);padding:18px 18px;display:flex;gap:14px;align-items:center;font-weight:700;line-height:1.25;transition:transform .2s}
+.confiance li:nth-child(odd){transform:rotate(-1.2deg)}
+.confiance li:nth-child(even){transform:rotate(1.2deg)}
+.confiance li:hover{transform:rotate(0) translateY(-4px)}
+.confiance li svg{width:42px;height:42px;flex:none}
+.confiance li small{display:block;font-weight:500;font-size:14px;color:var(--gris)}
+
+/* ---------- Sections ---------- */
+.sec{padding:120px 0;position:relative}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:64px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(52px,7.4vw,112px);max-width:12ch;line-height:1}
+.sec-head h2 .r{color:var(--rouge-texte)}
+.sec-head h2 .v{color:var(--vert)}
+.sec-head p{max-width:420px;font-size:19px;margin:0;font-weight:500}
+.tag{display:inline-block;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:14px;background:var(--noir);color:var(--creme);padding:6px 12px;margin-bottom:18px}
+
+/* Services */
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+.svc{background:#fff;border:var(--b);box-shadow:var(--ombre);padding:28px 28px 30px;position:relative;transition:transform .2s,box-shadow .2s}
+.svc:nth-child(3n+1){transform:rotate(-1.6deg)}
+.svc:nth-child(3n+2){transform:rotate(1deg) translateY(14px)}
+.svc:nth-child(3n){transform:rotate(-.6deg)}
+.svc:hover{transform:rotate(0) translate(-4px,-6px);box-shadow:14px 14px 0 var(--noir)}
+.svc .ic{width:78px;height:78px;border:var(--b2);display:grid;place-items:center;margin-bottom:22px;box-shadow:4px 4px 0 var(--noir)}
+.svc .ic svg{width:52px;height:52px}
+.svc.c-r .ic{background:var(--rouge)}
+.svc.c-v .ic{background:var(--vert)}
+.svc.c-j .ic{background:var(--soleil)}
+.svc h3{font-size:34px;margin-bottom:12px;line-height:1.02}
+.svc p{margin:0;font-size:17px}
+.svc .coin{position:absolute;top:-16px;right:18px;background:var(--soleil);border:var(--b2);font-weight:700;font-size:13px;text-transform:uppercase;padding:4px 10px;letter-spacing:.05em;transform:rotate(4deg)}
+
+/* Pourquoi */
+.pourquoi-sec{background:var(--rouge);border-top:var(--b);border-bottom:var(--b);color:#fff;overflow:hidden}
+.pourquoi-sec .sec-head h2{color:#fff}
+.pourquoi-sec .sec-head h2 .j{color:var(--soleil)}
+.pourquoi-sec .tag{background:var(--soleil);color:var(--noir)}
+.pourquoi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;position:relative;z-index:1}
+.atout{background:var(--creme);color:var(--noir);border:var(--b);box-shadow:var(--ombre);padding:30px 26px;transition:transform .2s}
+.atout:nth-child(even){margin-top:36px}
+.atout:hover{transform:translateY(-6px) rotate(-1deg)}
+.atout svg{width:54px;height:54px;margin-bottom:18px}
+.atout h3{font-size:30px;margin-bottom:12px;line-height:1.02}
+.atout p{margin:0;font-size:16.5px}
+.lauburu-fond{position:absolute;right:-120px;top:-120px;width:460px;height:460px;opacity:.14;animation:tourne 60s linear infinite;pointer-events:none}
+
+/* Étapes */
+.etapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;list-style:none;margin:0;padding:0}
+.etape{position:relative;padding-top:20px}
+.etape .num{font-family:var(--titre);font-size:150px;line-height:.85;color:transparent;-webkit-text-stroke:3px var(--noir);display:block;transition:color .25s}
+.etape:nth-child(1) .num{text-shadow:6px 6px 0 var(--rouge)}
+.etape:nth-child(2) .num{text-shadow:6px 6px 0 var(--vert)}
+.etape:nth-child(3) .num{text-shadow:6px 6px 0 var(--soleil)}
+.etape:nth-child(4) .num{text-shadow:6px 6px 0 var(--rouge)}
+.etape:hover .num{color:var(--noir)}
+.etape h3{font-size:30px;margin:18px 0 10px;border-top:var(--b);padding-top:16px}
+.etape p{margin:0;font-size:17px}
+
+/* À propos */
+.apropos-sec{background:var(--soleil);border-top:var(--b);border-bottom:var(--b)}
+.apropos{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:70px;align-items:center}
+.apropos h2{font-size:clamp(52px,6.6vw,98px);margin-bottom:28px}
+.apropos .lead{font-size:24px;font-weight:700;line-height:1.35;margin-bottom:22px}
+.fiche{background:#fff;border:var(--b);box-shadow:var(--ombre-l);transform:rotate(2deg)}
+.fiche header{background:var(--noir);color:var(--creme);padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.fiche header b{font-family:var(--titre);font-weight:400;font-size:30px;letter-spacing:.02em}
+.fiche header svg{width:38px;height:38px}
+.fiche dl{margin:0}
+.fiche dl>div{display:grid;grid-template-columns:120px minmax(0,1fr);border-top:var(--b2)}
+.fiche dt{background:var(--creme);padding:14px 16px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;border-right:var(--b2)}
+.fiche dd{margin:0;padding:14px 16px;font-size:16px;overflow-wrap:anywhere}
+.fiche dd a{color:var(--rouge-texte);font-weight:700}
+
+/* Réalisations */
+.galerie{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.real{margin:0;background:#fff;border:var(--b);box-shadow:var(--ombre);transition:transform .2s,box-shadow .2s}
+.real:nth-child(odd){transform:rotate(-1.5deg)}
+.real:nth-child(even){transform:rotate(1.5deg)}
+.real:hover{transform:rotate(0) translateY(-6px);box-shadow:14px 14px 0 var(--noir)}
+.real .ill{aspect-ratio:1/1;border-bottom:var(--b);display:grid;place-items:center;overflow:hidden}
+.real:nth-child(1) .ill{background:var(--rouge)}
+.real:nth-child(2) .ill{background:var(--vert)}
+.real:nth-child(3) .ill{background:var(--soleil)}
+.real:nth-child(4) .ill{background:#e9e3d3}
+.real .ill svg{width:74%}
+.real figcaption{padding:16px 18px}
+.real figcaption b{display:block;font-family:var(--titre);font-weight:400;font-size:24px;text-transform:uppercase;line-height:1.05}
+.real figcaption span{font-size:14px;font-weight:700;color:var(--rouge-texte);text-transform:uppercase;letter-spacing:.05em}
+.tarifs{margin-top:70px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:36px;background:var(--noir);color:var(--creme);border:var(--b);box-shadow:12px 12px 0 var(--rouge);padding:34px 40px}
+.tarifs .gros{font-family:var(--titre);font-size:64px;line-height:.9;color:var(--soleil);text-transform:uppercase}
+.tarifs p{margin:0;font-size:17px}
+
+/* Avis */
+.avis{background:#fff;border:var(--b);box-shadow:var(--ombre-l);padding:56px 48px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:44px;align-items:center;max-width:1000px;margin:0 auto}
+.avis .bulle{width:150px;height:150px;background:var(--vert);border:var(--b);border-radius:50% 50% 50% 0;display:grid;place-items:center;box-shadow:6px 6px 0 var(--noir);transform:rotate(-6deg)}
+.avis .bulle span{font-family:var(--titre);font-size:110px;color:var(--soleil);line-height:1;margin-top:34px}
+.avis h2{font-size:clamp(40px,4.6vw,64px);margin-bottom:16px}
+.avis p{font-size:18px}
+
+/* FAQ */
+.faq{display:grid;gap:18px;max-width:980px}
+.q{border:var(--b2);background:#fff;box-shadow:5px 5px 0 var(--noir);transition:box-shadow .2s}
+.q.open{box-shadow:8px 8px 0 var(--rouge)}
+.q button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;background:none;border:0;padding:22px 22px;cursor:pointer;text-align:left;font-family:var(--texte);font-weight:700;font-size:20px;color:var(--noir);line-height:1.3}
+.q button:hover{background:var(--soleil)}
+.q .plus{width:38px;height:38px;flex:none;border:var(--b2);background:var(--rouge);position:relative;transition:transform .25s}
+.q .plus::before,.q .plus::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:4px;margin-top:-2px;background:#fff}
+.q .plus::after{transform:rotate(90deg);transition:transform .25s}
+.q.open .plus{transform:rotate(180deg);background:var(--vert)}
+.q.open .plus::after{transform:rotate(0)}
+.q .r{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.q .r>div{overflow:hidden}
+.q .r p{margin:0;padding:0 22px 24px;font-size:17px;border-top:0}
+.q.open .r{grid-template-rows:1fr}
+
+/* Horaires & zone */
+.acces{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.carte-b{background:#fff;border:var(--b);box-shadow:var(--ombre);padding:36px}
+.carte-b h3{font-size:42px;margin-bottom:12px}
+.carte-b .note{font-weight:700;background:var(--soleil);display:inline-block;padding:4px 10px;border:2px solid var(--noir);margin-bottom:22px}
+table{width:100%;border-collapse:collapse;font-size:17px;border:var(--b2)}
+td{padding:12px 14px;border-bottom:2px solid var(--noir)}
+td:first-child{font-weight:700;text-transform:uppercase;letter-spacing:.03em;border-right:2px solid var(--noir);width:42%}
+tr.auj td{background:var(--rouge);color:#fff}
+tr.auj td:first-child::after{content:"Aujourd'hui";display:inline-block;margin-left:10px;background:var(--soleil);color:var(--noir);border:2px solid var(--noir);font-size:11px;padding:1px 6px;vertical-align:2px}
+.zone-svg{border:var(--b2);background:var(--creme);margin:4px 0 24px}
+.zone-svg svg{width:100%;height:auto}
+.villes{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px;padding:0;list-style:none}
+.villes li{border:var(--b2);padding:6px 14px;font-weight:700;text-transform:uppercase;font-size:15px;background:var(--creme)}
+.villes li:first-child{background:var(--rouge);color:#fff}
+
+/* Contact */
+.contact-sec{background:var(--noir);color:var(--creme);border-top:var(--b)}
+.contact-sec .sec-head h2{color:var(--creme)}
+.contact-sec .sec-head h2 .j{color:var(--soleil)}
+.contact-sec .tag{background:var(--rouge);color:#fff}
+.contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.mailbox{background:var(--soleil);color:var(--noir);border:var(--b);box-shadow:10px 10px 0 var(--rouge);padding:32px;border-color:var(--creme)}
+.mailbox h3{font-size:36px;margin-bottom:10px}
+.mailbox a.mail{display:block;font-weight:700;font-size:clamp(18px,2vw,24px);overflow-wrap:anywhere;margin:10px 0 18px;color:var(--noir)}
+.mailbox p{font-size:16px}
+form{background:var(--creme);color:var(--noir);border:var(--b);border-color:var(--creme);box-shadow:10px 10px 0 var(--vert);padding:36px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.champ{display:flex;flex-direction:column;gap:6px}
+.champ.l{grid-column:1/-1}
+.champ label{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+.champ input,.champ select,.champ textarea{font:inherit;font-size:17px;padding:14px;border:var(--b2);background:#fff;color:var(--noir);border-radius:0;width:100%;transition:box-shadow .15s,transform .15s}
+.champ textarea{min-height:130px;resize:vertical}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;box-shadow:5px 5px 0 var(--rouge);transform:translate(-2px,-2px)}
+.champ input::placeholder,.champ textarea::placeholder{color:#6b6b66}
+form .btn{margin-top:24px;width:100%}
+.rgpd{font-size:14px;margin:14px 0 0;color:var(--gris)}
+.msg{display:none;margin-top:18px;padding:16px;border:var(--b2);background:var(--soleil);font-weight:700}
+.msg.on{display:block}
+
+/* Pied */
+footer{background:var(--creme);border-top:var(--b)}
+.pied{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding:70px 0 50px}
+.pied h4{font-family:var(--titre);font-weight:400;font-size:24px;text-transform:uppercase;margin:0 0 14px}
+.pied p,.pied li{font-size:16px}
+.pied ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pied a{text-decoration:none;font-weight:600}
+.pied a:hover{background:var(--soleil)}
+.pied-geant{text-align:center;font-family:var(--titre);font-size:clamp(70px,21vw,300px);line-height:1;color:var(--rouge);text-transform:uppercase;letter-spacing:.01em;padding:10px 0 0;margin-bottom:-.06em;white-space:nowrap;overflow:hidden;-webkit-text-stroke:3px var(--noir)}
+.pied-bas{border-top:var(--b);padding:20px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.demo{background:var(--noir);color:var(--creme);text-align:center;font-size:14px;padding:14px 20px}
+
+/* Flottant email */
+.flottant{display:none;position:fixed;right:16px;bottom:16px;z-index:70;width:62px;height:62px;background:var(--rouge);color:#fff;border:var(--b2);box-shadow:4px 4px 0 var(--noir);place-items:center}
+.flottant svg{width:28px;height:28px}
+
+/* Révélation */
+.rv{opacity:0;translate:0 30px;transition:opacity .6s ease,translate .6s cubic-bezier(.2,.9,.3,1.3)}
+.rv.in{opacity:1;translate:0 0}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+html.shot .rv{opacity:1;translate:0 0;transition:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;translate:0 0}
+}
+
+/* Responsive */
+@media (max-width:1180px){
+  .menu a{padding:8px 8px;font-size:14px}
+  .hero-droite{grid-template-columns:1fr;padding:40px 36px 56px}
+  .compo{max-width:440px}
+  .confiance ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pourquoi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .atout:nth-child(even){margin-top:0}
+  .galerie{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pied{grid-template-columns:1fr 1fr}
+}
+@media (max-width:960px){
+  :root{--nav-h:68px}
+  .wrap{padding:0 24px}
+  .burger{display:block}
+  .menu{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:8px;background:var(--soleil);border-bottom:var(--b);padding:18px 24px 26px;transform:translateY(-130%);visibility:hidden;transition:transform .3s,visibility .3s;z-index:-1}
+  .menu.open{transform:none;visibility:visible}
+  .menu a{font-family:var(--titre);font-weight:400;font-size:30px;padding:6px 10px;border:var(--b2);background:var(--creme)}
+  .menu a:not(.btn):hover{transform:none}
+  .menu .btn{margin:8px 0 0;font-family:var(--texte);font-weight:700;font-size:17px;padding:16px}
+  .menu a.btn{background:var(--rouge);color:#fff;display:flex}
+  .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .etapes{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:50px}
+  .apropos,.acces,.contact{grid-template-columns:1fr;gap:50px}
+  .tarifs{grid-template-columns:1fr;gap:18px}
+  .avis{grid-template-columns:1fr;text-align:left}
+  .sec{padding:90px 0}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .wrap{padding:0 16px}
+  .logo b{font-size:24px}
+  .logo .pastille{width:40px;height:40px}
+  .logo .pastille svg{width:26px;height:26px}
+  .hero-grid{min-height:0}
+  .nom-vertical{font-size:25vw;padding:0 8px}
+  .nom-vertical span{font-size:.3em}
+  .hero-droite{padding:30px 16px 44px 18px;gap:34px}
+  .compo .badge{font-size:12px;padding:8px 10px;left:-2%}
+  .compo .badge b{font-size:19px}
+  .bloc{padding:32px 18px 22px;box-shadow:7px 7px 0 var(--noir)}
+  .bloc .metier{font-size:40px}
+  .bloc .accroche{font-size:17px}
+  .bloc .zone{font-size:14px}
+  .hero-btns .btn{width:100%;font-size:16px;padding:16px 14px}
+  .marquee span{font-size:22px;padding:0 14px;gap:14px}
+  .marquee span::after{width:16px;height:16px}
+  .confiance{padding:34px 0}
+  .confiance ul{grid-template-columns:1fr;gap:18px}
+  .sec-head{margin-bottom:44px}
+  .sec-head h2{font-size:clamp(48px,15vw,76px)}
+  .services{grid-template-columns:1fr;gap:30px}
+  .svc:nth-child(3n+2){transform:rotate(1deg)}
+  .svc h3{font-size:30px}
+  .pourquoi{grid-template-columns:1fr}
+  .etapes{grid-template-columns:1fr}
+  .etape .num{font-size:120px}
+  .galerie{grid-template-columns:1fr 1fr;gap:18px}
+  .real figcaption{padding:12px}
+  .real figcaption b{font-size:19px}
+  .real figcaption span{font-size:12px}
+  .tarifs{padding:26px 22px;box-shadow:8px 8px 0 var(--rouge)}
+  .tarifs .gros{font-size:52px}
+  .avis{padding:36px 22px;gap:26px}
+  .avis .bulle{width:110px;height:110px}
+  .avis .bulle span{font-size:84px;margin-top:26px}
+  .q button{font-size:17px;padding:18px 16px}
+  .q .r p{padding:0 16px 20px;font-size:16px}
+  .carte-b{padding:24px 18px}
+  .carte-b h3{font-size:34px}
+  td{padding:10px 10px;font-size:15px}
+  tr.auj td:first-child::after{display:block;width:max-content;margin:4px 0 0}
+  .fiche{transform:rotate(1deg)}
+  .fiche dl>div{grid-template-columns:1fr}
+  .fiche dt{border-right:0;border-bottom:2px solid var(--noir);padding:8px 14px}
+  form{padding:24px 18px}
+  .mailbox{padding:24px 20px}
+  .fg{grid-template-columns:1fr}
+  .pied{grid-template-columns:1fr;gap:32px;padding:56px 0 40px}
+  .flottant{display:grid}
+  .demo{padding-bottom:90px}
+  .sec{padding:76px 0}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Lauburu : quatre virgules autour d'un centre -->
+    <path id="virgule" d="M0 0A20 20 0 0 1 0-40A10 10 0 0 1 0-20A10 10 0 0 0 0 0Z"/>
+    <symbol id="lauburu" viewBox="-44 -44 88 88">
+      <g stroke="#111" stroke-width="3" stroke-linejoin="round">
+        <use href="#virgule" fill="currentColor"/>
+        <use href="#virgule" fill="currentColor" transform="rotate(90)"/>
+        <use href="#virgule" fill="currentColor" transform="rotate(180)"/>
+        <use href="#virgule" fill="currentColor" transform="rotate(270)"/>
+      </g>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14"/><path d="m3 6 9 7 9-7"/></g></symbol>
+    <symbol id="i-devis" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M5 2.5h10l4 4v15H5z"/><path d="M8.5 11h7M8.5 15h7M8.5 7h3"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21.5s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+    <symbol id="piment" viewBox="0 0 30 80"><path d="M15 12c8 2 11 10 10 22-1 16-6 30-12 40-1 2-3 1-3-1 1-12-2-22-5-34C3 26 6 14 15 12z" fill="#d7262e" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M11 20c-2 8 0 18 2 26" fill="none" stroke="#fbf8f1" stroke-width="2.5" stroke-linecap="round" opacity=".75"/><path d="M15 12c0-5 2-8 6-10M9 14c3-4 9-4 12 0" fill="none" stroke="#0f7b45" stroke-width="4" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<nav class="nav" aria-label="Navigation principale">
+  <div class="wrap">
+    <a href="#haut" class="logo" aria-label="SARL Brasseur – accueil">
+      <span class="pastille"><svg aria-hidden="true" style="color:#fbf8f1"><use href="#lauburu"/></svg></span>
+      <span><b>BRASSEUR</b><small>Chauffagiste · Biarritz</small></span>
+    </a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#etapes">Étapes</a></li>
+      <li><a href="#apropos">L'entreprise</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#zone">Zone</a></li>
+      <li><a class="btn btn-rouge" href="#contact">Devis</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="haut">
+  <div class="hero-grid">
+    <h1 class="nom-vertical"><span>SARL</span>BRASSEUR</h1>
+    <div class="hero-droite">
+      <div class="compo rv" aria-hidden="true">
+        <div class="aplat a-rayures"></div>
+        <div class="aplat a-rouge"></div>
+        <div class="aplat a-vert"></div>
+        <div class="aplat a-jaune"></div>
+        <!-- Chaudière murale -->
+        <svg class="chaudiere" viewBox="0 0 200 270">
+          <g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+            <rect x="20" y="10" width="160" height="200" fill="#fbf8f1"/>
+            <rect x="40" y="30" width="120" height="50" fill="#111"/>
+            <rect x="52" y="42" width="62" height="26" fill="#ffd400" stroke-width="0"/>
+            <circle cx="136" cy="55" r="12" fill="#d7262e"/>
+            <path d="M136 47v8" stroke="#fbf8f1" stroke-width="4"/>
+            <path d="M100 178c-22 0-32-16-26-34 4-12 14-18 14-34 14 10 18 20 18 30 6-4 8-10 8-16 12 12 16 22 14 34-2 12-12 20-28 20z" fill="#d7262e"/>
+            <path d="M100 178c-10 0-16-8-12-18 2-6 8-8 10-18 8 8 14 14 12 24-1 8-4 12-10 12z" fill="#ffd400" stroke-width="4"/>
+            <path d="M40 196h120" stroke-width="4"/>
+            <path d="M50 210v40M80 210v50M120 210v50M150 210v40" fill="none"/>
+            <path d="M44 250h12M74 262h12M114 262h12M144 250h12" stroke-width="5"/>
+          </g>
+          <text x="58" y="61" font-family="Anton, Impact, sans-serif" font-size="20" fill="#111">21°</text>
+        </svg>
+        <div class="lauburu-g"><svg viewBox="0 0 88 88" style="color:#ffd400"><use href="#lauburu"/></svg></div>
+        <svg class="piments" viewBox="0 0 90 200">
+          <path d="M45 0v40" stroke="#111" stroke-width="4"/>
+          <use href="#piment" x="30" y="30" width="30" height="80"/>
+          <use href="#piment" x="12" y="62" width="28" height="74" transform="rotate(-12 26 62)"/>
+          <use href="#piment" x="48" y="66" width="28" height="74" transform="rotate(12 62 66)"/>
+          <use href="#piment" x="30" y="108" width="28" height="78"/>
+        </svg>
+        <div class="badge">Qualibat<b>Remplacement chaudière</b></div>
+      </div>
+
+      <div class="bloc rv d1">
+        <span class="etiquette">Biarritz · 64200</span>
+        <p class="metier">Chauffagiste <em>gaz</em> &amp; <em>fioul</em></p>
+        <p class="accroche">Quand le vent de la Côte des Basques s'engouffre sous les portes, on remet le feu à votre chaudière. <strong>Installation et remplacement de chaudières gaz ou fioul</strong>, avec la qualification Qualibat.</p>
+        <p class="zone"><svg aria-hidden="true"><use href="#i-pin"/></svg>Biarritz, Anglet, Bidart et environs</p>
+        <div class="hero-btns">
+          <a class="btn btn-rouge" href="mailto:sarlbrasseur64@orange.fr?subject=Demande%20de%20contact"><svg aria-hidden="true"><use href="#i-mail"/></svg>Écrire un email</a>
+          <a class="btn btn-jaune" href="#contact"><svg aria-hidden="true"><use href="#i-devis"/></svg>Demander un devis</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="piste">
+    <span>Chaudière gaz</span><span>Chaudière fioul</span><span>Remplacement chaudière</span><span>Qualibat</span><span>Biarritz</span><span>Anglet</span><span>Bidart</span><span>Devis par email</span>
+    <span>Chaudière gaz</span><span>Chaudière fioul</span><span>Remplacement chaudière</span><span>Qualibat</span><span>Biarritz</span><span>Anglet</span><span>Bidart</span><span>Devis par email</span>
+  </div>
+</div>
+
+<main>
+<section class="confiance" aria-label="Nos repères">
+  <div class="wrap">
+    <ul>
+      <li class="rv"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M21 3 36 9v11c0 10-7 16-15 19C13 36 6 30 6 20V9z" fill="#ffd400" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="m14 21 5 5 9-10" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Qualibat<small>Remplacement chaudière</small></span></li>
+      <li class="rv d1"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="9" y="4" width="24" height="34" fill="#d7262e" stroke="#111" stroke-width="3"/><path d="M15 28c2-4 3-6 6-10 0 4 5 5 5 9a5.5 5.5 0 0 1-11 1z" fill="#ffd400" stroke="#111" stroke-width="2.5"/></svg><span>Chaudières<small>Gaz ou fioul</small></span></li>
+      <li class="rv d2"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M21 39s-13-11-13-22a13 13 0 0 1 26 0c0 11-13 22-13 22z" fill="#0f7b45" stroke="#111" stroke-width="3"/><circle cx="21" cy="17" r="5" fill="#fbf8f1" stroke="#111" stroke-width="2.5"/></svg><span>Biarritz, Anglet, Bidart<small>et environs</small></span></li>
+      <li class="rv d3"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="4" y="12" width="34" height="18" fill="#fbf8f1" stroke="#111" stroke-width="3"/><path d="M10 21h22M12 30v6M30 30v6" stroke="#111" stroke-width="3"/><path d="M9 6c3 2 3 4 0 6M17 6c3 2 3 4 0 6" fill="none" stroke="#d7262e" stroke-width="3"/></svg><span>Aussi référencé<small>Plomberie · climatisation</small></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="tag">Ce qu'on fait</span><h2>Du <span class="r">chaud</span>, du vrai.</h2></div>
+      <p>Le cœur du métier : la chaudière. Gaz ou fioul, on installe, on remplace et on règle, de Biarritz à Bidart.</p>
+    </div>
+    <div class="services">
+      <article class="svc c-r rv">
+        <span class="coin">Qualibat</span>
+        <div class="ic"><svg viewBox="0 0 52 52" aria-hidden="true"><g stroke="#111" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 26a16 16 0 0 1 28-10"/><path d="M38 8v8h-8" fill="none"/><path d="M42 26a16 16 0 0 1-28 10"/><path d="M14 44v-8h8" fill="none"/><rect x="19" y="17" width="14" height="18" fill="#fbf8f1"/></g></svg></div>
+        <h3>Remplacement de chaudière</h3>
+        <p>Dépose de l'ancienne, pose d'un modèle adapté à votre logement et mise en service.</p>
+      </article>
+      <article class="svc c-j rv d1">
+        <div class="ic"><svg viewBox="0 0 52 52" aria-hidden="true"><g stroke="#111" stroke-width="3.5" stroke-linejoin="round"><rect x="12" y="6" width="28" height="38" fill="#fbf8f1"/><rect x="17" y="11" width="18" height="8" fill="#111"/><path d="M20 36c2-5 3-7 6-11 0 4 6 5 6 10a6 6 0 0 1-12 1z" fill="#d7262e"/></g></svg></div>
+        <h3>Chaudière gaz</h3>
+        <p>Installation de chaudières gaz murales ou au sol, raccordement et réglages.</p>
+      </article>
+      <article class="svc c-v rv d2">
+        <div class="ic"><svg viewBox="0 0 52 52" aria-hidden="true"><g stroke="#111" stroke-width="3.5" stroke-linejoin="round"><rect x="6" y="14" width="24" height="32" fill="#fbf8f1"/><circle cx="18" cy="34" r="5" fill="#ffd400"/><path d="M30 20h8V8h8" fill="none"/><path d="M34 46V34a6 6 0 0 1 12 0v12z" fill="#d7262e"/></g></svg></div>
+        <h3>Chaudière fioul</h3>
+        <p>Pose et remplacement de chaudières fioul, avec un raccordement soigné.</p>
+      </article>
+      <article class="svc c-j rv">
+        <div class="ic"><svg viewBox="0 0 52 52" aria-hidden="true"><g stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="26" cy="26" r="16" fill="#fbf8f1"/><path d="M26 26l8-8"/><path d="M26 12v3M40 26h-3M12 26h3M16 16l2 2M36 36l-2-2"/><circle cx="26" cy="26" r="3" fill="#d7262e"/></g></svg></div>
+        <h3>Mise en service &amp; réglages</h3>
+        <p>Essais, paramétrage et explications pour bien utiliser votre nouvel équipement.</p>
+      </article>
+      <article class="svc c-v rv d1">
+        <div class="ic"><svg viewBox="0 0 52 52" aria-hidden="true"><g stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h16v8h-8v22" fill="none"/><path d="M16 42h22V30" fill="none"/><path d="M32 30h12" fill="none"/><path d="M42 36c2 3 3 4 3 6a3 3 0 0 1-6 0c0-2 1-3 3-6z" fill="#ffd400" stroke-width="2.5"/></g></svg></div>
+        <h3>Plomberie</h3>
+        <p>Également référencé en plomberie : décrivez votre besoin, nous vous répondons.</p>
+      </article>
+      <article class="svc c-r rv d2">
+        <div class="ic"><svg viewBox="0 0 52 52" aria-hidden="true"><g stroke="#111" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="12" width="40" height="18" fill="#fbf8f1"/><path d="M12 22h28" fill="none"/><path d="M14 36l-2 6M26 36v6M38 36l2 6" fill="none"/></g></svg></div>
+        <h3>Climatisation</h3>
+        <p>Également référencé climaticien : contactez-nous pour étudier votre projet.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Pourquoi -->
+<section class="sec pourquoi-sec" id="pourquoi">
+  <svg class="lauburu-fond" aria-hidden="true" style="color:#fbf8f1"><use href="#lauburu"/></svg>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="tag">Pourquoi nous</span><h2>Carré, <span class="j">franc</span>, local.</h2></div>
+      <p style="color:#fff">Pas de promesses en l'air. Juste un chauffagiste de Biarritz qui fait son métier sérieusement.</p>
+    </div>
+    <div class="pourquoi">
+      <div class="atout rv">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="22" r="16" fill="#ffd400" stroke="#111" stroke-width="3.5"/><path d="m19 22 6 6 10-11" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m18 36-4 15 13-6 13 6-4-15" fill="#d7262e" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/></svg>
+        <h3>Qualification Qualibat</h3>
+        <p>L'entreprise affiche la qualification Qualibat « Remplacement chaudière », un repère reconnu dans le bâtiment.</p>
+      </div>
+      <div class="atout rv d1">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="12" y="6" width="30" height="42" fill="#d7262e" stroke="#111" stroke-width="3.5"/><path d="M20 36c2-5 4-8 7-12 0 5 7 6 7 11a7 7 0 0 1-14 1z" fill="#ffd400" stroke="#111" stroke-width="3"/></svg>
+        <h3>La chaudière, notre spécialité</h3>
+        <p>Gaz ou fioul : un métier recentré sur le chauffage, pour des conseils adaptés à votre équipement.</p>
+      </div>
+      <div class="atout rv d2">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><path d="M27 50S11 36 11 23a16 16 0 0 1 32 0c0 13-16 27-16 27z" fill="#0f7b45" stroke="#111" stroke-width="3.5"/><circle cx="27" cy="23" r="6" fill="#fbf8f1" stroke="#111" stroke-width="3"/></svg>
+        <h3>Basés à Biarritz</h3>
+        <p>Une entreprise du 64 qui intervient à Biarritz, Anglet, Bidart et dans les environs.</p>
+      </div>
+      <div class="atout rv d3">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="6" y="12" width="42" height="30" fill="#fbf8f1" stroke="#111" stroke-width="3.5"/><path d="m8 14 19 15 19-15" fill="none" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><circle cx="44" cy="12" r="7" fill="#d7262e" stroke="#111" stroke-width="3"/></svg>
+        <h3>Devis par écrit</h3>
+        <p>Vous écrivez, on répond avec un devis détaillé. Tout est clair avant le moindre coup de clé.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Étapes -->
+<section class="sec" id="etapes">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="tag">Comment ça se passe</span><h2>4 étapes, <span class="v">zéro</span> flou.</h2></div>
+      <p>De votre premier email à la chaudière qui ronronne, voici le déroulé.</p>
+    </div>
+    <ol class="etapes">
+      <li class="etape rv"><span class="num">01</span><h3>Vous écrivez</h3><p>Un email ou le formulaire : type de chaudière, logement, besoin.</p></li>
+      <li class="etape rv d1"><span class="num">02</span><h3>On regarde</h3><p>Échange et, si besoin, visite pour examiner l'installation existante.</p></li>
+      <li class="etape rv d2"><span class="num">03</span><h3>Devis détaillé</h3><p>Un devis clair, poste par poste, que vous validez à tête reposée.</p></li>
+      <li class="etape rv d3"><span class="num">04</span><h3>Ça chauffe</h3><p>Pose, mise en service, réglages et explications avant de partir.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- À propos -->
+<section class="sec apropos-sec" id="apropos">
+  <div class="wrap apropos">
+    <div class="rv">
+      <span class="tag">L'entreprise</span>
+      <h2>SARL Brasseur,<br>chauffagiste à Biarritz</h2>
+      <p class="lead">Une entreprise de chauffage installée à Biarritz, au service des maisons et appartements de la côte basque.</p>
+      <p>La SARL Brasseur est chauffagiste à Biarritz (64200), spécialisée dans les chaudières gaz ou fioul. Elle détient la qualification Qualibat « Remplacement chaudière ».</p>
+      <p>L'entreprise est également référencée comme plombier et climaticien dans l'annuaire professionnel Obat. Pour toute demande, le plus simple est d'écrire à sarlbrasseur64@orange.fr.</p>
+    </div>
+    <aside class="fiche rv d2">
+      <header><b>Fiche d'identité</b><svg aria-hidden="true" style="color:#d7262e"><use href="#lauburu"/></svg></header>
+      <dl>
+        <div><dt>Raison</dt><dd>SARL Brasseur</dd></div>
+        <div><dt>Métier</dt><dd>Chauffagiste – chaudières gaz ou fioul</dd></div>
+        <div><dt>Label</dt><dd>Qualibat – Remplacement chaudière</dd></div>
+        <div><dt>Ville</dt><dd>Biarritz (64200)</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:sarlbrasseur64@orange.fr">sarlbrasseur64@orange.fr</a></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- Réalisations -->
+<section class="sec" id="realisations">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="tag">Galerie</span><h2>Ce qu'on <span class="r">installe</span></h2></div>
+      <p>Des types de prestations illustrés en attendant les photos de chantiers. Visuels indicatifs.</p>
+    </div>
+    <div class="galerie">
+      <figure class="real rv">
+        <div class="ill"><svg viewBox="0 0 160 160" aria-hidden="true"><g stroke="#111" stroke-width="5" stroke-linejoin="round"><rect x="44" y="14" width="72" height="100" fill="#fbf8f1"/><rect x="54" y="24" width="52" height="22" fill="#111"/><rect x="60" y="30" width="26" height="10" fill="#ffd400" stroke-width="0"/><path d="M80 100c-10 0-14-7-11-15 2-6 6-8 7-16 7 5 9 10 9 14 3-2 4-5 4-8 6 6 7 11 6 16-1 6-6 9-15 9z" fill="#ffd400"/><path d="M58 114v30M74 114v34M88 114v34M102 114v30" fill="none"/></g></svg></div>
+        <figcaption><b>Chaudière murale gaz</b><span>Exemple de prestation</span></figcaption>
+      </figure>
+      <figure class="real rv d1">
+        <div class="ill"><svg viewBox="0 0 160 160" aria-hidden="true"><g stroke="#111" stroke-width="5" stroke-linejoin="round"><rect x="20" y="40" width="64" height="100" fill="#fbf8f1"/><path d="M30 56h44M30 68h44" fill="none"/><circle cx="52" cy="104" r="14" fill="#d7262e"/><path d="M84 56h24V16h20" fill="none"/><path d="M100 140V96a16 16 0 0 1 32 0v44z" fill="#ffd400"/><path d="M10 140h140" fill="none"/></g></svg></div>
+        <figcaption><b>Chaudière fioul au sol</b><span>Exemple de prestation</span></figcaption>
+      </figure>
+      <figure class="real rv d2">
+        <div class="ill"><svg viewBox="0 0 160 160" aria-hidden="true"><g stroke="#111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="18" y="30" width="48" height="76" fill="#d7262e" opacity=".9"/><path d="M28 98l14-26 10 14 6-10" fill="none" stroke="#fbf8f1" stroke-width="4"/><path d="M80 54h22M80 70h22" fill="none" stroke-dasharray="6 6"/><path d="M98 42l12 20-12 20" fill="none"/><rect x="112" y="30" width="34" height="76" fill="#fbf8f1"/><path d="M122 92c2-6 4-8 7-12 0 4 6 6 6 10a6 6 0 0 1-13 2z" fill="#0f7b45" stroke-width="3.5"/><path d="M10 120h140" fill="none"/></g><text x="22" y="142" font-family="Anton, Impact, sans-serif" font-size="18" fill="#111">AVANT</text><text x="103" y="142" font-family="Anton, Impact, sans-serif" font-size="18" fill="#111">APRÈS</text></svg></div>
+        <figcaption><b>Remplacement complet</b><span>Exemple de prestation</span></figcaption>
+      </figure>
+      <figure class="real rv d3">
+        <div class="ill"><svg viewBox="0 0 160 160" aria-hidden="true"><g stroke="#111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M16 74 80 24l64 50" fill="#d7262e"/><rect x="30" y="70" width="100" height="72" fill="#fbf8f1"/><rect x="44" y="86" width="22" height="22" fill="#0f7b45"/><rect x="94" y="86" width="22" height="22" fill="#0f7b45"/><rect x="68" y="110" width="24" height="32" fill="#d7262e"/><path d="M106 40v-16h12v26" fill="#fbf8f1"/><path d="M110 16c4-3 8 0 12-3" fill="none" stroke-width="3.5"/></g></svg></div>
+        <figcaption><b>Chauffage de maison</b><span>Exemple de prestation</span></figcaption>
+      </figure>
+    </div>
+    <div class="tarifs rv">
+      <div class="gros">Sur devis</div>
+      <p>Chaque chantier dépend de votre logement et de votre équipement : aucun tarif n'est affiché sans étude. Le devis est détaillé et se demande simplement par email.</p>
+      <a class="btn btn-jaune" href="#contact">Demander un devis</a>
+    </div>
+  </div>
+</section>
+
+<!-- Avis -->
+<section class="sec" id="avis" style="padding-top:20px">
+  <div class="wrap">
+    <div class="avis rv">
+      <div class="bulle" aria-hidden="true"><span>“</span></div>
+      <div>
+        <span class="tag">Avis clients</span>
+        <h2>Les avis de nos clients arriveront ici</h2>
+        <p>Vous avez confié votre chaudière à la SARL Brasseur ? Racontez-nous comment ça s'est passé : votre retour aidera vos voisins de la côte basque.</p>
+        <a class="btn btn-vert" href="mailto:sarlbrasseur64@orange.fr?subject=Mon%20avis%20sur%20SARL%20Brasseur"><svg aria-hidden="true"><use href="#i-mail"/></svg>Laisser un avis</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="background:#f3eee2;border-top:4px solid #111;border-bottom:4px solid #111">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="tag">FAQ</span><h2>Questions <span class="r">cash</span></h2></div>
+      <p>Des réponses générales. Pour votre cas précis, un email suffit.</p>
+    </div>
+    <div class="faq rv">
+      <div class="q"><button aria-expanded="false"><span>Comment savoir s'il faut remplacer ma chaudière ?</span><span class="plus" aria-hidden="true"></span></button><div class="r"><div><p>Pannes à répétition, consommation en hausse, pièces difficiles à trouver : ce sont des signes fréquents. Un diagnostic permet de comparer réparation et remplacement avant de décider.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span>Vous travaillez sur le gaz et le fioul ?</span><span class="plus" aria-hidden="true"></span></button><div class="r"><div><p>Oui, les chaudières gaz ou fioul sont notre spécialité. Indiquez-nous votre équipement actuel dans votre message.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span>Que signifie la qualification Qualibat ?</span><span class="plus" aria-hidden="true"></span></button><div class="r"><div><p>Qualibat est un organisme de qualification des entreprises du bâtiment. La mention « Remplacement chaudière » porte sur ce type de travaux. Les conditions d'accès aux aides évoluent : vérifiez-les auprès des organismes officiels.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span>Où intervenez-vous ?</span><span class="plus" aria-hidden="true"></span></button><div class="r"><div><p>À Biarritz, Anglet, Bidart et dans les environs. Écrivez-nous en précisant votre commune, nous vous dirons si nous pouvons intervenir.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span>Comment vous joindre ?</span><span class="plus" aria-hidden="true"></span></button><div class="r"><div><p>Par email à sarlbrasseur64@orange.fr ou via le formulaire de cette page. Nous revenons vers vous pour organiser la suite.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span>Faites-vous aussi la plomberie ou la climatisation ?</span><span class="plus" aria-hidden="true"></span></button><div class="r"><div><p>L'entreprise est également référencée en plomberie et climatisation. Décrivez votre projet par email : nous vous dirons ce que nous pouvons prendre en charge.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Horaires & zone -->
+<section class="sec" id="zone">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="tag">Horaires &amp; zone</span><h2>On <span class="v">bouge</span> chez vous</h2></div>
+      <p>Une adresse de chantier ? Écrivez-nous pour caler un rendez-vous.</p>
+    </div>
+    <div class="acces">
+      <div class="carte-b rv">
+        <h3>Horaires</h3>
+        <p class="note">Sur rendez-vous, du lundi au vendredi – nous contacter</p>
+        <table aria-label="Horaires">
+          <tbody>
+            <tr data-j="1"><td>Lundi</td><td>Sur rendez-vous</td></tr>
+            <tr data-j="2"><td>Mardi</td><td>Sur rendez-vous</td></tr>
+            <tr data-j="3"><td>Mercredi</td><td>Sur rendez-vous</td></tr>
+            <tr data-j="4"><td>Jeudi</td><td>Sur rendez-vous</td></tr>
+            <tr data-j="5"><td>Vendredi</td><td>Sur rendez-vous</td></tr>
+            <tr data-j="6"><td>Samedi</td><td>Nous contacter</td></tr>
+            <tr data-j="0"><td>Dimanche</td><td>Nous contacter</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="carte-b rv d1">
+        <h3>Zone d'intervention</h3>
+        <div class="zone-svg" aria-hidden="true">
+          <svg viewBox="0 0 400 220">
+            <rect width="400" height="220" fill="#fbf8f1"/>
+            <path d="M0 0h150c-10 30-30 50-40 80s10 60 0 90-30 40-40 50H0z" fill="#0f7b45" stroke="#111" stroke-width="4"/>
+            <g stroke="#fbf8f1" stroke-width="3" fill="none" opacity=".6"><path d="M20 40q12-8 24 0t24 0M14 120q12-8 24 0t24 0M24 190q12-8 24 0t24 0"/></g>
+            <text x="22" y="90" font-family="Anton, Impact, sans-serif" font-size="20" fill="#fbf8f1">OCÉAN</text>
+            <g stroke="#111" stroke-width="4">
+              <circle cx="180" cy="50" r="14" fill="#ffd400"/>
+              <circle cx="190" cy="118" r="20" fill="#d7262e"/>
+              <circle cx="176" cy="186" r="14" fill="#ffd400"/>
+            </g>
+            <path d="M180 64 188 98M186 138l-8 34" stroke="#111" stroke-width="4" stroke-dasharray="6 6"/>
+            <g font-family="Anton, Impact, sans-serif" fill="#111">
+              <text x="204" y="58" font-size="22">ANGLET</text>
+              <text x="220" y="127" font-size="30">BIARRITZ</text>
+              <text x="198" y="194" font-size="22">BIDART</text>
+            </g>
+            <g transform="translate(350 40)"><circle r="22" fill="#ffd400" stroke="#111" stroke-width="4"/><path d="M0-34v-6M0 34v6M-34 0h-6M34 0h6" stroke="#111" stroke-width="4"/></g>
+          </svg>
+        </div>
+        <ul class="villes"><li>Biarritz</li><li>Anglet</li><li>Bidart</li><li>Et environs</li></ul>
+        <a class="btn btn-vert" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Biarritz%2064200"><svg aria-hidden="true"><use href="#i-pin"/></svg>Itinéraire</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="sec contact-sec" id="contact">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="tag">Contact &amp; devis</span><h2>On vous <span class="j">écoute</span></h2></div>
+      <p style="color:var(--creme)">Décrivez votre chaudière et votre projet : on vous répond par email.</p>
+    </div>
+    <div class="contact">
+      <div class="mailbox rv">
+        <h3>Par email</h3>
+        <p>Le moyen le plus direct pour joindre la SARL Brasseur :</p>
+        <a class="mail" href="mailto:sarlbrasseur64@orange.fr">sarlbrasseur64@orange.fr</a>
+        <a class="btn btn-rouge" href="mailto:sarlbrasseur64@orange.fr?subject=Demande%20de%20devis"><svg aria-hidden="true"><use href="#i-mail"/></svg>Écrire un email</a>
+      </div>
+      <form id="form" class="rv d1" novalidate>
+        <div class="fg">
+          <div class="champ"><label for="nom">Nom</label><input id="nom" type="text" placeholder="Votre nom" autocomplete="name"></div>
+          <div class="champ"><label for="ville">Commune</label><input id="ville" type="text" placeholder="Biarritz, Anglet…"></div>
+          <div class="champ l"><label for="mail">Email</label><input id="mail" type="email" placeholder="vous@exemple.fr" autocomplete="email"></div>
+          <div class="champ l"><label for="objet">Votre projet</label>
+            <select id="objet"><option>Remplacement de chaudière</option><option>Chaudière gaz</option><option>Chaudière fioul</option><option>Plomberie</option><option>Climatisation</option><option>Autre</option></select>
+          </div>
+          <div class="champ l"><label for="message">Message</label><textarea id="message" placeholder="Type de chaudière, âge approximatif, surface du logement…"></textarea></div>
+        </div>
+        <button class="btn btn-rouge" type="submit"><svg aria-hidden="true"><use href="#i-devis"/></svg>Envoyer ma demande</button>
+        <p class="rgpd">Vos informations servent uniquement à répondre à votre demande.</p>
+        <div class="msg" id="msg" role="status">Maquette de démonstration – ce formulaire sera actif sur le site final.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pied">
+      <div>
+        <a href="#haut" class="logo" style="margin-bottom:18px"><span class="pastille"><svg aria-hidden="true" style="color:#fbf8f1"><use href="#lauburu"/></svg></span><span><b>BRASSEUR</b><small>SARL · Biarritz</small></span></a>
+        <p>Chauffagiste à Biarritz : chaudières gaz ou fioul. Qualibat – Remplacement chaudière.</p>
+      </div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:sarlbrasseur64@orange.fr" style="overflow-wrap:anywhere">sarlbrasseur64@orange.fr</a></li><li>Biarritz (64200)</li></ul></div>
+      <div><h4>Horaires</h4><p>Sur rendez-vous, du lundi au vendredi – nous contacter.</p></div>
+      <div><h4>Zone</h4><ul><li>Biarritz</li><li>Anglet</li><li>Bidart et environs</li></ul></div>
+    </div>
+  </div>
+  <div class="pied-geant" aria-hidden="true">Brasseur</div>
+  <div class="wrap"><div class="pied-bas"><span>© SARL Brasseur – Biarritz</span><a href="#haut">Retour en haut ↑</a></div></div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="flottant" href="mailto:sarlbrasseur64@orange.fr?subject=Demande%20de%20devis" aria-label="Écrire un email à la SARL Brasseur"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+
+<script>
+(function(){
+  var b=document.querySelector('.burger'),m=document.getElementById('menu');
+  function fermer(){m.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Ouvrir le menu')}
+  b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')});
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',fermer)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fermer()});
+
+  document.querySelectorAll('.q button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var q=btn.parentElement,o=!q.classList.contains('open');
+      document.querySelectorAll('.q.open').forEach(function(x){x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});
+      if(o){q.classList.add('open');btn.setAttribute('aria-expanded','true')}
+    });
+  });
+
+  var tr=document.querySelector('tr[data-j="'+new Date().getDay()+'"]');if(tr)tr.classList.add('auj');
+
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('msg').classList.add('on')});
+
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
