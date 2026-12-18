@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desabres Energies – chauffagiste à Marmagne</title>
+<meta name="description" content="Desabres Energies, chauffagiste au 9 rue des Marais à Marmagne (18500), entre Bourges et Vierzon : chaudières gaz et fioul, radiateurs et chaudières électriques, pompes à chaleur. Entreprise référencée QualiPAC (RGE). Devis sur demande.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bocage:#355e3b;
+  --tendre:#9cbf7a;
+  --lin:#f5f1e4;
+  --terre:#8a5a3b;
+  --ciel:#cfe3e8;
+  --encre:#1f2a20;
+  --bocage-2:#2a4b2f;
+  --tendre-pale:#e3edd5;
+  --lin-2:#ece5d0;
+  --encre-doux:#46543f;
+  --serif:"Lora",Georgia,serif;
+  --sans:"Work Sans","Segoe UI",system-ui,sans-serif;
+  --max:1220px;
+  --nav-h:78px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 10px)}
+body{margin:0;background:var(--lin);color:var(--encre);font-family:var(--sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.12;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px;position:relative}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--terre);outline-offset:3px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:30px 30px 30px 8px;font-family:var(--sans);font-weight:600;font-size:16.5px;text-decoration:none;border:0;cursor:pointer;transition:transform .3s,box-shadow .3s,background .3s,border-radius .4s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:hover{transform:translateY(-3px);border-radius:8px 30px 30px 30px}
+.btn-v{background:var(--bocage);color:var(--lin);box-shadow:0 10px 24px -10px rgba(53,94,59,.7)}
+.btn-v:hover{background:var(--bocage-2)}
+.btn-l{background:transparent;color:var(--bocage);box-shadow:inset 0 0 0 2px var(--bocage)}
+.btn-l:hover{background:var(--tendre-pale)}
+.btn-c{background:var(--lin);color:var(--bocage)}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:80;transition:background .3s,box-shadow .3s}
+.nav.scrolled,.menu-open .nav{background:rgba(245,241,228,.96);backdrop-filter:blur(8px);box-shadow:0 8px 30px -14px rgba(31,42,32,.35)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:44px;height:44px}
+.logo b{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1;display:block}
+.logo b i{color:var(--bocage);font-weight:500}
+.logo small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--encre-doux);margin-top:4px;font-weight:600}
+.menu{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
+.menu a{display:block;padding:9px 14px;text-decoration:none;font-weight:500;font-size:15.5px;border-radius:20px;transition:background .2s,color .2s}
+.menu a:hover{background:var(--tendre-pale);color:var(--bocage)}
+.menu .call a{background:var(--bocage);color:var(--lin);margin-left:10px;padding:10px 20px;display:flex;gap:8px;align-items:center;border-radius:22px 22px 22px 6px}
+.menu .call a:hover{background:var(--bocage-2);color:var(--lin)}
+.menu .call svg{width:17px;height:17px}
+.burger{display:none;width:50px;height:50px;border-radius:50% 50% 50% 14px;border:0;background:var(--bocage);cursor:pointer;position:relative}
+.burger span{position:absolute;left:14px;right:14px;height:2.5px;border-radius:2px;background:var(--lin);transition:transform .3s,opacity .3s}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:24px}.burger span:nth-child(3){top:31px}
+.menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0}
+.menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* HERO */
+.hero{position:relative;padding:calc(var(--nav-h) + 50px) 0 120px;overflow:hidden;background:radial-gradient(ellipse at 85% 20%,rgba(207,227,232,.75),transparent 55%),var(--lin)}
+.hero-g{display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:center}
+.leaf-bg{position:absolute;pointer-events:none;opacity:.12}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--bocage);margin-bottom:18px}
+.eyebrow svg{width:22px;height:22px}
+.hero h1{font-size:clamp(46px,6.4vw,88px);line-height:1;margin-bottom:22px}
+.hero h1 em{display:block;font-style:italic;font-weight:500;color:var(--bocage);position:relative;width:max-content;max-width:100%}
+.hero h1 em svg{position:absolute;left:0;bottom:-12px;width:100%;height:16px}
+.hero .lead{font-size:clamp(17px,1.5vw,19.5px);color:var(--encre-doux);max-width:520px;margin-bottom:30px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px 22px;font-size:15px;color:var(--encre-doux)}
+.hero-meta span{display:flex;align-items:center;gap:8px}
+.hero-meta svg{width:20px;height:20px;flex:none}
+.label{display:inline-flex;align-items:center;gap:8px;background:var(--tendre-pale);color:var(--bocage);font-weight:700;border-radius:20px 20px 20px 6px;padding:6px 14px 6px 8px}
+.label svg{width:22px;height:22px}
+.blob-wrap{position:relative}
+.blob-wrap .scene{width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(31,42,32,.18))}
+.blob-badge{position:absolute;left:-4%;bottom:10%;background:var(--lin);border-radius:28px 28px 28px 8px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 18px 40px -18px rgba(31,42,32,.45);animation:bob 6s ease-in-out infinite}
+.blob-badge svg{width:42px;height:42px;flex:none}
+.blob-badge b{font-family:var(--serif);font-size:17px;display:block;line-height:1.2}
+.blob-badge small{font-size:13px;color:var(--encre-doux)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.smoke path{animation:smoke 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.smoke path:nth-child(2){animation-delay:1.6s}.smoke path:nth-child(3){animation-delay:3.2s}
+@keyframes smoke{0%{opacity:0;transform:translateY(10px) scale(.7)}30%{opacity:.85}100%{opacity:0;transform:translateY(-26px) scale(1.25)}}
+.fan{transform-box:fill-box;transform-origin:center;animation:turn 3s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.water{animation:flow 4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:90px}
+
+/* TRUST */
+.trust{background:var(--bocage);color:var(--lin);padding:30px 0 34px}
+.trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.trust li{display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.35}
+.trust li b{display:block;font-family:var(--serif);font-size:17px;font-weight:600}
+.trust li span{color:#d4e3c5}
+.trust .ti{width:52px;height:52px;flex:none;border-radius:50% 50% 50% 14px;background:rgba(245,241,228,.12);display:grid;place-items:center}
+.trust .ti svg{width:28px;height:28px}
+
+/* SECTIONS */
+.sec{padding:110px 0;position:relative}
+.h2{font-size:clamp(34px,4.6vw,54px);margin-bottom:16px}
+.h2 em{font-style:italic;font-weight:500;color:var(--bocage)}
+.intro{font-size:18px;color:var(--encre-doux);max-width:600px}
+.head-c{text-align:center}
+.head-c .intro{margin:0 auto}
+.head-c .eyebrow{justify-content:center}
+
+/* Services */
+.grid-s{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px}
+.card{background:#fffcf3;border-radius:46px 14px 46px 14px;padding:34px 30px 30px;position:relative;overflow:hidden;box-shadow:0 1px 0 rgba(31,42,32,.06),0 20px 40px -30px rgba(31,42,32,.5);transition:transform .4s,border-radius .5s,box-shadow .4s}
+.card:hover{transform:translateY(-6px);border-radius:14px 46px 14px 46px;box-shadow:0 30px 50px -30px rgba(31,42,32,.6)}
+.card::after{content:"";position:absolute;right:-40px;bottom:-40px;width:130px;height:130px;border-radius:50%;background:var(--tendre-pale);opacity:.7;transition:transform .5s}
+.card:hover::after{transform:scale(1.4)}
+.card .ico{width:72px;height:72px;border-radius:50% 50% 50% 16px;background:var(--tendre-pale);display:grid;place-items:center;margin-bottom:20px;position:relative;z-index:1}
+.card:nth-child(3n+2) .ico{background:var(--ciel)}
+.card:nth-child(3n) .ico{background:#efdccb}
+.card .ico svg{width:42px;height:42px}
+.card h3{font-size:22px;margin-bottom:8px;position:relative;z-index:1}
+.card p{margin:0;color:var(--encre-doux);font-size:16px;position:relative;z-index:1}
+.card.feat{background:var(--bocage);color:var(--lin)}
+.card.feat p{color:#dce8d0}
+.card.feat::after{background:rgba(156,191,122,.25)}
+.card.feat .ico{background:rgba(245,241,228,.15)}
+.card .chip{display:inline-block;position:relative;z-index:1;margin-top:14px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--tendre);color:var(--encre);border-radius:14px 14px 14px 4px;padding:4px 10px}
+
+/* Why */
+.why{background:var(--tendre-pale)}
+.why-g{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.why-list{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.why-c{background:var(--lin);border-radius:36px 36px 36px 10px;padding:28px;transition:transform .35s}
+.why-c:nth-child(even){border-radius:36px 10px 36px 36px;transform:translateY(30px)}
+.why-c:hover{transform:translateY(-4px)}
+.why-c:nth-child(even):hover{transform:translateY(24px)}
+.why-c svg{width:46px;height:46px;margin-bottom:14px}
+.why-c h3{font-size:20px;margin-bottom:6px}
+.why-c p{margin:0;font-size:15.5px;color:var(--encre-doux)}
+.oak{width:100%;max-width:440px}
+
+/* Steps */
+.steps-w{position:relative;margin-top:60px}
+.stream{position:absolute;left:0;right:0;top:20px;width:100%;height:120px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.step{text-align:center}
+.stone{width:110px;height:92px;margin:0 auto 22px;border-radius:52% 48% 46% 54%/58% 52% 48% 42%;background:var(--lin-2);display:grid;place-items:center;font-family:var(--serif);font-size:40px;font-weight:600;color:var(--bocage);box-shadow:inset 0 -8px 0 rgba(138,90,59,.18),0 14px 24px -14px rgba(31,42,32,.5);transition:transform .4s,border-radius .6s}
+.step:nth-child(2) .stone{border-radius:44% 56% 52% 48%/50% 44% 56% 50%;background:var(--tendre-pale)}
+.step:nth-child(3) .stone{border-radius:56% 44% 50% 50%/46% 56% 44% 54%;background:#e7ddcb}
+.step:nth-child(4) .stone{background:var(--ciel)}
+.step:hover .stone{transform:translateY(-6px) rotate(-4deg);border-radius:50%}
+.step h3{font-size:21px;margin-bottom:8px}
+.step p{color:var(--encre-doux);font-size:16px;margin:0 auto;max-width:250px}
+
+/* About */
+.about{background:var(--bocage);color:var(--lin);overflow:hidden}
+.about .eyebrow{color:var(--tendre)}
+.about .h2 em{color:var(--tendre)}
+.about-g{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.about p{font-size:18px;color:#e2ecd6}
+.addr{display:flex;gap:16px;align-items:flex-start;background:rgba(245,241,228,.08);border-radius:28px 28px 28px 8px;padding:20px 22px;margin-top:26px;border:1px solid rgba(245,241,228,.18)}
+.addr svg{width:30px;height:30px;flex:none}
+.addr b{font-family:var(--serif);font-size:19px;display:block}
+.medal{position:relative;width:100%;max-width:420px;margin:0 auto}
+.medal svg{width:100%}
+
+/* Equipements */
+.eq-t{width:100%;border-collapse:separate;border-spacing:0 12px;margin-top:40px}
+.eq-t th{text-align:left;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--encre-doux);font-weight:600;padding:0 22px}
+.eq-t td{background:#fffcf3;padding:20px 22px;vertical-align:middle;font-size:16px;color:var(--encre-doux)}
+.eq-t td:first-child{border-radius:30px 0 0 10px}
+.eq-t td:last-child{border-radius:0 10px 30px 0}
+.eq-t tbody tr{transition:transform .3s}
+.eq-t tbody tr:hover{transform:translateX(6px)}
+.eq-name{display:flex;align-items:center;gap:16px;color:var(--encre)}
+.eq-name svg{width:54px;height:54px;flex:none}
+.eq-name b{font-family:var(--serif);font-size:19px;font-weight:600}
+.tagv{display:inline-block;background:var(--tendre-pale);color:var(--bocage);font-weight:600;font-size:14px;padding:4px 12px;border-radius:14px 14px 14px 4px;white-space:nowrap}
+.devis{font-family:var(--serif);font-style:italic;color:var(--terre);font-weight:600;white-space:nowrap}
+.eq-note{font-size:14px;color:var(--encre-doux);margin-top:8px;text-align:center}
+
+/* Avis */
+.avis{background:var(--ciel);overflow:hidden}
+.avis-box{background:var(--lin);border-radius:60px 18px 60px 18px;padding:56px;display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:center;position:relative}
+.avis-box svg.feuilles{width:200px}
+.avis-box p{font-size:18px;color:var(--encre-doux);max-width:600px}
+
+/* FAQ */
+.faq-g{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+.q{border-bottom:1.5px solid rgba(53,94,59,.25)}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 0;background:none;border:0;cursor:pointer;text-align:left;font-family:var(--serif);font-weight:600;font-size:19.5px;color:var(--encre)}
+.q button:hover{color:var(--bocage)}
+.q button i{flex:none;width:40px;height:40px;border-radius:50% 50% 50% 12px;background:var(--tendre-pale);position:relative;transition:transform .4s,background .3s}
+.q button i::before,.q button i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;background:var(--bocage);transform:translate(-50%,-50%);transition:transform .4s}
+.q button i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.q.open button i{background:var(--tendre);transform:rotate(180deg)}
+.q.open button i::after{transform:translate(-50%,-50%)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.q.open .a{grid-template-rows:1fr}
+.q .a>div{overflow:hidden}
+.q .a p{margin:0;padding:0 50px 22px 0;color:var(--encre-doux)}
+
+/* Horaires */
+.hor{background:var(--lin-2)}
+.hor-g{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:50px}
+.panel{background:var(--lin);border-radius:44px 14px 44px 14px;padding:36px}
+.panel h3{font-size:24px;margin-bottom:4px}
+.panel .muted{color:var(--encre-doux);font-size:15px;margin-bottom:18px}
+.days{list-style:none;margin:0;padding:0}
+.days li{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-radius:18px 18px 18px 6px;transition:background .3s}
+.days li span:first-child{font-weight:600}
+.days li span:last-child{color:var(--encre-doux);white-space:nowrap}
+.days li.today{background:var(--bocage);color:var(--lin)}
+.days li.today span:last-child{color:var(--tendre)}
+.days li.today span:first-child::after{content:" · aujourd'hui";font-weight:400;font-style:italic;font-family:var(--serif);color:var(--tendre)}
+.map{border-radius:30px 10px 30px 10px;overflow:hidden;margin:4px 0 20px}
+.map svg{width:100%;height:auto}
+.p-addr{font-family:var(--serif);font-size:20px;margin-bottom:4px}
+.p-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+
+/* Contact */
+.contact-g{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start;margin-top:50px}
+.c-info{background:var(--bocage);color:var(--lin);border-radius:50px 14px 50px 14px;padding:38px;position:relative;overflow:hidden}
+.c-info h3{font-size:26px;margin-bottom:20px}
+.c-info ul{list-style:none;margin:0 0 26px;padding:0;position:relative;z-index:1}
+.c-info li{display:flex;gap:14px;margin-bottom:16px;align-items:flex-start}
+.c-info li svg{width:24px;height:24px;flex:none;margin-top:3px}
+.c-info li a{color:var(--lin);word-break:break-word}
+.c-info .deco{position:absolute;right:-30px;bottom:-30px;width:180px;opacity:.25}
+.c-info .btn{position:relative;z-index:1}
+form{background:#fffcf3;border-radius:50px 14px 50px 14px;padding:40px;box-shadow:0 30px 60px -40px rgba(31,42,32,.5)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{margin-bottom:18px}
+label{display:block;font-weight:600;font-size:14.5px;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--encre);background:var(--lin);border:1.5px solid rgba(53,94,59,.3);border-radius:18px 18px 18px 6px;padding:14px 16px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--bocage);box-shadow:0 0 0 4px rgba(156,191,122,.35);outline:none}
+textarea{min-height:130px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:400;margin-bottom:22px}
+.chk input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--bocage)}
+#msg{display:none;margin-top:18px;background:var(--tendre-pale);color:var(--bocage);border-left:5px solid var(--bocage);border-radius:6px 18px 18px 6px;padding:16px 18px;font-weight:600}
+#msg.show{display:block}
+
+/* Footer */
+footer{background:var(--encre);color:#d6dfcc;position:relative;padding-top:20px}
+footer .wave-top{position:absolute;left:0;right:0;top:-59px;width:100%;height:60px}
+.f-g{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding:60px 0 40px}
+footer h4{font-family:var(--serif);font-weight:600;font-size:18px;color:var(--lin);margin:0 0 14px}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:9px;font-size:15px}
+footer a{color:#d6dfcc;text-decoration:none}
+footer a:hover{color:var(--tendre)}
+.f-logo b{font-family:var(--serif);font-size:28px;color:var(--lin);font-weight:600}
+.f-logo b i{color:var(--tendre);font-weight:500}
+.f-logo p{font-size:15px;margin-top:10px;max-width:310px}
+.f-bot{border-top:1px solid rgba(214,223,204,.18);padding:22px 0 26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13.5px}
+.demo{background:#141c15;color:#b9c4ae;text-align:center;font-size:13px;padding:12px 16px}
+
+/* Floating call */
+.fab{display:none;position:fixed;right:16px;bottom:18px;z-index:90;width:62px;height:62px;border-radius:50% 50% 50% 16px;background:var(--bocage);color:var(--lin);place-items:center;box-shadow:0 14px 30px -10px rgba(31,42,32,.7);text-decoration:none}
+.fab svg{width:28px;height:28px}
+.fab::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--bocage);animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.5);opacity:0}}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+
+@media (max-width:1080px){
+  .trust ul{grid-template-columns:repeat(2,1fr)}
+  .f-g{grid-template-columns:1fr 1fr}
+  .why-g{grid-template-columns:1fr}
+  .oak{display:none}
+}
+@media (max-width:960px){
+  .menu{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;padding:18px 22px 28px;background:var(--lin);box-shadow:0 20px 30px -20px rgba(31,42,32,.4);transform:translateY(-120%);visibility:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility .4s}
+  .menu-open .menu{transform:none;visibility:visible}
+  .menu a{font-size:18px;padding:13px 16px}
+  .menu .call a{margin:8px 0 0;justify-content:center}
+  .burger{display:block}
+  .hero-g{grid-template-columns:1fr;gap:40px}
+  .blob-wrap{max-width:560px;margin:0 auto;width:100%}
+  .grid-s{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr);row-gap:44px}
+  .stream{display:none}
+  .about-g,.faq-g,.hor-g,.contact-g{grid-template-columns:1fr;gap:44px}
+  .avis-box{grid-template-columns:1fr;text-align:center;justify-items:center;padding:44px 32px}
+  .eq-t thead{display:none}
+  .eq-t,.eq-t tbody,.eq-t tr,.eq-t td{display:block;width:100%}
+  .eq-t tr{background:#fffcf3;border-radius:34px 10px 34px 10px;margin-bottom:14px;padding:8px 0}
+  .eq-t td{background:none;padding:8px 22px;border-radius:0!important}
+  .eq-t td[data-l]::before{content:attr(data-l);display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--encre-doux);opacity:.8}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .sec{padding:80px 0}
+  .logo small{display:none}
+  .logo b{font-size:19px}
+  .hero{padding-bottom:100px}
+  .hero-btns .btn{width:100%}
+  .blob-badge{left:0;bottom:-2%;padding:10px 14px}
+  .blob-badge svg{width:34px;height:34px}
+  .trust ul,.grid-s,.why-list,.steps{grid-template-columns:1fr}
+  .why-c:nth-child(even){transform:none}
+  .why-c:nth-child(even):hover{transform:translateY(-4px)}
+  .f-row{grid-template-columns:1fr}
+  form,.c-info,.panel{padding:26px}
+  .f-g{grid-template-columns:1fr;gap:30px}
+  .q button{font-size:18px}
+  .q .a p{padding-right:0}
+  .days li.today span:first-child::after{content:"aujourd'hui";display:block}
+  .fab{display:grid}
+  .demo{padding-bottom:92px}
+  .avis-box svg.feuilles{width:150px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#accueil" class="logo" aria-label="Desabres Energies – accueil">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3C38 3 45 14 45 24S38 45 24 45 3 34 3 24 10 3 24 3z" fill="#355e3b"/><path d="M14 33c3-12 11-19 22-20-2 11-9 19-20 21" fill="#9cbf7a"/><path d="M14 35c5-6 10-11 17-16" stroke="#f5f1e4" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <span><b>Desabres <i>Energies</i></b><small>Chauffagiste · Marmagne</small></span>
+    </a>
+    <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#atouts">Atouts</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#equipements">Équipements</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="call"><a href="tel:+33248268555"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>02 48 26 85 55</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <!-- feuilles en filigrane -->
+  <svg class="leaf-bg" style="left:-50px;top:120px;width:190px;transform:rotate(-18deg)" viewBox="0 0 120 200" aria-hidden="true"><path d="M60 195V175C40 175 30 165 38 152C20 150 14 134 28 126C12 118 12 100 30 96C18 84 22 66 40 66C32 50 40 34 54 36C52 22 56 12 60 6C64 12 68 22 66 36C80 34 88 50 80 66C98 66 102 84 90 96C108 100 108 118 92 126C106 134 100 150 82 152C90 165 80 175 60 175Z" fill="none" stroke="#355e3b" stroke-width="3" stroke-linejoin="round"/><path d="M60 195V20M60 150l-22-8M60 120l-28-12M60 92l-22-16M60 150l22-8M60 120l28-12M60 92l22-16M60 62l-10-14M60 62l10-14" fill="none" stroke="#355e3b" stroke-width="2.5" stroke-linecap="round"/></svg>
+  <svg class="leaf-bg" style="right:-30px;bottom:110px;width:120px;transform:rotate(30deg)" viewBox="0 0 60 200" aria-hidden="true"><path d="M30 196C8 140 8 60 30 4c22 56 22 136 0 192zM30 196V20" fill="none" stroke="#355e3b" stroke-width="3"/></svg>
+  <div class="wrap hero-g">
+    <div class="rv">
+      <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="#355e3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c2-9 7-14 15-15-1 8-6 13-15 15z"/><path d="M5 19l8-8"/></svg>Chauffagiste à Marmagne (18500)</span>
+      <h1>Desabres <em>Energies<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10C60 2 120 14 180 7s90 0 116 3" fill="none" stroke="#9cbf7a" stroke-width="5" stroke-linecap="round"/></svg></em></h1>
+      <p class="lead">Entre Bourges et Vierzon, au cœur du bocage berrichon : chaudières gaz et fioul, radiateurs et chaudières électriques, pompes à chaleur. Un chauffage bien pensé pour votre maison, posé et suivi par un artisan d'ici.</p>
+      <div class="hero-btns">
+        <a class="btn btn-v" href="tel:+33248268555"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Appeler</a>
+        <a class="btn btn-l" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Demander un devis</a>
+      </div>
+      <div class="hero-meta">
+        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="#355e3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7M9.5 9l2 2 3-3.5"/></svg>QualiPAC (RGE)</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#355e3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>9 rue des Marais, Marmagne</span>
+      </div>
+    </div>
+
+    <div class="blob-wrap rv d1">
+      <svg class="scene" viewBox="0 0 560 520" role="img" aria-label="Illustration : maison du bocage berrichon avec pompe à chaleur, cheminée fumante, haies et ruisseau">
+        <defs>
+          <clipPath id="blob"><path d="M330 20c96 8 176 66 198 150 20 76-22 128-10 196 10 62-54 118-146 126-72 6-118-34-190-26C108 474 28 428 20 340 12 262 58 226 66 158 76 78 160 8 330 20z"/></clipPath>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3e8"/><stop offset="1" stop-color="#eef3e6"/></linearGradient>
+        </defs>
+        <g clip-path="url(#blob)">
+          <rect width="560" height="520" fill="url(#sky)"/>
+          <circle cx="410" cy="120" r="42" fill="#f5f1e4"/>
+          <circle cx="410" cy="120" r="30" fill="#f3dfb0"/>
+          <!-- nuages -->
+          <path d="M110 110c0-14 18-20 28-10 6-16 32-14 34 4 14-2 20 16 6 20h-60c-10 0-12-14-8-14z" fill="#f5f1e4" opacity=".9"/>
+          <!-- collines lointaines -->
+          <path d="M0 250c80-40 160-50 260-30s200 10 300-30v340H0z" fill="#9cbf7a" opacity=".55"/>
+          <!-- haies lointaines -->
+          <g fill="#6f9a5c" opacity=".75">
+            <circle cx="40" cy="246" r="12"/><circle cx="60" cy="240" r="14"/><circle cx="82" cy="236" r="12"/><circle cx="104" cy="232" r="13"/><circle cx="126" cy="228" r="11"/>
+            <circle cx="330" cy="222" r="12"/><circle cx="350" cy="218" r="14"/><circle cx="372" cy="214" r="12"/><circle cx="394" cy="210" r="13"/><circle cx="416" cy="206" r="11"/><circle cx="438" cy="204" r="13"/>
+          </g>
+          <!-- champs -->
+          <path d="M0 300c90-36 200-40 300-20s180 4 260-26v270H0z" fill="#9cbf7a"/>
+          <path d="M0 300c90-36 200-40 300-20" fill="none" stroke="#355e3b" stroke-width="3" opacity=".3"/>
+          <g stroke="#7ea65e" stroke-width="3" opacity=".7" fill="none"><path d="M320 300c40 8 90 14 160 0M330 320c40 8 100 12 180-4M340 340c50 8 110 10 200-8"/></g>
+          <!-- haie bocagère -->
+          <g fill="#355e3b">
+            <circle cx="0" cy="318" r="22"/><circle cx="30" cy="308" r="24"/><circle cx="62" cy="302" r="20"/><circle cx="90" cy="298" r="22"/>
+            <circle cx="470" cy="290" r="20"/><circle cx="500" cy="282" r="24"/><circle cx="534" cy="276" r="22"/><circle cx="560" cy="270" r="20"/>
+          </g>
+          <!-- chêne -->
+          <rect x="452" y="230" width="14" height="70" rx="5" fill="#8a5a3b"/>
+          <g fill="#2a4b2f"><circle cx="440" cy="222" r="30"/><circle cx="474" cy="210" r="34"/><circle cx="458" cy="186" r="30"/><circle cx="492" cy="240" r="22"/></g>
+          <g fill="#355e3b"><circle cx="452" cy="200" r="16"/><circle cx="482" cy="226" r="14"/></g>
+          <!-- maison -->
+          <g stroke="#1f2a20" stroke-width="4" stroke-linejoin="round">
+            <rect x="272" y="180" width="22" height="50" fill="#8a5a3b"/>
+            <path d="M160 248l90-74 96 74z" fill="#8a5a3b"/>
+            <rect x="176" y="244" width="156" height="100" fill="#f5f1e4"/>
+            <path d="M150 252l100-82 106 82" fill="none" stroke-width="7" stroke-linecap="round"/>
+            <rect x="236" y="286" width="36" height="58" rx="17" fill="#355e3b"/>
+            <rect x="194" y="270" width="30" height="30" rx="6" fill="#cfe3e8"/>
+            <rect x="286" y="270" width="30" height="30" rx="6" fill="#cfe3e8"/>
+            <path d="M209 270v30M194 285h30M301 270v30M286 285h30" stroke-width="2.5"/>
+          </g>
+          <!-- fumée -->
+          <g class="smoke" fill="#f5f1e4" stroke="#1f2a20" stroke-width="2.5" opacity=".9">
+            <path d="M283 170c-10 0-14-12-4-16 0-10 14-10 16-2 10 0 10 14 0 16z"/>
+            <path d="M290 140c-10 0-14-12-4-16 0-10 14-10 16-2 10 0 10 14 0 16z"/>
+            <path d="M296 112c-8 0-11-10-3-13 0-8 11-8 13-2 8 0 8 11 0 13z"/>
+          </g>
+          <!-- PAC -->
+          <g stroke="#1f2a20" stroke-width="3.5" stroke-linejoin="round">
+            <rect x="342" y="300" width="70" height="46" rx="8" fill="#f5f1e4"/>
+            <circle cx="367" cy="323" r="16" fill="#cfe3e8"/>
+            <g class="fan"><path d="M367 309c6 4 6 10 0 14-6-4-6-10 0-14zM381 323c-4 6-10 6-14 0 4-6 10-6 14 0zM367 337c-6-4-6-10 0-14 6 4 6 10 0 14zM353 323c4-6 10-6 14 0-4 6-10 6-14 0z" fill="#355e3b" stroke="none"/></g>
+            <path d="M392 310h12M392 318h12M392 326h12M392 334h12" stroke-width="2.5"/>
+            <path d="M332 330h10" stroke-width="5"/>
+          </g>
+          <!-- avant-plan -->
+          <path d="M0 360c100-20 220-14 300 4s180 10 260-6v170H0z" fill="#355e3b"/>
+          <!-- ruisseau -->
+          <path d="M-10 470c80-30 140-60 230-56s150 40 240 20 100-24 120-30v120H-10z" fill="#cfe3e8"/>
+          <path class="water" d="M30 470c60-24 120-44 190-42M260 452c60 12 120 10 190-8" fill="none" stroke="#f5f1e4" stroke-width="4" stroke-linecap="round" stroke-dasharray="20 20"/>
+          <!-- saule -->
+          <g>
+            <rect x="80" y="310" width="12" height="70" rx="5" fill="#8a5a3b"/>
+            <path d="M86 320c-30 10-44 40-46 70M86 320c-10 20-14 46-12 74M86 320c10 20 16 46 14 72M86 320c30 10 42 38 44 66" fill="none" stroke="#9cbf7a" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="86" cy="310" rx="44" ry="26" fill="#7ea65e"/>
+          </g>
+          <!-- herbes -->
+          <g stroke="#9cbf7a" stroke-width="3" stroke-linecap="round" fill="none"><path d="M180 400c2-10 0-16-4-22M186 400c0-12 4-18 8-22M380 396c2-10 0-16-4-22M386 396c0-12 4-18 8-22M470 410c2-10 0-16-4-22"/></g>
+          <!-- feuilles volantes -->
+          <path d="M190 140c10-10 24-8 30 0-10 8-22 8-30 0z" fill="#9cbf7a"/>
+        </g>
+        <path d="M330 20c96 8 176 66 198 150 20 76-22 128-10 196 10 62-54 118-146 126-72 6-118-34-190-26C108 474 28 428 20 340 12 262 58 226 66 158 76 78 160 8 330 20z" fill="none" stroke="#355e3b" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" transform="translate(10 12)" opacity=".5"/>
+      </svg>
+      <div class="blob-badge">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3C38 3 45 14 45 24S38 45 24 45 3 34 3 24 10 3 24 3z" fill="#e3edd5"/><circle cx="24" cy="20" r="10" fill="none" stroke="#355e3b" stroke-width="3"/><path d="M19 28l-2 12 7-4 7 4-2-12M20 20l3 3 5-6" fill="none" stroke="#355e3b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><b>Référencé QualiPAC</b><small>Pompes à chaleur · RGE</small></span>
+      </div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50c180-40 360-40 540 0s360 40 540 0 270-30 360-10v50H0z" fill="#355e3b"/></svg>
+</section>
+
+<section class="trust" aria-label="En bref">
+  <div class="wrap">
+    <ul>
+      <li><span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="#9cbf7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="11" r="7"/><path d="M10 17l-2 8 6-3 6 3-2-8M11 11l2 2 4-4"/></svg></span><div><b>QualiPAC (RGE)</b><span>Pompes à chaleur</span></div></li>
+      <li><span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="#9cbf7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3c5 6 7 10 7 13a7 7 0 0 1-14 0c0-4 3-7 5-9 0 4 1 5 3 5-1-3-1-6-1-9z"/></svg></span><div><b>Gaz &amp; fioul</b><span>Chaudières</span></div></li>
+      <li><span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="#9cbf7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3L6 16h7l-1 9 9-13h-7z"/></svg></span><div><b>Électrique</b><span>Radiateurs &amp; chaudières</span></div></li>
+      <li><span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="#9cbf7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 25s-8-7-8-13a8 8 0 0 1 16 0c0 6-8 13-8 13z"/><circle cx="14" cy="12" r="3"/></svg></span><div><b>Marmagne (18)</b><span>Entre Bourges et Vierzon</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="head-c rv">
+      <span class="eyebrow">Nos services</span>
+      <h2 class="h2">Toutes les chaleurs, <em>une seule maison</em></h2>
+      <p class="intro">Gaz, fioul, électricité ou pompe à chaleur : on choisit ensemble l'énergie qui convient à votre logement.</p>
+    </div>
+    <div class="grid-s">
+      <article class="card feat rv">
+        <div class="ico"><svg viewBox="0 0 42 42" fill="none" stroke="#f5f1e4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="34" height="22" rx="4"/><circle cx="16" cy="22" r="7"/><path d="M16 15v14M9 22h14"/><path d="M28 16h6M28 21h6M28 26h6M8 33v4M34 33v4"/></svg></div>
+        <h3>Pompe à chaleur</h3>
+        <p>Étude, installation et mise en service de pompes à chaleur, par une entreprise référencée QualiPAC (RGE).</p>
+        <span class="chip">QualiPAC · RGE</span>
+      </article>
+      <article class="card rv d1">
+        <div class="ico"><svg viewBox="0 0 42 42" fill="none" stroke="#355e3b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="4" width="24" height="30" rx="6"/><path d="M9 12h24"/><path d="M21 17c3 4 5 6 5 8a5 5 0 0 1-10 0c0-2 2-4 3-5 0 2 1 3 2 3-1-2 0-4 0-6z"/><path d="M15 34v5M27 34v5"/></svg></div>
+        <h3>Chaudière gaz</h3>
+        <p>Installation et remplacement de chaudières gaz, réglages et conseils pour un chauffage efficace.</p>
+      </article>
+      <article class="card rv d2">
+        <div class="ico"><svg viewBox="0 0 42 42" fill="none" stroke="#355e3b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="20" height="28" rx="5"/><path d="M9 16h10M9 22h10M9 28h6"/><path d="M32 14c3 4 5 7 5 9a5 5 0 0 1-10 0c0-2 2-5 5-9z"/></svg></div>
+        <h3>Chaudière fioul</h3>
+        <p>Pose, entretien et suivi de chaudières fioul, encore très répandues dans les maisons de campagne.</p>
+      </article>
+      <article class="card rv">
+        <div class="ico"><svg viewBox="0 0 42 42" fill="none" stroke="#355e3b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="34" height="20" rx="5"/><path d="M11 16v12M17 16v12M23 16v12M29 16v12M8 32v5M34 32v5"/><path d="M22 2l-3 5h4l-2 4"/></svg></div>
+        <h3>Radiateurs électriques</h3>
+        <p>Remplacement de convecteurs, pose de radiateurs électriques adaptés à chaque pièce.</p>
+      </article>
+      <article class="card rv d1">
+        <div class="ico"><svg viewBox="0 0 42 42" fill="none" stroke="#355e3b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="4" width="24" height="32" rx="6"/><path d="M23 12l-5 8h6l-4 8"/><path d="M15 36v3M27 36v3"/></svg></div>
+        <h3>Chaudière électrique</h3>
+        <p>Une solution compacte sans conduit ni combustible, installée et raccordée à votre circuit de chauffage.</p>
+      </article>
+      <article class="card rv d2">
+        <div class="ico"><svg viewBox="0 0 42 42" fill="none" stroke="#355e3b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M26 6a8 8 0 0 0-10 10L5 27l6 6 11-11a8 8 0 0 0 10-10l-5 5-5-1-1-5z"/></svg></div>
+        <h3>Entretien &amp; dépannage</h3>
+        <p>Entretien annuel de chaudière, diagnostic et remise en route de votre installation en cas de panne.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec why" id="atouts">
+  <div class="wrap why-g">
+    <div class="rv">
+      <span class="eyebrow">Pourquoi nous choisir</span>
+      <h2 class="h2">Enraciné <em>dans le Berry</em></h2>
+      <p class="intro">Comme les chênes de nos haies, une entreprise ancrée localement, qui prend le temps de bien faire.</p>
+      <svg class="oak" viewBox="0 0 420 220" aria-hidden="true">
+        <path d="M10 200c60-30 120-30 200-10s140 10 200-10" fill="none" stroke="#9cbf7a" stroke-width="4" stroke-linecap="round"/>
+        <g fill="#355e3b"><circle cx="60" cy="176" r="18"/><circle cx="84" cy="168" r="22"/><circle cx="110" cy="172" r="18"/><circle cx="300" cy="176" r="18"/><circle cx="326" cy="170" r="22"/><circle cx="352" cy="174" r="17"/></g>
+        <rect x="202" y="110" width="16" height="84" rx="6" fill="#8a5a3b"/>
+        <path d="M210 150l-24-20M210 140l22-22" stroke="#8a5a3b" stroke-width="6" stroke-linecap="round"/>
+        <g fill="#2a4b2f"><circle cx="176" cy="104" r="36"/><circle cx="214" cy="80" r="44"/><circle cx="252" cy="106" r="36"/><circle cx="210" cy="120" r="30"/></g>
+        <g fill="#9cbf7a" opacity=".6"><circle cx="196" cy="74" r="10"/><circle cx="240" cy="94" r="8"/><circle cx="170" cy="100" r="7"/></g>
+      </svg>
+    </div>
+    <div class="why-list">
+      <div class="why-c rv">
+        <svg viewBox="0 0 46 46" fill="none" stroke="#355e3b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="23" cy="20" r="11"/><path d="M17 29l-3 13 9-5 9 5-3-13M18 20l4 4 6-7"/></svg>
+        <h3>Référencé QualiPAC</h3>
+        <p>Entreprise référencée QualiPAC (RGE) pour l'installation de pompes à chaleur.</p>
+      </div>
+      <div class="why-c rv d1">
+        <svg viewBox="0 0 46 46" fill="none" stroke="#355e3b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34c6-6 6-14 15-20 9 6 9 14 15 20"/><path d="M23 14V6M14 40h18"/></svg>
+        <h3>Toutes énergies</h3>
+        <p>Gaz, fioul, électrique, pompe à chaleur : un conseil objectif, sans solution imposée.</p>
+      </div>
+      <div class="why-c rv d2">
+        <svg viewBox="0 0 46 46" fill="none" stroke="#355e3b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 41s-13-11-13-21a13 13 0 0 1 26 0c0 10-13 21-13 21z"/><circle cx="23" cy="20" r="5"/></svg>
+        <h3>Artisan de proximité</h3>
+        <p>Installé à Marmagne, entre Bourges et Vierzon, au plus près de ses clients.</p>
+      </div>
+      <div class="why-c rv d3">
+        <svg viewBox="0 0 46 46" fill="none" stroke="#355e3b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6h16l8 8v26H12z"/><path d="M28 6v8h8M18 26l4 4 8-8"/></svg>
+        <h3>Devis transparent</h3>
+        <p>Une proposition détaillée avant les travaux, pour décider en toute sérénité.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="methode">
+  <div class="wrap">
+    <div class="head-c rv">
+      <span class="eyebrow">Comment ça se passe</span>
+      <h2 class="h2">Un projet qui coule <em>de source</em></h2>
+    </div>
+    <div class="steps-w">
+      <svg class="stream" viewBox="0 0 1160 120" preserveAspectRatio="none" aria-hidden="true"><path class="water" d="M60 40c120 60 200 60 300 20s180-40 280 0 200 50 300 10 140-30 180-10" fill="none" stroke="#cfe3e8" stroke-width="14" stroke-linecap="round"/><path class="water" d="M60 40c120 60 200 60 300 20s180-40 280 0 200 50 300 10 140-30 180-10" fill="none" stroke="#f5f1e4" stroke-width="3" stroke-dasharray="14 26" stroke-linecap="round"/></svg>
+      <ol class="steps">
+        <li class="step rv"><div class="stone">1</div><h3>Prise de contact</h3><p>Par téléphone ou via le formulaire : vous décrivez votre besoin.</p></li>
+        <li class="step rv d1"><div class="stone">2</div><h3>Visite &amp; conseil</h3><p>Étude de votre logement et de l'installation existante, sur place si nécessaire.</p></li>
+        <li class="step rv d2"><div class="stone">3</div><h3>Devis détaillé</h3><p>Une proposition claire et sans engagement, avec les options possibles.</p></li>
+        <li class="step rv d3"><div class="stone">4</div><h3>Installation</h3><p>Travaux réalisés avec soin, mise en service et explications d'usage.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec about" id="apropos">
+  <div class="wrap about-g">
+    <div class="rv">
+      <span class="eyebrow">À propos</span>
+      <h2 class="h2">Un chauffagiste <em>de Marmagne</em></h2>
+      <p>Desabres Energies est une entreprise de chauffage installée au 9 rue des Marais à Marmagne, dans le Cher, entre Bourges et Vierzon.</p>
+      <p>Elle intervient sur les chaudières gaz et fioul, les radiateurs et chaudières électriques ainsi que les pompes à chaleur, avec un référencement QualiPAC (RGE) pour ces dernières.</p>
+      <p>De l'installation neuve au remplacement d'un vieil équipement, chaque projet commence par l'écoute et se conclut par un devis sur mesure.</p>
+      <div class="addr">
+        <svg viewBox="0 0 30 30" fill="none" stroke="#9cbf7a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 27s-9-8-9-15a9 9 0 0 1 18 0c0 7-9 15-9 15z"/><circle cx="15" cy="12" r="3.5"/></svg>
+        <div><b>9 rue des Marais</b>18500 Marmagne · <a href="tel:+33248268555" style="color:#f5f1e4;white-space:nowrap">02 48 26 85 55</a></div>
+      </div>
+    </div>
+    <div class="medal rv d1" aria-hidden="true">
+      <svg viewBox="0 0 380 380">
+        <path d="M190 14c86 0 170 60 172 160 2 104-78 192-172 192S14 290 16 186C18 84 104 14 190 14z" fill="#2a4b2f"/>
+        <path d="M190 40c72 0 142 52 144 136 2 88-66 162-144 162S46 274 48 188C50 102 118 40 190 40z" fill="#f5f1e4"/>
+        <!-- feuilles de chêne en couronne -->
+        <defs><path id="oakl" d="M60 195V175C40 175 30 165 38 152C20 150 14 134 28 126C12 118 12 100 30 96C18 84 22 66 40 66C32 50 40 34 54 36C52 22 56 12 60 6C64 12 68 22 66 36C80 34 88 50 80 66C98 66 102 84 90 96C108 100 108 118 92 126C106 134 100 150 82 152C90 165 80 175 60 175Z"/></defs>
+        <g stroke="#355e3b" stroke-width="5" stroke-linejoin="round">
+          <use href="#oakl" fill="#9cbf7a" transform="translate(182 318) rotate(-58) scale(.46) translate(-60 -195)"/>
+          <use href="#oakl" fill="#7ea65e" transform="translate(198 318) rotate(58) scale(.46) translate(-60 -195)"/>
+          <use href="#oakl" fill="#9cbf7a" transform="translate(186 322) rotate(-18) scale(.3) translate(-60 -195)"/>
+          <use href="#oakl" fill="#9cbf7a" transform="translate(194 322) rotate(18) scale(.3) translate(-60 -195)"/>
+        </g>
+        <text x="190" y="150" text-anchor="middle" font-family="Lora, serif" font-style="italic" font-size="26" fill="#355e3b">référencé</text>
+        <text x="190" y="196" text-anchor="middle" font-family="Lora, serif" font-weight="700" font-size="46" fill="#1f2a20">QualiPAC</text>
+        <text x="190" y="232" text-anchor="middle" font-family="Work Sans, sans-serif" font-weight="600" font-size="18" letter-spacing="5" fill="#8a5a3b">RGE</text>
+                <!-- PAC mini -->
+        <g transform="translate(160 88)" stroke="#355e3b" stroke-width="2.5" fill="none"><rect x="0" y="0" width="60" height="30" rx="6"/><circle cx="18" cy="15" r="9"/><path d="M36 8h16M36 15h16M36 22h16"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="equipements">
+  <div class="wrap">
+    <div class="head-c rv">
+      <span class="eyebrow">Équipements</span>
+      <h2 class="h2">Ce que nous <em>installons</em></h2>
+      <p class="intro">Un aperçu des équipements pris en charge. Chaque chantier fait l'objet d'un devis personnalisé.</p>
+    </div>
+    <table class="eq-t rv">
+      <thead><tr><th>Équipement</th><th>Énergie</th><th>Prestations</th><th>Tarif</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="eq-name"><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M27 2c16 0 25 11 25 25S41 52 27 52 2 41 2 27 11 2 27 2z" fill="#e3edd5"/><g fill="none" stroke="#355e3b" stroke-width="2.4" stroke-linejoin="round"><rect x="11" y="17" width="32" height="20" rx="4"/><circle cx="22" cy="27" r="6"/><path d="M32 22h7M32 27h7M32 32h7"/></g></svg><b>Pompe à chaleur</b></div></td>
+          <td data-l="Énergie"><span class="tagv">Électricité + énergie renouvelable</span></td>
+          <td data-l="Prestations">Étude, installation, mise en service (QualiPAC RGE)</td>
+          <td data-l="Tarif"><span class="devis">Sur devis</span></td>
+        </tr>
+        <tr>
+          <td><div class="eq-name"><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M27 2c16 0 25 11 25 25S41 52 27 52 2 41 2 27 11 2 27 2z" fill="#cfe3e8"/><g fill="none" stroke="#355e3b" stroke-width="2.4" stroke-linejoin="round"><rect x="17" y="10" width="20" height="30" rx="5"/><path d="M27 20c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 2-5 4-8z"/></g></svg><b>Chaudière gaz</b></div></td>
+          <td data-l="Énergie"><span class="tagv">Gaz</span></td>
+          <td data-l="Prestations">Installation, remplacement, entretien, dépannage</td>
+          <td data-l="Tarif"><span class="devis">Sur devis</span></td>
+        </tr>
+        <tr>
+          <td><div class="eq-name"><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M27 2c16 0 25 11 25 25S41 52 27 52 2 41 2 27 11 2 27 2z" fill="#efdccb"/><g fill="none" stroke="#8a5a3b" stroke-width="2.4" stroke-linejoin="round"><rect x="13" y="12" width="18" height="28" rx="4"/><path d="M37 22c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 2-5 4-8z"/><path d="M17 20h10M17 26h10"/></g></svg><b>Chaudière fioul</b></div></td>
+          <td data-l="Énergie"><span class="tagv">Fioul</span></td>
+          <td data-l="Prestations">Installation, remplacement, entretien, dépannage</td>
+          <td data-l="Tarif"><span class="devis">Sur devis</span></td>
+        </tr>
+        <tr>
+          <td><div class="eq-name"><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M27 2c16 0 25 11 25 25S41 52 27 52 2 41 2 27 11 2 27 2z" fill="#e3edd5"/><g fill="none" stroke="#355e3b" stroke-width="2.4" stroke-linejoin="round"><rect x="17" y="10" width="20" height="32" rx="5"/><path d="M29 17l-4 7h5l-3 7"/></g></svg><b>Chaudière électrique</b></div></td>
+          <td data-l="Énergie"><span class="tagv">Électricité</span></td>
+          <td data-l="Prestations">Installation, raccordement, remplacement</td>
+          <td data-l="Tarif"><span class="devis">Sur devis</span></td>
+        </tr>
+        <tr>
+          <td><div class="eq-name"><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M27 2c16 0 25 11 25 25S41 52 27 52 2 41 2 27 11 2 27 2z" fill="#cfe3e8"/><g fill="none" stroke="#355e3b" stroke-width="2.4" stroke-linejoin="round"><rect x="10" y="18" width="34" height="18" rx="4"/><path d="M17 22v10M23 22v10M29 22v10M35 22v10M14 36v4M40 36v4"/></g></svg><b>Radiateurs électriques</b></div></td>
+          <td data-l="Énergie"><span class="tagv">Électricité</span></td>
+          <td data-l="Prestations">Pose, remplacement de convecteurs</td>
+          <td data-l="Tarif"><span class="devis">Sur devis</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec avis" id="avis">
+  <div class="wrap">
+    <div class="avis-box rv">
+      <svg class="feuilles" viewBox="0 0 200 200" aria-hidden="true">
+        <path d="M100 10c50 0 90 36 90 90s-40 90-90 90-90-36-90-90 40-90 90-90z" fill="#e3edd5"/>
+        <path d="M60 140c-6-40 20-80 60-90-2 44-24 78-60 90z" fill="#9cbf7a"/>
+        <path d="M64 134c12-22 26-44 46-68" stroke="#355e3b" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M110 150c10-30 34-50 62-50-10 30-32 48-62 50z" fill="#355e3b"/>
+        <g fill="#f5f1e4" stroke="#8a5a3b" stroke-width="3" stroke-linejoin="round"><path d="M150 40l6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2z"/></g>
+      </svg>
+      <div>
+        <span class="eyebrow">Avis clients</span>
+        <h2 class="h2">Vos avis <em>poussent ici</em></h2>
+        <p>Les avis de nos clients seront affichés ici. Vous avez confié votre chauffage à Desabres Energies ? Partagez votre expérience : elle aidera d'autres foyers du Cher à faire leur choix.</p>
+        <a class="btn btn-v" href="mailto:patrick.desabres0124@orange.fr?subject=Mon%20avis%20sur%20Desabres%20Energies">Laisser un avis</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap faq-g">
+    <div class="rv">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2 class="h2">Bon à savoir <em>avant de se lancer</em></h2>
+      <p class="intro">Des réponses générales. Pour un conseil adapté à votre maison, le plus simple est d'appeler.</p>
+      <a class="btn btn-l" href="tel:+33248268555" style="margin-top:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>02 48 26 85 55</a>
+    </div>
+    <div class="rv d1">
+      <div class="q"><button aria-expanded="false">L'entretien annuel de la chaudière est-il obligatoire ?<i aria-hidden="true"></i></button><div class="a"><div><p>Oui, l'entretien annuel est obligatoire pour les chaudières (gaz, fioul…) d'une puissance comprise entre 4 et 400 kW. Une attestation est remise après chaque visite.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Une pompe à chaleur convient-elle à ma maison ?<i aria-hidden="true"></i></button><div class="a"><div><p>Cela dépend de l'isolation, des émetteurs existants (radiateurs, plancher chauffant) et de vos besoins. Une étude préalable permet de vérifier la pertinence du projet.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Quelles aides pour installer une pompe à chaleur ?<i aria-hidden="true"></i></button><div class="a"><div><p>Des aides comme MaPrimeRénov' ou les certificats d'économies d'énergie peuvent exister, selon éligibilité et sous conditions. Elles nécessitent en général un professionnel RGE. Vérifiez les conditions en vigueur sur france-renov.gouv.fr.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Remplacer ma chaudière fioul : quelles options ?<i aria-hidden="true"></i></button><div class="a"><div><p>Selon votre logement, plusieurs solutions sont envisageables (pompe à chaleur, chaudière d'une autre énergie, électrique…). Nous vous présentons les options adaptées lors de la visite.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Dans quel secteur intervenez-vous ?<i aria-hidden="true"></i></button><div class="a"><div><p>L'entreprise est basée à Marmagne, entre Bourges et Vierzon. Indiquez votre commune lors de votre appel ou dans le formulaire pour vérifier le déplacement.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Quels sont les délais d'intervention ?<i aria-hidden="true"></i></button><div class="a"><div><p>Les délais dépendent de la saison et du type de travaux. Ils vous sont indiqués lors de la prise de contact et précisés sur le devis.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec hor" id="horaires">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Disponibilités &amp; accès</span>
+      <h2 class="h2">Nous trouver <em>à Marmagne</em></h2>
+    </div>
+    <div class="hor-g">
+      <div class="panel rv">
+        <h3>Disponibilités</h3>
+        <p class="muted">Horaires communiqués sur demande.</p>
+        <ul class="days" id="days">
+          <li data-day="1"><span>Lundi</span><span>Sur rendez-vous</span></li>
+          <li data-day="2"><span>Mardi</span><span>Sur rendez-vous</span></li>
+          <li data-day="3"><span>Mercredi</span><span>Sur rendez-vous</span></li>
+          <li data-day="4"><span>Jeudi</span><span>Sur rendez-vous</span></li>
+          <li data-day="5"><span>Vendredi</span><span>Sur rendez-vous</span></li>
+          <li data-day="6"><span>Samedi</span><span>Sur rendez-vous</span></li>
+          <li data-day="0"><span>Dimanche</span><span>Sur rendez-vous</span></li>
+        </ul>
+      </div>
+      <div class="panel rv d1">
+        <h3>Adresse</h3>
+        <p class="p-addr">9 rue des Marais, 18500 Marmagne</p>
+        <p class="muted">Entre Bourges et Vierzon, dans le Cher.</p>
+        <div class="map" aria-hidden="true">
+          <svg viewBox="0 0 420 200">
+            <rect width="420" height="200" fill="#e3edd5"/>
+            <path d="M0 140c70-20 130 10 200-10s140-40 220-20" fill="none" stroke="#cfe3e8" stroke-width="16" stroke-linecap="round"/>
+            <path d="M0 80c100 10 200 40 420 20" fill="none" stroke="#f5f1e4" stroke-width="8" stroke-linecap="round"/>
+            <g fill="#9cbf7a"><circle cx="40" cy="40" r="12"/><circle cx="58" cy="34" r="14"/><circle cx="350" cy="160" r="12"/><circle cx="370" cy="166" r="14"/><circle cx="120" cy="170" r="10"/><circle cx="300" cy="40" r="12"/></g>
+            <g font-family="Work Sans, sans-serif" font-size="13" font-weight="600" fill="#46543f"><text x="18" y="112">← Vierzon</text><text x="336" y="72">Bourges →</text></g>
+            <path d="M208 50c-16 0-26 12-26 25 0 20 26 42 26 42s26-22 26-42c0-13-10-25-26-25z" fill="#355e3b"/>
+            <circle cx="208" cy="76" r="9" fill="#f5f1e4"/>
+            <text x="208" y="140" text-anchor="middle" font-family="Lora, serif" font-style="italic" font-size="17" fill="#1f2a20">Marmagne</text>
+          </svg>
+        </div>
+        <div class="p-btns">
+          <a class="btn btn-v" href="https://www.google.com/maps/search/?api=1&amp;query=9%20rue%20des%20Marais%2018500%20Marmagne" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>Itinéraire</a>
+          <a class="btn btn-l" href="tel:+33248268555">Appeler</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="head-c rv">
+      <span class="eyebrow">Contact</span>
+      <h2 class="h2">Parlons de <em>votre chauffage</em></h2>
+      <p class="intro">Un appel ou quelques lignes suffisent pour démarrer : réponse et devis sur mesure.</p>
+    </div>
+    <div class="contact-g">
+      <aside class="c-info rv">
+        <h3>Desabres Energies</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#9cbf7a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><a href="tel:+33248268555">02 48 26 85 55</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#9cbf7a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><a href="mailto:patrick.desabres0124@orange.fr">patrick.desabres0124@orange.fr</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#9cbf7a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>9 rue des Marais<br>18500 Marmagne</span></li>
+        </ul>
+        <a class="btn btn-c" href="tel:+33248268555">Appeler maintenant</a>
+        <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><path d="M30 170c-10-80 40-150 140-150-4 90-54 150-140 150z" fill="#9cbf7a"/><path d="M30 170c40-50 80-100 130-140" stroke="#f5f1e4" stroke-width="5" fill="none"/></svg>
+      </aside>
+      <form id="form" class="rv d1" novalidate>
+        <div class="f-row">
+          <div class="field"><label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Votre nom"></div>
+          <div class="field"><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 00 00 00 00"></div>
+        </div>
+        <div class="f-row">
+          <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="vous@exemple.fr"></div>
+          <div class="field"><label for="commune">Commune</label><input id="commune" placeholder="Ex. Mehun-sur-Yèvre"></div>
+        </div>
+        <div class="field"><label for="type">Votre projet</label>
+          <select id="type"><option>Pompe à chaleur</option><option>Chaudière gaz</option><option>Chaudière fioul</option><option>Radiateurs / chaudière électrique</option><option>Entretien ou dépannage</option><option>Autre</option></select></div>
+        <div class="field"><label for="message">Message</label><textarea id="message" placeholder="Surface du logement, chauffage actuel, votre projet..."></textarea></div>
+        <label class="chk"><input type="checkbox"> J'accepte d'être recontacté au sujet de ma demande.</label>
+        <button class="btn btn-v" type="submit">Envoyer ma demande</button>
+        <p id="msg" role="status">Maquette de démonstration – ce formulaire sera actif sur le site final.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <svg class="wave-top" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c240-40 480-40 720 0s480 30 720-10v30H0z" fill="#1f2a20"/></svg>
+  <div class="wrap">
+    <div class="f-g">
+      <div class="f-logo">
+        <b>Desabres <i>Energies</i></b>
+        <p>Chauffagiste à Marmagne (18500) : chaudières gaz et fioul, radiateurs et chaudières électriques, pompes à chaleur. Référencé QualiPAC (RGE).</p>
+      </div>
+      <div><h4>Services</h4><ul><li><a href="#services">Pompe à chaleur</a></li><li><a href="#services">Chaudière gaz</a></li><li><a href="#services">Chaudière fioul</a></li><li><a href="#services">Chauffage électrique</a></li></ul></div>
+      <div><h4>Le site</h4><ul><li><a href="#atouts">Atouts</a></li><li><a href="#apropos">À propos</a></li><li><a href="#equipements">Équipements</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Coordonnées</h4><ul><li>9 rue des Marais, 18500 Marmagne</li><li><a href="tel:+33248268555">02 48 26 85 55</a></li><li><a href="mailto:patrick.desabres0124@orange.fr">patrick.desabres0124@orange.fr</a></li><li>Entre Bourges et Vierzon</li></ul></div>
+    </div>
+    <div class="f-bot"><span>© 2026 Desabres Energies · Chauffagiste à Marmagne</span><a href="#accueil">Retour en haut ↑</a></div>
+  </div>
+</footer>
+<div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+
+<a class="fab" href="tel:+33248268555" aria-label="Appeler Desabres Energies au 02 48 26 85 55"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>
+
+<script>
+(function(){
+  var body=document.body, burger=document.querySelector('.burger'), menu=document.getElementById('menu');
+  function setMenu(o){body.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');}
+  burger.addEventListener('click',function(){setMenu(!body.classList.contains('menu-open'));});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+  var nav=document.querySelector('.nav');
+  function sc(){nav.classList.toggle('scrolled',scrollY>20);}
+  addEventListener('scroll',sc,{passive:true});sc();
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, els=document.querySelectorAll('.rv');
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});}
+  else{var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.1,rootMargin:'0px 0px -40px 0px'});els.forEach(function(e){io.observe(e);});}
+  document.querySelectorAll('.q button').forEach(function(b){b.addEventListener('click',function(){
+    var q=b.closest('.q'),o=!q.classList.contains('open');
+    document.querySelectorAll('.q.open').forEach(function(x){if(x!==q){x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false');}});
+    q.classList.toggle('open',o);b.setAttribute('aria-expanded',o);});});
+  var t=document.querySelector('#days li[data-day="'+new Date().getDay()+'"]'); if(t)t.classList.add('today');
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('msg').classList.add('show');});
+})();
+</script>
+</body>
+</html>

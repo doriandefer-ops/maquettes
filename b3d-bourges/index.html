@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B3D – plombier chauffagiste climatisation à Bourges</title>
+<meta name="description" content="B3D (SAS B3D), plombier chauffagiste à Bourges depuis 2015 : chaudière gaz ou fioul, pompe à chaleur, climatisation, chauffe-eau thermodynamique et plomberie. 90 rue des Frères Michelin, 18000 Bourges. Devis sur demande.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --acier:#2b3036;
+  --beton:#e4e5e2;
+  --blanc:#fafaf8;
+  --jaune:#ffb400;
+  --jaune-txt:#8a6100;
+  --eau:#1d6fb8;
+  --chaud:#d9452b;
+  --acier-2:#363c43;
+  --acier-3:#1f2327;
+  --gris:#5d636b;
+  --trait:#c9cbc6;
+  --cond:"Oswald", "Arial Narrow", Impact, sans-serif;
+  --sans:"Nunito Sans", "Segoe UI", Arial, sans-serif;
+  --max:1240px;
+  --nav-h:72px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 10px)}
+body{margin:0;background:var(--blanc);color:var(--acier);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--cond);font-weight:600;text-transform:uppercase;margin:0;line-height:1.02;letter-spacing:.01em}
+p{margin:0 0 1em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px;position:relative}
+.skip{position:absolute;left:-999px;top:8px;background:var(--jaune);color:var(--acier);padding:8px 14px;z-index:300;font-weight:800}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:2px}
+
+/* ---------- communs ---------- */
+.ref{display:inline-flex;align-items:center;gap:10px;font-family:var(--cond);font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--jaune-txt)}
+.ref b{display:inline-grid;place-items:center;min-width:38px;height:26px;padding:0 6px;background:var(--acier);color:var(--jaune);font-weight:600;letter-spacing:.06em;font-size:.85rem}
+.sombre .ref{color:var(--jaune)}
+.sombre .ref b{background:var(--jaune);color:var(--acier)}
+.sec{padding:110px 0;position:relative}
+.sec-head{max-width:760px;margin-bottom:56px}
+.sec-head h2{font-size:clamp(2.3rem,5vw,3.9rem);margin:16px 0 18px}
+.sec-head h2 span{color:var(--jaune-txt)}
+.sombre .sec-head h2 span{color:var(--jaune)}
+.sec-head p{color:var(--gris);font-size:1.06rem;margin:0}
+.sombre{background:var(--acier);color:var(--blanc)}
+.sombre .sec-head p{color:#b7bcc2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 28px;font-family:var(--cond);font-size:1rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:2px solid var(--acier);cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s,color .25s;position:relative}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-jaune{background:var(--jaune);color:var(--acier);border-color:var(--jaune);box-shadow:5px 5px 0 var(--acier-3)}
+.btn-jaune:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--acier-3)}
+.btn-ligne{background:transparent;color:var(--blanc);border-color:var(--blanc)}
+.btn-ligne:hover{background:var(--blanc);color:var(--acier)}
+.btn-acier{background:var(--acier);color:var(--blanc);box-shadow:5px 5px 0 var(--jaune)}
+.btn-acier:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--jaune)}
+.hachure{height:12px;background:repeating-linear-gradient(-45deg,var(--jaune) 0 14px,var(--acier) 14px 28px)}
+.vis{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f1f1ee,#9a9fa5 60%,#5d636b);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.vis::after{content:"";position:absolute;left:2px;right:2px;top:5px;height:2px;background:#4a4f55;transform:rotate(35deg)}
+.vis.tl{top:10px;left:10px}.vis.tr{top:10px;right:10px}.vis.bl{bottom:10px;left:10px}.vis.br{bottom:10px;right:10px}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:100;background:rgba(43,48,54,.96);border-bottom:3px solid var(--jaune);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--blanc)}
+.logo-plaque{display:grid;place-items:center;width:58px;height:40px;background:var(--jaune);color:var(--acier);font-family:var(--cond);font-weight:700;font-size:1.5rem;letter-spacing:.02em;position:relative;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.logo-txt{font-family:var(--cond);text-transform:uppercase;line-height:1.1;font-size:.78rem;letter-spacing:.18em;color:#c4c8cc}
+.logo-txt b{display:block;color:var(--blanc);font-weight:500;font-size:.95rem;letter-spacing:.14em}
+.menu{display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0}
+.menu a{display:block;text-decoration:none;color:var(--blanc);font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em;font-size:.88rem;padding:10px 14px;transition:background .2s,color .2s}
+.menu a:hover{background:var(--acier-2);color:var(--jaune)}
+.menu .btn{padding:10px 18px;font-size:.88rem;box-shadow:none;margin-left:8px}
+.menu .btn:hover{background:var(--blanc);color:var(--acier);border-color:var(--blanc);transform:none}
+.burger{display:none;width:50px;height:46px;border:2px solid var(--jaune);background:transparent;cursor:pointer;position:relative;color:var(--jaune)}
+.burger span{position:absolute;left:11px;right:11px;height:3px;background:currentColor;transition:transform .3s,opacity .3s,top .3s}
+.burger span:nth-child(1){top:12px}.burger span:nth-child(2){top:19px}.burger span:nth-child(3){top:26px}
+.burger[aria-expanded="true"] span:nth-child(1){top:19px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){top:19px;transform:rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:calc(var(--nav-h) + 60px) 0 100px;background:
+  radial-gradient(ellipse 55% 45% at 50% 50%,rgba(43,48,54,.0),rgba(31,35,39,.55) 100%),
+  linear-gradient(180deg,#2f353b,var(--acier-3));color:var(--blanc);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(250,250,248,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(250,250,248,.045) 1px,transparent 1px);background-size:40px 40px}
+.schema{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.schema-m{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.flux{stroke-dasharray:10 18;animation:flux 1.6s linear infinite}
+.flux.lent{animation-duration:2.6s}
+.flux.inv{animation-direction:reverse}
+@keyframes flux{to{stroke-dashoffset:-56}}
+.hero-c{position:relative;z-index:2;max-width:980px;padding:0 24px}
+.hero-c::before{content:"";position:absolute;inset:-60px -40px;background:radial-gradient(ellipse at center,rgba(31,35,39,.92) 35%,rgba(31,35,39,0) 72%);z-index:-1}
+.hero-ref{display:inline-flex;gap:0;align-items:stretch;font-family:var(--cond);text-transform:uppercase;letter-spacing:.2em;font-size:.85rem;margin-bottom:26px;border:2px solid var(--jaune)}
+.hero-ref span{padding:7px 14px}
+.hero-ref span:first-child{background:var(--jaune);color:var(--acier);font-weight:600}
+.hero h1{font-size:clamp(7rem,26vw,19rem);font-weight:700;line-height:.82;letter-spacing:-.01em;color:var(--blanc);position:relative;display:inline-block}
+.hero h1 .d3{color:var(--jaune)}
+.hero-sous{font-family:var(--cond);text-transform:uppercase;font-size:clamp(1.25rem,2.6vw,1.9rem);letter-spacing:.06em;margin:34px auto 14px;font-weight:400;line-height:1.25}
+.hero-sous em{font-style:normal;color:var(--jaune)}
+.hero-p{max-width:620px;margin:0 auto 38px;color:#c7ccd1;font-size:1.08rem}
+.hero-btns{display:flex;justify-content:center;flex-wrap:wrap;gap:18px}
+.hero-legende{position:absolute;z-index:2;left:32px;bottom:30px;display:flex;gap:22px;font-family:var(--cond);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#aab0b6}
+.hero-legende i{display:inline-block;width:26px;height:4px;vertical-align:middle;margin-right:8px}
+.mano-hero{position:absolute;z-index:2;right:34px;bottom:26px;width:120px}
+
+/* manomètre */
+.aiguille{transform-origin:60px 60px;animation:aiguille 5s ease-in-out infinite}
+@keyframes aiguille{0%,100%{transform:rotate(-38deg)}35%{transform:rotate(22deg)}55%{transform:rotate(12deg)}75%{transform:rotate(30deg)}}
+
+/* ---------- tuyauterie entre sections ---------- */
+.conduite{height:64px;position:relative;overflow:hidden;background:var(--beton)}
+.conduite svg{position:absolute;left:0;top:0;width:100%;height:64px}
+.conduite.sur-blanc{background:var(--blanc)}
+.conduite.sur-acier{background:var(--acier)}
+
+/* ---------- bandeau confiance ---------- */
+.confiance{background:var(--jaune);color:var(--acier)}
+.confiance ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.confiance li{display:flex;align-items:center;gap:14px;padding:24px 22px;border-left:2px solid rgba(43,48,54,.25)}
+.confiance li:first-child{border-left:0}
+.confiance svg{width:40px;height:40px;flex:none}
+.confiance b{display:block;font-family:var(--cond);text-transform:uppercase;font-size:1.15rem;font-weight:600;letter-spacing:.04em;line-height:1.1}
+.confiance small{display:block;font-size:.85rem;font-weight:700;opacity:.8;line-height:1.3}
+
+/* ---------- services ---------- */
+.services{background:var(--beton)}
+.grid-serv{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.serv{position:relative;background:var(--blanc);border:2px solid var(--acier);padding:40px 32px 34px;transition:transform .25s,box-shadow .25s}
+.serv:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--acier)}
+.serv .plaque{position:absolute;top:-2px;right:-2px;background:var(--acier);color:var(--jaune);font-family:var(--cond);font-size:.85rem;letter-spacing:.14em;padding:6px 12px}
+.serv-ico{width:72px;height:72px;margin-bottom:22px}
+.serv h3{font-size:1.55rem;margin-bottom:10px}
+.serv p{color:var(--gris);margin:0;font-size:.96rem}
+.serv .ligne{display:block;height:4px;width:54px;margin:16px 0 0;background:linear-gradient(90deg,var(--chaud) 50%,var(--eau) 50%);transition:width .3s}
+.serv:hover .ligne{width:100%}
+.serv-cta{background:var(--acier);color:var(--blanc);border-color:var(--acier);display:flex;flex-direction:column;justify-content:space-between}
+.serv-cta h3{color:var(--jaune)}
+.serv-cta p{color:#c7ccd1;margin-bottom:24px}
+.serv-cta:hover{box-shadow:8px 8px 0 var(--jaune)}
+
+/* ---------- pourquoi ---------- */
+.pourquoi .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.atouts{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#4a5058;border:2px solid #4a5058}
+.atout{background:var(--acier);padding:32px 28px;position:relative;transition:background .25s}
+.atout:hover{background:var(--acier-2)}
+.atout svg{width:48px;height:48px;margin-bottom:16px}
+.atout h3{font-size:1.3rem;color:var(--blanc);margin-bottom:8px}
+.atout p{color:#b7bcc2;font-size:.93rem;margin:0}
+.tableau-bord{position:relative;background:linear-gradient(160deg,#3a4047,#24282d);border:2px solid #4a5058;padding:40px 36px 34px}
+.tableau-bord .mano{width:220px;margin:0 auto 26px}
+.jauges{display:grid;gap:16px}
+.jauge{font-family:var(--cond);text-transform:uppercase;letter-spacing:.12em;font-size:.85rem;color:#c7ccd1}
+.jauge div{height:10px;background:#1f2327;margin-top:6px;position:relative;overflow:hidden}
+.jauge div i{position:absolute;inset:0 auto 0 0;width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.vu .jauge div i{width:var(--w)}
+
+/* ---------- étapes ---------- */
+.etapes{background:var(--blanc)}
+.etapes ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.etapes ol::before{content:"";position:absolute;left:0;right:0;top:44px;height:10px;background:linear-gradient(180deg,#9a9fa5,#e4e5e2 45%,#7d838a);border-top:1px solid #6d737a;border-bottom:1px solid #6d737a}
+.etape{position:relative;padding:0 22px}
+.etape-plaque{position:relative;width:96px;height:96px;background:var(--jaune);border:3px solid var(--acier);display:grid;place-items:center;font-family:var(--cond);font-weight:700;font-size:2.6rem;color:var(--acier);margin-bottom:26px;box-shadow:5px 5px 0 var(--acier)}
+.etape-plaque .vis{width:9px;height:9px}
+.etape-plaque .vis.tl,.etape-plaque .vis.tr{top:6px}.etape-plaque .vis.bl,.etape-plaque .vis.br{bottom:6px}
+.etape-plaque .vis.tl,.etape-plaque .vis.bl{left:6px}.etape-plaque .vis.tr,.etape-plaque .vis.br{right:6px}
+.etape h3{font-size:1.4rem;margin-bottom:8px}
+.etape p{color:var(--gris);font-size:.95rem;margin:0}
+
+/* ---------- à propos ---------- */
+.apropos{background:var(--beton)}
+.apropos .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.apropos p{color:#40464d}
+.apropos p.lead{font-size:1.25rem;font-weight:700;color:var(--acier)}
+.fiche{background:var(--blanc);border:2px solid var(--acier);position:relative;padding:34px 34px 28px;box-shadow:10px 10px 0 var(--acier)}
+.fiche h3{font-size:1.1rem;letter-spacing:.2em;padding-bottom:14px;border-bottom:2px solid var(--acier);margin-bottom:6px;display:flex;justify-content:space-between}
+.fiche h3 span{color:var(--jaune-txt)}
+.fiche dl{margin:0;display:grid;grid-template-columns:auto 1fr}
+.fiche dt,.fiche dd{padding:12px 0;border-bottom:1px dashed var(--trait);margin:0}
+.fiche dt{font-family:var(--cond);text-transform:uppercase;letter-spacing:.12em;font-size:.82rem;color:var(--gris);padding-right:20px}
+.fiche dd{font-weight:700;text-align:right}
+.fiche .tampon{margin-top:22px;display:inline-block;font-family:var(--cond);text-transform:uppercase;letter-spacing:.2em;font-size:.85rem;border:2px solid var(--eau);color:var(--eau);padding:6px 14px;transform:rotate(-3deg)}
+
+/* ---------- équipements ---------- */
+.equip{background:var(--blanc)}
+.equip-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-bottom:46px}
+.equip-carte{background:var(--beton);border:2px solid var(--acier);padding:20px 16px 18px;text-align:center;transition:transform .25s,background .25s}
+.equip-carte:hover{transform:translateY(-6px);background:#fff}
+.equip-carte svg{width:100%;height:auto;max-width:150px;margin:0 auto 14px}
+.equip-carte h3{font-size:1.05rem;letter-spacing:.06em}
+.equip-carte small{display:block;font-family:var(--cond);color:var(--jaune-txt);letter-spacing:.18em;font-size:.78rem;margin-top:4px}
+.table-wrap{overflow-x:auto;border:2px solid var(--acier)}
+table{width:100%;border-collapse:collapse;min-width:640px;background:var(--blanc)}
+th,td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--trait);font-size:.96rem}
+th{background:var(--acier);color:var(--blanc);font-family:var(--cond);font-weight:500;text-transform:uppercase;letter-spacing:.14em;font-size:.85rem}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:#fff6dc}
+td:first-child{font-weight:800}
+td .pastille{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+td.devis{font-family:var(--cond);text-transform:uppercase;letter-spacing:.12em;color:var(--jaune-txt);font-weight:600}
+
+/* ---------- avis ---------- */
+.avis{background:var(--acier)}
+.avis-box{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center;background:var(--acier-2);border:2px solid #4a5058;padding:46px 46px;position:relative}
+.avis-box>svg{width:110px;height:110px}
+.avis-box h2{font-size:clamp(1.8rem,3.4vw,2.6rem);color:var(--blanc);margin-bottom:10px}
+.avis-box p{color:#c7ccd1;margin:0}
+
+/* ---------- FAQ ---------- */
+.faq{background:var(--beton)}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+.q{background:var(--blanc);border:2px solid var(--acier);margin-bottom:14px;transition:box-shadow .25s}
+.q.open{box-shadow:6px 6px 0 var(--jaune)}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;background:none;border:0;padding:20px 22px;font-family:var(--cond);font-weight:500;font-size:1.15rem;text-transform:uppercase;letter-spacing:.04em;color:var(--acier);cursor:pointer;line-height:1.25}
+.q button .robinet{flex:none;width:34px;height:34px;transition:transform .35s}
+.q.open button .robinet{transform:rotate(90deg)}
+.q .rep{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.q .rep>div{overflow:hidden}
+.q .rep p{padding:0 22px 22px;margin:0;color:#4a5058}
+.q.open .rep{grid-template-rows:1fr}
+
+/* ---------- horaires / adresse ---------- */
+.infos{background:var(--blanc)}
+.infos .wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.panneau{border:2px solid var(--acier);position:relative;padding:40px 36px 36px;background:var(--blanc)}
+.panneau h3{font-size:1.7rem;margin:12px 0 6px}
+.panneau .sub{color:var(--gris);margin-bottom:22px}
+.jours{list-style:none;margin:0;padding:0;border-top:2px solid var(--acier)}
+.jours li{display:flex;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--trait);font-weight:700}
+.jours li span:last-child{font-weight:400;color:var(--gris)}
+.jours li.auj{background:var(--jaune);border-bottom-color:var(--acier)}
+.jours li.auj span:last-child{color:var(--acier);font-weight:700}
+.jours li.auj span:first-child::before{content:"▶ ";font-size:.8em}
+.adresse{font-family:var(--cond);text-transform:uppercase;font-size:1.6rem;letter-spacing:.04em;line-height:1.2;margin:10px 0 22px}
+.adresse small{display:block;font-family:var(--sans);text-transform:none;font-size:.95rem;letter-spacing:0;color:var(--gris);margin-top:8px}
+.plan{border:2px solid var(--acier);margin-bottom:24px;background:var(--beton)}
+.plan svg{width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:16px}
+
+/* ---------- contact ---------- */
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.contact-mail{display:block;margin-top:30px;font-family:var(--cond);font-size:clamp(1.2rem,2.2vw,1.6rem);color:var(--jaune);text-decoration:none;border-bottom:2px solid var(--jaune);padding-bottom:6px;word-break:break-all}
+.contact-mail:hover{color:var(--blanc);border-color:var(--blanc)}
+.form{background:var(--blanc);color:var(--acier);padding:42px 38px;position:relative;border-top:10px solid var(--jaune)}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.champ{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.champ label{font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em;font-size:.82rem;font-weight:500}
+.champ input,.champ select,.champ textarea{border:2px solid var(--acier);background:var(--blanc);padding:13px 14px;font-family:var(--sans);font-size:1rem;color:var(--acier);border-radius:0;width:100%}
+.champ textarea{min-height:120px;resize:vertical}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-color:var(--eau);box-shadow:4px 4px 0 var(--jaune)}
+.form .btn{width:100%}
+.form-msg{display:none;margin-top:18px;padding:14px 16px;background:var(--jaune);color:var(--acier);font-weight:800;border:2px solid var(--acier)}
+.form-msg.show{display:block}
+
+/* ---------- footer ---------- */
+footer{background:var(--acier-3);color:#b7bcc2}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:44px;padding:70px 0 50px}
+.foot h4{color:var(--jaune);font-size:1rem;letter-spacing:.18em;margin-bottom:16px;font-weight:500}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:.94rem}
+.foot a{text-decoration:none;color:#b7bcc2}
+.foot a:hover{color:var(--jaune)}
+.foot p{font-size:.94rem}
+.foot-bas{border-top:1px solid #3a4047;padding:20px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.82rem;color:#868c93}
+.demo{background:#15181b;color:#8a9097;text-align:center;font-size:.78rem;padding:11px 16px;letter-spacing:.03em}
+
+/* révélations */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.vu{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .flux,.aiguille{animation:none}
+  .jauge div i{transition:none}
+  *{transition-duration:.01ms!important}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .equip-grid{grid-template-columns:repeat(3,1fr)}
+  .foot{grid-template-columns:1fr 1fr}
+  .confiance ul{grid-template-columns:repeat(2,1fr)}
+  .confiance li:nth-child(3){border-left:0}
+  .confiance li:nth-child(n+3){border-top:2px solid rgba(43,48,54,.25)}
+}
+@media (max-width:980px){
+  .menu{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--acier);border-bottom:3px solid var(--jaune);padding:8px 20px 22px;transform:translateY(-10px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
+  .menu.open{opacity:1;transform:none;visibility:visible}
+  .menu li{border-bottom:1px solid #4a5058}
+  .menu li:last-child{border:0;padding-top:16px}
+  .menu a{padding:15px 4px;font-size:1rem}
+  .menu .btn{margin:0;display:flex}
+  .burger{display:block}
+  .grid-serv{grid-template-columns:repeat(2,1fr)}
+  .pourquoi .wrap,.apropos .wrap,.faq .wrap,.infos .wrap,.contact .wrap{grid-template-columns:1fr;gap:48px}
+  .etapes ol{grid-template-columns:repeat(2,1fr);row-gap:50px}
+  .etapes ol::before{display:none}
+  .avis-box{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .mano-hero{display:none}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .sec{padding:80px 0}
+  .sec-head{margin-bottom:40px}
+  .hero{min-height:auto;padding:calc(var(--nav-h) + 50px) 0 110px}
+  .hero-sous{margin-top:26px}
+  .schema{display:none}
+  .schema-m{display:block}
+  .hero-c{padding:0 34px}
+  .equip-carte:last-child{grid-column:1/-1}
+  .table-wrap{border:0;overflow:visible}
+  table{min-width:0;background:transparent}
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tbody tr{border:2px solid var(--acier);background:var(--blanc);margin-bottom:12px}
+  td{display:flex;justify-content:flex-start;align-items:center;gap:0 6px;padding:10px 14px;text-align:right}
+  td .pastille{flex:none;margin-right:2px}
+  .infos .btns .btn{flex:1 1 100%}
+  td::before{margin-right:auto;padding-right:14px;content:attr(data-l);font-family:var(--cond);text-transform:uppercase;letter-spacing:.12em;font-size:.76rem;color:var(--gris);text-align:left;flex:none}
+  td:first-child{background:var(--acier);color:var(--blanc);justify-content:flex-start;text-align:left}
+  td:first-child::before{display:none}
+  td:last-child{border-bottom:0}
+  .hero-btns .btn{flex:1 1 100%}
+  .hero-legende{left:20px;right:20px;bottom:22px;justify-content:center;flex-wrap:wrap;gap:10px 18px}
+  .grid-serv{grid-template-columns:1fr}
+  .confiance ul{grid-template-columns:1fr}
+  .confiance li{border-left:0!important;border-top:2px solid rgba(43,48,54,.25)}
+  .confiance li:first-child{border-top:0}
+  .atouts{grid-template-columns:1fr}
+  .tableau-bord{padding:32px 20px}
+  .etapes ol{grid-template-columns:1fr}
+  .equip-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .panneau,.form{padding:32px 20px}
+  .form .row{grid-template-columns:1fr;gap:0}
+  .avis-box{padding:36px 22px}
+  .fiche{padding:28px 20px 24px;box-shadow:6px 6px 0 var(--acier)}
+  .fiche dl{grid-template-columns:1fr}
+  .fiche dt{padding-bottom:0;border-bottom:0}
+  .fiche dd{text-align:left;padding-top:2px}
+  .foot{grid-template-columns:1fr;gap:32px}
+  .adresse{font-size:1.35rem}
+  .q button{font-size:1.02rem;padding:18px 16px}
+  .q .rep p{padding:0 16px 18px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14"/><path d="m3 6 9 7 9-7"/></g></symbol>
+    <symbol id="i-devis" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2.5h9l4 4v15H6z"/><path d="M14.5 2.5v4.5H19M9 12h7M9 16h5"/></g></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5 21.5 12 12 21.5 2.5 12z"/><path d="M9 14.5V12h6M13 9.5l2.5 2.5-2.5 2.5"/></g></symbol>
+    <symbol id="i-robinet" viewBox="0 0 34 34"><g fill="none" stroke="#2b3036" stroke-width="2.4"><circle cx="17" cy="17" r="13" fill="#ffb400"/><path d="M17 8v18M8 17h18"/></g><circle cx="17" cy="17" r="3" fill="#2b3036"/></symbol>
+    <symbol id="mano" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="56" fill="#9aa0a6"/><circle cx="60" cy="60" r="52" fill="#d7d9d5" stroke="#2b3036" stroke-width="2"/>
+      <circle cx="60" cy="60" r="46" fill="#fafaf8"/>
+      <path d="M24.6 81.4A40 40 0 0 1 40 25.4" stroke="#1d6fb8" stroke-width="6" fill="none"/>
+      <path d="M40 25.4A40 40 0 0 1 80 25.4" stroke="#ffb400" stroke-width="6" fill="none"/>
+      <path d="M80 25.4A40 40 0 0 1 95.4 81.4" stroke="#d9452b" stroke-width="6" fill="none"/>
+      <g stroke="#2b3036" stroke-width="1.6"><path d="M60 22v8M33.1 33.1l5.7 5.7M86.9 33.1l-5.7 5.7M22 60h8M98 60h-8M27 81l7-4M93 81l-7-4"/></g>
+      <text x="60" y="80" text-anchor="middle" font-family="Oswald, sans-serif" font-size="9" fill="#2b3036" letter-spacing="1">BAR</text>
+      <text x="36" y="72" text-anchor="middle" font-family="Oswald, sans-serif" font-size="7" fill="#2b3036">0</text>
+      <text x="60" y="40" text-anchor="middle" font-family="Oswald, sans-serif" font-size="7" fill="#2b3036">2</text>
+      <text x="84" y="72" text-anchor="middle" font-family="Oswald, sans-serif" font-size="7" fill="#2b3036">4</text>
+      <g class="aiguille"><path d="M60 60 58 62 60 24 62 62z" fill="#d9452b"/></g>
+      <circle cx="60" cy="60" r="5" fill="#2b3036"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#accueil" class="logo" aria-label="B3D, retour à l'accueil"><span class="logo-plaque">B3D</span><span class="logo-txt"><b>Plomberie · Chauffage</b>Climatisation · Bourges</span></a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#methode">Méthode</a></li>
+      <li><a href="#equipements">Équipements</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#infos">Accès</a></li>
+      <li><a class="btn btn-jaune" href="#contact">Devis</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="contenu">
+<!-- ================= HERO ================= -->
+<section class="hero" id="accueil">
+  <svg class="schema" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none">
+    <!-- tuyaux (fond) -->
+    <g stroke="#454c54" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-20 210H300V90h420"/><path d="M-20 260H250v560h260"/>
+      <path d="M1460 180H1210v650H1010"/><path d="M1460 240h-180v300h200"/>
+      <path d="M720 90h220v-120"/><path d="M510 820h-0v120"/>
+    </g>
+    <!-- chaud -->
+    <g stroke="#d9452b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+      <path class="flux" d="M-20 210H300V90h420"/>
+      <path class="flux" d="M1460 180H1210v650H1010"/>
+      <path class="flux lent" d="M720 90h220v-120"/>
+    </g>
+    <!-- froid -->
+    <g stroke="#1d6fb8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".95">
+      <path class="flux inv" d="M-20 260H250v560h260"/>
+      <path class="flux inv" d="M1460 240h-180v300h200"/>
+      <path class="flux lent inv" d="M510 820v120"/>
+    </g>
+    <!-- raccords / vannes -->
+    <g fill="#5d636b" stroke="#2b3036" stroke-width="2">
+      <rect x="286" y="194" width="28" height="32" rx="3"/><rect x="284" y="76" width="32" height="28" rx="3"/>
+      <rect x="236" y="244" width="28" height="32" rx="3"/><rect x="234" y="804" width="32" height="32" rx="3"/>
+      <rect x="1194" y="164" width="32" height="32" rx="3"/><rect x="1194" y="814" width="32" height="32" rx="3"/>
+      <rect x="1264" y="224" width="32" height="32" rx="3"/><rect x="1264" y="524" width="32" height="32" rx="3"/>
+    </g>
+    <!-- vannes papillon -->
+    <g stroke="#2b3036" stroke-width="2">
+      <g transform="translate(500 90)"><path d="M-16-14v28l32-28v28z" fill="#ffb400"/><path d="M0 0v-26M-12-26h24" stroke="#ffb400" stroke-width="4"/></g>
+      <g transform="translate(250 520)"><path d="M-14-16h28l-28 32h28z" fill="#ffb400"/><path d="M0 0h-26M-26-12v24" stroke="#ffb400" stroke-width="4"/></g>
+      <g transform="translate(1210 450)"><path d="M-14-16h28l-28 32h28z" fill="#ffb400"/><path d="M0 0h26M26-12v24" stroke="#ffb400" stroke-width="4"/></g>
+      <g transform="translate(1360 240)"><path d="M-16-14v28l32-28v28z" fill="#ffb400"/></g>
+    </g>
+    <!-- chaudière stylisée gauche -->
+    <g transform="translate(70 380)" stroke="#5d636b" stroke-width="3">
+      <rect x="0" y="0" width="120" height="180" rx="6" fill="#30363c"/>
+      <rect x="18" y="20" width="84" height="30" fill="#262b30"/>
+      <circle cx="34" cy="35" r="6" stroke="#ffb400"/><circle cx="56" cy="35" r="6"/>
+      <path d="M60 100c14 14 20 24 20 34a20 20 0 0 1-40 0c0-10 6-16 12-22 2 6 4 9 8 10-4-8 0-14 0-22z" fill="#d9452b" stroke="none" opacity=".75"/>
+      <path d="M30 180v36M90 180v36"/>
+    </g>
+    <!-- PAC droite -->
+    <g transform="translate(1250 580)" stroke="#5d636b" stroke-width="3">
+      <rect x="0" y="0" width="200" height="130" rx="6" fill="#30363c"/>
+      <circle cx="70" cy="65" r="44"/><circle cx="70" cy="65" r="8" fill="#5d636b"/>
+      <path d="M70 21v88M26 65h88M39 34l62 62M101 34 39 96" stroke-width="2" opacity=".7"/>
+      <path d="M140 30h42M140 50h42M140 70h42M140 90h42" stroke-width="2"/>
+    </g>
+    <!-- radiateur haut droit -->
+        <!-- annotations -->
+    <g font-family="Oswald, sans-serif" font-size="14" letter-spacing="3" fill="#7c838b">
+      <text x="40" y="190">DÉPART CHAUFFAGE 60°</text>
+      <text x="40" y="296">RETOUR 40°</text>
+      <text x="1250" y="160">ECS · DÉPART</text>
+      <text x="1300" y="276">EAU FROIDE</text>
+      <text x="70" y="370">CHAUDIÈRE</text>
+      <text x="1300" y="570">PAC AIR-EAU</text>
+    </g>
+  </svg>
+
+  <svg class="schema-m" viewBox="0 0 390 820" preserveAspectRatio="none" aria-hidden="true" fill="none">
+    <g stroke="#454c54" stroke-width="12" stroke-linejoin="round"><path d="M-10 40H16v740h120"/><path d="M400 60h-26v700H254"/></g>
+    <path class="flux" d="M-10 40H16v740h120" stroke="#d9452b" stroke-width="3.5" stroke-linejoin="round"/>
+    <path class="flux inv" d="M400 60h-26v700H254" stroke="#1d6fb8" stroke-width="3.5" stroke-linejoin="round"/>
+    <g fill="#5d636b" stroke="#2b3036" stroke-width="1.5"><rect x="7" y="31" width="18" height="18" rx="2"/><rect x="7" y="771" width="18" height="18" rx="2"/><rect x="365" y="51" width="18" height="18" rx="2"/><rect x="365" y="751" width="18" height="18" rx="2"/></g>
+    <g stroke="#2b3036" stroke-width="1.5" fill="#ffb400"><path d="M6 380h20l-20 22h20z"/><path d="M364 420h20l-20 22h20z"/></g>
+  </svg>
+  <div class="hero-c">
+    <div class="hero-ref rv"><span>Réf. 18000</span><span>Bourges · depuis 2015</span></div>
+    <h1 class="rv d1">B<span class="d3">3</span>D</h1>
+    <p class="hero-sous rv d2">Plombier · chauffagiste · <em>climatisation</em> à Bourges</p>
+    <p class="hero-p rv d2">Chaudière gaz ou fioul, pompe à chaleur, climatisation, chauffe-eau thermodynamique et plomberie : un atelier installé à Bourges depuis 2015, qui travaille proprement, du raccord au réglage.</p>
+    <div class="hero-btns rv d3">
+      <a class="btn btn-jaune" href="mailto:tony-dasilva@orange.fr"><svg aria-hidden="true"><use href="#i-mail"/></svg>Écrire un email</a>
+      <a class="btn btn-ligne" href="#contact"><svg aria-hidden="true"><use href="#i-devis"/></svg>Demander un devis</a>
+    </div>
+  </div>
+  <div class="hero-legende" aria-hidden="true"><span><i style="background:#d9452b"></i>Circuit chaud</span><span><i style="background:#1d6fb8"></i>Circuit froid</span></div>
+  <svg class="mano-hero" viewBox="0 0 120 120" aria-hidden="true"><use href="#mano"/></svg>
+</section>
+<div class="hachure" aria-hidden="true"></div>
+
+<!-- ================= CONFIANCE ================= -->
+<section class="confiance" aria-label="Repères">
+  <ul>
+    <li class="rv"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#2b3036" stroke-width="2.4"><rect x="4" y="8" width="32" height="28"/><path d="M4 16h32M12 4v8M28 4v8"/><path d="M12 24h6v6h-6z" fill="#2b3036"/></g></svg><div><b>Depuis 2015</b><small>Installée à Bourges</small></div></li>
+    <li class="rv d1"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#2b3036" stroke-width="2.4"><path d="M20 37s-12-11-12-20a12 12 0 0 1 24 0c0 9-12 20-12 20z"/><circle cx="20" cy="17" r="4.5"/></g></svg><div><b>90 rue des Frères Michelin</b><small>18000 Bourges</small></div></li>
+    <li class="rv d2"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#2b3036" stroke-width="2.4"><path d="M8 20h24M20 8v24"/><circle cx="20" cy="20" r="15"/><path d="M14 8l-3-4M26 8l3-4"/></g></svg><div><b>Chaud &amp; froid</b><small>Chauffage et climatisation</small></div></li>
+    <li class="rv d3"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#2b3036" stroke-width="2.4"><path d="M9 3h16l7 7v27H9z"/><path d="M24 3v8h8M14 20h12M14 27h8"/></g></svg><div><b>Sur devis</b><small>Demande par email ou formulaire</small></div></li>
+  </ul>
+</section>
+
+<div class="conduite" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><g stroke-linecap="round"><path d="M0 22H1440" stroke="#9aa0a6" stroke-width="14"/><path d="M0 44H1440" stroke="#9aa0a6" stroke-width="14"/><path class="flux" d="M0 22H1440" stroke="#d9452b" stroke-width="4"/><path class="flux inv" d="M0 44H1440" stroke="#1d6fb8" stroke-width="4"/></g><g fill="#5d636b" stroke="#2b3036" stroke-width="1.5"><rect x="230" y="12" width="20" height="42" rx="2"/><rect x="720" y="12" width="20" height="42" rx="2"/><rect x="1180" y="12" width="20" height="42" rx="2"/></g></svg></div>
+
+<!-- ================= SERVICES ================= -->
+<section class="sec services" id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="ref"><b>01</b>Services</span>
+      <h2>Ce que l'atelier <span>installe</span> chez vous</h2>
+      <p>Cinq métiers complémentaires pour couvrir tout le circuit de la maison : production de chaleur, fraîcheur, eau chaude et réseau sanitaire.</p>
+    </div>
+    <div class="grid-serv">
+      <article class="serv rv"><span class="plaque">S-01</span>
+        <svg class="serv-ico" viewBox="0 0 72 72" aria-hidden="true"><g fill="none" stroke="#2b3036" stroke-width="2.6"><rect x="16" y="6" width="40" height="52"/><path d="M16 18h40"/><circle cx="24" cy="12" r="2" fill="#2b3036"/></g><path d="M36 26c7 8 10 13 10 18a10 10 0 0 1-20 0c0-5 3-8 6-11 1 3 2 5 4 5-2-4 0-8 0-12z" fill="#d9452b"/><path d="M26 58v10M46 58v10" stroke="#2b3036" stroke-width="2.6"/><path d="M26 66h-12M46 66h12" stroke="#d9452b" stroke-width="3"/></svg>
+        <h3>Chaudière gaz ou fioul</h3><p>Installation et remplacement de chaudières gaz ou fioul, raccordées à votre réseau de chauffage.</p><span class="ligne"></span></article>
+      <article class="serv rv d1"><span class="plaque">S-02</span>
+        <svg class="serv-ico" viewBox="0 0 72 72" aria-hidden="true"><g fill="none" stroke="#2b3036" stroke-width="2.6"><rect x="4" y="16" width="64" height="42"/><circle cx="28" cy="37" r="14"/><path d="M50 26h12M50 34h12M50 42h12M50 50h12"/><path d="M10 58v6M62 58v6"/></g><path d="M28 23v28M14 37h28" stroke="#1d6fb8" stroke-width="2.4"/><circle cx="28" cy="37" r="3.5" fill="#d9452b"/></svg>
+        <h3>Pompe à chaleur</h3><p>Pompes à chaleur pour chauffer le logement en captant les calories de l'air extérieur.</p><span class="ligne"></span></article>
+      <article class="serv rv d2"><span class="plaque">S-03</span>
+        <svg class="serv-ico" viewBox="0 0 72 72" aria-hidden="true"><g fill="none" stroke="#2b3036" stroke-width="2.6"><rect x="6" y="12" width="60" height="20" rx="3"/><path d="M12 26h48"/></g><g stroke="#1d6fb8" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M18 38c0 5-4 7-4 12M36 38c0 5-4 7-4 12M54 38c0 5-4 7-4 12"/><path d="M36 54v14M30 58l12 6M42 58l-12 6"/></g></svg>
+        <h3>Climatisation</h3><p>Systèmes de climatisation pour garder les pièces fraîches et confortables pendant l'été.</p><span class="ligne"></span></article>
+      <article class="serv rv"><span class="plaque">S-04</span>
+        <svg class="serv-ico" viewBox="0 0 72 72" aria-hidden="true"><g fill="none" stroke="#2b3036" stroke-width="2.6"><rect x="22" y="12" width="28" height="52" rx="14"/><rect x="26" y="4" width="20" height="8"/><path d="M30 64v6M42 64v6"/></g><path d="M36 30c5 6 7 9 7 12a7 7 0 0 1-14 0c0-3 3-6 7-12z" fill="#d9452b"/><path d="M8 24h14M50 48h14" stroke="#1d6fb8" stroke-width="3"/></svg>
+        <h3>Chauffe-eau thermodynamique</h3><p>Production d'eau chaude sanitaire économe, par ballon équipé d'une pompe à chaleur.</p><span class="ligne"></span></article>
+      <article class="serv rv d1"><span class="plaque">S-05</span>
+        <svg class="serv-ico" viewBox="0 0 72 72" aria-hidden="true"><g fill="none" stroke="#2b3036" stroke-width="2.6" stroke-linejoin="round"><path d="M6 20h26v14h18v32"/><path d="M6 32h14v14h18v20" stroke="#1d6fb8"/><rect x="28" y="14" width="10" height="12"/><path d="M33 14V6M27 6h12"/></g><circle cx="44" cy="64" r="0"/><path d="M58 18c4 5 6 8 6 10a6 6 0 0 1-12 0c0-2 2-5 6-10z" fill="#1d6fb8"/></svg>
+        <h3>Plomberie</h3><p>Réseaux d'eau, raccordements, sanitaires et réparations, avec des finitions nettes.</p><span class="ligne"></span></article>
+      <article class="serv serv-cta rv d2"><span class="plaque" style="background:var(--jaune);color:var(--acier)">Devis</span>
+        <div><h3>Un projet&nbsp;?</h3><p>Décrivez votre besoin par email ou via le formulaire : nous revenons vers vous avec un devis détaillé.</p></div>
+        <a class="btn btn-jaune" href="#contact"><svg aria-hidden="true"><use href="#i-devis"/></svg>Demander un devis</a></article>
+    </div>
+  </div>
+</section>
+
+<div class="conduite sur-acier" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0 0v10h1440V0z" fill="#e4e5e2"/><g stroke-linecap="round"><path d="M0 32H1440" stroke="#4a5058" stroke-width="18"/><path class="flux lent" d="M0 32H1440" stroke="#ffb400" stroke-width="4"/></g><g fill="#5d636b" stroke="#1f2327" stroke-width="1.5"><rect x="360" y="18" width="22" height="28" rx="2"/><rect x="1060" y="18" width="22" height="28" rx="2"/></g></svg></div>
+
+<!-- ================= POURQUOI ================= -->
+<section class="sec pourquoi sombre" id="pourquoi">
+  <div class="wrap">
+    <div>
+      <div class="sec-head rv">
+        <span class="ref"><b>02</b>Pourquoi B3D</span>
+        <h2>Un travail <span>propre</span>, réglé au plus juste</h2>
+        <p>Une installation de chauffage se juge sur la durée : pression stable, réglages corrects, raccords soignés. C'est notre façon de travailler.</p>
+      </div>
+      <div class="atouts">
+        <div class="atout rv"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#ffb400" stroke-width="2.6"><path d="M24 44s-15-13-15-25a15 15 0 0 1 30 0c0 12-15 25-15 25z"/><circle cx="24" cy="19" r="5"/></g></svg><h3>Une adresse à Bourges</h3><p>Une entreprise locale, installée rue des Frères Michelin depuis 2015.</p></div>
+        <div class="atout rv d1"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#ffb400" stroke-width="2.6"><path d="M6 18h14v12H6zM28 18h14v12H28z"/><path d="M20 24h8"/><path d="M13 18V8M35 30v10" stroke="#d9452b"/></g></svg><h3>Chaud et froid</h3><p>Chauffage, climatisation et eau chaude : un seul interlocuteur pour l'ensemble.</p></div>
+        <div class="atout rv d2"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#ffb400" stroke-width="2.6"><path d="M10 4h20l8 8v32H10z"/><path d="M29 4v9h9M16 24h16M16 32h10"/></g></svg><h3>Devis clair</h3><p>Chaque poste détaillé avant travaux, pour décider en connaissance de cause.</p></div>
+        <div class="atout rv d3"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#ffb400" stroke-width="2.6"><path d="M30 6a10 10 0 0 0-9 14L6 35l7 7 15-15a10 10 0 0 0 14-9l-6 2-4-4z"/></g></svg><h3>Soin du détail</h3><p>Raccords nets, essais d'étanchéité et chantier rendu propre.</p></div>
+      </div>
+    </div>
+    <div class="tableau-bord rv d1" aria-hidden="true">
+      <span class="vis tl"></span><span class="vis tr"></span><span class="vis bl"></span><span class="vis br"></span>
+      <svg class="mano" viewBox="0 0 120 120"><use href="#mano"/></svg>
+      <div class="jauges">
+        <div class="jauge">Étude du besoin<div><i style="--w:100%;background:#ffb400"></i></div></div>
+        <div class="jauge">Circuit chaud<div><i style="--w:82%;background:#d9452b"></i></div></div>
+        <div class="jauge">Circuit froid<div><i style="--w:64%;background:#1d6fb8"></i></div></div>
+        <div class="jauge">Réglage &amp; mise en service<div><i style="--w:92%;background:#fafaf8"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="conduite sur-blanc" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0 0v10h1440V0z" fill="#2b3036"/><g stroke-linecap="round"><path d="M0 26H1440" stroke="#b9bcb8" stroke-width="12"/><path d="M0 46H1440" stroke="#b9bcb8" stroke-width="12"/><path class="flux" d="M0 26H1440" stroke="#d9452b" stroke-width="3"/><path class="flux inv" d="M0 46H1440" stroke="#1d6fb8" stroke-width="3"/></g></svg></div>
+
+<!-- ================= ETAPES ================= -->
+<section class="sec etapes" id="methode">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="ref"><b>03</b>Méthode</span>
+      <h2>Quatre étapes, <span>dans l'ordre</span></h2>
+    </div>
+    <ol>
+      <li class="etape rv"><div class="etape-plaque"><span class="vis tl"></span><span class="vis tr"></span><span class="vis bl"></span><span class="vis br"></span>1</div><h3>Prise de contact</h3><p>Par email ou via le formulaire, vous expliquez votre projet ou votre problème.</p></li>
+      <li class="etape rv d1"><div class="etape-plaque"><span class="vis tl"></span><span class="vis tr"></span><span class="vis bl"></span><span class="vis br"></span>2</div><h3>Relevé sur place</h3><p>Nous regardons l'installation existante, les distances et les contraintes techniques.</p></li>
+      <li class="etape rv d2"><div class="etape-plaque"><span class="vis tl"></span><span class="vis tr"></span><span class="vis bl"></span><span class="vis br"></span>3</div><h3>Devis détaillé</h3><p>Matériel, main-d'œuvre, délais : tout est écrit avant de commencer.</p></li>
+      <li class="etape rv d3"><div class="etape-plaque"><span class="vis tl"></span><span class="vis tr"></span><span class="vis bl"></span><span class="vis br"></span>4</div><h3>Pose &amp; essais</h3><p>Installation, mise en pression, réglages et explications avant notre départ.</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="conduite" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0 0v10h1440V0z" fill="#fafaf8"/><g stroke-linecap="round"><path d="M0 34H1440" stroke="#9aa0a6" stroke-width="16"/><path class="flux inv" d="M0 34H1440" stroke="#1d6fb8" stroke-width="4"/></g><g fill="#ffb400" stroke="#2b3036" stroke-width="1.5"><path d="M700 22v24l20-24v24z"/></g></svg></div>
+
+<!-- ================= A PROPOS ================= -->
+<section class="sec apropos" id="apropos">
+  <div class="wrap">
+    <div>
+      <div class="sec-head rv" style="margin-bottom:28px">
+        <span class="ref"><b>04</b>L'entreprise</span>
+        <h2>B3D, un atelier <span>berruyer</span></h2>
+      </div>
+      <p class="lead rv">SAS B3D est une entreprise de plomberie, chauffage et climatisation installée à Bourges depuis 2015.</p>
+      <p class="rv">Immatriculée en décembre 2015, la société a son adresse au 90 rue des Frères Michelin, à Bourges. Elle intervient sur les chaudières gaz ou fioul, les pompes à chaleur, la climatisation, les chauffe-eau thermodynamiques et l'ensemble des travaux de plomberie.</p>
+      <p class="rv">Sa démarche est simple : comprendre l'installation existante, proposer une solution adaptée au logement et la poser avec rigueur, jusqu'aux derniers réglages.</p>
+    </div>
+    <div class="fiche rv d1">
+      <span class="vis tr" style="top:14px;right:14px"></span>
+      <h3>Fiche entreprise <span>B3D</span></h3>
+      <dl>
+        <dt>Raison sociale</dt><dd>SAS B3D</dd>
+        <dt>Activité</dt><dd>Plomberie · chauffage · climatisation</dd>
+        <dt>Siège</dt><dd>90 rue des Frères Michelin, 18000 Bourges</dd>
+        <dt>Immatriculation</dt><dd>Décembre 2015</dd>
+        <dt>Contact</dt><dd>tony-dasilva@orange.fr</dd>
+        <dt>Tarifs</dt><dd>Sur devis</dd>
+      </dl>
+      <span class="tampon">Bourges · Cher (18)</span>
+    </div>
+  </div>
+</section>
+
+<div class="conduite sur-blanc" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0 0v10h1440V0z" fill="#e4e5e2"/><g stroke-linecap="round"><path d="M0 34H1440" stroke="#b9bcb8" stroke-width="16"/><path class="flux" d="M0 34H1440" stroke="#d9452b" stroke-width="4"/></g><g fill="#5d636b" stroke="#2b3036" stroke-width="1.5"><rect x="300" y="20" width="22" height="28" rx="2"/><rect x="1120" y="20" width="22" height="28" rx="2"/></g></svg></div>
+
+<!-- ================= EQUIPEMENTS ================= -->
+<section class="sec equip" id="equipements">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="ref"><b>05</b>Équipements</span>
+      <h2>Le tableau des <span>équipements</span></h2>
+      <p>Les familles d'équipements que nous posons et raccordons. Chaque installation est étudiée selon votre logement et chiffrée sur devis.</p>
+    </div>
+    <div class="equip-grid">
+      <div class="equip-carte rv"><svg viewBox="0 0 150 120" aria-hidden="true" fill="none"><rect x="45" y="8" width="60" height="86" fill="#fafaf8" stroke="#2b3036" stroke-width="3"/><rect x="53" y="16" width="44" height="14" fill="#2b3036"/><circle cx="60" cy="23" r="3" fill="#ffb400"/><path d="M75 44c9 10 13 16 13 22a13 13 0 0 1-26 0c0-6 4-10 7-13 1 3 3 6 6 6-3-5 0-10 0-15z" fill="#d9452b"/><path d="M58 94v20M75 94v20M92 94v20" stroke="#2b3036" stroke-width="3"/><path d="M58 106H20M92 106h38" stroke="#d9452b" stroke-width="4"/></svg><h3>Chaudière</h3><small>Gaz · fioul</small></div>
+      <div class="equip-carte rv d1"><svg viewBox="0 0 150 120" aria-hidden="true" fill="none"><rect x="12" y="24" width="126" height="78" fill="#fafaf8" stroke="#2b3036" stroke-width="3"/><circle cx="58" cy="63" r="28" stroke="#2b3036" stroke-width="3"/><path d="M58 35v56M30 63h56" stroke="#1d6fb8" stroke-width="3"/><circle cx="58" cy="63" r="6" fill="#d9452b"/><path d="M100 40h28M100 52h28M100 64h28M100 76h28M100 88h28" stroke="#2b3036" stroke-width="2.4"/><path d="M24 102v12M126 102v12" stroke="#2b3036" stroke-width="3"/></svg><h3>Pompe à chaleur</h3><small>Unité extérieure</small></div>
+      <div class="equip-carte rv d2"><svg viewBox="0 0 150 120" aria-hidden="true" fill="none"><rect x="14" y="20" width="122" height="34" rx="6" fill="#fafaf8" stroke="#2b3036" stroke-width="3"/><path d="M24 44h102" stroke="#2b3036" stroke-width="2.4"/><circle cx="122" cy="30" r="3" fill="#1d6fb8"/><path d="M40 62c0 9-7 12-7 22M75 62c0 9-7 12-7 22M110 62c0 9-7 12-7 22" stroke="#1d6fb8" stroke-width="3" stroke-linecap="round"/><path d="M75 92v24M65 98l20 12M85 98l-20 12" stroke="#1d6fb8" stroke-width="2.6" stroke-linecap="round"/></svg><h3>Climatiseur</h3><small>Unité murale</small></div>
+      <div class="equip-carte rv d3"><svg viewBox="0 0 150 120" aria-hidden="true" fill="none"><rect x="50" y="18" width="50" height="94" rx="25" fill="#fafaf8" stroke="#2b3036" stroke-width="3"/><rect x="56" y="4" width="38" height="16" fill="#2b3036"/><circle cx="66" cy="12" r="3" fill="#ffb400"/><path d="M75 52c8 9 11 14 11 18a11 11 0 0 1-22 0c0-4 4-9 11-18z" fill="#d9452b"/><path d="M20 40h30M100 88h30" stroke="#1d6fb8" stroke-width="4"/></svg><h3>Chauffe-eau</h3><small>Thermodynamique</small></div>
+      <div class="equip-carte rv"><svg viewBox="0 0 150 120" aria-hidden="true" fill="none"><path d="M10 40h50v30h50v44" stroke="#9aa0a6" stroke-width="14" stroke-linejoin="round"/><path d="M10 40h50v30h50v44" stroke="#1d6fb8" stroke-width="4" stroke-linejoin="round"/><rect x="50" y="30" width="20" height="20" fill="#5d636b" stroke="#2b3036" stroke-width="2"/><rect x="100" y="60" width="20" height="20" fill="#5d636b" stroke="#2b3036" stroke-width="2"/><path d="M96 14h28v14H96z" fill="#ffb400" stroke="#2b3036" stroke-width="2"/><path d="M110 28v42" stroke="#2b3036" stroke-width="3"/></svg><h3>Plomberie</h3><small>Réseaux · sanitaires</small></div>
+    </div>
+    <div class="table-wrap rv">
+      <table>
+        <thead><tr><th>Équipement</th><th>Circuit</th><th>Usage</th><th>Intervention</th><th>Tarif</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Équipement">Chaudière gaz ou fioul</td><td data-l="Circuit"><span class="pastille" style="background:#d9452b"></span>Chaud</td><td data-l="Usage">Chauffage central, eau chaude selon modèle</td><td data-l="Intervention">Installation · remplacement</td><td data-l="Tarif" class="devis">Sur devis</td></tr>
+          <tr><td data-l="Équipement">Pompe à chaleur</td><td data-l="Circuit"><span class="pastille" style="background:#d9452b"></span>Chaud</td><td data-l="Usage">Chauffage du logement</td><td data-l="Intervention">Installation · raccordement</td><td data-l="Tarif" class="devis">Sur devis</td></tr>
+          <tr><td data-l="Équipement">Climatisation</td><td data-l="Circuit"><span class="pastille" style="background:#1d6fb8"></span>Froid</td><td data-l="Usage">Rafraîchissement des pièces</td><td data-l="Intervention">Installation</td><td data-l="Tarif" class="devis">Sur devis</td></tr>
+          <tr><td data-l="Équipement">Chauffe-eau thermodynamique</td><td data-l="Circuit"><span class="pastille" style="background:#d9452b"></span>Eau chaude</td><td data-l="Usage">Eau chaude sanitaire</td><td data-l="Intervention">Installation · remplacement</td><td data-l="Tarif" class="devis">Sur devis</td></tr>
+          <tr><td data-l="Équipement">Plomberie</td><td data-l="Circuit"><span class="pastille" style="background:#1d6fb8"></span>Eau</td><td data-l="Usage">Réseaux, sanitaires, raccordements</td><td data-l="Intervention">Pose · réparation</td><td data-l="Tarif" class="devis">Sur devis</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="hachure" aria-hidden="true"></div>
+
+<!-- ================= AVIS ================= -->
+<section class="sec avis sombre" id="avis">
+  <div class="wrap">
+    <div class="avis-box rv">
+      <span class="vis tl"></span><span class="vis tr"></span><span class="vis bl"></span><span class="vis br"></span>
+      <svg viewBox="0 0 110 110" aria-hidden="true" fill="none"><rect x="8" y="14" width="94" height="66" fill="#ffb400" stroke="#fafaf8" stroke-width="3"/><path d="M28 80v22l20-22" fill="#ffb400" stroke="#fafaf8" stroke-width="3" stroke-linejoin="round"/><g fill="#2b3036"><path d="m55 28 4.5 9.5 10.3 1.2-7.6 7 2 10.2-9.2-5.2-9.2 5.2 2-10.2-7.6-7 10.3-1.2z"/></g></svg>
+      <div>
+        <span class="ref"><b>06</b>Avis clients</span>
+        <h2 style="margin-top:12px">Vos avis s'afficheront ici</h2>
+        <p>Les retours de nos clients seront publiés dans cet espace. Vous avez fait appel à B3D ? Votre avis aidera d'autres habitants de Bourges à choisir leur artisan.</p>
+      </div>
+      <a class="btn btn-jaune" href="mailto:tony-dasilva@orange.fr?subject=Mon%20avis%20sur%20B3D"><svg aria-hidden="true"><use href="#i-mail"/></svg>Donner mon avis</a>
+    </div>
+  </div>
+</section>
+
+<div class="conduite" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0 0v10h1440V0z" fill="#2b3036"/><g stroke-linecap="round"><path d="M0 26H1440" stroke="#9aa0a6" stroke-width="12"/><path d="M0 46H1440" stroke="#9aa0a6" stroke-width="12"/><path class="flux" d="M0 26H1440" stroke="#d9452b" stroke-width="3"/><path class="flux inv" d="M0 46H1440" stroke="#1d6fb8" stroke-width="3"/></g></svg></div>
+
+<!-- ================= FAQ ================= -->
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="ref"><b>07</b>FAQ</span>
+      <h2>Questions <span>fréquentes</span></h2>
+      <p>Des réponses générales aux questions qui reviennent souvent. Pour votre cas précis, écrivez-nous.</p>
+    </div>
+    <div class="faq-list rv">
+      <div class="q"><button aria-expanded="false" aria-controls="r1" id="q1">L'entretien de chaudière est-il obligatoire&nbsp;?<svg class="robinet" aria-hidden="true"><use href="#i-robinet"/></svg></button><div class="rep" id="r1" role="region" aria-labelledby="q1"><div><p>Oui, l'entretien annuel est obligatoire pour les chaudières gaz, fioul et bois de 4 à 400 kW. Il contrôle la sécurité, le bon fonctionnement et le rendement de l'appareil, et donne lieu à une attestation.</p></div></div></div>
+      <div class="q"><button aria-expanded="false" aria-controls="r2" id="q2">Existe-t-il des aides pour une pompe à chaleur&nbsp;?<svg class="robinet" aria-hidden="true"><use href="#i-robinet"/></svg></button><div class="rep" id="r2" role="region" aria-labelledby="q2"><div><p>Des dispositifs comme MaPrimeRénov' ou les primes énergie peuvent financer une partie des travaux, selon votre éligibilité, vos revenus et l'équipement choisi. Les conditions évoluent : renseignez-vous avant de signer.</p></div></div></div>
+      <div class="q"><button aria-expanded="false" aria-controls="r3" id="q3">Chaudière ou pompe à chaleur&nbsp;: que choisir&nbsp;?<svg class="robinet" aria-hidden="true"><use href="#i-robinet"/></svg></button><div class="rep" id="r3" role="region" aria-labelledby="q3"><div><p>Le choix dépend de l'isolation, des émetteurs en place (radiateurs, plancher), de l'énergie disponible et de votre budget. Un relevé sur place permet de comparer objectivement.</p></div></div></div>
+      <div class="q"><button aria-expanded="false" aria-controls="r4" id="q4">Quels sont les délais pour une installation&nbsp;?<svg class="robinet" aria-hidden="true"><use href="#i-robinet"/></svg></button><div class="rep" id="r4" role="region" aria-labelledby="q4"><div><p>Ils dépendent de la saison, de la disponibilité du matériel et de l'ampleur des travaux. Le délai prévu est indiqué sur le devis.</p></div></div></div>
+      <div class="q"><button aria-expanded="false" aria-controls="r5" id="q5">Intervenez-vous autour de Bourges&nbsp;?<svg class="robinet" aria-hidden="true"><use href="#i-robinet"/></svg></button><div class="rep" id="r5" role="region" aria-labelledby="q5"><div><p>L'entreprise est basée à Bourges. Indiquez votre commune dans votre demande et nous vous confirmerons si nous pouvons intervenir.</p></div></div></div>
+      <div class="q"><button aria-expanded="false" aria-controls="r6" id="q6">Combien coûte une intervention&nbsp;?<svg class="robinet" aria-hidden="true"><use href="#i-robinet"/></svg></button><div class="rep" id="r6" role="region" aria-labelledby="q6"><div><p>Chaque chantier est différent : nos prestations sont chiffrées sur devis, après étude de votre installation.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="conduite sur-blanc" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0 0v10h1440V0z" fill="#e4e5e2"/><g stroke-linecap="round"><path d="M0 34H1440" stroke="#b9bcb8" stroke-width="16"/><path class="flux lent" d="M0 34H1440" stroke="#1d6fb8" stroke-width="4"/></g></svg></div>
+
+<!-- ================= INFOS ================= -->
+<section class="sec infos" id="infos">
+  <div class="wrap">
+    <div class="panneau rv">
+      <span class="vis tr"></span>
+      <span class="ref"><b>08</b>Horaires</span>
+      <h3>Horaires communiqués sur demande</h3>
+      <p class="sub">Interventions sur rendez-vous : écrivez-nous pour convenir d'un créneau.</p>
+      <ul class="jours" id="jours">
+        <li data-j="1"><span>Lundi</span><span>Sur rendez-vous</span></li>
+        <li data-j="2"><span>Mardi</span><span>Sur rendez-vous</span></li>
+        <li data-j="3"><span>Mercredi</span><span>Sur rendez-vous</span></li>
+        <li data-j="4"><span>Jeudi</span><span>Sur rendez-vous</span></li>
+        <li data-j="5"><span>Vendredi</span><span>Sur rendez-vous</span></li>
+        <li data-j="6"><span>Samedi</span><span>Sur rendez-vous</span></li>
+        <li data-j="0"><span>Dimanche</span><span>Sur rendez-vous</span></li>
+      </ul>
+    </div>
+    <div class="panneau rv d1">
+      <span class="vis tr"></span>
+      <span class="ref"><b>09</b>Adresse</span>
+      <p class="adresse">90 rue des Frères Michelin<br>18000 Bourges<small>Siège de la SAS B3D · Cher (18)</small></p>
+      <div class="plan" aria-hidden="true">
+        <svg viewBox="0 0 400 170" fill="none">
+          <rect width="400" height="170" fill="#e4e5e2"/>
+          <g stroke="#fafaf8" stroke-width="14"><path d="M0 110h400M140 0v170M300 0l-60 170"/></g>
+          <g stroke="#c9cbc6" stroke-width="1"><path d="M0 110h400M140 0v170M300 0l-60 170"/></g>
+          <g fill="#d3d5d0"><rect x="20" y="20" width="100" height="70"/><rect x="160" y="20" width="100" height="70"/><rect x="20" y="128" width="100" height="34"/><rect x="290" y="128" width="100" height="34"/></g>
+          <g transform="translate(172 98)"><path d="M0 0c-10-12-16-20-16-28a16 16 0 0 1 32 0c0 8-6 16-16 28z" fill="#ffb400" stroke="#2b3036" stroke-width="2.4"/><circle cy="-28" r="5" fill="#2b3036"/></g>
+          <text x="394" y="114" text-anchor="end" font-family="Oswald, sans-serif" font-size="10" letter-spacing="2" fill="#5d636b">R. DES FRÈRES MICHELIN</text>
+          <text x="16" y="158" font-family="Oswald, sans-serif" font-size="11" letter-spacing="2" fill="#2b3036">BOURGES · 18000</text>
+        </svg>
+      </div>
+      <div class="btns">
+        <a class="btn btn-acier" href="https://www.google.com/maps/search/?api=1&amp;query=90%20rue%20des%20Fr%C3%A8res%20Michelin%2018000%20Bourges" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-route"/></svg>Itinéraire</a>
+        <a class="btn btn-jaune" href="mailto:tony-dasilva@orange.fr"><svg aria-hidden="true"><use href="#i-mail"/></svg>Écrire un email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hachure" aria-hidden="true"></div>
+
+<!-- ================= CONTACT ================= -->
+<section class="sec contact sombre" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <div class="sec-head" style="margin-bottom:20px">
+        <span class="ref"><b>10</b>Demande de devis</span>
+        <h2>Parlons de <span>votre installation</span></h2>
+        <p>Chaudière à remplacer, pompe à chaleur, climatisation, chauffe-eau ou travaux de plomberie : décrivez votre projet, nous revenons vers vous rapidement par email.</p>
+      </div>
+      <a class="contact-mail" href="mailto:tony-dasilva@orange.fr">tony-dasilva@orange.fr</a>
+      <svg viewBox="0 0 120 120" style="width:150px;margin-top:40px" aria-hidden="true"><use href="#mano"/></svg>
+    </div>
+    <form class="form rv d1" id="form" novalidate>
+      <div class="row">
+        <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name"></div>
+        <div class="champ"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+      </div>
+      <div class="row">
+        <div class="champ"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+        <div class="champ"><label for="commune">Commune</label><input id="commune" name="commune" placeholder="Bourges…"></div>
+      </div>
+      <div class="champ"><label for="type">Type de travaux</label><select id="type" name="type"><option>Chaudière gaz ou fioul</option><option>Pompe à chaleur</option><option>Climatisation</option><option>Chauffe-eau thermodynamique</option><option>Plomberie</option><option>Autre</option></select></div>
+      <div class="champ"><label for="msg">Votre message</label><textarea id="msg" name="msg" placeholder="Logement, équipement actuel, besoin…"></textarea></div>
+      <button class="btn btn-acier" type="submit"><svg aria-hidden="true"><use href="#i-devis"/></svg>Envoyer la demande</button>
+      <div class="form-msg" id="form-msg" role="status" aria-live="polite">Maquette de démonstration – ce formulaire sera actif sur le site final.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#accueil" class="logo"><span class="logo-plaque">B3D</span><span class="logo-txt"><b>Plomberie · Chauffage</b>Climatisation · Bourges</span></a>
+        <p style="margin-top:18px;max-width:300px">SAS B3D, plombier chauffagiste et climatisation, installée à Bourges depuis 2015.</p>
+      </div>
+      <div><h4>Coordonnées</h4><ul><li>90 rue des Frères Michelin</li><li>18000 Bourges</li><li><a href="mailto:tony-dasilva@orange.fr">tony-dasilva@orange.fr</a></li></ul></div>
+      <div><h4>Services</h4><ul><li>Chaudière gaz ou fioul</li><li>Pompe à chaleur</li><li>Climatisation</li><li>Chauffe-eau thermodynamique</li><li>Plomberie</li></ul></div>
+      <div><h4>Liens</h4><ul><li><a href="#services">Services</a></li><li><a href="#equipements">Équipements</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Demander un devis</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=90%20rue%20des%20Fr%C3%A8res%20Michelin%2018000%20Bourges" target="_blank" rel="noopener">Itinéraire</a></li></ul></div>
+    </div>
+    <div class="foot-bas"><span>© 2026 SAS B3D · Bourges (18)</span><span>Prestations sur devis · horaires communiqués sur demande</span></div>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  function fermer(){menu.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Ouvrir le menu')}
+  burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o?'true':'false');burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',fermer)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fermer()});
+  document.querySelectorAll('.q button').forEach(function(b){b.addEventListener('click',function(){var q=b.parentNode,o=q.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')})});
+  var li=document.querySelector('#jours li[data-j="'+new Date().getDay()+'"]');if(li)li.classList.add('auj');
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('form-msg').classList.add('show')});
+  var els=document.querySelectorAll('.rv');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('vu')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EURL Tysec – chauffagiste à Vierzon</title>
+<meta name="description" content="EURL Tysec, chauffagiste à Vierzon (18100) : chaudière gaz ou fioul, pompe à chaleur, climatisation et chauffe-eau thermodynamique. Entreprise qualifiée Qualibat PAC. Devis sur demande.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#0a1440;
+  --cobalt:#1f3fbf;
+  --indigo:#3a2a8f;
+  --violet:#7b5cff;
+  --porc:#f4f7ff;
+  --chaud:#ffb86b;
+  --verre:rgba(255,255,255,.10);
+  --bord:rgba(255,255,255,.22);
+  --txt2:rgba(244,247,255,.78);
+  --h:"Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --b:"Work Sans", "Segoe UI", system-ui, sans-serif;
+  --max:1200px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;background:var(--nuit)}
+body{margin:0;color:var(--porc);font-family:var(--b);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:linear-gradient(170deg,#0a1440 0%,#13207a 22%,#1f3fbf 38%,#3a2a8f 58%,#241866 78%,#0a1440 100%)}
+svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--h);font-weight:600;margin:0;line-height:1.05;letter-spacing:-.02em}
+p{margin:0 0 1em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px;position:relative}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--chaud);outline-offset:3px}
+
+/* filigrane porcelaine global */
+.filigree{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.07}
+.filigree svg{width:100%;height:100%}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:0}
+main,header,footer{position:relative;z-index:1}
+
+/* verre */
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--bord);border-radius:28px;box-shadow:0 30px 60px -30px rgba(4,8,40,.7),inset 0 1px 0 rgba(255,255,255,.25);position:relative;overflow:hidden}
+.glass::before{content:"";position:absolute;top:-60%;left:-30%;width:60%;height:200%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);transform:rotate(18deg) translateX(-120%);transition:transform 1s ease;pointer-events:none}
+.glass:hover::before{transform:rotate(18deg) translateX(320%)}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:16px;font-family:var(--h);font-weight:600;font-size:17px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;line-height:1}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-c{background:var(--chaud);color:var(--nuit);box-shadow:0 14px 30px -12px rgba(255,184,107,.7)}
+.btn-c:hover{transform:translateY(-2px);box-shadow:0 18px 36px -12px rgba(255,184,107,.9)}
+.btn-g{background:rgba(255,255,255,.1);color:var(--porc);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn-g:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:12px 0;transition:background .3s,padding .3s;background:rgba(10,20,64,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav.sc{background:rgba(10,20,64,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--h);font-weight:700;font-size:21px;letter-spacing:.02em}
+.logo svg{width:40px;height:40px}
+.logo small{display:block;font-family:var(--b);font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt2)}
+.menu{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
+.menu a{display:block;padding:9px 14px;border-radius:12px;text-decoration:none;font-weight:500;font-size:15.5px;color:var(--txt2);transition:color .2s,background .2s}
+.menu a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.menu .cta a{background:var(--chaud);color:var(--nuit);font-family:var(--h);font-weight:600;padding:11px 18px;margin-left:6px}
+.menu .cta a:hover{background:#ffc98a}
+.burger{display:none;width:48px;height:48px;border-radius:14px;border:1px solid var(--bord);background:rgba(255,255,255,.08);cursor:pointer;position:relative}
+.burger span{position:absolute;left:13px;right:13px;height:2px;background:var(--porc);transition:transform .3s,opacity .3s}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:23px}.burger span:nth-child(3){top:29px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:980px){
+  .burger{display:block}
+  .menu{position:absolute;top:66px;left:16px;right:16px;flex-direction:column;align-items:stretch;padding:12px;border-radius:22px;background:rgba(14,24,80,.985);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--bord);opacity:0;visibility:hidden;transform:translateY(-8px);transition:.3s}
+  .menu.open{opacity:1;visibility:visible;transform:none}
+  .menu a{padding:13px 16px;font-size:17px}
+  .menu .cta a{margin:6px 0 0;text-align:center}
+}
+
+/* hero plein écran centré */
+.hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;padding:130px 0 120px}
+.plate{position:absolute;left:50%;top:50%;width:min(800px,126vw);aspect-ratio:1;transform:translate(-50%,-50%);z-index:0}
+.plate svg{width:100%;height:100%;animation:turn 120s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.plate::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 40%);pointer-events:none}
+.hero-card{position:relative;z-index:2;max-width:720px;margin:0 20px;padding:54px 56px 48px;text-align:center;border-radius:36px;background:linear-gradient(150deg,rgba(20,32,110,.55),rgba(58,42,143,.42));backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);font-family:var(--h);font-weight:600;font-size:14.5px;letter-spacing:.02em}
+.badge i{width:30px;height:30px;border-radius:50%;background:var(--chaud);display:grid;place-items:center}
+.badge i svg{width:17px;height:17px}
+.hero h1{font-size:clamp(48px,8vw,104px);font-weight:700;margin:24px 0 6px;letter-spacing:-.04em;background:linear-gradient(180deg,#fff 30%,#c9d3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-family:var(--h);font-size:clamp(17px,2vw,21px);font-weight:500;color:var(--chaud);letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px}
+.hero .lead{font-size:18.5px;color:var(--txt2);max-width:560px;margin:0 auto 32px}
+.hero .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--txt2);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-hint span{width:1px;height:36px;background:linear-gradient(var(--chaud),transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:600px){.hero-card{padding:38px 22px 30px;border-radius:28px}.plate{width:175vw}}
+
+/* bandeau */
+.trust{padding:0 0 30px;position:relative;z-index:2;margin-top:-40px}
+.trust .glass{display:grid;grid-template-columns:repeat(4,1fr);border-radius:24px}
+.trust-it{display:flex;align-items:center;gap:14px;padding:22px 24px}
+.trust-it+.trust-it{border-left:1px solid rgba(255,255,255,.14)}
+.trust-it svg{width:40px;height:40px;flex:none}
+.trust-it b{display:block;font-family:var(--h);font-weight:600;font-size:17px}
+.trust-it span{font-size:14px;color:var(--txt2)}
+@media(max-width:900px){.trust .glass{grid-template-columns:1fr 1fr}.trust-it:nth-child(3){border-left:0}.trust-it:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}}
+@media(max-width:520px){.trust .glass{grid-template-columns:1fr}.trust-it+.trust-it{border-left:0;border-top:1px solid rgba(255,255,255,.14)}}
+
+/* sections */
+.sec{padding:110px 0;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--h);font-weight:500;font-size:13.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--chaud)}
+.eyebrow svg{width:22px;height:22px}
+.h2{font-size:clamp(36px,5vw,62px);margin:14px 0 18px;font-weight:600}
+.h2 span{background:linear-gradient(90deg,#b9a8ff,#8fb0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro{font-size:18px;color:var(--txt2);max-width:620px}
+.head{margin-bottom:54px}
+.head.c{text-align:center}.head.c .intro{margin:0 auto}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.svc{padding:32px 26px 28px;transition:transform .35s,border-color .35s}
+.svc:hover{transform:translateY(-6px);border-color:rgba(255,184,107,.55)}
+.svc .ico{width:72px;height:72px;margin-bottom:22px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(140deg,rgba(123,92,255,.45),rgba(31,63,191,.45));border:1px solid rgba(255,255,255,.2)}
+.svc .ico svg{width:44px;height:44px}
+.svc h3{font-size:22px;margin-bottom:10px}
+.svc p{margin:0 0 18px;color:var(--txt2);font-size:15.5px}
+.svc .devis{font-family:var(--h);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--chaud)}
+.svc .n{position:absolute;top:22px;right:24px;font-family:var(--h);font-size:14px;color:rgba(255,255,255,.4)}
+@media(max-width:1060px){.svc-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.svc-grid{grid-template-columns:1fr}}
+
+/* pourquoi */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.why-it{padding:34px 32px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.why-it svg{width:54px;height:54px}
+.why-it h3{font-size:22px;margin-bottom:8px}
+.why-it p{margin:0;color:var(--txt2);font-size:16px}
+@media(max-width:800px){.why-grid{grid-template-columns:1fr}.why-it{padding:26px 22px}}
+
+/* étapes */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;counter-reset:s}
+.step{padding:0 22px;position:relative}
+.step+.step::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:1px;background:linear-gradient(transparent,rgba(255,255,255,.3),transparent)}
+.step .num{font-family:var(--h);font-size:84px;font-weight:700;line-height:1;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.05));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:14px}
+.step h3{font-size:21px;margin-bottom:8px}
+.step p{color:var(--txt2);font-size:15.5px;margin:0}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr;row-gap:40px}.step:nth-child(3)::before{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.step::before{display:none}.step{padding:0}.step .num{font-size:64px}}
+
+/* à propos */
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+.vase{position:relative;max-width:420px;margin:0 auto;width:100%}
+.vase svg{width:100%;height:auto}
+.about p{color:var(--txt2);font-size:17.5px}
+.about p strong{color:#fff;font-weight:600}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.fact{padding:10px 16px;border-radius:14px;background:var(--verre);border:1px solid var(--bord);font-family:var(--h);font-weight:500;font-size:15px}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:30px}.vase{max-width:280px}}
+
+/* tableau équipements */
+.table-wrap{padding:10px;border-radius:28px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:20px 22px;vertical-align:top}
+thead th{font-family:var(--h);font-weight:500;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--chaud);border-bottom:1px solid rgba(255,255,255,.2)}
+tbody tr{transition:background .25s}
+tbody tr:hover{background:rgba(255,255,255,.06)}
+tbody tr+tr td{border-top:1px solid rgba(255,255,255,.1)}
+td:first-child{font-family:var(--h);font-weight:600;font-size:18px;white-space:nowrap}
+td:first-child svg{width:30px;height:30px;display:inline-block;vertical-align:middle;margin-right:12px}
+td{color:var(--txt2);font-size:15.5px}
+td.tarif{font-family:var(--h);color:var(--chaud);white-space:nowrap}
+.table-note{margin-top:18px;text-align:center;font-size:14.5px;color:var(--txt2)}
+@media(max-width:760px){
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tbody tr{padding:16px 10px}
+  tbody tr+tr td{border-top:0}
+  tbody tr+tr{border-top:1px solid rgba(255,255,255,.14)}
+  td{padding:4px 10px}
+  td:first-child{white-space:normal;margin-bottom:6px}
+  td[data-l]::before{content:attr(data-l) " : ";font-family:var(--h);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+}
+
+/* avis */
+.avis-card{padding:56px 50px;text-align:center;max-width:860px;margin:0 auto}
+.avis-card .plate-mini{width:120px;margin:0 auto 22px}
+.avis-card h2{font-size:clamp(30px,4vw,46px);margin-bottom:14px}
+.avis-card p{color:var(--txt2);max-width:560px;margin:0 auto 28px}
+@media(max-width:560px){.avis-card{padding:38px 22px}}
+
+/* faq */
+.faq-list{max-width:860px;margin:0 auto;display:grid;gap:12px}
+.qa{border-radius:20px}
+.qa button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 26px;cursor:pointer;font-family:var(--h);font-weight:500;font-size:18px}
+.qa button:focus-visible{outline:2px solid var(--chaud);outline-offset:-2px;border-radius:20px}
+.qa .pm{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);position:relative;transition:transform .35s,background .3s}
+.qa .pm::before,.qa .pm::after{content:"";position:absolute;left:10px;right:10px;top:15.5px;height:2px;background:var(--porc)}
+.qa .pm::after{transform:rotate(90deg);transition:transform .35s}
+.qa.open .pm{background:var(--chaud);border-color:var(--chaud);transform:rotate(180deg)}
+.qa.open .pm::before,.qa.open .pm::after{background:var(--nuit)}
+.qa.open .pm::after{transform:rotate(0)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{margin:0;padding:0 26px 24px;color:var(--txt2);font-size:16px}
+
+/* dispo */
+.dispo-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{padding:38px 36px}
+.card h3{font-size:26px;margin-bottom:8px}
+.card>p{color:var(--txt2);margin:0}
+.days{list-style:none;margin:22px 0 0;padding:0}
+.days li{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;font-size:16px}
+.days li+li{border-top:1px solid rgba(255,255,255,.08)}
+.days li span:first-child{font-family:var(--h);font-weight:500}
+.days li span:last-child{color:var(--txt2)}
+.days li.today{background:linear-gradient(90deg,rgba(255,184,107,.25),rgba(255,184,107,.05));border-top-color:transparent;box-shadow:inset 3px 0 0 var(--chaud)}
+.days li.today span:last-child{color:#fff}
+.days li span:last-child{white-space:nowrap}
+@media(max-width:420px){.days li.today span:first-child::after{display:block;margin:2px 0 0}}
+.days li.today span:first-child::after{content:"Aujourd'hui";margin-left:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--chaud)}
+.zone-svg{margin:20px 0 24px}
+.zone-svg svg{width:100%;height:auto}
+@media(max-width:900px){.dispo-grid{grid-template-columns:1fr}.card{padding:28px 20px}}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}
+.mail-card{display:flex;align-items:center;gap:16px;padding:20px 22px;margin:26px 0 16px;text-decoration:none;border-radius:20px;transition:transform .3s}
+.mail-card:hover{transform:translateY(-3px)}
+.mail-card i{width:48px;height:48px;flex:none;border-radius:14px;background:var(--chaud);display:grid;place-items:center}
+.mail-card i svg{width:22px;height:22px}
+.mail-card small{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt2)}
+.mail-card b{font-family:var(--h);font-weight:600;font-size:18px;word-break:break-all}
+form{padding:36px 34px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form .full{grid-column:1/-1}
+label{display:block;font-family:var(--h);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt2);margin-bottom:8px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--porc);background:rgba(10,20,64,.35);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:14px 16px;transition:border-color .25s,background .25s}
+select option{color:#0a1440}
+input::placeholder,textarea::placeholder{color:rgba(244,247,255,.5)}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--chaud);background:rgba(10,20,64,.55)}
+.form-msg{grid-column:1/-1;display:none;padding:14px 18px;border-radius:14px;background:rgba(255,184,107,.16);border:1px solid rgba(255,184,107,.5);font-weight:500}
+.form-msg.show{display:block}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:28px}}
+@media(max-width:560px){form{grid-template-columns:1fr;padding:26px 18px}}
+
+/* footer */
+footer{padding:80px 0 0;margin-top:40px;background:rgba(6,12,44,.7);border-top:1px solid rgba(255,255,255,.1)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
+footer h4{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--chaud);font-weight:500;margin-bottom:16px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer li,footer p{color:var(--txt2);font-size:15.5px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--chaud)}
+footer p{margin-top:16px}
+.foot-bottom{margin-top:50px;padding:20px 0;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px;color:rgba(244,247,255,.6)}
+.demo{background:#050a26;color:rgba(244,247,255,.6);text-align:center;font-size:13px;padding:12px 16px}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter .9s ease}
+.rv.in{opacity:1;transform:none;filter:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none;filter:none}
+}
+@media(max-width:560px){.wrap{padding:0 16px}.sec{padding:80px 0}.btn{width:100%}.logo small{display:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- motif de porcelaine : rinceau + fleur -->
+    <symbol id="rinceau" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path d="M10 100C30 60 60 70 62 48S44 22 32 34s0 26 12 20"/>
+        <path d="M62 48c10 10 30 12 40-2"/>
+        <path d="M36 74c-8-12-4-22 6-24"/>
+        <path d="M78 54c4 12 16 18 28 14"/>
+      </g>
+      <g fill="currentColor">
+        <path d="M24 78c-8-2-12 6-6 10s12-4 6-10Z"/>
+        <path d="M86 32c4-8 14-6 12 2s-10 6-12-2Z"/>
+        <circle cx="102" cy="46" r="3"/><circle cx="44" cy="54" r="2.5"/>
+      </g>
+    </symbol>
+    <symbol id="fleur" viewBox="0 0 60 60">
+      <g fill="currentColor">
+        <ellipse cx="30" cy="14" rx="7" ry="12"/><ellipse cx="30" cy="46" rx="7" ry="12"/>
+        <ellipse cx="14" cy="30" rx="12" ry="7"/><ellipse cx="46" cy="30" rx="12" ry="7"/>
+      </g>
+      <circle cx="30" cy="30" r="7" fill="#f4f7ff"/><circle cx="30" cy="30" r="3.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 7 8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.8 8 10 4.6-1.2 8-5 8-10v-6Z" fill="currentColor"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#0a1440" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <linearGradient id="gIc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d3ff"/></linearGradient>
+  </defs>
+</svg>
+
+<div class="filigree" aria-hidden="true">
+  <svg>
+    <defs>
+      <pattern id="pat" width="240" height="240" patternUnits="userSpaceOnUse">
+        <use href="#rinceau" x="0" y="0" width="120" height="120" style="color:#f4f7ff"/>
+        <use href="#fleur" x="150" y="30" width="50" height="50" style="color:#f4f7ff"/>
+        <use href="#rinceau" x="120" y="120" width="120" height="120" transform="rotate(180 180 180)" style="color:#f4f7ff"/>
+        <use href="#fleur" x="30" y="160" width="40" height="40" style="color:#f4f7ff"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#pat)"/>
+  </svg>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#accueil" aria-label="EURL Tysec, retour en haut">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f4f7ff"/><circle cx="20" cy="20" r="15.5" fill="none" stroke="#1f3fbf" stroke-width="1.4"/><circle cx="20" cy="20" r="13" fill="none" stroke="#1f3fbf" stroke-width=".8" stroke-dasharray="1.5 2"/><use href="#fleur" x="11" y="11" width="18" height="18" style="color:#1f3fbf"/></svg>
+      <span>TYSEC<small>Chauffagiste · Vierzon</small></span>
+    </a>
+    <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pourquoi">Atouts</a></li>
+      <li><a href="#equipements">Équipements</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#zone">Zone</a></li>
+      <li class="cta"><a href="#contact">Demander un devis</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- EN-TÊTE plein écran centré -->
+<section class="hero" id="accueil">
+  <div class="orb" style="width:520px;height:520px;left:-160px;top:10%;background:#7b5cff;opacity:.45"></div>
+  <div class="orb" style="width:440px;height:440px;right:-140px;bottom:22%;background:#1f3fbf;opacity:.7"></div>
+  <div class="orb" style="width:220px;height:220px;right:18%;top:14%;background:#ffb86b;opacity:.22"></div>
+
+  <div class="plate" aria-hidden="true">
+    <svg viewBox="0 0 600 600">
+      <defs>
+        <radialGradient id="gPlate" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#eef2ff"/><stop offset="1" stop-color="#d4dcf7"/></radialGradient>
+        <radialGradient id="gWell" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e9fb"/></radialGradient>
+      </defs>
+      <circle cx="300" cy="300" r="296" fill="url(#gPlate)" opacity=".92"/>
+      <circle cx="300" cy="300" r="284" fill="none" stroke="#1f3fbf" stroke-width="5"/>
+      <circle cx="300" cy="300" r="276" fill="none" stroke="#1f3fbf" stroke-width="1.5"/>
+      <!-- frise de bord -->
+      <g id="frise" style="color:#1f3fbf">
+        <g><use href="#rinceau" x="250" y="22" width="100" height="100"/></g>
+        <g transform="rotate(30 300 300)"><use href="#fleur" x="280" y="30" width="40" height="40"/></g>
+        <g transform="rotate(60 300 300)"><use href="#rinceau" x="250" y="22" width="100" height="100"/></g>
+        <g transform="rotate(90 300 300)"><use href="#fleur" x="280" y="30" width="40" height="40"/></g>
+        <g transform="rotate(120 300 300)"><use href="#rinceau" x="250" y="22" width="100" height="100"/></g>
+        <g transform="rotate(150 300 300)"><use href="#fleur" x="280" y="30" width="40" height="40"/></g>
+        <g transform="rotate(180 300 300)"><use href="#rinceau" x="250" y="22" width="100" height="100"/></g>
+        <g transform="rotate(210 300 300)"><use href="#fleur" x="280" y="30" width="40" height="40"/></g>
+        <g transform="rotate(240 300 300)"><use href="#rinceau" x="250" y="22" width="100" height="100"/></g>
+        <g transform="rotate(270 300 300)"><use href="#fleur" x="280" y="30" width="40" height="40"/></g>
+        <g transform="rotate(300 300 300)"><use href="#rinceau" x="250" y="22" width="100" height="100"/></g>
+        <g transform="rotate(330 300 300)"><use href="#fleur" x="280" y="30" width="40" height="40"/></g>
+      </g>
+      <circle cx="300" cy="300" r="180" fill="url(#gWell)"/>
+      <circle cx="300" cy="300" r="180" fill="none" stroke="#1f3fbf" stroke-width="3"/>
+      <circle cx="300" cy="300" r="170" fill="none" stroke="#3a2a8f" stroke-width="1.2" stroke-dasharray="3 7"/>
+      <!-- bouquet central -->
+      <g style="color:#1f3fbf">
+        <path d="M300 420C300 360 290 330 300 280M300 330c-30-10-56-4-70 18M300 350c28-14 54-10 70 10M296 300c-20-24-48-26-64-12M304 300c22-22 48-22 62-8" fill="none" stroke="#1f3fbf" stroke-width="3" stroke-linecap="round"/>
+        <use href="#fleur" x="266" y="214" width="68" height="68"/>
+        <use href="#fleur" x="206" y="268" width="44" height="44"/>
+        <use href="#fleur" x="350" y="270" width="44" height="44"/>
+        <path d="M222 352c-14-4-20 8-10 14s20-6 10-14ZM378 364c14-4 20 8 10 14s-20-6-10-14Z" fill="#3a2a8f"/>
+        <circle cx="250" cy="236" r="4" fill="#3a2a8f"/><circle cx="352" cy="232" r="4" fill="#3a2a8f"/><circle cx="300" cy="196" r="4" fill="#3a2a8f"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-card glass rv in">
+    <span class="badge"><i><svg aria-hidden="true"><use href="#shield" style="color:#0a1440"/></svg></i>Entreprise qualifiée Qualibat PAC</span>
+    <h1>EURL Tysec</h1>
+    <p class="sub">Chauffagiste à Vierzon</p>
+    <p class="lead">Chaudière gaz ou fioul, pompe à chaleur, climatisation et chauffe-eau thermodynamique : la chaleur de votre maison, façonnée avec le soin d'une pièce de porcelaine.</p>
+    <div class="ctas">
+      <a class="btn btn-c" href="mailto:tysec.pro@gmail.com?subject=Demande%20de%20renseignements"><svg aria-hidden="true"><use href="#mail"/></svg>Écrire un email</a>
+      <a class="btn btn-g" href="#contact"><svg aria-hidden="true"><use href="#doc"/></svg>Demander un devis</a>
+    </div>
+  </div>
+</section>
+
+<!-- BANDEAU DE CONFIANCE -->
+<section class="trust" aria-label="Repères">
+  <div class="wrap">
+    <div class="glass rv">
+      <div class="trust-it"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="rgba(255,184,107,.18)"/><use href="#shield" x="9" y="9" width="22" height="22" style="color:#ffb86b"/></svg><div><b>Qualibat PAC</b><span>Qualification pompe à chaleur</span></div></div>
+      <div class="trust-it"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="rgba(123,92,255,.25)"/><use href="#pin" x="10" y="10" width="20" height="20" style="color:#f4f7ff"/></svg><div><b>Vierzon (18100)</b><span>et environs</span></div></div>
+      <div class="trust-it"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="rgba(31,63,191,.4)"/><path d="M20 10s-6 7-6 11.5a6 6 0 0 0 12 0C26 17 20 10 20 10Z" fill="#ffb86b"/><path d="M20 17s-2.6 3-2.6 5a2.6 2.6 0 0 0 5.2 0c0-2-2.6-5-2.6-5Z" fill="#f4f7ff"/></svg><div><b>Chaud &amp; froid</b><span>Chaudière, PAC, clim, CET</span></div></div>
+      <div class="trust-it"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="rgba(255,255,255,.12)"/><use href="#doc" x="10" y="10" width="20" height="20" style="color:#f4f7ff"/></svg><div><b>Sur devis</b><span>Proposition détaillée</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="head c rv">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#fleur" style="color:#ffb86b"/></svg>Services</span>
+      <h2 class="h2">Le chauffage, <span>sous toutes ses formes</span></h2>
+      <p class="intro">Quatre savoir-faire complémentaires pour chauffer, rafraîchir et produire votre eau chaude.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc glass rv"><span class="n">01</span>
+        <div class="ico"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="10" y="4" width="24" height="34" rx="6" fill="none" stroke="url(#gIc)" stroke-width="2.4"/><rect x="15" y="9" width="14" height="5" rx="2.5" fill="#ffb86b"/><path d="M22 19s-5 5.6-5 9a5 5 0 0 0 10 0c0-3.4-5-9-5-9Z" fill="#ffb86b"/><path d="M22 25s-2 2.2-2 3.6a2 2 0 0 0 4 0c0-1.4-2-3.6-2-3.6Z" fill="#fff"/><path d="M15 38v4M29 38v4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        <h3>Chaudière gaz ou fioul</h3>
+        <p>Installation, remplacement et entretien de chaudières gaz ou fioul, pour un chauffage fiable.</p>
+        <span class="devis">Sur devis</span>
+      </article>
+      <article class="svc glass rv d1"><span class="n">02</span>
+        <div class="ico"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="10" width="38" height="26" rx="5" fill="none" stroke="url(#gIc)" stroke-width="2.4"/><circle cx="16" cy="23" r="8" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 23c0-5 2.4-7 4.4-6.6S21 21 16 23Zm0 0c0 5-2.4 7-4.4 6.6S11 25 16 23Z" fill="#ffb86b"/><path d="M29 17h8M29 23h8M29 29h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Pompe à chaleur</h3>
+        <p>Étude et pose de pompes à chaleur par une entreprise qualifiée Qualibat PAC.</p>
+        <span class="devis">Sur devis</span>
+      </article>
+      <article class="svc glass rv d2"><span class="n">03</span>
+        <div class="ico"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="8" width="36" height="16" rx="5" fill="none" stroke="url(#gIc)" stroke-width="2.4"/><path d="M9 19h26" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M22 28v12M17 31l5 3 5-3M17 37l5-3 5 3" stroke="#ffb86b" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M11 28q2 4 0 8M33 28q2 4 0 8" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".7"/></svg></div>
+        <h3>Climatisation</h3>
+        <p>Climatisation pour retrouver de la fraîcheur en été, avec des solutions réversibles possibles.</p>
+        <span class="devis">Sur devis</span>
+      </article>
+      <article class="svc glass rv d3"><span class="n">04</span>
+        <div class="ico"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="13" y="3" width="18" height="38" rx="9" fill="none" stroke="url(#gIc)" stroke-width="2.4"/><path d="M13 12h18" stroke="#fff" stroke-width="2"/><path d="M22 18s-4.6 5-4.6 8.4a4.6 4.6 0 0 0 9.2 0C26.6 23 22 18 22 18Z" fill="#ffb86b"/><path d="M18 35h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Chauffe-eau thermodynamique</h3>
+        <p>Une eau chaude produite grâce aux calories de l'air, pour alléger la facture d'énergie.</p>
+        <span class="devis">Sur devis</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI -->
+<section class="sec" id="pourquoi">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#fleur" style="color:#ffb86b"/></svg>Pourquoi nous choisir</span>
+      <h2 class="h2">Du savoir-faire, <span>comme à Vierzon</span></h2>
+      <p class="intro">Vierzon s'est fait un nom grâce à la précision de ses porcelainiers. Nous appliquons la même exigence à vos installations.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-it glass rv"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="rgba(255,184,107,.16)"/><use href="#shield" x="14" y="14" width="26" height="26" style="color:#ffb86b"/></svg><div><h3>Qualification Qualibat PAC</h3><p>Une qualification reconnue pour l'installation de pompes à chaleur.</p></div></div>
+      <div class="why-it glass rv d1"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="rgba(123,92,255,.25)"/><path d="M17 33c4-12 16-12 20 0M27 14v6M14 22l4 3M40 22l-4 3" stroke="#f4f7ff" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="27" cy="34" r="3" fill="#ffb86b"/></svg><div><h3>Chaud comme froid</h3><p>Chaudière, PAC, climatisation et chauffe-eau : une vision globale de votre confort.</p></div></div>
+      <div class="why-it glass rv d2"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="rgba(31,63,191,.45)"/><use href="#pin" x="15" y="14" width="24" height="24" style="color:#f4f7ff"/></svg><div><h3>Ancrage local</h3><p>Une entreprise basée à Vierzon, qui intervient dans la ville et ses environs.</p></div></div>
+      <div class="why-it glass rv d3"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="rgba(255,255,255,.12)"/><use href="#doc" x="15" y="15" width="24" height="24" style="color:#f4f7ff"/></svg><div><h3>Devis transparent</h3><p>Chaque intervention fait l'objet d'un devis détaillé, à valider avant tout travaux.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉTAPES -->
+<section class="sec" id="etapes">
+  <div class="wrap">
+    <div class="head c rv">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#fleur" style="color:#ffb86b"/></svg>Comment ça se passe</span>
+      <h2 class="h2">Quatre étapes, <span>sans fausse note</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="num">01</div><h3>Prise de contact</h3><p>Vous nous écrivez par email ou via le formulaire en décrivant votre projet.</p></div>
+      <div class="step rv d1"><div class="num">02</div><h3>Visite &amp; conseil</h3><p>Nous évaluons votre logement et l'équipement le plus adapté.</p></div>
+      <div class="step rv d2"><div class="num">03</div><h3>Devis détaillé</h3><p>Vous recevez une proposition claire, sans engagement.</p></div>
+      <div class="step rv d3"><div class="num">04</div><h3>Installation</h3><p>Pose, mise en service et explications pour bien utiliser votre équipement.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section class="sec about" id="apropos">
+  <div class="wrap about-grid">
+    <div class="vase rv" aria-hidden="true">
+      <svg viewBox="0 0 400 460">
+        <defs>
+          <linearGradient id="gVase" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4dcf7"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#c3cdf2"/></linearGradient>
+        </defs>
+        <ellipse cx="200" cy="430" rx="130" ry="18" fill="#000" opacity=".25"/>
+        <path d="M150 40h100v20c0 20-20 30-20 50 0 30 90 60 90 160 0 90-60 150-120 150S80 360 80 270c0-100 90-130 90-160 0-20-20-30-20-50Z" fill="url(#gVase)"/>
+        <path d="M150 40h100" stroke="#1f3fbf" stroke-width="6" stroke-linecap="round"/>
+        <path d="M100 250h200M96 300h208" stroke="#1f3fbf" stroke-width="3"/>
+        <g style="color:#1f3fbf">
+          <use href="#fleur" x="170" y="246" width="60" height="60"/>
+          <use href="#rinceau" x="96" y="300" width="90" height="90"/>
+          <g transform="scale(-1 1) translate(-400 0)"><use href="#rinceau" x="96" y="300" width="90" height="90"/></g>
+          <use href="#fleur" x="182" y="140" width="36" height="36"/>
+          <path d="M160 200q40 20 80 0" fill="none" stroke="#1f3fbf" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <path d="M120 200c-10 40-14 100 0 150" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none" opacity=".7"/>
+      </svg>
+    </div>
+    <div class="rv d1">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#fleur" style="color:#ffb86b"/></svg>À propos</span>
+      <h2 class="h2">Tysec, <span>chauffagiste vierzonnais</span></h2>
+      <p><strong>EURL Tysec</strong> est une entreprise de chauffage installée à Vierzon, dans le Cher (18100).</p>
+      <p>Elle intervient sur les chaudières gaz et fioul, les pompes à chaleur, la climatisation et les chauffe-eau thermodynamiques.</p>
+      <p>L'entreprise détient la qualification <strong>Qualibat PAC</strong>, qui atteste de ses compétences pour l'installation de pompes à chaleur. Chaque projet est étudié au cas par cas et chiffré sur devis.</p>
+      <div class="facts"><span class="fact">EURL</span><span class="fact">Vierzon · 18100</span><span class="fact">Qualibat PAC</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TABLEAU DES ÉQUIPEMENTS -->
+<section class="sec" id="equipements">
+  <div class="wrap">
+    <div class="head c rv">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#fleur" style="color:#ffb86b"/></svg>Équipements</span>
+      <h2 class="h2">Quel équipement <span>pour quel besoin ?</span></h2>
+      <p class="intro">Un repère simple pour comparer les solutions proposées. Le choix final se fait après visite.</p>
+    </div>
+    <div class="table-wrap glass rv">
+      <table>
+        <thead><tr><th scope="col">Équipement</th><th scope="col">Usage</th><th scope="col">Énergie</th><th scope="col">Pour qui ?</th><th scope="col">Tarif</th></tr></thead>
+        <tbody>
+          <tr><td><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="7" y="3" width="16" height="22" rx="4" fill="none" stroke="#f4f7ff" stroke-width="2"/><path d="M15 11s-3.4 3.8-3.4 6a3.4 3.4 0 0 0 6.8 0c0-2.2-3.4-6-3.4-6Z" fill="#ffb86b"/></svg>Chaudière</td><td data-l="Usage">Chauffage et eau chaude</td><td data-l="Énergie">Gaz ou fioul</td><td data-l="Pour qui">Logements équipés d'un réseau de radiateurs ou d'un plancher chauffant</td><td class="tarif" data-l="Tarif">Sur devis</td></tr>
+          <tr><td><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="7" width="26" height="17" rx="4" fill="none" stroke="#f4f7ff" stroke-width="2"/><circle cx="11" cy="15.5" r="5" fill="none" stroke="#ffb86b" stroke-width="2"/><path d="M20 12h5M20 16h5M20 20h5" stroke="#f4f7ff" stroke-width="1.8" stroke-linecap="round"/></svg>Pompe à chaleur</td><td data-l="Usage">Chauffage, parfois eau chaude</td><td data-l="Énergie">Électricité + calories de l'air</td><td data-l="Pour qui">Projets de rénovation ou de remplacement d'un ancien chauffage</td><td class="tarif" data-l="Tarif">Sur devis</td></tr>
+          <tr><td><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="6" width="24" height="11" rx="3" fill="none" stroke="#f4f7ff" stroke-width="2"/><path d="M15 20v8M12 22l3 2 3-2" stroke="#ffb86b" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Climatisation</td><td data-l="Usage">Rafraîchissement (réversible possible)</td><td data-l="Énergie">Électricité</td><td data-l="Pour qui">Pièces exposées à la chaleur estivale</td><td class="tarif" data-l="Tarif">Sur devis</td></tr>
+          <tr><td><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="9" y="2" width="12" height="26" rx="6" fill="none" stroke="#f4f7ff" stroke-width="2"/><path d="M15 12s-3 3.4-3 5.4a3 3 0 0 0 6 0c0-2-3-5.4-3-5.4Z" fill="#ffb86b"/></svg>Chauffe-eau thermodynamique</td><td data-l="Usage">Eau chaude sanitaire</td><td data-l="Énergie">Électricité + calories de l'air</td><td data-l="Pour qui">Remplacement d'un cumulus électrique classique</td><td class="tarif" data-l="Tarif">Sur devis</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Informations générales à titre indicatif : la solution adaptée dépend de votre logement.</p>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section class="sec" id="avis">
+  <div class="wrap">
+    <div class="avis-card glass rv">
+      <svg class="plate-mini" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#f4f7ff"/><circle cx="60" cy="60" r="52" fill="none" stroke="#1f3fbf" stroke-width="2.5"/><circle cx="60" cy="60" r="34" fill="none" stroke="#1f3fbf" stroke-width="1.2" stroke-dasharray="2 4"/><use href="#fleur" x="38" y="38" width="44" height="44" style="color:#1f3fbf"/></svg>
+      <span class="eyebrow">Avis clients</span>
+      <h2>Les avis de nos clients s'afficheront ici</h2>
+      <p>Cet espace accueillera les retours des clients d'EURL Tysec sur le site final. Vous avez fait appel à nous ? Partagez votre expérience.</p>
+      <a class="btn btn-g" href="mailto:tysec.pro@gmail.com?subject=Mon%20avis%20sur%20Tysec"><svg aria-hidden="true"><use href="#mail"/></svg>Laisser un avis</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="head c rv">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#fleur" style="color:#ffb86b"/></svg>Questions fréquentes</span>
+      <h2 class="h2">Tout savoir <span>avant de se lancer</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="qa glass rv"><button aria-expanded="false" aria-controls="q1">L'entretien de ma chaudière est-il obligatoire ?<span class="pm" aria-hidden="true"></span></button><div class="ans" id="q1"><div><p>Oui, l'entretien annuel d'une chaudière gaz ou fioul est obligatoire. Il contrôle la sécurité de l'appareil, préserve son rendement et allonge sa durée de vie.</p></div></div></div>
+      <div class="qa glass rv"><button aria-expanded="false" aria-controls="q2">Existe-t-il des aides pour installer une pompe à chaleur ?<span class="pm" aria-hidden="true"></span></button><div class="ans" id="q2"><div><p>Des aides comme MaPrimeRénov' ou les primes CEE peuvent exister, selon éligibilité et sous conditions (ressources, logement, entreprise qualifiée). Renseignez-vous auprès de France Rénov' pour connaître vos droits.</p></div></div></div>
+      <div class="qa glass rv"><button aria-expanded="false" aria-controls="q3">Une pompe à chaleur convient-elle à ma maison ?<span class="pm" aria-hidden="true"></span></button><div class="ans" id="q3"><div><p>Cela dépend de l'isolation, des émetteurs existants et de la surface à chauffer. Une visite permet de vérifier la faisabilité et de dimensionner correctement l'équipement.</p></div></div></div>
+      <div class="qa glass rv"><button aria-expanded="false" aria-controls="q4">Quels sont les délais pour une installation ?<span class="pm" aria-hidden="true"></span></button><div class="ans" id="q4"><div><p>Les délais varient selon l'équipement choisi, sa disponibilité et le planning. Ils vous sont précisés au moment du devis.</p></div></div></div>
+      <div class="qa glass rv"><button aria-expanded="false" aria-controls="q5">Intervenez-vous en dehors de Vierzon ?<span class="pm" aria-hidden="true"></span></button><div class="ans" id="q5"><div><p>EURL Tysec intervient à Vierzon et dans ses environs. Indiquez votre commune dans votre message, nous vous confirmerons la possibilité de déplacement.</p></div></div></div>
+      <div class="qa glass rv"><button aria-expanded="false" aria-controls="q6">Comment obtenir un devis ?<span class="pm" aria-hidden="true"></span></button><div class="ans" id="q6"><div><p>Écrivez-nous par email ou via le formulaire en bas de page en décrivant votre projet. Nous revenons vers vous pour en discuter et établir une proposition.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DISPONIBILITÉS + ZONE -->
+<section class="sec" id="zone">
+  <div class="wrap">
+    <div class="head c rv">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#fleur" style="color:#ffb86b"/></svg>Disponibilités &amp; zone</span>
+      <h2 class="h2">Quand et <span>où ?</span></h2>
+    </div>
+    <div class="dispo-grid">
+      <div class="card glass rv">
+        <h3>Disponibilités</h3>
+        <p>Horaires communiqués sur demande.</p>
+        <ul class="days" id="days">
+          <li data-d="1"><span>Lundi</span><span>Sur rendez-vous</span></li>
+          <li data-d="2"><span>Mardi</span><span>Sur rendez-vous</span></li>
+          <li data-d="3"><span>Mercredi</span><span>Sur rendez-vous</span></li>
+          <li data-d="4"><span>Jeudi</span><span>Sur rendez-vous</span></li>
+          <li data-d="5"><span>Vendredi</span><span>Sur rendez-vous</span></li>
+          <li data-d="6"><span>Samedi</span><span>Sur rendez-vous</span></li>
+          <li data-d="0"><span>Dimanche</span><span>Sur rendez-vous</span></li>
+        </ul>
+      </div>
+      <div class="card glass rv d1">
+        <h3>Zone d'intervention</h3>
+        <p>Vierzon et environs (Cher, 18100).</p>
+        <div class="zone-svg">
+          <svg viewBox="0 0 400 230" aria-hidden="true">
+            <defs><radialGradient id="gZone"><stop offset="0" stop-color="#7b5cff" stop-opacity=".55"/><stop offset="1" stop-color="#7b5cff" stop-opacity="0"/></radialGradient></defs>
+            <circle cx="200" cy="115" r="110" fill="url(#gZone)"/>
+            <circle cx="200" cy="115" r="96" fill="none" stroke="rgba(244,247,255,.35)" stroke-width="1.5" stroke-dasharray="3 6"/>
+            <circle cx="200" cy="115" r="60" fill="none" stroke="rgba(244,247,255,.25)" stroke-width="1.5"/>
+            <path d="M20 150c60-10 90-40 180-35s120-30 180-50" fill="none" stroke="#8fb0ff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+            <circle cx="200" cy="115" r="30" fill="#f4f7ff"/>
+            <circle cx="200" cy="115" r="26" fill="none" stroke="#1f3fbf" stroke-width="1.5"/>
+            <use href="#fleur" x="186" y="101" width="28" height="28" style="color:#1f3fbf"/>
+            <text x="200" y="172" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="18" fill="#f4f7ff">Vierzon</text>
+            <text x="200" y="212" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="12.5" fill="rgba(244,247,255,.7)">Schéma indicatif, non à l'échelle</text>
+          </svg>
+        </div>
+        <a class="btn btn-c" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Vierzon%2018100"><svg aria-hidden="true"><use href="#pin"/></svg>Itinéraire</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="orb" style="width:420px;height:420px;left:-120px;top:20%;background:#7b5cff;opacity:.35"></div>
+  <div class="wrap contact-grid">
+    <div class="rv">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#fleur" style="color:#ffb86b"/></svg>Contact &amp; devis</span>
+      <h2 class="h2">Parlons de <span>votre projet</span></h2>
+      <p class="intro">Décrivez votre besoin en quelques lignes : nous revenons vers vous pour en discuter et préparer votre devis.</p>
+      <a class="mail-card glass" href="mailto:tysec.pro@gmail.com"><i><svg aria-hidden="true"><use href="#mail" style="color:#0a1440"/></svg></i><span><small>Email</small><b>tysec.pro@gmail.com</b></span></a>
+      <a class="mail-card glass" href="#zone"><i style="background:rgba(123,92,255,.6)"><svg aria-hidden="true"><use href="#pin" style="color:#fff"/></svg></i><span><small>Zone</small><b>Vierzon et environs</b></span></a>
+    </div>
+    <form class="glass rv d1" id="form" novalidate>
+      <div><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="name" placeholder="Votre nom"></div>
+      <div><label for="f-mail">Email</label><input id="f-mail" type="email" name="email" autocomplete="email" placeholder="vous@exemple.fr"></div>
+      <div><label for="f-ville">Commune</label><input id="f-ville" name="ville" placeholder="Ex. Vierzon"></div>
+      <div><label for="f-type">Projet</label><select id="f-type" name="type"><option>Chaudière gaz ou fioul</option><option>Pompe à chaleur</option><option>Climatisation</option><option>Chauffe-eau thermodynamique</option><option>Autre</option></select></div>
+      <div class="full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Décrivez votre logement et votre projet…"></textarea></div>
+      <div class="full"><button class="btn btn-c" type="submit"><svg aria-hidden="true"><use href="#doc"/></svg>Envoyer ma demande</button></div>
+      <p class="form-msg" id="form-msg" role="status">Maquette de démonstration – ce formulaire sera actif sur le site final.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#accueil"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f4f7ff"/><circle cx="20" cy="20" r="15.5" fill="none" stroke="#1f3fbf" stroke-width="1.4"/><use href="#fleur" x="11" y="11" width="18" height="18" style="color:#1f3fbf"/></svg><span>TYSEC<small>Chauffagiste · Vierzon</small></span></a>
+        <p>EURL Tysec : chaudière gaz ou fioul, pompe à chaleur, climatisation et chauffe-eau thermodynamique. Entreprise qualifiée Qualibat PAC.</p>
+      </div>
+      <div><h4>Coordonnées</h4><ul><li><a href="mailto:tysec.pro@gmail.com">tysec.pro@gmail.com</a></li><li>Tarifs sur devis</li><li>Horaires sur demande</li></ul></div>
+      <div><h4>Zone</h4><ul><li>Vierzon (18100)</li><li>et environs</li><li>Cher</li></ul></div>
+      <div><h4>Liens</h4><ul><li><a href="#services">Services</a></li><li><a href="#equipements">Équipements</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Demander un devis</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="y">2026</span> EURL Tysec</span><span>Chauffagiste à Vierzon</span></div>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  function sc(){nav.classList.toggle('sc',scrollY>30)}sc();addEventListener('scroll',sc,{passive:true});
+  var b=document.querySelector('.burger'),m=document.getElementById('menu');
+  b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));b.setAttribute('aria-label',o?'Ouvrir le menu':'Fermer le menu');m.classList.toggle('open',!o)});
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Ouvrir le menu');m.classList.remove('open')})});
+  document.querySelectorAll('.qa button').forEach(function(btn){btn.addEventListener('click',function(){var o=btn.parentNode.classList.toggle('open');btn.setAttribute('aria-expanded',String(o))})});
+  var li=document.querySelector('#days li[data-d="'+new Date().getDay()+'"]');if(li)li.classList.add('today');
+  document.getElementById('y').textContent=new Date().getFullYear();
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('form-msg').classList.add('show')});
+  var els=document.querySelectorAll('.rv:not(.in)');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

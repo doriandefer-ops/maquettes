@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Couvre Toit Energy – couvreur et chauffage bois à Trouy</title>
+<meta name="description" content="SARL Couvre Toit Energy à Trouy (18570), près de Bourges : couverture et toiture, conduits et sorties de toit, poêles et inserts à bois, chauffage et eau chaude au bois. Devis sur demande.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --terra:#e2572b; --terra-txt:#b8401a; --ardoise:#24384f; --jaune:#ffd23f; --creme:#fbf4e8; --noir:#111111; --blanc:#ffffff;
+  --b:3px solid var(--noir); --b4:4px solid var(--noir);
+  --sh:6px 6px 0 var(--noir); --sh-lg:10px 10px 0 var(--noir);
+  --head:"Archivo Black","Arial Black",Impact,sans-serif;
+  --body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --max:1280px; --gut:24px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--creme);color:var(--noir);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden}
+svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--head);font-weight:400;line-height:.98;margin:0;letter-spacing:-.01em;text-transform:uppercase}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+:focus-visible{outline:3px solid var(--ardoise);outline-offset:3px}
+
+/* motifs */
+.tuiles{background-color:var(--terra);
+  background-image:
+   radial-gradient(circle at 50% 0,transparent 0 13px,var(--noir) 13px 16px,transparent 16.5px),
+   radial-gradient(circle at 50% 0,transparent 0 13px,var(--noir) 13px 16px,transparent 16.5px);
+  background-size:32px 18px;background-position:0 0,16px 9px}
+.tuiles-ardoise{background-color:var(--ardoise);
+  background-image:
+   radial-gradient(circle at 50% 0,transparent 0 13px,rgba(255,255,255,.16) 13px 15px,transparent 15.5px),
+   radial-gradient(circle at 50% 0,transparent 0 13px,rgba(255,255,255,.16) 13px 15px,transparent 15.5px);
+  background-size:32px 18px;background-position:0 0,16px 9px}
+.pois{background-image:radial-gradient(var(--noir) 1.6px,transparent 1.8px);background-size:16px 16px}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--head);text-transform:uppercase;font-size:15px;letter-spacing:.02em;text-decoration:none;padding:15px 22px;border:var(--b);background:var(--blanc);color:var(--noir);box-shadow:4px 4px 0 var(--noir);transition:transform .15s,box-shadow .15s,background .15s;cursor:pointer;line-height:1.1;text-align:center}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--noir)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--noir)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-jaune{background:var(--jaune)}
+.btn-terra{background:var(--terra)}
+.btn-noir{background:var(--noir);color:var(--jaune);box-shadow:4px 4px 0 var(--terra)}
+.btn-noir:hover{box-shadow:7px 7px 0 var(--terra)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;background:var(--creme);border-bottom:var(--b)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{width:46px;height:46px;border:var(--b);background:var(--terra);display:grid;place-items:center;box-shadow:3px 3px 0 var(--noir);flex:none}
+.logo-mark svg{width:30px;height:30px}
+.logo-txt{font-family:var(--head);text-transform:uppercase;font-size:17px;line-height:.95}
+.logo-txt small{display:block;font-family:var(--body);font-weight:700;font-size:11px;letter-spacing:.08em;color:var(--terra-txt);margin-top:3px}
+.menu{display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0}
+.menu a{display:block;text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border:3px solid transparent;transition:background .15s,border-color .15s}
+.menu a:hover{border-color:var(--noir);background:var(--jaune)}
+.menu .btn{margin-left:8px;padding:11px 16px;font-size:14px;border:var(--b);background:var(--terra)}
+.menu .btn:hover{background:var(--terra)}
+.burger{display:none;width:50px;height:50px;border:var(--b);background:var(--jaune);box-shadow:3px 3px 0 var(--noir);cursor:pointer;position:relative;flex:none}
+.burger i{position:absolute;left:11px;right:11px;height:3px;background:var(--noir);transition:transform .2s,opacity .2s}
+.burger i:nth-child(1){top:14px}.burger i:nth-child(2){top:21.5px}.burger i:nth-child(3){top:29px}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+/* hero mosaïque */
+.hero{padding:104px 0 56px}
+.mosaic{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(120px,auto);gap:18px}
+.tile{border:var(--b4);box-shadow:var(--sh);position:relative;overflow:hidden;min-width:0}
+.t-title{grid-column:1/8;grid-row:1/3;background:var(--jaune);padding:34px 34px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.t-title .eyebrow{display:inline-flex;align-self:flex-start;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;background:var(--noir);color:var(--jaune);padding:6px 12px}
+.t-title h1{font-size:clamp(50px,7.4vw,112px);line-height:.86;letter-spacing:-.02em}
+.t-title h1 .o{display:block;color:var(--creme);-webkit-text-stroke:3px var(--noir);paint-order:stroke fill;text-shadow:5px 5px 0 var(--noir)}
+.t-title h1 .sm{display:block;font-size:.42em;margin-top:.22em;color:var(--terra-txt)}
+.t-title .lede{font-size:19px;font-weight:500;max-width:520px}
+.sticker{position:absolute;right:26px;top:26px;background:var(--terra);border:var(--b);padding:10px 14px;font-family:var(--head);font-size:14px;text-transform:uppercase;transform:rotate(6deg);box-shadow:3px 3px 0 var(--noir);line-height:1.05;text-align:center}
+.t-roof{grid-column:8/13;grid-row:1/2;min-height:250px}
+.t-roof svg{position:absolute;inset:auto 0 0 0;width:100%;height:100%}
+.t-roof .tag{position:absolute;left:14px;top:14px;z-index:2}
+.tag{display:inline-block;background:var(--creme);border:var(--b);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;transform:rotate(-3deg)}
+.t-stove{grid-column:8/11;grid-row:2/3;background:var(--terra);display:grid;place-items:center;padding:16px;min-height:230px}
+.t-stove svg{width:min(100%,180px);height:auto}
+.t-stove .tag{position:absolute;left:12px;bottom:12px;transform:rotate(3deg);background:var(--jaune)}
+.t-zone{grid-column:11/13;grid-row:2/3;background-color:var(--creme);padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.t-zone svg{width:44px;height:44px}
+.t-zone b{font-family:var(--head);text-transform:uppercase;font-size:22px;line-height:.95;display:block}
+.t-zone span{font-size:14px;font-weight:600}
+.t-mix{grid-column:1/6;grid-row:3/4;background:var(--noir);color:var(--creme);padding:24px 26px;display:flex;align-items:center;gap:18px}
+.t-mix .sub{display:block;margin-top:10px;font-weight:700;font-size:14px;color:var(--jaune);letter-spacing:.02em}
+.t-mix .plus{font-family:var(--head);font-size:56px;color:var(--jaune);line-height:1}
+.t-mix .w{font-family:var(--head);text-transform:uppercase;font-size:clamp(22px,2.4vw,32px);line-height:.95}
+.t-mix .w em{font-style:normal;color:var(--terra)}
+.t-mix svg{width:60px;height:60px;flex:none}
+.t-cta{grid-column:6/13;grid-row:3/4;background:var(--blanc);padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.t-cta p{font-weight:700;font-size:16px;max-width:260px}
+.t-cta .btns{display:flex;gap:14px;flex-wrap:wrap}
+
+/* animations toit / flamme */
+.smoke circle{fill:#d9d4c8;stroke:var(--noir);stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:smoke 4s ease-in infinite;opacity:0}
+.smoke circle:nth-child(2){animation-delay:1.3s}
+.smoke circle:nth-child(3){animation-delay:2.6s}
+@keyframes smoke{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:1}100%{transform:translate(26px,-90px) scale(1.5);opacity:0}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.1s ease-in-out infinite alternate}
+.flame.f2{animation-duration:.8s;animation-delay:.2s}
+.flame.f3{animation-duration:.95s;animation-delay:.4s}
+@keyframes flick{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.92,1.08) skewX(-4deg)}100%{transform:scale(1.04,.9) skewX(3deg)}}
+
+/* marquee */
+.marquee{background:var(--ardoise);color:var(--creme);border-top:var(--b4);border-bottom:var(--b4);overflow:hidden;transform:rotate(-1.2deg);margin:8px -20px 0;position:relative;z-index:2}
+.marquee-in{display:flex;width:max-content;animation:defile 32s linear infinite}
+.marquee span{font-family:var(--head);text-transform:uppercase;font-size:24px;padding:14px 0;white-space:nowrap;display:flex;align-items:center}
+.marquee span i{display:inline-block;width:22px;height:22px;margin:0 22px;background:var(--jaune);border:2.5px solid var(--noir);transform:rotate(45deg)}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+.mq-wrap{overflow:hidden;padding:14px 0}
+/* confiance */
+.confiance{padding:64px 0 0}
+.conf{display:grid;grid-template-columns:repeat(4,1fr);border:var(--b4);background:var(--blanc);box-shadow:var(--sh)}
+.conf>div{padding:22px 22px;border-right:var(--b);display:flex;align-items:center;gap:14px}
+.conf>div:last-child{border-right:0}
+.conf .ic{width:52px;height:52px;border:var(--b);display:grid;place-items:center;flex:none}
+.conf .ic svg{width:30px;height:30px}
+.conf b{display:block;font-family:var(--head);text-transform:uppercase;font-size:16px;line-height:1}
+.conf span{font-size:14px;font-weight:500}
+
+/* sections */
+.sec{padding:110px 0;position:relative}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+.sec-head .k{display:inline-block;color:var(--noir);background:var(--jaune);border:var(--b);padding:4px 12px;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-2deg);margin-bottom:18px;box-shadow:3px 3px 0 var(--noir)}
+.sec-head h2{font-size:clamp(40px,5.6vw,78px)}
+.sec-head h2 span{color:var(--terra-txt)}
+.sec-head p{max-width:400px;font-size:17px;font-weight:500}
+.dark{background-color:var(--ardoise);color:var(--creme);border-top:var(--b4);border-bottom:var(--b4)}
+.dark .sec-head h2 span{color:var(--jaune)}
+
+/* services */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:var(--blanc);border:var(--b4);box-shadow:var(--sh);transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column}
+.card:hover{transform:translate(-4px,-4px) rotate(-.4deg);box-shadow:var(--sh-lg)}
+.card-top{height:130px;border-bottom:var(--b4);display:grid;place-items:center;position:relative}
+.card-top svg{width:86px;height:86px}
+.card-top .n{position:absolute;left:12px;top:10px;font-family:var(--head);font-size:15px;background:var(--creme);border:2.5px solid var(--noir);padding:1px 7px}
+.c1 .card-top{background-color:var(--terra)}
+.c2 .card-top{background:var(--jaune)}
+.c3 .card-top{background:var(--ardoise)}
+.c4 .card-top{background:var(--terra)}
+.c5 .card-top{background-color:var(--creme)}
+.c6 .card-top{background:var(--jaune)}
+.card-b{padding:22px 22px 24px}
+.card-b h3{font-size:22px;margin-bottom:10px}
+.card-b p{font-size:15.5px}
+
+/* pourquoi */
+.atouts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.atout{background:var(--creme);color:var(--noir);border:var(--b4);box-shadow:6px 6px 0 var(--jaune);padding:26px 22px;position:relative}
+.atout:nth-child(even){transform:rotate(1.2deg)}
+.atout:nth-child(odd){transform:rotate(-1deg)}
+.atout:hover{transform:rotate(0) translateY(-4px)}
+.atout{transition:transform .2s}
+.atout .big{font-family:var(--head);font-size:56px;line-height:.8;color:var(--terra);-webkit-text-stroke:2px var(--noir)}
+.atout h3{font-size:20px;margin:18px 0 10px}
+.atout p{font-size:15.5px}
+
+/* étapes */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;list-style:none;margin:0;padding:0}
+.step{border:var(--b4);background:var(--blanc);box-shadow:var(--sh);padding:0 0 22px;position:relative}
+.step .num{display:flex;align-items:center;justify-content:space-between;border-bottom:var(--b4);padding:14px 18px;background:var(--jaune)}
+.step:nth-child(2) .num{background:var(--terra)}
+.step:nth-child(3) .num{background:var(--creme)}
+.step:nth-child(4) .num{background:var(--ardoise);color:var(--creme)}
+.step .num b{font-family:var(--head);font-size:44px;line-height:1}
+.step .num svg{width:34px;height:34px}
+.step h3{font-size:20px;margin:18px 18px 8px}
+.step p{margin:0 18px;font-size:15.5px}
+.step:not(:last-child)::after{content:"";position:absolute;right:-22px;top:36px;width:22px;height:4px;background:var(--noir)}
+
+/* à propos */
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.about-fig{border:var(--b4);box-shadow:var(--sh-lg);background:var(--creme);position:relative}
+.about-fig svg{width:100%;height:auto}
+.about-fig .tag{position:absolute;right:-10px;top:-16px;background:var(--jaune);transform:rotate(4deg)}
+.about-txt p{font-size:18px;margin-bottom:18px}
+.about-txt p.lead{font-family:var(--head);text-transform:uppercase;font-size:26px;line-height:1.05}
+.about-txt p.lead em{font-style:normal;background:var(--jaune);padding:0 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.facts span{border:var(--b);background:var(--blanc);padding:7px 12px;font-weight:700;font-size:14px}
+
+/* réalisations */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.real{border:var(--b4);background:var(--blanc);box-shadow:var(--sh);transition:transform .15s,box-shadow .15s}
+.real:hover{transform:translate(-4px,-4px);box-shadow:var(--sh-lg)}
+.real .pic{aspect-ratio:4/3.4;border-bottom:var(--b4);position:relative;overflow:hidden}
+.real .pic svg{width:100%;height:100%}
+.real .pic .tag{position:absolute;left:10px;bottom:10px;transform:rotate(-4deg);background:var(--jaune)}
+.real-b{padding:16px 18px 20px}
+.real-b h3{font-size:18px;margin-bottom:6px}
+.real-b p{font-size:15px}
+
+/* avis */
+.avis{display:grid;grid-template-columns:1fr 1.4fr;border:var(--b4);box-shadow:var(--sh-lg);background:var(--blanc)}
+.avis-l{background-color:var(--terra);border-right:var(--b4);padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:300px}
+.avis-l .q{font-family:var(--head);font-size:150px;line-height:.6;color:var(--jaune);-webkit-text-stroke:4px var(--noir)}
+.avis-l b{font-family:var(--head);text-transform:uppercase;font-size:30px;line-height:1}
+.avis-r{padding:40px}
+.avis-r h3{font-size:30px;margin-bottom:14px}
+.avis-r p{margin-bottom:22px;font-size:17px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
+.slots div{border:3px dashed var(--noir);height:78px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--creme)}
+.slots i{display:block;height:8px;background:#e7dccb}
+.slots i:nth-child(2){width:75%}.slots i:nth-child(3){width:45%}
+
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1.7fr;gap:48px;align-items:start}
+.faq-side{position:sticky;top:110px;border:var(--b4);box-shadow:var(--sh);background:var(--jaune);padding:28px}
+.faq-side h3{font-size:28px;margin-bottom:12px}
+.faq-side p{font-size:16px;margin-bottom:20px}
+.qa{border:var(--b4);background:var(--blanc);margin-bottom:16px;box-shadow:4px 4px 0 var(--noir);transition:box-shadow .15s}
+.qa.open{box-shadow:6px 6px 0 var(--terra)}
+.qa button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:0;padding:18px 20px;text-align:left;cursor:pointer;font-family:var(--body);font-weight:800;font-size:18px;color:var(--noir)}
+.qa button:hover{background:var(--creme)}
+.qa .pm{width:34px;height:34px;flex:none;border:var(--b);background:var(--jaune);position:relative;transition:transform .2s,background .2s}
+.qa .pm::before,.qa .pm::after{content:"";position:absolute;left:7px;right:7px;top:12.5px;height:3px;background:var(--noir)}
+.qa .pm::after{transform:rotate(90deg);transition:transform .2s}
+.qa.open .pm{background:var(--terra);transform:rotate(180deg)}
+.qa.open .pm::after{transform:rotate(0)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 20px 20px;font-size:16px;border-top:0}
+.qa.open .ans{grid-template-rows:1fr}
+
+/* horaires */
+.hz{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:start}
+.hours{border:var(--b4);background:var(--blanc);box-shadow:var(--sh)}
+.hours h3{background:var(--noir);color:var(--jaune);font-size:22px;padding:16px 20px}
+.hours .note{padding:12px 20px;font-weight:700;font-size:14px;border-bottom:var(--b);background:var(--creme)}
+.day{display:flex;justify-content:space-between;gap:10px;padding:12px 20px;border-bottom:2px solid #e7dccb;font-weight:600}
+.day:last-child{border-bottom:0}
+.day span:last-child{font-weight:500;font-size:15px}
+.day.today{background:var(--jaune);border-top:var(--b);border-bottom:var(--b);margin:-1px 0}
+.day.today span:first-child::after{content:"Aujourd'hui";margin-left:10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;background:var(--noir);color:var(--jaune);padding:2px 7px;vertical-align:2px}
+.map{border:var(--b4);box-shadow:var(--sh);background:var(--creme);display:flex;flex-direction:column}
+.map>svg{width:100%;height:auto;border-bottom:var(--b4);flex:1}
+.map-b{padding:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--blanc)}
+.map-b h3{font-size:22px}
+.map-b p{font-size:15px;font-weight:500}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.5fr;gap:40px;align-items:start}
+.c-info{border:var(--b4);background:var(--terra);box-shadow:var(--sh);padding:30px}
+.c-info h3{font-size:30px;margin-bottom:14px}
+.c-info p{font-weight:500;margin-bottom:20px}
+.c-line{border-top:var(--b);padding:14px 0}
+.c-line small{display:block;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.c-line a,.c-line span{font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.form{border:var(--b4);background:var(--blanc);box-shadow:var(--sh-lg);padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+.f label{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.f input,.f select,.f textarea{font-family:var(--body);font-size:16px;border:var(--b);background:var(--creme);padding:12px 14px;border-radius:0;color:var(--noir);width:100%;transition:box-shadow .15s,background .15s}
+.f textarea{min-height:120px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;background:#fff;box-shadow:4px 4px 0 var(--terra)}
+.f-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.f-foot small{font-size:13px;font-weight:500;max-width:300px}
+.f-msg{grid-column:1/-1;display:none;border:var(--b);background:var(--jaune);padding:14px 16px;font-weight:800}
+.f-msg.show{display:block}
+
+/* footer */
+footer{background:var(--noir);color:var(--creme);border-top:var(--b4);position:relative}
+.ft-roof{height:34px;border-bottom:var(--b4)}
+.ft{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:32px;padding:64px 0 40px}
+.ft h4{font-size:15px;color:var(--jaune);margin-bottom:14px}
+.ft ul{list-style:none;margin:0;padding:0}
+.ft li{margin-bottom:8px;font-weight:500}
+.ft a{text-decoration:none;transition:color .15s}
+.ft a:hover{color:var(--jaune)}
+.ft-brand p{color:#d9d1c3;font-size:15px;margin-top:14px;max-width:320px}
+.ft-brand .lg{font-family:var(--head);text-transform:uppercase;font-size:30px;line-height:.95}
+.ft-brand .lg span{color:var(--terra)}
+.giant{font-family:var(--head);text-transform:uppercase;font-size:clamp(40px,11.5vw,168px);line-height:.85;color:transparent;-webkit-text-stroke:2px #3a3a3a;white-space:nowrap;text-align:center;overflow:hidden;padding:10px 0 18px;user-select:none}
+.ft-bot{border-top:2px solid #333;padding:16px var(--gut);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:#cfc7b8;max-width:var(--max);margin:0 auto}
+.demo{background:var(--jaune);color:var(--noir);text-align:center;font-size:13px;font-weight:600;padding:10px 16px;border-top:var(--b)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.atout.rv.in:nth-child(even){transform:rotate(1.2deg)}
+.atout.rv.in:nth-child(odd){transform:rotate(-1deg)}
+.atout.rv.in:hover{transform:rotate(0) translateY(-4px)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .marquee-in,.flame,.smoke circle{animation:none}
+  .smoke circle{opacity:.9}
+}
+
+/* responsive */
+@media (max-width:1100px){
+  .t-title{grid-column:1/-1;grid-row:auto}
+  .t-roof{grid-column:1/8;grid-row:auto}
+  .t-stove{grid-column:8/13;grid-row:auto}
+  .t-zone{grid-column:1/5;grid-row:auto}
+  .t-mix{grid-column:5/13;grid-row:auto}
+  .t-cta{grid-column:1/-1;grid-row:auto}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .atouts,.gal{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .step::after{display:none}
+  .conf{grid-template-columns:1fr 1fr}
+  .conf>div:nth-child(2){border-right:0}
+  .conf>div:nth-child(-n+2){border-bottom:var(--b)}
+  .ft{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .menu{position:fixed;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--creme);border-bottom:var(--b4);padding:10px var(--gut) 22px;transform:translateY(-10px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;box-shadow:0 8px 0 var(--noir)}
+  .menu.open{opacity:1;transform:none;visibility:visible}
+  .menu li{border-bottom:var(--b)}
+  .menu li:last-child{border-bottom:0;margin-top:16px}
+  .menu a{font-family:var(--head);text-transform:uppercase;font-size:20px;padding:14px 4px}
+  .menu a:hover{border-color:transparent}
+  .menu .btn{margin:0;width:100%;display:flex;font-size:16px}
+  .burger{display:block}
+  .about,.faq,.hz,.contact{grid-template-columns:1fr}
+  .faq-side{position:static}
+  .avis{grid-template-columns:1fr}
+  .avis-l{border-right:0;border-bottom:var(--b4);min-height:0}
+}
+@media (max-width:640px){
+  :root{--gut:16px;--sh:5px 5px 0 var(--noir);--sh-lg:7px 7px 0 var(--noir)}
+  body{font-size:16px}
+  .hero{padding-top:92px}
+  .mosaic{gap:14px}
+  .tile{border-width:3px}
+  .t-title{padding:22px 20px 22px}
+  .t-title h1{font-size:clamp(40px,13vw,60px)}
+  .t-title h1 .o{-webkit-text-stroke:2px var(--noir);text-shadow:3px 3px 0 var(--noir)}
+  .t-title .lede{font-size:16.5px}
+  .sticker{position:static;align-self:flex-start;transform:rotate(-3deg);font-size:12px}
+  .t-roof,.t-stove,.t-zone,.t-mix,.t-cta{grid-column:1/-1}
+  .t-roof{min-height:220px}
+  .t-stove{grid-column:1/7;min-height:190px}
+  .t-zone{grid-column:7/13;padding:14px}
+  .t-zone b{font-size:17px}
+  .t-zone span{font-size:13px}
+  .t-mix{padding:18px;gap:12px}
+  .t-mix .w{font-size:19px}
+  .t-mix svg{width:44px;height:44px}
+  .t-mix .sub{display:block;margin-top:10px;font-weight:700;font-size:14px;color:var(--jaune);letter-spacing:.02em}
+.t-mix .plus{font-size:38px}
+  .t-cta{padding:18px}
+  .t-cta .btns,.t-cta .btn{width:100%}
+  .marquee span{font-size:18px;padding:10px 0}
+  .marquee span i{width:16px;height:16px;margin:0 14px}
+  .conf{grid-template-columns:1fr}
+  .conf>div{border-right:0;border-bottom:var(--b)}
+  .conf>div:last-child{border-bottom:0}
+  .sec{padding:80px 0}
+  .sec-head{margin-bottom:36px}
+  .cards,.atouts,.gal,.steps{grid-template-columns:1fr}
+  .about-txt p.lead{font-size:21px}
+  .avis-l,.avis-r{padding:24px 20px}
+  .avis-l .q{font-size:110px}
+  .slots{grid-template-columns:1fr}
+  .slots div:nth-child(2){display:none}
+  .qa button{font-size:16.5px;padding:16px}
+  .qa .ans p{padding:0 16px 18px}
+  .form{grid-template-columns:1fr;padding:20px 16px}
+  .form .btn,.map-b .btn,.faq-side .btn{width:100%}
+  .ft{grid-template-columns:1fr}
+  .day{padding:12px 14px;font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Couvre Toit Energy – accueil">
+      <span class="logo-mark"><svg viewBox="0 0 30 30" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"><path d="M3 15 15 5l12 10"/><path d="M15 26c-5-2-5-8 0-12 0 4 3 4 4 2 2 4 0 8-4 10z" fill="#ffd23f"/></svg></span>
+      <span class="logo-txt">Couvre Toit Energy<small>Trouy · Cher</small></span>
+    </a>
+    <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#apropos">L'entreprise</a></li>
+      <li><a href="#realisations">Chantiers</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact" class="btn">Demander un devis</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+<!-- EN-TÊTE MOSAÏQUE -->
+<section class="hero" aria-labelledby="titre">
+  <div class="wrap">
+    <div class="mosaic">
+      <div class="tile t-title rv">
+        <span class="eyebrow">Couvreur &amp; chauffage bois</span>
+        <span class="sticker">Près de<br>Bourges</span>
+        <h1 id="titre">Couvre Toit <span class="o">Energy</span><span class="sm">Du toit au foyer</span></h1>
+        <p class="lede">Couverture, conduits et sorties de toit, poêles et inserts à bois : la SARL Couvre Toit Energy s'occupe de ce qui vous abrite et de ce qui vous chauffe, à Trouy et autour de Bourges.</p>
+      </div>
+
+      <div class="tile t-roof tuiles-ardoise rv" aria-hidden="false">
+        <span class="tag">Toit + cheminée</span>
+        <svg viewBox="0 -70 400 320" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Toit en tuiles avec cheminée qui fume">
+          <g class="smoke"><circle cx="292" cy="62" r="12"/><circle cx="292" cy="62" r="12"/><circle cx="292" cy="62" r="12"/></g>
+          <!-- cheminée -->
+          <rect x="274" y="70" width="38" height="90" fill="#e2572b" stroke="#111" stroke-width="4"/>
+          <rect x="268" y="62" width="50" height="14" fill="#111"/>
+          <path d="M274 96h38M274 122h38M293 76v20M284 96v26M302 96v26" stroke="#111" stroke-width="2.5"/>
+          <!-- toit -->
+          <path d="M20 250 L200 96 L380 250Z" fill="#e2572b" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <g fill="none" stroke="#111" stroke-width="3">
+            <path d="M178 120 q11 10 22 0 q11 10 22 0"/>
+            <path d="M150 144 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0"/>
+            <path d="M122 168 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0"/>
+            <path d="M94 192 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0"/>
+            <path d="M66 216 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0"/>
+            <path d="M38 240 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0 q11 10 22 0"/>
+          </g>
+          <path d="M190 104 L200 96 L210 104" fill="none" stroke="#ffd23f" stroke-width="6" stroke-linecap="square"/>
+          <!-- lucarne -->
+          <path d="M150 250 v-34 l24-18 24 18 v34z" fill="#fbf4e8" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="162" y="220" width="24" height="30" fill="#ffd23f" stroke="#111" stroke-width="3"/>
+          <path d="M174 220v30" stroke="#111" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <div class="tile t-stove rv">
+        <svg viewBox="0 0 180 200" role="img" aria-label="Poêle à bois avec flamme animée">
+          <rect x="78" y="0" width="24" height="40" fill="#24384f" stroke="#111" stroke-width="4"/>
+          <rect x="30" y="38" width="120" height="16" fill="#111"/>
+          <rect x="36" y="54" width="108" height="118" rx="6" fill="#24384f" stroke="#111" stroke-width="4"/>
+          <rect x="52" y="70" width="76" height="70" fill="#111" stroke="#111" stroke-width="4"/>
+          <g>
+            <path class="flame" d="M90 134c-26-6-26-34-8-52 0 12 8 16 12 10 14 14 14 36-4 42z" fill="#ffd23f" stroke="#111" stroke-width="3"/>
+            <path class="flame f2" d="M70 134c-12-4-12-18-4-26 0 6 4 8 6 4 6 8 6 18-2 22z" fill="#e2572b" stroke="#111" stroke-width="2.5"/>
+            <path class="flame f3" d="M110 134c-10-4-12-18-2-28 0 6 4 8 6 5 7 8 6 20-4 23z" fill="#e2572b" stroke="#111" stroke-width="2.5"/>
+            <path class="flame f2" d="M92 132c-8-3-8-12-2-17 1 4 3 5 4 3 4 5 3 12-2 14z" fill="#fbf4e8"/>
+          </g>
+          <rect x="58" y="128" width="64" height="8" rx="4" fill="#7a4a2a" stroke="#111" stroke-width="2.5"/>
+          <path d="M136 84v40" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/>
+          <rect x="52" y="148" width="76" height="12" fill="#e2572b" stroke="#111" stroke-width="3"/>
+          <path d="M48 172v20M132 172v20" stroke="#111" stroke-width="6"/>
+          <path d="M20 196h140" stroke="#111" stroke-width="4"/>
+        </svg>
+        <span class="tag">Poêle · insert</span>
+      </div>
+
+      <div class="tile t-zone pois rv" style="background-color:var(--creme)">
+        <svg viewBox="0 0 44 44"><path d="M22 41S7 26 7 17a15 15 0 0 1 30 0c0 9-15 24-15 24z" fill="#e2572b" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><circle cx="22" cy="17" r="5.5" fill="#fbf4e8" stroke="#111" stroke-width="3"/></svg>
+        <div style="background:var(--creme);border:3px solid #111;padding:8px 10px"><b>Trouy</b><span>18570 · Bourges et environs</span></div>
+      </div>
+
+      <div class="tile t-mix rv">
+        <svg viewBox="0 0 60 60" fill="none" stroke="#fbf4e8" stroke-width="4" stroke-linejoin="round"><path d="M6 32 30 10l24 22"/><path d="M14 26v26h32V26"/><path d="M40 14v-6h6v12" /></svg>
+        <div><span class="w">Couverture <em>+</em> bois</span><span class="sub">Toiture · conduits · sorties de toit · poêles · inserts</span></div>
+      </div>
+
+      <div class="tile t-cta rv">
+        <p>Un projet de toiture ou de poêle ? Décrivez-le, on vous répond par email.</p>
+        <div class="btns">
+          <a class="btn btn-jaune" href="mailto:couvretoitenergy@gmail.com?subject=Demande%20d'information"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="1.5" y="3.5" width="15" height="11"/><path d="m2 4 7 6 7-6"/></svg>Écrire un email</a>
+          <a class="btn btn-terra" href="#contact">Demander un devis<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M2 9h13M10 4l5 5-5 5"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="mq-wrap"><div class="marquee" aria-hidden="true">
+  <div class="marquee-in">
+    <span>Couverture<i></i>Toiture<i></i>Conduits<i></i>Sorties de toit<i></i>Poêles à bois<i></i>Inserts<i></i>Chauffage au bois<i></i>Eau chaude au bois<i></i>Trouy<i></i>Bourges<i></i></span>
+    <span>Couverture<i></i>Toiture<i></i>Conduits<i></i>Sorties de toit<i></i>Poêles à bois<i></i>Inserts<i></i>Chauffage au bois<i></i>Eau chaude au bois<i></i>Trouy<i></i>Bourges<i></i></span>
+  </div>
+</div></div>
+
+<!-- CONFIANCE -->
+<section class="confiance" aria-label="En bref">
+  <div class="wrap">
+    <div class="conf rv">
+      <div><span class="ic" style="background:var(--terra)"><svg viewBox="0 0 30 30" fill="none" stroke="#111" stroke-width="2.6" stroke-linejoin="round"><path d="M3 16 15 5l12 11"/><path d="M7 13v13h16V13"/></svg></span><p><b>Couvreur</b><span>Entreprise de couverture</span></p></div>
+      <div><span class="ic" style="background:var(--jaune)"><svg viewBox="0 0 30 30" fill="none" stroke="#111" stroke-width="2.6" stroke-linejoin="round"><path d="M15 27c-7-3-7-12 0-18 0 6 4 7 6 4 3 6 1 12-6 14z"/></svg></span><p><b>Chauffage bois</b><span>Chauffage &amp; eau chaude</span></p></div>
+      <div><span class="ic" style="background:var(--creme)"><svg viewBox="0 0 30 30" fill="none" stroke="#111" stroke-width="2.6" stroke-linejoin="round"><path d="M15 27S6 18 6 12a9 9 0 0 1 18 0c0 6-9 15-9 15z"/><circle cx="15" cy="12" r="3"/></svg></span><p><b>Trouy (18570)</b><span>Bourges et environs</span></p></div>
+      <div><span class="ic" style="background:var(--ardoise)"><svg viewBox="0 0 30 30" fill="none" stroke="#fbf4e8" stroke-width="2.6" stroke-linejoin="round"><path d="M7 3h11l5 5v19H7z"/><path d="M11 14h8M11 19h8"/></svg></span><p><b>Sur devis</b><span>Chaque chantier chiffré</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="k">Services</span><h2>Le toit <span>&amp;</span> le feu</h2></div>
+      <p>Deux métiers qui se rejoignent au même endroit : là où le conduit traverse la toiture.</p>
+    </div>
+    <div class="cards">
+      <article class="card c1 rv">
+        <div class="card-top tuiles"><span class="n">01</span><svg viewBox="0 0 86 86"><path d="M6 60 43 20l37 40z" fill="#fbf4e8" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M26 46q4 4 8 0q4 4 8 0q4 4 8 0q4 4 8 0M18 56q4 4 8 0q4 4 8 0q4 4 8 0q4 4 8 0q4 4 8 0q4 4 8 0" fill="none" stroke="#111" stroke-width="3"/><path d="M14 60v16h58V60" fill="#ffd23f" stroke="#111" stroke-width="4"/></svg></div>
+        <div class="card-b"><h3>Couverture &amp; toiture</h3><p>Travaux de couverture : pose, réfection et réparation de toiture, pour un toit sain et étanche.</p></div>
+      </article>
+      <article class="card c2 rv">
+        <div class="card-top"><span class="n">02</span><svg viewBox="0 0 86 86"><rect x="32" y="8" width="22" height="70" fill="#24384f" stroke="#111" stroke-width="4"/><path d="M32 26h22M32 44h22M32 62h22" stroke="#fbf4e8" stroke-width="3"/><path d="M14 40 43 22l29 18" fill="none" stroke="#111" stroke-width="4"/></svg></div>
+        <div class="card-b"><h3>Conduits de fumée</h3><p>Création et mise en place de conduits pour l'évacuation des fumées de votre appareil à bois.</p></div>
+      </article>
+      <article class="card c3 rv">
+        <div class="card-top"><span class="n">03</span><svg viewBox="0 0 86 86"><path d="M6 70 43 34l37 36" fill="#e2572b" stroke="#111" stroke-width="4" stroke-linejoin="round"/><rect x="48" y="14" width="16" height="42" fill="#fbf4e8" stroke="#111" stroke-width="4"/><path d="M44 14h24l-4-8H48z" fill="#ffd23f" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><path d="M42 56h28" stroke="#111" stroke-width="5"/></svg></div>
+        <div class="card-b"><h3>Sorties de toit</h3><p>Traversée de toiture et sortie de conduit soignées, avec un raccord étanche à la couverture.</p></div>
+      </article>
+      <article class="card c4 rv">
+        <div class="card-top"><span class="n">04</span><svg viewBox="0 0 86 86"><rect x="36" y="4" width="14" height="16" fill="#24384f" stroke="#111" stroke-width="3.5"/><rect x="18" y="20" width="50" height="52" rx="4" fill="#24384f" stroke="#111" stroke-width="4"/><rect x="26" y="30" width="34" height="28" fill="#111"/><path d="M43 56c-10-3-10-14-2-20 0 5 4 6 5 3 6 6 5 15-3 17z" fill="#ffd23f" stroke="#111" stroke-width="2.5"/><path d="M24 72v8M62 72v8" stroke="#111" stroke-width="5"/></svg></div>
+        <div class="card-b"><h3>Poêles à bois</h3><p>Choix et installation de poêle à bois, raccordé dans les règles à son conduit.</p></div>
+      </article>
+      <article class="card c5 rv">
+        <div class="card-top pois"><span class="n">05</span><svg viewBox="0 0 86 86"><path d="M6 78V30h74v48" fill="#e2572b" stroke="#111" stroke-width="4"/><path d="M2 30h82v-10H2z" fill="#fbf4e8" stroke="#111" stroke-width="4"/><rect x="20" y="40" width="46" height="34" fill="#111" stroke="#111" stroke-width="4"/><path d="M43 70c-10-3-10-14-2-20 0 5 4 6 5 3 6 6 5 15-3 17z" fill="#ffd23f" stroke="#111" stroke-width="2.5"/></svg></div>
+        <div class="card-b"><h3>Inserts</h3><p>Insert dans une cheminée existante pour transformer un foyer ouvert en chauffage efficace.</p></div>
+      </article>
+      <article class="card c6 rv">
+        <div class="card-top"><span class="n">06</span><svg viewBox="0 0 86 86"><rect x="10" y="18" width="30" height="58" rx="4" fill="#24384f" stroke="#111" stroke-width="4"/><path d="M25 62c-7-2-7-10-1-14 0 3 3 4 4 2 4 4 3 10-3 12z" fill="#ffd23f" stroke="#111" stroke-width="2.5"/><rect x="50" y="10" width="26" height="66" rx="12" fill="#e2572b" stroke="#111" stroke-width="4"/><path d="M40 36h10M40 54h10" stroke="#111" stroke-width="4"/><path d="M58 34q5-5 10 0M58 46q5-5 10 0" fill="none" stroke="#111" stroke-width="3"/></svg></div>
+        <div class="card-b"><h3>Chauffage &amp; eau chaude bois</h3><p>Solutions de chauffage et de production d'eau chaude fonctionnant au bois, étudiées selon votre logement.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI -->
+<section class="sec dark tuiles-ardoise" id="pourquoi">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="k">Pourquoi nous</span><h2>Bien <span>couvert</span>,<br>bien chauffé</h2></div>
+      <p style="color:var(--creme)">Pas de chiffres gonflés : juste ce qui fait la différence sur un chantier toit + bois.</p>
+    </div>
+    <div class="atouts">
+      <div class="atout rv"><span class="big">A</span><h3>Toit et poêle, mêmes mains</h3><p>Le couvreur qui perce la toiture est aussi celui qui pose le conduit : pas de renvoi de responsabilité.</p></div>
+      <div class="atout rv"><span class="big">B</span><h3>Étanchéité soignée</h3><p>La sortie de toit est traitée comme un ouvrage de couverture à part entière.</p></div>
+      <div class="atout rv"><span class="big">C</span><h3>Entreprise locale</h3><p>Basée à Trouy, au sud de Bourges, pour des déplacements courts dans le secteur.</p></div>
+      <div class="atout rv"><span class="big">D</span><h3>Devis clair</h3><p>Une proposition détaillée avant travaux. Les tarifs sont établis sur devis.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉTAPES -->
+<section class="sec" id="etapes">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="k">Méthode</span><h2>Comment <span>ça se passe</span></h2></div>
+      <p>Quatre étapes simples, du premier email au premier feu.</p>
+    </div>
+    <ol class="steps">
+      <li class="step rv"><div class="num"><b>01</b><svg viewBox="0 0 34 34" fill="none" stroke="#111" stroke-width="3"><rect x="3" y="7" width="28" height="20"/><path d="m4 8 13 10L30 8"/></svg></div><h3>Contact</h3><p>Vous décrivez votre projet par email ou via le formulaire.</p></li>
+      <li class="step rv"><div class="num"><b>02</b><svg viewBox="0 0 34 34" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"><path d="M3 18 17 5l14 13"/><path d="M8 14v16h18V14"/></svg></div><h3>Visite</h3><p>État de la toiture, conduit existant, pièce à chauffer : on regarde sur place.</p></li>
+      <li class="step rv"><div class="num"><b>03</b><svg viewBox="0 0 34 34" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"><path d="M7 3h14l6 6v22H7z"/><path d="M12 16h10M12 22h7"/></svg></div><h3>Devis</h3><p>Une proposition détaillée, à valider avant tout démarrage.</p></li>
+      <li class="step rv"><div class="num"><b>04</b><svg viewBox="0 0 34 34" fill="#ffd23f" stroke="#fbf4e8" stroke-width="3" stroke-linejoin="round"><path d="M17 31c-8-3-8-14 0-21 0 7 5 8 7 5 4 7 1 14-7 16z"/></svg></div><h3>Chantier</h3><p>Travaux réalisés, chantier propre, explications sur l'utilisation.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section class="sec" id="apropos" style="padding-top:20px">
+  <div class="wrap about">
+    <figure class="about-fig rv" style="margin:0">
+      <span class="tag">Toit en coupe</span>
+      <svg viewBox="0 0 520 420" role="img" aria-label="Coupe d'une maison : couverture en tuiles, charpente, conduit qui traverse le toit et poêle à bois allumé dans la pièce">
+        <rect width="520" height="420" fill="#fbf4e8"/>
+        <g class="smoke"><circle cx="352" cy="40" r="11"/><circle cx="352" cy="40" r="11"/><circle cx="352" cy="40" r="11"/></g>
+        <!-- murs -->
+        <rect x="70" y="220" width="380" height="170" fill="#fff" stroke="#111" stroke-width="4"/>
+        <path d="M0 390h520" stroke="#111" stroke-width="5"/>
+        <rect x="0" y="390" width="520" height="30" fill="#24384f"/>
+        <!-- comble -->
+        <path d="M40 228 260 70 480 228z" fill="#ffd23f" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+        <!-- charpente -->
+        <path d="M78 220 260 90 442 220M120 220 260 120M400 220 260 120M260 90v130M150 220v-52M370 220v-52M100 200h320" fill="none" stroke="#111" stroke-width="3"/>
+        <!-- couverture tuiles côté gauche + droite -->
+        <path d="M24 232 260 62 496 232 480 240 260 82 40 240z" fill="#e2572b" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+        <g stroke="#111" stroke-width="2.5"><path d="M64 214l12 10M104 186l12 10M144 157l12 10M184 128l12 10M224 100l12 10M296 100l-12 10M336 128l-12 10M376 157l-12 10M416 186l-12 10M456 214l-12 10"/></g>
+        <!-- conduit -->
+        <rect x="336" y="50" width="32" height="250" fill="#24384f" stroke="#111" stroke-width="4"/>
+        <rect x="330" y="42" width="44" height="12" fill="#111"/>
+        <path d="M322 120 L382 120 L382 132 L322 132z" fill="#ffd23f" stroke="#111" stroke-width="3"/>
+        <path d="M336 160h32M336 200h32M336 240h32" stroke="#fbf4e8" stroke-width="2"/>
+        <!-- poêle -->
+        <rect x="312" y="300" width="80" height="76" rx="6" fill="#24384f" stroke="#111" stroke-width="4"/>
+        <rect x="324" y="312" width="56" height="44" fill="#111"/>
+        <path class="flame" d="M352 352c-14-4-14-20-3-28 0 7 5 8 6 4 9 8 8 20-3 24z" fill="#ffd23f" stroke="#111" stroke-width="2.5"/>
+        <path class="flame f2" d="M338 352c-7-2-7-10-2-14 0 3 3 4 3 2 4 4 4 10-1 12z" fill="#e2572b" stroke="#111" stroke-width="2"/>
+        <path d="M318 376v12M386 376v12" stroke="#111" stroke-width="5"/>
+        <!-- chaleur -->
+        <g fill="none" stroke="#e2572b" stroke-width="3.5" stroke-linecap="round"><path d="M260 330q-8-10 0-20t0-20"/><path d="M236 340q-8-10 0-20t0-20"/><path d="M284 340q-8-10 0-20t0-20"/></g>
+        <!-- fenêtre + fauteuil -->
+        <rect x="100" y="258" width="70" height="80" fill="#cfe0f0" stroke="#111" stroke-width="4"/>
+        <path d="M135 258v80M100 298h70" stroke="#111" stroke-width="3"/>
+        <path d="M190 390v-42h60v42M184 348h72v-18h-72z" fill="#e2572b" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+        <!-- annotations -->
+        <g font-family="Archivo, sans-serif" font-weight="800" font-size="13" fill="#111">
+          <text x="398" y="100">SORTIE DE TOIT</text>
+          <text x="380" y="272">CONDUIT</text>
+          <text x="84" y="376">PIÈCE DE VIE</text>
+        </g>
+        <path d="M396 104 L376 122M386 260 L370 250" stroke="#111" stroke-width="2.5"/>
+      </svg>
+    </figure>
+    <div class="about-txt rv">
+      <div class="sec-head" style="margin-bottom:26px"><div><span class="k">L'entreprise</span><h2>Couvre Toit <span>Energy</span></h2></div></div>
+      <p class="lead">Une entreprise de <em>couverture</em> qui maîtrise aussi le <em>chauffage au bois</em>.</p>
+      <p>La SARL Couvre Toit Energy est installée à Trouy, dans le Cher, juste au sud de Bourges. Elle est référencée comme entreprise de couverture et intervient sur le chauffage et l'eau chaude au bois, notamment les poêles et les inserts.</p>
+      <p>Cette double compétence prend tout son sens au moment de faire passer un conduit à travers la toiture : le même professionnel gère l'appareil, l'évacuation des fumées et l'étanchéité du toit.</p>
+      <div class="facts"><span>SARL</span><span>Trouy · 18570</span><span>Couverture</span><span>Poêles &amp; inserts</span><span>Sur devis</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RÉALISATIONS -->
+<section class="sec" id="realisations" style="background:var(--jaune);border-top:4px solid #111;border-bottom:4px solid #111">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="k" style="background:var(--creme)">Types de chantiers</span><h2>Sur le toit, <span style="color:#111;-webkit-text-stroke:0;background:var(--terra);padding:0 8px">au salon</span></h2></div>
+      <p>Illustrations de principe des interventions proposées. Chaque chantier est chiffré sur devis.</p>
+    </div>
+    <div class="gal">
+      <article class="real rv">
+        <div class="pic"><svg viewBox="0 0 240 204" preserveAspectRatio="xMidYMid slice"><rect width="240" height="204" fill="#cfe0f0"/><circle cx="196" cy="40" r="18" fill="#ffd23f" stroke="#111" stroke-width="3"/><path d="M10 190 120 70l110 120z" fill="#e2572b" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M120 70 165 119l-8 4-37-41z" fill="#24384f" stroke="#111" stroke-width="3"/><g fill="none" stroke="#111" stroke-width="2.5"><path d="M99 98q7 6 14 0q7 6 14 0q7 6 14 0M78 120q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0M58 142q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0M38 164q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0M22 184q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0"/></g><rect x="150" y="150" width="60" height="10" fill="#fbf4e8" stroke="#111" stroke-width="3" transform="rotate(-42 180 155)"/><path d="M0 190h240v14H0z" fill="#111"/></svg><span class="tag">Sur devis</span></div>
+        <div class="real-b"><h3>Réfection de toiture</h3><p>Remplacement de tuiles, reprise de couverture, réparation de fuite.</p></div>
+      </article>
+      <article class="real rv">
+        <div class="pic"><svg viewBox="0 0 240 204" preserveAspectRatio="xMidYMid slice"><rect width="240" height="204" fill="#fbf4e8"/><path d="M0 0h240v150H0z" fill="#f2d9b8"/><path d="M0 150h240v54H0z" fill="#b8401a"/><path d="M0 150h240" stroke="#111" stroke-width="4"/><rect x="108" y="0" width="24" height="70" fill="#24384f" stroke="#111" stroke-width="4"/><rect x="78" y="68" width="84" height="94" rx="6" fill="#24384f" stroke="#111" stroke-width="4"/><rect x="90" y="82" width="60" height="50" fill="#111"/><path class="flame" d="M120 130c-14-4-14-22-3-30 0 7 5 8 6 4 9 8 8 22-3 26z" fill="#ffd23f" stroke="#111" stroke-width="2.5"/><path d="M84 162v14M156 162v14" stroke="#111" stroke-width="5"/><rect x="60" y="176" width="120" height="8" fill="#111"/><path d="M190 180v-30h20v30" fill="#7a4a2a" stroke="#111" stroke-width="3"/><path d="M186 150h28" stroke="#111" stroke-width="3"/></svg><span class="tag">Sur devis</span></div>
+        <div class="real-b"><h3>Pose de poêle à bois</h3><p>Installation de l'appareil et raccordement au conduit.</p></div>
+      </article>
+      <article class="real rv">
+        <div class="pic"><svg viewBox="0 0 240 204" preserveAspectRatio="xMidYMid slice"><rect width="240" height="204" fill="#24384f"/><path d="M40 204V60h160v144" fill="#fbf4e8" stroke="#111" stroke-width="4"/><path d="M30 60h180V44H30z" fill="#e2572b" stroke="#111" stroke-width="4"/><g stroke="#111" stroke-width="2"><path d="M40 90h160M40 120h160M40 150h160M40 180h160M80 60v30M140 60v30M110 90v30M170 90v30M70 120v30M130 120v30"/></g><rect x="70" y="104" width="100" height="74" fill="#111" stroke="#111" stroke-width="4"/><rect x="78" y="112" width="84" height="56" fill="#111" stroke="#ffd23f" stroke-width="3"/><path class="flame" d="M120 164c-16-5-16-24-3-34 0 8 5 9 7 5 10 9 9 24-4 29z" fill="#ffd23f" stroke="#111" stroke-width="2.5"/><path class="flame f3" d="M100 164c-8-3-8-12-2-17 1 4 3 5 4 3 5 5 3 12-2 14z" fill="#e2572b"/></svg><span class="tag">Sur devis</span></div>
+        <div class="real-b"><h3>Insert en cheminée</h3><p>Transformation d'un foyer ouvert avec un insert à bois.</p></div>
+      </article>
+      <article class="real rv">
+        <div class="pic"><svg viewBox="0 0 240 204" preserveAspectRatio="xMidYMid slice"><rect width="240" height="204" fill="#cfe0f0"/><g class="smoke"><circle cx="150" cy="34" r="10"/><circle cx="150" cy="34" r="10"/><circle cx="150" cy="34" r="10"/></g><path d="M-10 204 L240 70 V204Z" fill="#e2572b" stroke="#111" stroke-width="4" stroke-linejoin="round"/><g fill="none" stroke="#111" stroke-width="2.5"><path d="M20 196 L240 80M60 200 L240 104M110 200 L240 130M160 200 L240 158"/></g><rect x="138" y="40" width="24" height="90" fill="#fbf4e8" stroke="#111" stroke-width="4"/><path d="M132 40h36l-6-10h-24z" fill="#24384f" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><path d="M118 132 L182 98 L182 112 L118 146z" fill="#ffd23f" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/></svg><span class="tag">Sur devis</span></div>
+        <div class="real-b"><h3>Conduit &amp; sortie de toit</h3><p>Passage de conduit et raccord d'étanchéité sur la couverture.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section class="sec" id="avis">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="k">Avis</span><h2>Votre avis <span>compte</span></h2></div></div>
+    <div class="avis rv">
+      <div class="avis-l tuiles" style="background-color:var(--terra)">
+        <span class="q" aria-hidden="true">“</span>
+        <b style="background:var(--creme);border:3px solid #111;padding:10px 14px;align-self:flex-start">Bientôt ici</b>
+      </div>
+      <div class="avis-r">
+        <h3>Les avis clients seront affichés ici</h3>
+        <p>Vous avez fait appel à Couvre Toit Energy pour votre toiture ou votre poêle ? Votre retour aidera d'autres habitants de Trouy et de Bourges à trouver le bon artisan.</p>
+        <div class="slots" aria-hidden="true"><div><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div></div>
+        <a class="btn btn-jaune" href="mailto:couvretoitenergy@gmail.com?subject=Mon%20avis">Laisser un avis par email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="padding-top:20px">
+  <div class="wrap faq">
+    <aside class="faq-side rv">
+      <span class="k" style="display:inline-block;background:var(--creme);border:3px solid #111;padding:4px 12px;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px">FAQ</span>
+      <h3>Questions fréquentes</h3>
+      <p>Réponses générales et prudentes : votre situation sera précisée lors de la visite.</p>
+      <a class="btn btn-noir" href="#contact">Poser ma question</a>
+    </aside>
+    <div class="rv">
+      <div class="qa"><button aria-expanded="false" aria-controls="a1" id="q1">Le ramonage est-il obligatoire ?<span class="pm" aria-hidden="true"></span></button><div class="ans" id="a1" role="region" aria-labelledby="q1"><div><p>Oui. Pour un appareil à bois, le ramonage du conduit est obligatoire, en général deux fois par an dont une pendant la période de chauffe, selon le règlement sanitaire départemental. Un certificat de ramonage est remis à chaque passage et peut être demandé par votre assureur.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false" aria-controls="a2" id="q2">Poêle ou insert : que choisir ?<span class="pm" aria-hidden="true"></span></button><div class="ans" id="a2" role="region" aria-labelledby="q2"><div><p>L'insert s'installe dans une cheminée existante, le poêle se pose librement dans la pièce avec son propre conduit. Le choix dépend de votre logement, de la présence d'une cheminée et de la surface à chauffer : on en parle lors de la visite.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false" aria-controls="a3" id="q3">Existe-t-il des aides comme MaPrimeRénov' ?<span class="pm" aria-hidden="true"></span></button><div class="ans" id="a3" role="region" aria-labelledby="q3"><div><p>Certains équipements de chauffage au bois peuvent ouvrir droit à des aides, selon éligibilité, sous conditions de ressources, de performance de l'appareil et parfois de qualification de l'installateur. Renseignez-vous auprès de France Rénov' avant de signer un devis.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false" aria-controls="a4" id="q4">Faut-il refaire le toit pour poser un conduit ?<span class="pm" aria-hidden="true"></span></button><div class="ans" id="a4" role="region" aria-labelledby="q4"><div><p>Non, en général seule la zone de traversée est reprise, avec une pièce d'étanchéité adaptée à la couverture. L'état de la toiture est vérifié sur place.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false" aria-controls="a5" id="q5">Quels sont les délais ?<span class="pm" aria-hidden="true"></span></button><div class="ans" id="a5" role="region" aria-labelledby="q5"><div><p>Ils dépendent de la saison, de la météo pour les travaux de couverture et de la disponibilité du matériel. Ils vous sont indiqués avec le devis.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false" aria-controls="a6" id="q6">Intervenez-vous hors de Trouy ?<span class="pm" aria-hidden="true"></span></button><div class="ans" id="a6" role="region" aria-labelledby="q6"><div><p>L'entreprise intervient à Trouy, à Bourges et dans les environs. Indiquez votre commune dans votre demande pour confirmer le déplacement.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HORAIRES + ZONE -->
+<section class="sec dark" id="horaires" style="background:var(--ardoise)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="k">Infos pratiques</span><h2>Quand <span>&amp;</span> où</h2></div>
+      <p style="color:var(--creme)">Horaires communiqués sur demande. Écrivez-nous pour convenir d'un rendez-vous.</p>
+    </div>
+    <div class="hz" style="color:var(--noir)">
+      <div class="hours rv">
+        <h3>Disponibilités</h3>
+        <p class="note">Horaires communiqués sur demande</p>
+        <div class="day" data-d="1"><span>Lundi</span><span>Sur rendez-vous</span></div>
+        <div class="day" data-d="2"><span>Mardi</span><span>Sur rendez-vous</span></div>
+        <div class="day" data-d="3"><span>Mercredi</span><span>Sur rendez-vous</span></div>
+        <div class="day" data-d="4"><span>Jeudi</span><span>Sur rendez-vous</span></div>
+        <div class="day" data-d="5"><span>Vendredi</span><span>Sur rendez-vous</span></div>
+        <div class="day" data-d="6"><span>Samedi</span><span>Sur rendez-vous</span></div>
+        <div class="day" data-d="0"><span>Dimanche</span><span>Sur rendez-vous</span></div>
+      </div>
+      <div class="map rv">
+        <svg viewBox="0 0 560 330" role="img" aria-label="Carte simplifiée : Trouy au sud de Bourges">
+          <rect width="560" height="330" fill="#fbf4e8"/>
+          <g stroke="#e7dccb" stroke-width="2"><path d="M0 55h560M0 110h560M0 165h560M0 220h560M0 275h560M70 0v330M140 0v330M210 0v330M280 0v330M350 0v330M420 0v330M490 0v330"/></g>
+          <path d="M0 96 C120 80 200 120 300 104 S470 70 560 84" fill="none" stroke="#24384f" stroke-width="7"/>
+          <path d="M286 106 C300 160 270 220 296 330" fill="none" stroke="#24384f" stroke-width="6"/>
+          <path d="M210 0 L300 100 L320 330 M300 100 L560 160 M300 100 L40 300" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="10 6"/>
+          <circle cx="300" cy="230" r="70" fill="rgba(226,87,43,.15)" stroke="#111" stroke-width="3" stroke-dasharray="6 6"/>
+          <g transform="translate(300 100)"><rect x="-58" y="-48" width="116" height="34" fill="#24384f" stroke="#111" stroke-width="3"/><text x="0" y="-25" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="16" fill="#fbf4e8">BOURGES</text><circle r="9" fill="#24384f" stroke="#111" stroke-width="3"/></g>
+          <g transform="translate(308 236)"><path d="M0 0c-16-18-24-30-24-42a24 24 0 0 1 48 0c0 12-8 24-24 42z" fill="#e2572b" stroke="#111" stroke-width="4" stroke-linejoin="round"/><circle cx="0" cy="-42" r="9" fill="#ffd23f" stroke="#111" stroke-width="3"/></g>
+          <g transform="translate(344 210) rotate(-4)"><rect x="0" y="-4" width="118" height="38" fill="#ffd23f" stroke="#111" stroke-width="3"/><text x="59" y="22" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="18" fill="#111">TROUY</text></g>
+          <text x="16" y="318" font-family="Archivo, sans-serif" font-weight="700" font-size="12" fill="#111">Plan simplifié, non à l'échelle</text>
+          <text x="24" y="80" font-family="Archivo, sans-serif" font-weight="800" font-size="12" fill="#24384f">YÈVRE</text>
+          <text x="232" y="300" font-family="Archivo, sans-serif" font-weight="800" font-size="12" fill="#24384f">AURON</text>
+        </svg>
+        <div class="map-b">
+          <div><h3>Trouy, Bourges et environs</h3><p>Trouy (18570) · adresse communiquée sur demande</p></div>
+          <a class="btn btn-terra" href="https://www.google.com/maps/search/?api=1&query=Trouy+18570" target="_blank" rel="noopener">Itinéraire<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M2 9h13M10 4l5 5-5 5"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="k">Contact</span><h2>Demander <span>un devis</span></h2></div><p>Toiture, conduit, poêle ou insert : décrivez votre projet, réponse par email.</p></div>
+    <div class="contact">
+      <div class="c-info rv">
+        <h3>On en parle ?</h3>
+        <p>Indiquez votre commune, le type de travaux et, si possible, l'état actuel (toiture, cheminée existante…).</p>
+        <div class="c-line"><small>Email</small><a href="mailto:couvretoitenergy@gmail.com">couvretoitenergy@gmail.com</a></div>
+        <div class="c-line"><small>Zone</small><span>Trouy, Bourges et environs</span></div>
+        <div class="c-line"><small>Tarifs</small><span>Sur devis</span></div>
+        <a class="btn btn-jaune" style="margin-top:8px" href="mailto:couvretoitenergy@gmail.com?subject=Demande%20de%20devis">Écrire un email</a>
+      </div>
+      <form class="form rv" id="form" novalidate>
+        <div class="f"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="name" placeholder="Votre nom"></div>
+        <div class="f"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr"></div>
+        <div class="f"><label for="f-ville">Commune</label><input id="f-ville" name="commune" placeholder="Trouy, Bourges…"></div>
+        <div class="f"><label for="f-type">Travaux</label><select id="f-type" name="travaux"><option>Couverture / toiture</option><option>Conduit / sortie de toit</option><option>Poêle à bois</option><option>Insert</option><option>Chauffage / eau chaude bois</option><option>Autre</option></select></div>
+        <div class="f full"><label for="f-msg">Votre projet</label><textarea id="f-msg" name="message" placeholder="Décrivez votre projet…"></textarea></div>
+        <div class="f-msg" id="form-msg" role="status" aria-live="polite"></div>
+        <div class="f-foot"><small>Vos informations servent uniquement à répondre à votre demande.</small><button class="btn btn-terra" type="submit">Envoyer<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M2 9h13M10 4l5 5-5 5"/></svg></button></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="ft-roof tuiles"></div>
+  <div class="wrap ft">
+    <div class="ft-brand"><div class="lg">Couvre Toit<br><span>Energy</span></div><p>SARL Couvre Toit Energy — couverture, conduits et sorties de toit, poêles et inserts à bois, chauffage et eau chaude au bois.</p></div>
+    <div><h4>Navigation</h4><ul><li><a href="#services">Services</a></li><li><a href="#apropos">L'entreprise</a></li><li><a href="#realisations">Chantiers</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Devis</a></li></ul></div>
+    <div><h4>Métiers</h4><ul><li>Couverture</li><li>Conduits &amp; sorties de toit</li><li>Poêles &amp; inserts</li><li>Chauffage bois</li></ul></div>
+    <div><h4>Coordonnées</h4><ul><li><a href="mailto:couvretoitenergy@gmail.com" style="overflow-wrap:anywhere">couvretoitenergy@gmail.com</a></li><li>Trouy (18570)</li><li>Bourges et environs</li><li>Horaires communiqués sur demande</li><li><a href="https://www.google.com/maps/search/?api=1&query=Trouy+18570" target="_blank" rel="noopener">Voir sur Google Maps</a></li></ul></div>
+  </div>
+  <div class="giant" aria-hidden="true">Toit · Feu</div>
+  <div class="ft-bot"><span>© <span id="yr">2026</span> SARL Couvre Toit Energy</span><span>Trouy · Cher (18)</span><a href="#top" style="text-decoration:none">Haut de page ↑</a></div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<script>
+(function(){
+  var b=document.querySelector('.burger'),m=document.getElementById('menu');
+  function close(){m.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Ouvrir le menu');}
+  b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');});
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  document.querySelectorAll('.qa button').forEach(function(btn){btn.addEventListener('click',function(){var o=btn.parentNode.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false');});});
+  var t=document.querySelector('.day[data-d="'+new Date().getDay()+'"]');if(t)t.classList.add('today');
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var g=document.getElementById('form-msg');g.textContent="Maquette de démonstration – ce formulaire sera actif sur le site final.";g.classList.add('show');});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+  els.forEach(function(e){io.observe(e);});
+})();
+</script>
+</body>
+</html>

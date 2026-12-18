@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berry Clim – Berry Confort Service – plomberie, chauffage, climatisation à Bourges</title>
+<meta name="description" content="Berry Clim – Berry Confort Service : chaudières gaz et fioul à condensation, pompes à chaleur air-eau et géothermiques, climatisation, poêles et chaudières bois, photovoltaïque et plomberie à Bourges, Saint-Doulchard et environs. Qualibat.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#101216;
+  --ardoise:#1b1f27;
+  --cuivre:#c47b4b;
+  --cuivre-pale:#e8b894;
+  --ivoire:#f3eee6;
+  --brume:#9aa0aa;
+  --nuit-2:#151820;
+  --filet:rgba(196,123,75,.35);
+  --filet-doux:rgba(196,123,75,.18);
+  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans:"Lato", "Helvetica Neue", Arial, sans-serif;
+  --max:1220px;
+  --nav-h:78px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px)}
+body{margin:0;background:var(--nuit);color:var(--ivoire);font-family:var(--sans);font-size:17px;line-height:1.7;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg{display:block;max-width:100%}
+a{color:inherit}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;line-height:1.08;letter-spacing:.005em}
+p{margin:0 0 1em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px;position:relative}
+.skip{position:absolute;left:-999px;top:8px;background:var(--cuivre);color:var(--nuit);padding:8px 14px;z-index:200}
+.skip:focus{left:12px}
+:focus-visible{outline:2px solid var(--cuivre-pale);outline-offset:3px}
+
+/* ---------- éléments communs ---------- */
+.kicker{display:inline-flex;align-items:center;gap:14px;font-family:var(--sans);font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:var(--cuivre-pale);font-weight:700}
+.kicker::before{content:"";width:38px;height:1px;background:var(--cuivre)}
+.sec{padding:130px 0;position:relative}
+.sec-head{max-width:720px;margin-bottom:64px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head.center .kicker::after{content:"";width:38px;height:1px;background:var(--cuivre)}
+.sec-head h2{font-size:clamp(2.3rem,4.6vw,3.6rem);margin:18px 0 18px}
+.sec-head h2 em{font-style:italic;color:var(--cuivre-pale)}
+.sec-head p{color:var(--brume);font-size:1.05rem;margin:0}
+.ornement{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--cuivre);margin:0 auto}
+.ornement span{height:1px;width:90px;background:linear-gradient(90deg,transparent,var(--cuivre))}
+.ornement span:last-child{background:linear-gradient(90deg,var(--cuivre),transparent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 30px;font-family:var(--sans);font-weight:700;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border:1px solid var(--cuivre);transition:background .35s,color .35s,transform .35s,box-shadow .35s;cursor:pointer;position:relative}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-cuivre{background:var(--cuivre);color:var(--nuit)}
+.btn-cuivre:hover{background:var(--cuivre-pale);border-color:var(--cuivre-pale);transform:translateY(-2px);box-shadow:0 14px 34px -14px rgba(232,184,148,.6)}
+.btn-ligne{background:transparent;color:var(--ivoire)}
+.btn-ligne:hover{background:rgba(196,123,75,.12);color:var(--cuivre-pale);transform:translateY(-2px)}
+
+/* ---------- navigation ---------- */
+.nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:100;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(16,18,22,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom-color:var(--filet-doux)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.logo svg{width:40px;height:46px}
+.logo-txt{display:flex;flex-direction:column;line-height:1}
+.logo-txt b{font-family:var(--serif);font-weight:600;font-size:1.55rem;letter-spacing:.02em}
+.logo-txt small{font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--cuivre-pale);margin-top:5px}
+.menu{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}
+.menu a{text-decoration:none;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ivoire);opacity:.85;position:relative;padding:6px 0;transition:opacity .3s,color .3s}
+.menu a::after{content:"";position:absolute;left:50%;right:50%;bottom:0;height:1px;background:var(--cuivre);transition:left .35s,right .35s}
+.menu a:hover{opacity:1;color:var(--cuivre-pale)}
+.menu a:hover::after{left:0;right:0}
+.menu .btn{padding:11px 20px;font-size:.74rem;opacity:1}
+.menu .btn::after{display:none}
+.burger{display:none;width:48px;height:48px;background:transparent;border:1px solid var(--filet);cursor:pointer;position:relative;color:var(--ivoire)}
+.burger span{position:absolute;left:13px;right:13px;height:1px;background:currentColor;transition:transform .35s,opacity .35s,top .35s}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:23px}.burger span:nth-child(3){top:29px}
+.burger[aria-expanded="true"] span:nth-child(1){top:23px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){top:23px;transform:rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{min-height:100vh;padding:calc(var(--nav-h) + 60px) 0 90px;position:relative;overflow:hidden;background:
+  radial-gradient(ellipse 60% 70% at 78% 45%,rgba(196,123,75,.16),transparent 70%),
+  radial-gradient(ellipse 50% 40% at 10% 100%,rgba(27,31,39,.9),transparent 70%),
+  linear-gradient(180deg,#0c0e12 0%,var(--nuit) 60%,#12151b 100%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(243,238,230,.5) .7px,transparent .8px);background-size:120px 120px;background-position:13px 29px;opacity:.18;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:56px}
+.hero-txt .kicker{margin-bottom:28px}
+.hero h1{font-size:clamp(2.9rem,6.2vw,5.4rem);font-weight:500;line-height:.98}
+.hero h1 .sous{display:block;font-size:.42em;font-style:italic;color:var(--cuivre-pale);font-weight:400;margin-top:18px;letter-spacing:.01em;line-height:1.2}
+.hero-accroche{font-size:1.14rem;color:#c9c5bf;max-width:520px;margin:30px 0 40px;font-weight:300}
+.hero-accroche strong{color:var(--ivoire);font-weight:700}
+.hero-btns{display:flex;flex-wrap:wrap;gap:16px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:46px;padding-top:28px;border-top:1px solid var(--filet-doux);font-size:.85rem;color:var(--brume)}
+.hero-meta span{display:flex;align-items:center;gap:10px}
+.hero-meta svg{width:18px;height:18px;color:var(--cuivre)}
+.hero-art{position:relative}
+.hero-art svg{width:100%;height:auto;max-height:78vh;margin:0 auto}
+.glow{animation:glow 5s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+.flamme{transform-origin:50% 100%;animation:flamme 2.6s ease-in-out infinite}
+@keyframes flamme{0%,100%{transform:scaleY(1) skewX(0)}50%{transform:scaleY(1.08) skewX(-3deg)}}
+.flocon{transform-box:fill-box;transform-origin:center;animation:tourne 24s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.trait{stroke-dasharray:1400;stroke-dashoffset:1400;animation:trace 3.2s ease-out .2s forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+
+/* ---------- bandeau confiance ---------- */
+.confiance{background:var(--ardoise);border-top:1px solid var(--filet-doux);border-bottom:1px solid var(--filet-doux)}
+.confiance ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.confiance li{padding:34px 26px;display:flex;gap:18px;align-items:center;border-left:1px solid var(--filet-doux)}
+.confiance li:first-child{border-left:0}
+.confiance svg{width:44px;height:44px;flex:none;color:var(--cuivre)}
+.confiance b{display:block;font-family:var(--serif);font-size:1.3rem;font-weight:600;line-height:1.15}
+.confiance small{display:block;color:var(--brume);font-size:.82rem;line-height:1.4;margin-top:4px}
+.confiance a{color:var(--cuivre-pale)}
+
+/* ---------- services ---------- */
+.services{background:linear-gradient(180deg,var(--nuit),var(--nuit-2))}
+.grid-serv{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--filet-doux);border:1px solid var(--filet-doux)}
+.serv{background:var(--nuit);padding:42px 30px 38px;position:relative;transition:background .45s;overflow:hidden}
+.serv::before{content:"";position:absolute;left:50%;top:0;width:0;height:2px;background:var(--cuivre);transition:width .45s,left .45s}
+.serv:hover{background:var(--ardoise)}
+.serv:hover::before{width:100%;left:0}
+.serv .num{position:absolute;top:22px;right:24px;font-family:var(--serif);font-style:italic;color:var(--cuivre);opacity:.6;font-size:1rem}
+.serv-ico{width:74px;height:86px;margin-bottom:26px;color:var(--cuivre-pale);transition:transform .45s}
+.serv:hover .serv-ico{transform:translateY(-4px)}
+.serv h3{font-size:1.55rem;font-weight:600;margin-bottom:12px}
+.serv p{color:var(--brume);font-size:.94rem;margin:0;line-height:1.6}
+
+/* ---------- pourquoi ---------- */
+.pourquoi{background:var(--nuit-2)}
+.pourquoi .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
+.pourquoi .sec-head{position:sticky;top:120px;margin-bottom:0}
+.atouts{display:grid;gap:22px}
+.atout{display:grid;grid-template-columns:70px 1fr;gap:26px;padding:34px 34px;border:1px solid var(--filet-doux);background:linear-gradient(135deg,rgba(27,31,39,.9),rgba(16,18,22,.6));transition:border-color .4s,transform .4s}
+.atout:hover{border-color:var(--cuivre);transform:translateX(6px)}
+.atout svg{width:70px;height:70px;color:var(--cuivre)}
+.atout h3{font-size:1.6rem;font-weight:600;margin-bottom:8px}
+.atout p{margin:0;color:var(--brume);font-size:.96rem}
+
+/* ---------- étapes ---------- */
+.etapes{background:var(--nuit);overflow:hidden}
+.etapes ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative;counter-reset:e}
+.etapes ol::before{content:"";position:absolute;top:56px;left:12%;right:12%;height:1px;background:repeating-linear-gradient(90deg,var(--cuivre) 0 6px,transparent 6px 12px);opacity:.6}
+.etape{text-align:center;position:relative}
+.etape-num{width:112px;height:130px;margin:0 auto 28px;position:relative;display:grid;place-items:center}
+.etape-num svg{position:absolute;inset:0;width:100%;height:100%}
+.etape-num b{position:relative;font-family:var(--serif);font-size:2.6rem;font-weight:500;color:var(--cuivre-pale);margin-top:14px}
+.etape h3{font-size:1.5rem;font-weight:600;margin-bottom:10px}
+.etape p{color:var(--brume);font-size:.94rem;max-width:250px;margin:0 auto}
+
+/* ---------- à propos ---------- */
+.apropos{background:var(--ardoise);overflow:hidden}
+.apropos .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.apropos-art{position:relative}
+.apropos-art svg{width:100%;height:auto}
+.apropos p{color:#c9c5bf;font-size:1.06rem}
+.apropos p.lead{font-family:var(--serif);font-size:1.6rem;line-height:1.35;color:var(--ivoire);font-style:italic}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--filet-doux);border:1px solid var(--filet-doux);margin-top:36px}
+.chiffres div{background:var(--ardoise);padding:22px 18px;text-align:center}
+.chiffres b{display:block;font-family:var(--serif);font-size:1.9rem;font-weight:500;color:var(--cuivre-pale);line-height:1.1}
+.chiffres small{color:var(--brume);font-size:.78rem;letter-spacing:.06em}
+
+/* ---------- réalisations (vitraux) ---------- */
+.realisations{background:linear-gradient(180deg,var(--nuit),#0d0f13)}
+.vitraux{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.vitrail{position:relative;background:var(--ardoise);border:1px solid var(--filet-doux);padding:22px 22px 28px;transition:transform .5s,border-color .5s,box-shadow .5s}
+.vitrail:hover{transform:translateY(-8px);border-color:var(--cuivre);box-shadow:0 30px 60px -30px rgba(196,123,75,.45)}
+.vitrail svg{width:100%;height:auto;margin-bottom:22px}
+.vitrail .tag{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--cuivre-pale)}
+.vitrail h3{font-size:1.55rem;font-weight:600;margin:6px 0 8px}
+.vitrail p{color:var(--brume);font-size:.92rem;margin:0 0 14px}
+.vitrail .devis{display:inline-block;font-family:var(--serif);font-style:italic;color:var(--cuivre-pale);font-size:1.05rem;border-top:1px solid var(--filet);padding-top:10px}
+
+/* ---------- avis ---------- */
+.avis{background:var(--nuit-2);text-align:center}
+.avis-carte{max-width:760px;margin:0 auto;padding:64px 48px;border:1px solid var(--filet);position:relative;background:radial-gradient(ellipse at 50% 0%,rgba(196,123,75,.14),transparent 70%)}
+.avis-carte::before,.avis-carte::after{content:"";position:absolute;width:26px;height:26px;border:1px solid var(--cuivre)}
+.avis-carte::before{top:-6px;left:-6px;border-right:0;border-bottom:0}
+.avis-carte::after{bottom:-6px;right:-6px;border-left:0;border-top:0}
+.note{font-family:var(--serif);font-size:6rem;line-height:1;font-weight:500;color:var(--ivoire)}
+.note small{font-size:.35em;color:var(--brume)}
+.etoiles{display:flex;justify-content:center;gap:8px;margin:18px 0 16px;color:var(--cuivre)}
+.etoiles svg{width:26px;height:26px}
+.avis-carte p{color:var(--brume);max-width:520px;margin:0 auto 28px}
+
+/* ---------- FAQ ---------- */
+.faq{background:var(--nuit)}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+.faq-list{border-top:1px solid var(--filet)}
+.q{border-bottom:1px solid var(--filet)}
+.q button{width:100%;text-align:left;background:none;border:0;color:var(--ivoire);font-family:var(--serif);font-size:1.35rem;font-weight:600;padding:26px 56px 26px 0;cursor:pointer;position:relative;line-height:1.3}
+.q button::after,.q button::before{content:"";position:absolute;right:10px;top:50%;width:18px;height:1px;background:var(--cuivre);transition:transform .35s}
+.q button::before{transform:rotate(90deg)}
+.q button[aria-expanded="true"]::before{transform:rotate(0)}
+.q button:hover{color:var(--cuivre-pale)}
+.q .rep{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.q .rep>div{overflow:hidden}
+.q .rep p{color:var(--brume);padding:0 40px 26px 0;margin:0}
+.q.open .rep{grid-template-rows:1fr}
+
+/* ---------- dispo ---------- */
+.dispo{background:var(--ardoise)}
+.dispo .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.panneau{border:1px solid var(--filet-doux);padding:46px 42px;background:var(--nuit)}
+.panneau h3{font-size:1.9rem;font-weight:500;margin-bottom:6px}
+.panneau .sub{color:var(--brume);font-size:.9rem;margin-bottom:24px}
+.jours{list-style:none;margin:0;padding:0}
+.jours li{display:flex;justify-content:space-between;padding:13px 16px;border-bottom:1px dashed var(--filet-doux);font-size:.95rem;color:#c9c5bf;transition:background .3s}
+.jours li span:last-child{color:var(--brume);font-style:italic;font-family:var(--serif);font-size:1.08rem}
+.jours li.auj{background:rgba(196,123,75,.14);border-bottom-color:var(--cuivre);color:var(--ivoire)}
+.jours li.auj span:first-child::after{content:"aujourd'hui";margin-left:12px;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;background:var(--cuivre);color:var(--nuit);padding:3px 8px;vertical-align:2px;font-weight:700}
+.jours li.auj span:last-child{color:var(--cuivre-pale)}
+.zone-carte{margin:6px 0 26px}
+.zone-carte svg{width:100%;height:auto}
+.coord{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:14px}
+.coord li{display:flex;gap:14px;align-items:flex-start;color:#c9c5bf;font-size:.98rem}
+.coord svg{width:20px;height:20px;color:var(--cuivre);flex:none;margin-top:4px}
+.coord a{color:var(--ivoire);text-decoration:none;border-bottom:1px solid var(--filet)}
+.coord a:hover{color:var(--cuivre-pale)}
+.panneau .btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ---------- contact ---------- */
+.contact{background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(196,123,75,.1),transparent 70%),var(--nuit)}
+.contact .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+.contact-aside p{color:var(--brume)}
+.contact-aside .direct{margin-top:30px;display:grid;gap:12px}
+.form{border:1px solid var(--filet);padding:46px 42px;background:linear-gradient(160deg,var(--ardoise),var(--nuit))}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.champ{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.champ label{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cuivre-pale);font-weight:700}
+.champ input,.champ select,.champ textarea{background:rgba(16,18,22,.7);border:0;border-bottom:1px solid var(--filet);color:var(--ivoire);font-family:var(--sans);font-size:1rem;padding:13px 2px;transition:border-color .3s;border-radius:0;width:100%}
+.champ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--cuivre) 50%),linear-gradient(-45deg,transparent 50%,var(--cuivre) 50%);background-position:calc(100% - 16px) 55%,calc(100% - 10px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:30px}
+.champ select option{background:var(--ardoise)}
+.champ textarea{min-height:130px;resize:vertical}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-bottom-color:var(--cuivre-pale)}
+.form .btn{width:100%}
+.form-msg{display:none;margin-top:20px;padding:16px 18px;border:1px solid var(--cuivre);background:rgba(196,123,75,.12);color:var(--cuivre-pale);font-size:.95rem}
+.form-msg.show{display:block}
+.rgpd{font-size:.78rem;color:var(--brume);margin:14px 0 0}
+
+/* ---------- footer ---------- */
+footer{background:#0b0c0f;border-top:1px solid var(--filet-doux);padding:80px 0 0}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px;padding-bottom:60px}
+.foot h4{font-family:var(--sans);font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--cuivre-pale);margin:0 0 20px;font-weight:700}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.foot li,.foot p{color:var(--brume);font-size:.92rem}
+.foot a{text-decoration:none;color:var(--brume);transition:color .3s}
+.foot a:hover{color:var(--cuivre-pale)}
+.foot-bas{border-top:1px solid var(--filet-doux);padding:24px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.8rem;color:#6f7580}
+.demo{background:#08090b;color:#80858f;text-align:center;font-size:.76rem;padding:12px 16px;letter-spacing:.04em;border-top:1px solid rgba(196,123,75,.12)}
+
+/* bouton flottant */
+.fab{display:none;position:fixed;right:18px;bottom:18px;z-index:90;width:62px;height:62px;border-radius:50%;background:var(--cuivre);color:var(--nuit);align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.7),0 0 0 6px rgba(196,123,75,.18);text-decoration:none}
+.fab svg{width:26px;height:26px}
+
+/* révélations */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.rv.vu{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .glow,.flamme,.flocon{animation:none}
+  .trait{animation:none;stroke-dashoffset:0}
+  *{transition-duration:.01ms!important}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .grid-serv{grid-template-columns:repeat(2,1fr)}
+  .confiance ul{grid-template-columns:repeat(2,1fr)}
+  .confiance li:nth-child(3){border-left:0}
+  .confiance li:nth-child(n+3){border-top:1px solid var(--filet-doux)}
+  .foot{grid-template-columns:1fr 1fr}
+  .vitraux{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:960px){
+  .menu{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#101216;border-bottom:1px solid var(--filet);padding:10px 24px 26px;box-shadow:0 30px 40px -20px rgba(0,0,0,.8);transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s}
+  .menu.open{opacity:1;transform:none;visibility:visible}
+  .menu li{border-bottom:1px solid var(--filet-doux)}
+  .menu li:last-child{border:0;padding-top:18px}
+  .menu a{display:block;padding:16px 0;font-size:.86rem}
+  .menu .btn{display:flex}
+  .burger{display:block}
+  .nav{background:rgba(16,18,22,.92)}
+  .hero{min-height:auto}
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .hero-art{max-width:480px;margin:0 auto;width:100%}
+  .pourquoi .wrap,.apropos .wrap,.faq .wrap,.contact .wrap,.dispo .wrap{grid-template-columns:1fr;gap:50px}
+  .pourquoi .sec-head{position:static}
+  .etapes ol{grid-template-columns:repeat(2,1fr);row-gap:50px}
+  .etapes ol::before{display:none}
+  .apropos-art{max-width:460px;margin:0 auto;width:100%;order:2}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .sec{padding:90px 0}
+  .sec-head{margin-bottom:44px}
+  .hero{padding-top:calc(var(--nav-h) + 36px)}
+  .hero-btns .btn{flex:1 1 100%}
+  .grid-serv,.vitraux{grid-template-columns:1fr}
+  .confiance ul{grid-template-columns:1fr}
+  .confiance li{border-left:0!important;border-top:1px solid var(--filet-doux)}
+  .confiance li:first-child{border-top:0}
+  .atout{grid-template-columns:1fr;gap:16px;padding:28px 24px}
+  .atout svg{width:56px;height:56px}
+  .etapes ol{grid-template-columns:1fr}
+  .chiffres{grid-template-columns:1fr}
+  .panneau,.form{padding:34px 22px}
+  .form .row{grid-template-columns:1fr;gap:0}
+  .avis-carte{padding:48px 22px}
+  .note{font-size:4.6rem}
+  .foot{grid-template-columns:1fr;gap:36px}
+  .fab{display:flex}
+  .demo{padding-bottom:90px}
+  .logo-txt small{letter-spacing:.18em}
+  .q button{font-size:1.2rem}
+  .jours li{padding:13px 8px;gap:8px}
+  .jours li span:last-child{white-space:nowrap}
+  .jours li.auj span:first-child::after{margin-left:6px;letter-spacing:.1em;font-size:.56rem;padding:2px 5px}
+  .panneau .btns .btn{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<!-- symboles SVG réutilisables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a1.6 1.6 0 0 1-1.6 1.6A16.6 16.6 0 0 1 3.4 5.1 1.6 1.6 0 0 1 5 3.5z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></g></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.8 21.2 12 12 21.2 2.8 12z"/><path d="M9 14v-2.5h5.5M12.5 9.5l2 2-2 2"/></g></symbol>
+    <symbol id="i-etoile" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.6 2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8l-5.8 3.3 1.4-6.4-4.9-4.4 6.5-.7z"/></symbol>
+    <symbol id="i-ogive" viewBox="0 0 60 70"><path fill="none" stroke="currentColor" stroke-width="1.2" d="M4 68V32C4 16 18 5 30 2c12 3 26 14 26 30v36z"/><path fill="none" stroke="currentColor" stroke-width=".8" opacity=".6" d="M10 68V34C10 21 21 12 30 9c9 3 20 12 20 25v34z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#accueil" class="logo" aria-label="Berry Clim – Berry Confort Service, retour à l'accueil">
+      <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M3 45V20C3 10 12 3 20 1c8 2 17 9 17 19v25z" fill="none" stroke="#c47b4b" stroke-width="1.4"/><path d="M20 12c4 5 6 8 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 .5 2 1.5 3 3 3-1-3 0-5 0-8z" fill="#e8b894"/><path d="M12 38h16M20 33v10M15 35.5l10 5M25 35.5l-10 5" stroke="#c47b4b" stroke-width="1.1"/></svg>
+      <span class="logo-txt"><b>Berry Clim</b><small>Berry Confort Service</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#apropos">La maison</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#faq">Questions</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="btn btn-cuivre" href="tel:+33248501967"><svg aria-hidden="true"><use href="#i-tel"/></svg>02 48 50 19 67</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="contenu">
+<!-- ================= HERO ================= -->
+<section class="hero" id="accueil">
+  <div class="wrap">
+    <div class="hero-txt">
+      <span class="kicker rv">Plomberie · Chauffage · Climatisation</span>
+      <h1 class="rv d1">Berry Clim<span class="sous">Berry Confort Service, la chaleur et la fraîcheur bien posées, à Bourges</span></h1>
+      <p class="hero-accroche rv d2">Chaudières à condensation, pompes à chaleur, climatisation, bois et photovoltaïque : <strong>près de vingt ans d'expérience à Bourges</strong> pour un confort juste, en hiver comme en été.</p>
+      <div class="hero-btns rv d3">
+        <a class="btn btn-cuivre" href="tel:+33248501967"><svg aria-hidden="true"><use href="#i-tel"/></svg>Appeler</a>
+        <a class="btn btn-ligne" href="#contact">Demander un devis</a>
+      </div>
+      <div class="hero-meta rv d3">
+        <span><svg aria-hidden="true"><use href="#i-pin"/></svg>Bourges, Saint-Doulchard et environs</span>
+        <span><svg aria-hidden="true"><use href="#i-etoile"/></svg>Qualibat bois &amp; remplacement chaudière</span>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 640" fill="none">
+        <defs>
+          <linearGradient id="hg-chaud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b894" stop-opacity=".55"/><stop offset="1" stop-color="#c47b4b" stop-opacity=".18"/></linearGradient>
+          <linearGradient id="hg-froid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa0aa" stop-opacity=".42"/><stop offset="1" stop-color="#1b1f27" stop-opacity=".2"/></linearGradient>
+          <radialGradient id="hg-rose" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8b894" stop-opacity=".6"/><stop offset=".7" stop-color="#c47b4b" stop-opacity=".15"/><stop offset="1" stop-color="#c47b4b" stop-opacity="0"/></radialGradient>
+          <linearGradient id="hg-fond" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1f27"/><stop offset="1" stop-color="#101216"/></linearGradient>
+          <clipPath id="clip-ogive"><path d="M70 620V290C70 160 170 62 260 30c90 32 190 130 190 260v330z"/></clipPath>
+        </defs>
+        <!-- halo -->
+        <ellipse class="glow" cx="260" cy="250" rx="230" ry="230" fill="url(#hg-rose)" opacity=".7"/>
+        <!-- ogive extérieure (voussures) -->
+        <path class="trait" d="M30 630V285C30 140 145 36 260 4c115 32 230 136 230 281v345" stroke="#c47b4b" stroke-width="1.2" opacity=".55"/>
+        <path class="trait" d="M50 630V288C50 150 158 48 260 17c102 31 210 133 210 271v342" stroke="#c47b4b" stroke-width="1" opacity=".35"/>
+        <!-- remplissage ogive -->
+        <path d="M70 620V290C70 160 170 62 260 30c90 32 190 130 190 260v330z" fill="url(#hg-fond)" stroke="#c47b4b" stroke-width="2"/>
+        <g clip-path="url(#clip-ogive)">
+          <!-- lancette gauche : chaud -->
+          <path d="M92 610V330c0-60 34-104 74-122 40 18 74 62 74 122v280z" fill="url(#hg-chaud)" stroke="#c47b4b" stroke-width="1.6"/>
+          <!-- lancette droite : froid -->
+          <path d="M280 610V330c0-60 34-104 74-122 40 18 74 62 74 122v280z" fill="url(#hg-froid)" stroke="#c47b4b" stroke-width="1.6"/>
+          <!-- plombs du vitrail gauche -->
+          <g stroke="#c47b4b" stroke-width="1" opacity=".75">
+            <path d="M92 380h148M92 470h148M92 560h148M166 208v402M120 290l46 40 46-40M92 425l74 45 74-45M92 515l74 45 74-45"/>
+          </g>
+          <g stroke="#c47b4b" stroke-width="1" opacity=".75">
+            <path d="M280 380h148M280 470h148M280 560h148M354 208v402M308 290l46 40 46-40M280 425l74 45 74-45M280 515l74 45 74-45"/>
+          </g>
+          <!-- pièces de verre teintées -->
+          <path d="M92 470l74 45v-45zM166 380l74 45v-45z" fill="#c47b4b" opacity=".35"/>
+          <path d="M240 560l-74-45v45zM92 330l28-40 46 40z" fill="#e8b894" opacity=".25"/>
+          <path d="M428 470l-74 45v-45zM354 380l-74 45v-45z" fill="#9aa0aa" opacity=".28"/>
+          <path d="M280 560l74-45v45zM428 330l-28-40-46 40z" fill="#f3eee6" opacity=".12"/>
+
+          <!-- médaillon gauche : chaudière + flamme -->
+          <circle cx="166" cy="440" r="58" fill="#101216" stroke="#e8b894" stroke-width="1.6"/>
+          <circle cx="166" cy="440" r="50" stroke="#c47b4b" stroke-width=".8" stroke-dasharray="2 4"/>
+          <rect x="140" y="400" width="52" height="72" rx="3" fill="#1b1f27" stroke="#e8b894" stroke-width="1.4"/>
+          <rect x="148" y="410" width="36" height="12" rx="1.5" stroke="#c47b4b" stroke-width="1"/>
+          <circle cx="156" cy="416" r="2" fill="#e8b894"/><circle cx="164" cy="416" r="2" fill="#c47b4b"/>
+          <g class="flamme"><path d="M166 434c9 10 13 17 13 24a13 13 0 0 1-26 0c0-6 4-11 7-15 1 4 3 6 6 7-2-6 0-11 0-16z" fill="#c47b4b"/><path d="M166 448c4 5 6 8 6 11a6 6 0 0 1-12 0c0-2 2-4 3-6 0 2 1 3 3 3-1-3 0-5 0-8z" fill="#e8b894"/></g>
+          <path d="M150 472v10M182 472v10" stroke="#c47b4b" stroke-width="1.4"/>
+
+          <!-- médaillon droit : climatisation + flocon -->
+          <circle cx="354" cy="440" r="58" fill="#101216" stroke="#e8b894" stroke-width="1.6"/>
+          <circle cx="354" cy="440" r="50" stroke="#9aa0aa" stroke-width=".8" stroke-dasharray="2 4"/>
+          <rect x="316" y="412" width="76" height="26" rx="5" fill="#1b1f27" stroke="#f3eee6" stroke-width="1.3"/>
+          <path d="M324 431h60" stroke="#9aa0aa" stroke-width="1"/>
+          <circle cx="384" cy="420" r="1.8" fill="#e8b894"/>
+          <path d="M330 446c0 6-4 8-4 14M354 446c0 6-4 8-4 14M378 446c0 6-4 8-4 14" stroke="#9aa0aa" stroke-width="1.1" stroke-linecap="round"/>
+          <g class="flocon" stroke="#f3eee6" stroke-width="1.3" stroke-linecap="round">
+            <path d="M354 462v24M343.6 468l20.8 12M343.6 480l20.8-12"/>
+            <path d="M350 464l4 3 4-3M350 484l4-3 4 3"/>
+          </g>
+
+          <!-- lancettes basses : radiateur / PAC -->
+          <g stroke="#e8b894" stroke-width="1.3">
+            <rect x="122" y="530" width="88" height="54" rx="3" fill="#101216"/>
+            <path d="M136 536v42M150 536v42M164 536v42M178 536v42M192 536v42"/>
+            <path d="M120 588h92" stroke="#c47b4b"/>
+          </g>
+          <g stroke="#f3eee6" stroke-width="1.3">
+            <rect x="308" y="528" width="92" height="60" rx="3" fill="#101216"/>
+            <circle cx="338" cy="558" r="20" stroke="#9aa0aa"/>
+            <path class="flocon" d="M338 540v36M320 558h36M325 545l26 26M351 545l-26 26" stroke="#9aa0aa" stroke-width="1"/>
+            <path d="M370 540h22M370 550h22M370 560h22M370 570h22" stroke="#9aa0aa" stroke-width="1"/>
+          </g>
+
+          <!-- rosace -->
+          <g transform="translate(260 172)">
+            <circle r="70" fill="#101216" stroke="#c47b4b" stroke-width="2"/>
+            <circle r="62" stroke="#c47b4b" stroke-width=".8"/>
+            <g stroke="#c47b4b" stroke-width="1.1">
+              <circle r="16" fill="#c47b4b" fill-opacity=".35" stroke="#e8b894"/>
+              <g id="petale">
+                <path d="M0-18c10-14 10-30 0-42-10 12-10 28 0 42z" fill="#e8b894" fill-opacity=".28"/>
+                <circle cx="0" cy="-50" r="5" fill="#c47b4b" fill-opacity=".5"/>
+              </g>
+              <use href="#petale" transform="rotate(45)"/><use href="#petale" transform="rotate(90)"/><use href="#petale" transform="rotate(135)"/>
+              <use href="#petale" transform="rotate(180)"/><use href="#petale" transform="rotate(225)"/><use href="#petale" transform="rotate(270)"/><use href="#petale" transform="rotate(315)"/>
+            </g>
+            <g class="flamme" transform="translate(0 6)"><path d="M0-14c5 6 7 10 7 13a7 7 0 0 1-14 0c0-3 2-6 4-8 0 2 1 3 3 4-1-3 0-6 0-9z" fill="#f3eee6"/></g>
+          </g>
+          <!-- meneau central -->
+          <path d="M260 250v370" stroke="#c47b4b" stroke-width="3"/>
+          <path d="M240 330c0-48 10-72 20-82 10 10 20 34 20 82" stroke="#c47b4b" stroke-width="1.2"/>
+        </g>
+        <!-- arc ourlé + crochets gothiques -->
+        <path d="M70 620V290C70 160 170 62 260 30c90 32 190 130 190 260v330" stroke="#e8b894" stroke-width="1.2" opacity=".8"/>
+        <g fill="#c47b4b">
+          <path d="M98 190c-8-2-12 4-10 10 6-2 9-5 10-10zM150 110c-8-3-13 3-11 9 6-1 10-4 11-9zM210 58c-7-4-13 1-12 8 6 0 10-3 12-8z"/>
+          <path d="M422 190c8-2 12 4 10 10-6-2-9-5-10-10zM370 110c8-3 13 3 11 9-6-1-10-4-11-9zM310 58c7-4 13 1 12 8-6 0-10-3-12-8z"/>
+        </g>
+        <!-- fleuron -->
+        <path d="M260 2c-6 10-6 18 0 26 6-8 6-16 0-26z" fill="#e8b894"/>
+        <!-- seuil -->
+        <path d="M14 630h492" stroke="#c47b4b" stroke-width="1.4"/>
+        <path d="M40 638h440" stroke="#c47b4b" stroke-width=".8" opacity=".5"/>
+        <!-- étoiles -->
+        <g fill="#f3eee6"><circle cx="30" cy="80" r="1.3" class="glow"/><circle cx="490" cy="60" r="1.6"/><circle cx="470" cy="140" r="1" class="glow"/><circle cx="60" cy="30" r="1"/><circle cx="500" cy="230" r="1.2"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONFIANCE ================= -->
+<section class="confiance" aria-label="Garanties">
+  <div class="wrap"><ul>
+    <li class="rv"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3"><path d="M22 3 38 9v12c0 10-7 17-16 20C13 38 6 31 6 21V9z"/><path d="m15 22 5 5 9-10"/></g></svg><div><b>Qualibat</b><small>Poêle et insert bois · Chaudière bois</small></div></li>
+    <li class="rv d1"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3"><rect x="9" y="5" width="26" height="34" rx="2"/><path d="M15 12h14M15 18h14"/><path d="M22 23c4 4 5 7 5 9a5 5 0 0 1-10 0c0-2 1-4 3-6 0 2 1 3 2 3-1-2 0-4 0-6z"/></g></svg><div><b>Qualibat</b><small>Remplacement de chaudière</small></div></li>
+    <li class="rv d2"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="22" cy="22" r="17"/><path d="m22 10 3.5 7.5 8 .9-6 5.4 1.7 7.9L22 27.6l-7.2 4.1 1.7-7.9-6-5.4 8-.9z"/></g></svg><div><b>5,0 / 5 sur Effy</b><small><a href="https://www.effy.fr/artisans/pro/3314-berry-confort-service" target="_blank" rel="noopener">1 avis vérifié</a></small></div></li>
+    <li class="rv d3"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3"><path d="M22 40s-12-11-12-20a12 12 0 0 1 24 0c0 9-12 20-12 20z"/><circle cx="22" cy="20" r="4.5"/></g></svg><div><b>Bourges &amp; environs</b><small>Saint-Doulchard et alentours</small></div></li>
+  </ul></div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="sec services" id="services">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="kicker">Nos savoir-faire</span>
+      <h2>Du chaud, du froid, <em>et l'eau qui coule</em></h2>
+      <p>Une seule entreprise pour concevoir, installer et faire évoluer votre équipement, de la chaudière à condensation au photovoltaïque.</p>
+    </div>
+    <div class="grid-serv">
+      <article class="serv rv"><span class="num">I</span>
+        <svg class="serv-ico" viewBox="0 0 74 86" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><use href="#i-ogive" width="74" height="86" stroke="#c47b4b" opacity=".5"/><rect x="22" y="22" width="30" height="44" rx="2"/><path d="M27 29h20"/><circle cx="30" cy="35" r="1.4" fill="currentColor"/><path d="M37 44c5 5 7 9 7 12a7 7 0 0 1-14 0c0-3 2-5 4-7 0 2 1 3 3 3-1-3 0-5 0-8z" fill="#c47b4b" stroke="none"/><path d="M28 66v6M46 66v6"/></g></svg>
+        <h3>Chaudières à condensation</h3><p>Gaz ou fioul à condensation : remplacement de votre ancienne chaudière par un modèle plus sobre.</p></article>
+      <article class="serv rv d1"><span class="num">II</span>
+        <svg class="serv-ico" viewBox="0 0 74 86" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><use href="#i-ogive" width="74" height="86" stroke="#c47b4b" opacity=".5"/><rect x="16" y="32" width="42" height="30" rx="2"/><circle cx="30" cy="47" r="9"/><path d="M30 38v18M21 47h18M24 41l12 12M36 41 24 53"/><path d="M44 38h9M44 44h9M44 50h9M44 56h9"/><path d="M22 62v6M52 62v6"/></g></svg>
+        <h3>Pompes à chaleur</h3><p>Air-eau ou géothermiques : la chaleur puisée dehors ou dans le sol pour chauffer la maison et l'eau.</p></article>
+      <article class="serv rv d2"><span class="num">III</span>
+        <svg class="serv-ico" viewBox="0 0 74 86" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><use href="#i-ogive" width="74" height="86" stroke="#c47b4b" opacity=".5"/><rect x="14" y="30" width="46" height="16" rx="4"/><path d="M19 41h36"/><path d="M22 52c0 4-3 6-3 10M37 52c0 4-3 6-3 10M52 52c0 4-3 6-3 10"/><path d="M37 66v10M32 69l10 5M42 69l-10 5" stroke="#c47b4b"/></g></svg>
+        <h3>Climatisation</h3><p>Des pièces fraîches l'été, une installation discrète et silencieuse, pensée pour votre logement.</p></article>
+      <article class="serv rv d3"><span class="num">IV</span>
+        <svg class="serv-ico" viewBox="0 0 74 86" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><use href="#i-ogive" width="74" height="86" stroke="#c47b4b" opacity=".5"/><path d="M33 14v12h8V14"/><path d="M20 26h34v40H20z"/><path d="M25 34h24v22H25z"/><path d="M37 38c5 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 3 3-1-3 0-5 0-8z" fill="#c47b4b" stroke="none"/><path d="M18 66h38M23 66v6M51 66v6"/></g></svg>
+        <h3>Poêles &amp; inserts bois</h3><p>La flamme visible au cœur du salon, posée dans les règles par un installateur qualifié.</p></article>
+      <article class="serv rv"><span class="num">V</span>
+        <svg class="serv-ico" viewBox="0 0 74 86" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><use href="#i-ogive" width="74" height="86" stroke="#c47b4b" opacity=".5"/><rect x="18" y="26" width="38" height="44" rx="2"/><path d="M24 34h26v12H24z"/><path d="M26 56h6l3 6M40 56h8" /><ellipse cx="30" cy="40" rx="4" ry="2.5"/><ellipse cx="42" cy="40" rx="4" ry="2.5"/><path d="M45 14v12"/></g></svg>
+        <h3>Chaudières bois</h3><p>Un chauffage central au bois, ressource locale du Berry, avec une installation dimensionnée.</p></article>
+      <article class="serv rv d1"><span class="num">VI</span>
+        <svg class="serv-ico" viewBox="0 0 74 86" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><use href="#i-ogive" width="74" height="86" stroke="#c47b4b" opacity=".5"/><rect x="24" y="22" width="26" height="48" rx="13"/><rect x="27" y="16" width="20" height="8" rx="2"/><path d="M30 44c3 3 4 5 4 7a3.5 3.5 0 0 1-7 0c0-2 1-3 3-7z" fill="#c47b4b" stroke="none"/><path d="M40 38h6M40 44h6M40 50h6"/><path d="M30 70v4M44 70v4"/></g></svg>
+        <h3>Chauffe-eau thermodynamique</h3><p>L'eau chaude sanitaire produite à partir des calories de l'air, pour alléger la facture.</p></article>
+      <article class="serv rv d2"><span class="num">VII</span>
+        <svg class="serv-ico" viewBox="0 0 74 86" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><use href="#i-ogive" width="74" height="86" stroke="#c47b4b" opacity=".5"/><rect x="14" y="32" width="46" height="30" rx="3"/><path d="M21 37v20M28 37v20M35 37v20M42 37v20M49 37v20"/><path d="M18 62v6M56 62v6"/><path d="M52 24l-4 6h5l-4 6" stroke="#c47b4b"/></g></svg>
+        <h3>Radiateurs à inertie</h3><p>Des radiateurs électriques à inertie pour une chaleur douce et homogène, pièce par pièce.</p></article>
+      <article class="serv rv d3"><span class="num">VIII</span>
+        <svg class="serv-ico" viewBox="0 0 74 86" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><use href="#i-ogive" width="74" height="86" stroke="#c47b4b" opacity=".5"/><path d="M14 64 24 34h38L52 64z"/><path d="M19 49h38M38 34l-4 30M50 34l-4 30M27 34l-4 30"/><circle cx="20" cy="22" r="5" stroke="#c47b4b"/><path d="M20 12v3M20 29v3M10 22h3M27 22h3" stroke="#c47b4b"/></g></svg>
+        <h3>Photovoltaïque &amp; plomberie</h3><p>Panneaux photovoltaïques en toiture, et tous vos travaux de plomberie : réseaux, sanitaires, réparations.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POURQUOI ================= -->
+<section class="sec pourquoi" id="pourquoi">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Pourquoi nous confier vos travaux</span>
+      <h2>Le métier, <em>la main sûre</em> et le conseil franc</h2>
+      <p>Changer de mode de chauffage engage pour longtemps. Nous prenons le temps de comparer les solutions avec vous, sans pousser une technologie plutôt qu'une autre.</p>
+    </div>
+    <div class="atouts">
+      <div class="atout rv"><svg viewBox="0 0 70 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="35" cy="35" r="30"/><path d="M35 17v18l12 8"/><path d="M35 5v4M35 61v4M5 35h4M61 35h4" stroke-width="2"/></g></svg><div><h3>Près de vingt ans à Bourges</h3><p>Une entreprise ancrée dans le Cher, qui connaît le bâti berrichon, des maisons de ville aux pavillons récents.</p></div></div>
+      <div class="atout rv d1"><svg viewBox="0 0 70 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3"><path d="M35 5 60 15v18c0 16-11 27-25 32C21 60 10 49 10 33V15z"/><path d="m24 35 8 8 15-16"/></g></svg><div><h3>Qualifications Qualibat</h3><p>Poêle et insert bois, chaudière bois, remplacement de chaudière : des savoir-faire contrôlés par un organisme reconnu.</p></div></div>
+      <div class="atout rv d2"><svg viewBox="0 0 70 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3"><path d="M35 8c9 10 14 17 14 24a14 14 0 0 1-28 0c0-6 4-11 7-15 1 4 3 7 7 8-3-6-2-11 0-17z"/><path d="M35 46v18M26 50l18 10M44 50 26 60" stroke-linecap="round"/></g></svg><div><h3>Chaud et froid, une seule équipe</h3><p>Gaz, fioul, bois, pompe à chaleur, climatisation, solaire : un interlocuteur unique pour l'ensemble de votre confort.</p></div></div>
+      <div class="atout rv d3"><svg viewBox="0 0 70 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="24" cy="24" r="9"/><circle cx="46" cy="24" r="9"/><path d="M8 58c0-10 7-17 16-17s16 7 16 17M30 58c0-10 7-17 16-17s16 7 16 17"/></g></svg><div><h3>Une équipe à taille humaine</h3><p>De six à neuf salariés : assez pour assurer les chantiers, assez proche pour que chaque client soit suivi.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ETAPES ================= -->
+<section class="sec etapes" id="etapes">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="kicker">Comment ça se passe</span>
+      <h2>Quatre temps, <em>sans surprise</em></h2>
+    </div>
+    <ol>
+      <li class="etape rv"><div class="etape-num"><svg viewBox="0 0 112 130" aria-hidden="true"><path d="M4 128V58C4 30 30 8 56 2c26 6 52 28 52 56v70z" fill="#1b1f27" stroke="#c47b4b" stroke-width="1.3"/><path d="M12 128V60C12 37 34 18 56 12c22 6 44 25 44 48v68" stroke="#c47b4b" stroke-width=".6" opacity=".5" fill="none"/></svg><b>1</b></div><h3>Premier échange</h3><p>Par téléphone ou email, vous décrivez votre logement, votre équipement actuel et vos attentes.</p></li>
+      <li class="etape rv d1"><div class="etape-num"><svg viewBox="0 0 112 130" aria-hidden="true"><path d="M4 128V58C4 30 30 8 56 2c26 6 52 28 52 56v70z" fill="#1b1f27" stroke="#c47b4b" stroke-width="1.3"/><path d="M12 128V60C12 37 34 18 56 12c22 6 44 25 44 48v68" stroke="#c47b4b" stroke-width=".6" opacity=".5" fill="none"/></svg><b>2</b></div><h3>Visite sur place</h3><p>Nous examinons l'installation, les contraintes du bâti et les solutions vraiment adaptées.</p></li>
+      <li class="etape rv d2"><div class="etape-num"><svg viewBox="0 0 112 130" aria-hidden="true"><path d="M4 128V58C4 30 30 8 56 2c26 6 52 28 52 56v70z" fill="#1b1f27" stroke="#c47b4b" stroke-width="1.3"/><path d="M12 128V60C12 37 34 18 56 12c22 6 44 25 44 48v68" stroke="#c47b4b" stroke-width=".6" opacity=".5" fill="none"/></svg><b>3</b></div><h3>Devis détaillé</h3><p>Un devis clair, poste par poste, avec les pistes d'aides possibles selon votre éligibilité.</p></li>
+      <li class="etape rv d3"><div class="etape-num"><svg viewBox="0 0 112 130" aria-hidden="true"><path d="M4 128V58C4 30 30 8 56 2c26 6 52 28 52 56v70z" fill="#1b1f27" stroke="#c47b4b" stroke-width="1.3"/><path d="M12 128V60C12 37 34 18 56 12c22 6 44 25 44 48v68" stroke="#c47b4b" stroke-width=".6" opacity=".5" fill="none"/></svg><b>4</b></div><h3>Pose &amp; mise en service</h3><p>Installation soignée, réglages, explications d'usage et chantier laissé propre.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= A PROPOS ================= -->
+<section class="sec apropos" id="apropos">
+  <div class="wrap">
+    <div class="apropos-art rv" aria-hidden="true">
+      <svg viewBox="0 0 460 420" fill="none">
+        <defs><linearGradient id="ap-ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101216"/><stop offset="1" stop-color="#1b1f27"/></linearGradient></defs>
+        <rect x="1" y="1" width="458" height="418" fill="url(#ap-ciel)" stroke="#c47b4b" stroke-opacity=".35"/>
+        <circle cx="370" cy="80" r="26" fill="#f3eee6" opacity=".08"/><circle cx="370" cy="80" r="18" stroke="#e8b894" stroke-width="1"/>
+        <g fill="#f3eee6"><circle cx="60" cy="50" r="1.2"/><circle cx="140" cy="30" r="1"/><circle cx="420" cy="150" r="1.2"/><circle cx="250" cy="40" r="1"/></g>
+        <!-- silhouette de cathédrale au trait -->
+        <g stroke="#c47b4b" stroke-width="1.4" class="trait">
+          <path d="M60 360V200h40v160M100 360V150l20-40 20 40v210M140 360V210h180v150M320 360V150l20-40 20 40v210M360 360V200h40v160"/>
+          <path d="M120 110V86M340 110V86M114 92h12M334 92h12"/>
+          <path d="M150 210l80-56 80 56"/>
+          <circle cx="230" cy="250" r="30"/><circle cx="230" cy="250" r="12"/>
+          <path d="M230 220v60M200 250h60M209 229l42 42M251 229l-42 42" stroke-width=".7"/>
+          <path d="M196 360v-50c0-18 16-30 34-34 18 4 34 16 34 34v50M214 360v-40c0-10 7-17 16-20 9 3 16 10 16 20v40"/>
+          <path d="M150 360v-40c0-10 6-16 14-18 8 2 14 8 14 18v40M282 360v-40c0-10 6-16 14-18 8 2 14 8 14 18v40"/>
+          <path d="M110 200v-24c0-6 4-10 10-12 6 2 10 6 10 12v24M330 200v-24c0-6 4-10 10-12 6 2 10 6 10 12v24"/>
+          <path d="M110 260v-24c0-6 4-10 10-12 6 2 10 6 10 12v24M330 260v-24c0-6 4-10 10-12 6 2 10 6 10 12v24"/>
+          <path d="M40 220 60 240M420 220 400 240M40 220v140M420 220v140"/>
+        </g>
+        <path d="M20 360h420" stroke="#c47b4b" stroke-width="1.4"/>
+        <text x="230" y="395" text-anchor="middle" fill="#e8b894" font-family="Cormorant Garamond, serif" font-style="italic" font-size="17" letter-spacing="2">Bourges · Cher · Berry</text>
+      </svg>
+    </div>
+    <div>
+      <div class="sec-head rv" style="margin-bottom:28px">
+        <span class="kicker">La maison</span>
+        <h2>Une entreprise <em>berruyère</em>, au service de votre confort</h2>
+      </div>
+      <p class="lead rv">Berry Confort Service, que l'on connaît aussi sous le nom Berry Clim, accompagne les foyers de Bourges depuis près de vingt ans.</p>
+      <p class="rv">Fondée à Bourges il y a une vingtaine d'années, l'entreprise réunit aujourd'hui une équipe de six à neuf salariés autour de la plomberie, du chauffage et de la climatisation. Chaudières gaz et fioul à condensation, pompes à chaleur air-eau et géothermiques, poêles, inserts et chaudières bois, chauffe-eau thermodynamiques, radiateurs à inertie et panneaux photovoltaïques : l'équipe couvre l'ensemble du confort thermique de la maison.</p>
+      <p class="rv">Ses qualifications Qualibat en poêle et insert bois, chaudière bois et remplacement de chaudière témoignent d'un savoir-faire reconnu, au service des habitants de Bourges, de Saint-Doulchard et des communes voisines.</p>
+      <div class="chiffres rv">
+        <div><b>≈ 20 ans</b><small>d'expérience à Bourges</small></div>
+        <div><b>6 à 9</b><small>salariés</small></div>
+        <div><b>3</b><small>qualifications Qualibat</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REALISATIONS ================= -->
+<section class="sec realisations" id="realisations">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="kicker">Types de chantiers</span>
+      <h2>Nos réalisations, <em>en vitraux</em></h2>
+      <p>Quelques chantiers typiques que nous menons à Bourges et alentour. Chaque projet est unique et fait l'objet d'un devis personnalisé.</p>
+    </div>
+    <div class="vitraux">
+      <article class="vitrail rv">
+        <svg viewBox="0 0 300 220" aria-hidden="true" fill="none"><rect width="300" height="220" fill="#101216"/><path d="M90 210V100c0-44 30-74 60-86 30 12 60 42 60 86v110z" fill="#c47b4b" fill-opacity=".12" stroke="#c47b4b" stroke-width="1.4"/><rect x="122" y="70" width="56" height="86" rx="3" fill="#1b1f27" stroke="#e8b894" stroke-width="1.4"/><path d="M130 80h40" stroke="#c47b4b"/><circle cx="136" cy="88" r="2" fill="#e8b894"/><path d="M150 108c8 9 11 15 11 20a11 11 0 0 1-22 0c0-5 3-9 6-12 1 3 2 5 5 6-2-5 0-9 0-14z" fill="#c47b4b"/><path d="M132 156v26M144 156v26M156 156v26M168 156v26" stroke="#e8b894" stroke-width="1.2"/><path d="M30 182h240" stroke="#c47b4b" stroke-opacity=".5"/><path d="M20 40h40M240 40h40M20 60h24M256 60h24" stroke="#c47b4b" stroke-opacity=".35"/></svg>
+        <span class="tag">Chaufferie</span><h3>Remplacement de chaudière</h3><p>Dépose de l'ancienne chaudière et pose d'un modèle gaz ou fioul à condensation.</p><span class="devis">Sur devis</span>
+      </article>
+      <article class="vitrail rv d1">
+        <svg viewBox="0 0 300 220" aria-hidden="true" fill="none"><rect width="300" height="220" fill="#101216"/><path d="M40 190h220" stroke="#c47b4b" stroke-opacity=".5"/><path d="M60 190v-80l60-46 60 46v80" stroke="#e8b894" stroke-width="1.4"/><rect x="100" y="130" width="40" height="60" stroke="#c47b4b"/><rect x="196" y="140" width="64" height="44" rx="3" fill="#1b1f27" stroke="#f3eee6" stroke-width="1.3"/><circle cx="218" cy="162" r="15" stroke="#9aa0aa"/><path class="flocon" d="M218 149v26M205 162h26M209 153l18 18M227 153l-18 18" stroke="#9aa0aa"/><path d="M240 150h14M240 158h14M240 166h14M240 174h14" stroke="#9aa0aa"/><path d="M180 160h16" stroke="#c47b4b" stroke-width="2"/><path d="M80 200c20 8 40 10 60 4M150 200v14M160 200v10M170 200v14" stroke="#c47b4b" stroke-dasharray="3 3"/></svg>
+        <span class="tag">Énergie renouvelable</span><h3>Pompe à chaleur air-eau</h3><p>Unité extérieure et module hydraulique raccordés à vos radiateurs ou au plancher.</p><span class="devis">Sur devis</span>
+      </article>
+      <article class="vitrail rv d2">
+        <svg viewBox="0 0 300 220" aria-hidden="true" fill="none"><rect width="300" height="220" fill="#101216"/><path d="M40 196h220" stroke="#c47b4b" stroke-opacity=".5"/><path d="M142 20v52h16V20" stroke="#e8b894" stroke-width="1.3"/><path d="M104 72h92v120h-92z" fill="#1b1f27" stroke="#e8b894" stroke-width="1.4"/><path d="M118 92h64v62h-64z" stroke="#c47b4b"/><g class="flamme"><path d="M150 100c12 14 17 22 17 30a17 17 0 0 1-34 0c0-8 5-13 9-18 1 5 3 8 8 9-3-8 0-14 0-21z" fill="#c47b4b"/><path d="M150 122c5 6 7 10 7 13a7 7 0 0 1-14 0c0-3 2-5 4-7 0 2 1 3 3 3-1-3 0-6 0-9z" fill="#e8b894"/></g><path d="M112 168h76M112 178h76" stroke="#c47b4b" stroke-opacity=".6"/><path d="M60 150h20v46H60zM220 150h20v46h-20z" stroke="#c47b4b" stroke-opacity=".5"/></svg>
+        <span class="tag">Bois</span><h3>Poêle ou insert à bois</h3><p>Pose d'un appareil à bois et de son conduit, par une équipe qualifiée Qualibat.</p><span class="devis">Sur devis</span>
+      </article>
+      <article class="vitrail rv">
+        <svg viewBox="0 0 300 220" aria-hidden="true" fill="none"><rect width="300" height="220" fill="#101216"/><path d="M40 190h220" stroke="#c47b4b" stroke-opacity=".5"/><rect x="70" y="60" width="160" height="40" rx="10" fill="#1b1f27" stroke="#f3eee6" stroke-width="1.4"/><path d="M82 88h136" stroke="#9aa0aa"/><circle cx="214" cy="72" r="2.5" fill="#e8b894"/><path d="M100 112c0 10-8 14-8 26M150 112c0 10-8 14-8 26M200 112c0 10-8 14-8 26" stroke="#9aa0aa" stroke-width="1.3" stroke-linecap="round"/><g class="flocon" stroke="#e8b894" stroke-width="1.3" stroke-linecap="round"><path d="M150 148v36M134.4 157l31.2 18M134.4 175l31.2-18"/></g><path d="M30 40h30M240 40h30" stroke="#c47b4b" stroke-opacity=".35"/></svg>
+        <span class="tag">Fraîcheur</span><h3>Climatisation</h3><p>Unités intérieures discrètes pour les chambres et pièces de vie exposées.</p><span class="devis">Sur devis</span>
+      </article>
+      <article class="vitrail rv d1">
+        <svg viewBox="0 0 300 220" aria-hidden="true" fill="none"><rect width="300" height="220" fill="#101216"/><path d="M40 196h220" stroke="#c47b4b" stroke-opacity=".5"/><path d="M76 196v-66h148v66" stroke="#e8b894" stroke-width="1.3"/><path d="M58 132 100 66h100l42 66z" fill="#1b1f27" stroke="#e8b894" stroke-width="1.3"/><g fill="#c47b4b" fill-opacity=".3" stroke="#c47b4b" stroke-width="1"><path d="M106 76h40l-4 20h-42zM152 76h40l6 20h-42zM96 102h44l-4 22h-48zM160 102h44l8 22h-48z"/></g><path d="M126 76l-4 20M118 102l-4 22M172 76l3 20M182 102l4 22" stroke="#c47b4b" stroke-width=".8"/><rect x="132" y="156" width="36" height="40" stroke="#c47b4b"/><circle cx="246" cy="44" r="14" stroke="#e8b894"/><path d="M246 20v8M246 60v8M222 44h8M262 44h8M229 27l5 5M258 56l5 5M229 61l5-5M258 32l5-5" stroke="#e8b894"/></svg>
+        <span class="tag">Solaire</span><h3>Panneaux photovoltaïques</h3><p>Production d'électricité en toiture, intégrée à votre projet de rénovation énergétique.</p><span class="devis">Sur devis</span>
+      </article>
+      <article class="vitrail rv d2">
+        <svg viewBox="0 0 300 220" aria-hidden="true" fill="none"><rect width="300" height="220" fill="#101216"/><path d="M40 196h220" stroke="#c47b4b" stroke-opacity=".5"/><rect x="118" y="40" width="64" height="130" rx="32" fill="#1b1f27" stroke="#e8b894" stroke-width="1.4"/><rect x="128" y="28" width="44" height="16" rx="3" stroke="#e8b894"/><path d="M150 92c7 8 9 12 9 16a9 9 0 0 1-18 0c0-4 3-8 9-16z" fill="#c47b4b"/><path d="M130 130h40M130 142h40" stroke="#c47b4b" stroke-opacity=".6"/><path d="M60 80h58M60 110h58M182 120h58M182 150h58" stroke="#c47b4b" stroke-width="2"/><path d="M60 80v116M240 120v76" stroke="#c47b4b" stroke-opacity=".5"/><path d="M140 170v26M160 170v26" stroke="#e8b894"/></svg>
+        <span class="tag">Eau chaude</span><h3>Chauffe-eau thermodynamique</h3><p>Ballon et pompe à chaleur intégrée, raccordés à votre réseau sanitaire.</p><span class="devis">Sur devis</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AVIS ================= -->
+<section class="sec avis" id="avis">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="kicker">Ils nous ont confié leurs travaux</span>
+      <h2>La parole <em>aux clients</em></h2>
+    </div>
+    <div class="avis-carte rv">
+      <div class="note">5,0<small> / 5</small></div>
+      <div class="etoiles" aria-label="5 étoiles sur 5"><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg></div>
+      <p>Note obtenue sur <strong style="color:var(--ivoire)">1 avis vérifié</strong> publié sur la plateforme Effy. Vous avez fait appel à nous ? Votre retour aide d'autres familles du Berry à choisir.</p>
+      <a class="btn btn-ligne" href="https://www.effy.fr/artisans/pro/3314-berry-confort-service" target="_blank" rel="noopener">Voir l'avis sur Effy</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Questions fréquentes</span>
+      <h2>Ce que l'on nous <em>demande souvent</em></h2>
+      <p>Une question qui n'apparaît pas ici ? Appelez-nous au 02 48 50 19 67 ou écrivez-nous, nous vous répondrons volontiers.</p>
+    </div>
+    <div class="faq-list rv">
+      <div class="q"><button aria-expanded="false" aria-controls="r1" id="q1">L'entretien de ma chaudière est-il obligatoire ?</button><div class="rep" id="r1" role="region" aria-labelledby="q1"><div><p>Oui : la réglementation impose un entretien annuel des chaudières gaz, fioul et bois dont la puissance est comprise entre 4 et 400 kW. Il permet de vérifier la sécurité de l'appareil, d'optimiser son rendement et vous donne une attestation à conserver.</p></div></div></div>
+      <div class="q"><button aria-expanded="false" aria-controls="r2" id="q2">Puis-je bénéficier d'aides comme MaPrimeRénov' ?</button><div class="rep" id="r2" role="region" aria-labelledby="q2"><div><p>Certains équipements (pompe à chaleur, chaudière ou poêle à bois, chauffe-eau thermodynamique…) peuvent ouvrir droit à des aides comme MaPrimeRénov' ou les primes énergie, selon votre éligibilité, vos revenus et la nature des travaux. Nous vous indiquons les pistes lors de l'établissement du devis.</p></div></div></div>
+      <div class="q"><button aria-expanded="false" aria-controls="r3" id="q3">Pompe à chaleur, chaudière ou bois : que choisir ?</button><div class="rep" id="r3" role="region" aria-labelledby="q3"><div><p>Tout dépend de votre logement : isolation, émetteurs existants, surface, énergie disponible et usage. Une visite permet de comparer honnêtement les options avant de décider.</p></div></div></div>
+      <div class="q"><button aria-expanded="false" aria-controls="r4" id="q4">Quels sont les délais d'intervention ?</button><div class="rep" id="r4" role="region" aria-labelledby="q4"><div><p>Ils varient selon la saison et la nature des travaux. Le plus simple est de nous appeler : nous vous donnons une estimation réaliste dès le premier échange.</p></div></div></div>
+      <div class="q"><button aria-expanded="false" aria-controls="r5" id="q5">Vous déplacez-vous en dehors de Bourges ?</button><div class="rep" id="r5" role="region" aria-labelledby="q5"><div><p>Nous intervenons à Bourges, Saint-Doulchard et dans les communes environnantes. Contactez-nous pour vérifier que votre commune fait partie de notre secteur.</p></div></div></div>
+      <div class="q"><button aria-expanded="false" aria-controls="r6" id="q6">Combien coûte une installation ?</button><div class="rep" id="r6" role="region" aria-labelledby="q6"><div><p>Chaque installation est différente : nos prestations sont établies sur devis, après étude de votre logement et de vos besoins.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DISPONIBILITES ================= -->
+<section class="sec dispo" id="dispo">
+  <div class="wrap">
+    <div class="panneau rv">
+      <span class="kicker">Disponibilités</span>
+      <h3 style="margin-top:14px">Horaires communiqués sur demande</h3>
+      <p class="sub">Interventions sur rendez-vous. Contactez-nous pour connaître nos disponibilités.</p>
+      <ul class="jours" id="jours">
+        <li data-j="1"><span>Lundi</span><span>Sur rendez-vous</span></li>
+        <li data-j="2"><span>Mardi</span><span>Sur rendez-vous</span></li>
+        <li data-j="3"><span>Mercredi</span><span>Sur rendez-vous</span></li>
+        <li data-j="4"><span>Jeudi</span><span>Sur rendez-vous</span></li>
+        <li data-j="5"><span>Vendredi</span><span>Sur rendez-vous</span></li>
+        <li data-j="6"><span>Samedi</span><span>Sur rendez-vous</span></li>
+        <li data-j="0"><span>Dimanche</span><span>Sur rendez-vous</span></li>
+      </ul>
+    </div>
+    <div class="panneau rv d1">
+      <span class="kicker">Secteur d'intervention</span>
+      <h3 style="margin-top:14px">Bourges, Saint-Doulchard et environs</h3>
+      <div class="zone-carte" aria-hidden="true">
+        <svg viewBox="0 0 400 190" fill="none">
+          <rect width="400" height="190" fill="#1b1f27"/>
+          <path d="M0 120c60-20 90 10 150-6s100-50 170-30 80 10 80 10" stroke="#c47b4b" stroke-opacity=".3" stroke-width="8"/>
+          <path d="M0 120c60-20 90 10 150-6s100-50 170-30 80 10 80 10" stroke="#101216" stroke-width="2" stroke-dasharray="4 6"/>
+          <circle cx="215" cy="100" r="70" stroke="#c47b4b" stroke-dasharray="3 5" opacity=".7"/>
+          <circle cx="215" cy="100" r="40" fill="#c47b4b" fill-opacity=".08" stroke="#c47b4b" opacity=".8"/>
+          <g transform="translate(215 100)"><path d="M-8 6v-12l8-10 8 10v12z" fill="#c47b4b"/><path d="M0-16v-8" stroke="#e8b894"/></g>
+          <text x="215" y="128" text-anchor="middle" fill="#f3eee6" font-family="Cormorant Garamond, serif" font-size="17" font-weight="600">Bourges</text>
+          <circle cx="170" cy="62" r="4" fill="#e8b894"/>
+          <text x="162" y="52" text-anchor="end" fill="#e8b894" font-family="Lato, sans-serif" font-size="11" letter-spacing="1">SAINT-DOULCHARD</text>
+          <text x="350" y="172" text-anchor="middle" fill="#9aa0aa" font-family="Lato, sans-serif" font-size="10" letter-spacing="2">CHER · 18</text>
+        </svg>
+      </div>
+      <ul class="coord">
+        <li><svg aria-hidden="true"><use href="#i-tel"/></svg><a href="tel:+33248501967">02 48 50 19 67</a></li>
+        <li><svg aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:berryconfortservice@orange.fr">berryconfortservice@orange.fr</a></li>
+      </ul>
+      <div class="btns">
+        <a class="btn btn-cuivre" href="https://www.google.com/maps/search/?api=1&amp;query=Berry%20Confort%20Service%20Bourges" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-route"/></svg>Itinéraire</a>
+        <a class="btn btn-ligne" href="tel:+33248501967"><svg aria-hidden="true"><use href="#i-tel"/></svg>Appeler</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="contact-aside rv">
+      <div class="sec-head" style="margin-bottom:22px">
+        <span class="kicker">Votre projet</span>
+        <h2>Parlons de <em>votre confort</em></h2>
+      </div>
+      <p>Décrivez-nous votre besoin : remplacement de chaudière, pompe à chaleur, climatisation, poêle à bois, photovoltaïque ou plomberie. Nous revenons vers vous pour convenir d'une visite et établir un devis.</p>
+      <div class="direct">
+        <a class="btn btn-cuivre" href="tel:+33248501967"><svg aria-hidden="true"><use href="#i-tel"/></svg>Appeler le 02 48 50 19 67</a>
+        <a class="btn btn-ligne" href="mailto:berryconfortservice@orange.fr"><svg aria-hidden="true"><use href="#i-mail"/></svg>Écrire un email</a>
+      </div>
+    </div>
+    <form class="form rv d1" id="form" novalidate>
+      <div class="row">
+        <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" placeholder="Votre nom"></div>
+        <div class="champ"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="06 00 00 00 00"></div>
+      </div>
+      <div class="row">
+        <div class="champ"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr"></div>
+        <div class="champ"><label for="commune">Commune</label><input id="commune" name="commune" placeholder="Bourges, Saint-Doulchard…"></div>
+      </div>
+      <div class="champ"><label for="projet">Votre projet</label>
+        <select id="projet" name="projet"><option>Chaudière gaz ou fioul à condensation</option><option>Pompe à chaleur air-eau ou géothermique</option><option>Climatisation</option><option>Poêle, insert ou chaudière bois</option><option>Chauffe-eau thermodynamique</option><option>Radiateurs électriques à inertie</option><option>Panneaux photovoltaïques</option><option>Plomberie</option><option>Autre demande</option></select></div>
+      <div class="champ"><label for="msg">Message</label><textarea id="msg" name="msg" placeholder="Type de logement, équipement actuel, attentes…"></textarea></div>
+      <button class="btn btn-cuivre" type="submit">Envoyer ma demande</button>
+      <p class="rgpd">Vos informations servent uniquement à répondre à votre demande.</p>
+      <div class="form-msg" id="form-msg" role="status" aria-live="polite">Maquette de démonstration – ce formulaire sera actif sur le site final.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#accueil" class="logo" aria-label="Berry Clim – Berry Confort Service">
+          <svg viewBox="0 0 40 46" aria-hidden="true" style="width:40px;height:46px"><path d="M3 45V20C3 10 12 3 20 1c8 2 17 9 17 19v25z" fill="none" stroke="#c47b4b" stroke-width="1.4"/><path d="M20 12c4 5 6 8 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 .5 2 1.5 3 3 3-1-3 0-5 0-8z" fill="#e8b894"/><path d="M12 38h16M20 33v10M15 35.5l10 5M25 35.5l-10 5" stroke="#c47b4b" stroke-width="1.1"/></svg>
+          <span class="logo-txt"><b>Berry Clim</b><small>Berry Confort Service</small></span>
+        </a>
+        <p style="margin-top:20px;max-width:320px">Plomberie, chauffage et climatisation à Bourges depuis près de vingt ans. Qualibat poêle et insert bois, chaudière bois, remplacement de chaudière.</p>
+      </div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+33248501967">02 48 50 19 67</a></li><li><a href="mailto:berryconfortservice@orange.fr">berryconfortservice@orange.fr</a></li><li>Horaires communiqués sur demande</li></ul></div>
+      <div><h4>Zone</h4><ul><li>Bourges</li><li>Saint-Doulchard</li><li>Communes environnantes</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Berry%20Confort%20Service%20Bourges" target="_blank" rel="noopener">Itinéraire →</a></li></ul></div>
+      <div><h4>Navigation</h4><ul><li><a href="#services">Services</a></li><li><a href="#apropos">La maison</a></li><li><a href="#realisations">Réalisations</a></li><li><a href="#avis">Avis</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Devis</a></li></ul></div>
+    </div>
+    <div class="foot-bas"><span>© 2026 Berry Confort Service – Berry Clim · Bourges (18)</span><span>Prestations sur devis</span></div>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="fab" href="tel:+33248501967" aria-label="Appeler Berry Confort Service au 02 48 50 19 67"><svg><use href="#i-tel"/></svg></a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>30)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  function fermer(){menu.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Ouvrir le menu')}
+  burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o?'true':'false');burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',fermer)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fermer()});
+
+  document.querySelectorAll('.q button').forEach(function(b){
+    b.addEventListener('click',function(){var q=b.parentNode,o=q.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')});
+  });
+
+  var j=new Date().getDay(),li=document.querySelector('#jours li[data-j="'+j+'"]');if(li)li.classList.add('auj');
+
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('form-msg').classList.add('show')});
+
+  var els=document.querySelectorAll('.rv');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('vu')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
