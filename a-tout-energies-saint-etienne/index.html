@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A'tout'energies – chauffagiste à Saint-Étienne</title>
+<meta name="description" content="A'tout'energies, chauffagiste à Saint-Étienne et dans son agglomération : chaudière à gaz ou fioul, radiateurs et chaudière électrique. Installation, remplacement, entretien, dépannage. Devis sur demande au 06 21 59 89 25.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vert:#27c46b;
+  --vert-txt:#137a3f;
+  --violet:#6a3cff;
+  --creme:#fff6e5;
+  --rose:#ff6fa8;
+  --noir:#111111;
+  --blanc:#ffffff;
+  --bord:3px solid var(--noir);
+  --bord-g:4px solid var(--noir);
+  --ombre:6px 6px 0 var(--noir);
+  --ombre-p:4px 4px 0 var(--noir);
+  --ombre-g:10px 10px 0 var(--noir);
+  --titre:'Rubik Mono One',system-ui,sans-serif;
+  --texte:'Rubik',system-ui,sans-serif;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{font-family:var(--texte);background:var(--creme);color:var(--noir);font-size:17px;line-height:1.6;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px dashed var(--violet);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--titre);font-weight:400;line-height:1.08;letter-spacing:-.01em;word-spacing:-.28em;text-transform:uppercase}
+.ag{font-family:var(--texte);font-weight:800;font-size:1.12em;line-height:1}
+h2{font-size:clamp(1.7rem,4.2vw,3rem)}
+h3{font-size:1.05rem;line-height:1.25}
+.apo{margin:0 -.2em;color:var(--rose);-webkit-text-stroke:2px var(--noir);paint-order:stroke fill;display:inline-block;transform:translateY(-.06em) rotate(8deg)}
+.apo.v{color:var(--vert)}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--texte);font-weight:800;font-size:1rem;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;padding:14px 20px;border:var(--bord);border-radius:999px;box-shadow:var(--ombre-p);transition:transform .15s,box-shadow .15s,background .15s;cursor:pointer;color:var(--noir)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--noir)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--noir)}
+.btn-vert{background:var(--vert)}
+.btn-rose{background:var(--rose)}
+.btn-creme{background:var(--creme)}
+.btn-violet{background:var(--violet);color:var(--blanc)}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--creme);border-bottom:var(--bord-g)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--titre);font-size:1.05rem;text-transform:uppercase;white-space:nowrap}
+.logo-ic{width:42px;height:42px;border:var(--bord);border-radius:50%;background:var(--vert);display:grid;place-items:center;box-shadow:3px 3px 0 var(--noir)}
+.logo-ic svg{width:24px;height:24px}
+.logo .apo{-webkit-text-stroke:1.5px var(--noir)}
+.menu{display:flex;align-items:center;gap:4px;list-style:none}
+.menu a{display:block;text-decoration:none;font-weight:700;font-size:.92rem;padding:8px 12px;border:3px solid transparent;border-radius:999px;transition:background .15s,border-color .15s}
+.menu a:hover{background:var(--blanc);border-color:var(--noir)}
+.menu .nav-tel{background:var(--rose);border-color:var(--noir);box-shadow:3px 3px 0 var(--noir);margin-left:8px}
+.burger{display:none;width:48px;height:48px;border:var(--bord);background:var(--vert);border-radius:12px;box-shadow:3px 3px 0 var(--noir);cursor:pointer;position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:3px;background:var(--noir);border-radius:2px;transition:transform .2s,opacity .2s}
+.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* hero bento */
+.hero{padding:100px 0 40px;overflow:hidden}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(120px,auto);gap:16px}
+.bloc{border:var(--bord-g);border-radius:var(--r);box-shadow:var(--ombre);position:relative;overflow:hidden;padding:24px}
+.b-titre{grid-column:1/8;grid-row:1/3;background:var(--vert);padding:30px 30px 34px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.b-titre .tag{display:inline-block;align-self:flex-start;background:var(--creme);border:var(--bord);border-radius:999px;padding:4px 14px;font-weight:800;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+.b-titre h1{font-size:clamp(2.3rem,6.6vw,5.6rem);line-height:.98}
+.b-titre h1 .l2{display:block;color:var(--creme);-webkit-text-stroke:3px var(--noir);paint-order:stroke fill;text-shadow:5px 5px 0 var(--noir)}
+.b-titre .accroche{font-size:clamp(1.05rem,1.7vw,1.3rem);font-weight:500;max-width:calc(100% - 150px)}
+.b-titre .accroche b{background:var(--creme);padding:0 6px;border:2px solid var(--noir);border-radius:6px;font-weight:800;white-space:nowrap}
+.b-immeuble{grid-column:8/11;grid-row:1/4;background:var(--violet);padding:18px 14px 0;display:flex;flex-direction:column;color:var(--blanc)}
+.b-immeuble .cap{font-weight:800;text-transform:uppercase;font-size:.8rem;letter-spacing:.08em;margin-bottom:8px}
+.b-immeuble>svg{width:100%;height:auto;margin-top:auto}
+.b-immeuble .gros{font-family:var(--titre);font-size:clamp(1.2rem,1.9vw,1.6rem);line-height:1.05;text-transform:uppercase;color:var(--creme);-webkit-text-stroke:1.5px var(--noir);paint-order:stroke fill;text-shadow:3px 3px 0 var(--noir);word-spacing:-.25em;margin:6px 0 12px}
+.b-immeuble .pastilles{display:flex;gap:8px;margin-bottom:14px}
+.b-immeuble .pastilles span{width:40px;height:40px;border:3px solid var(--noir);border-radius:50%;display:grid;place-items:center;background:var(--rose);box-shadow:3px 3px 0 var(--noir)}
+.b-immeuble .pastilles span:nth-child(2){background:var(--vert);transform:rotate(-10deg)}
+.b-immeuble .pastilles span:nth-child(3){background:var(--creme)}
+.b-immeuble .pastilles svg{width:22px;height:22px}
+.b-chaud{grid-column:11/13;grid-row:1/3;background:var(--rose);display:flex;flex-direction:column;gap:10px}
+.b-chaud svg{width:100%;max-width:170px;margin:0 auto}
+.b-elec{grid-column:11/13;grid-row:3/4;background:var(--creme);display:flex;flex-direction:column;gap:8px}
+.b-elec svg{width:100%;max-width:190px;margin:0 auto}
+.bloc .lab{font-family:var(--titre);font-size:.95rem;line-height:1.15;text-transform:uppercase}
+.bloc .mini{font-size:.9rem;font-weight:500}
+.b-btns{grid-column:1/5;grid-row:3/4;background:var(--noir);color:var(--creme);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.b-btns .btn{justify-content:center;box-shadow:4px 4px 0 var(--creme);border-color:var(--creme)}
+.b-btns .btn:hover{box-shadow:7px 7px 0 var(--creme)}
+.b-btns small{font-size:.85rem;opacity:.85;text-align:center}
+.b-zone{grid-column:5/8;grid-row:3/4;background:var(--blanc);display:flex;flex-direction:column;justify-content:center;gap:6px;background-image:radial-gradient(var(--noir) 1.2px,transparent 1.4px);background-size:16px 16px}
+.b-zone .inner{background:var(--blanc);border:var(--bord);border-radius:10px;padding:14px 16px}
+.b-zone .lab{color:var(--vert-txt)}
+.b-zone p{font-size:.95rem;font-weight:500}
+.sticker{position:absolute;width:118px;height:118px;border-radius:50%;border:var(--bord);background:var(--rose);box-shadow:var(--ombre-p);display:grid;place-items:center;z-index:3}
+.sticker svg{width:100%;height:100%;animation:tourne 18s linear infinite}
+.sticker .centre{position:absolute;font-family:var(--titre);font-size:1.6rem}
+.b-titre .sticker{right:24px;bottom:24px;background:var(--creme)}
+@keyframes tourne{to{transform:rotate(360deg)}}
+
+/* immeuble anim */
+.rad{fill:#d9d2c3;transition:fill .3s}
+.chaleur{opacity:0}
+.etage-1 .rad{animation:allume 6s infinite}
+.etage-2 .rad{animation:allume 6s .6s infinite}
+.etage-3 .rad{animation:allume 6s 1.2s infinite}
+.etage-4 .rad{animation:allume 6s 1.8s infinite}
+.etage-5 .rad{animation:allume 6s 2.4s infinite}
+.etage-1 .chaleur{animation:monte 6s infinite}
+.etage-2 .chaleur{animation:monte 6s .6s infinite}
+.etage-3 .chaleur{animation:monte 6s 1.2s infinite}
+.etage-4 .chaleur{animation:monte 6s 1.8s infinite}
+.etage-5 .chaleur{animation:monte 6s 2.4s infinite}
+.fenetre{fill:#2a1a6e;animation:fen 6s infinite}
+@keyframes allume{0%,8%{fill:#d9d2c3}18%,82%{fill:#ff6fa8}92%,100%{fill:#d9d2c3}}
+@keyframes monte{0%,14%{opacity:0;transform:translateY(4px)}24%,78%{opacity:1;transform:translateY(-3px)}90%,100%{opacity:0;transform:translateY(-6px)}}
+.flamme{transform-origin:50% 100%;transform-box:fill-box;animation:flamme 1.2s ease-in-out infinite alternate}
+@keyframes flamme{from{transform:scaleY(.86) scaleX(1.04)}to{transform:scaleY(1.1) scaleX(.95)}}
+.eclair{animation:eclair 2.4s infinite}
+@keyframes eclair{0%,70%,100%{opacity:1}74%{opacity:.25}78%{opacity:1}82%{opacity:.35}}
+
+/* marquee */
+.marquee{background:var(--noir);color:var(--creme);border-top:var(--bord-g);border-bottom:var(--bord-g);overflow:hidden;transform:rotate(-1.2deg);margin:28px -10px 10px;padding:14px 0}
+.marquee .piste{display:flex;width:max-content;animation:defile 32s linear infinite}
+.marquee span{font-family:var(--titre);font-size:clamp(1.1rem,2.4vw,1.6rem);text-transform:uppercase;white-space:nowrap;padding:0 22px;display:flex;align-items:center;gap:22px}
+.marquee span i{font-style:normal;color:var(--vert)}
+.marquee span:nth-child(3n) i{color:var(--rose)}
+.marquee span:nth-child(3n+1) i{color:#a98bff}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* confiance */
+.confiance{padding:44px 0 20px}
+.conf-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.conf{background:var(--blanc);border:var(--bord);border-radius:12px;box-shadow:var(--ombre-p);padding:16px 18px;display:flex;gap:14px;align-items:center}
+.conf .rond{width:52px;height:52px;border-radius:50%;border:var(--bord);flex:none;display:grid;place-items:center}
+.conf .rond svg{width:28px;height:28px}
+.conf b{display:block;font-weight:800;line-height:1.25}
+.conf span{font-size:.88rem;color:#3a3a3a}
+.conf:nth-child(1) .rond{background:var(--rose)}
+.conf:nth-child(2) .rond{background:var(--vert)}
+.conf:nth-child(3) .rond{background:#a98bff}
+.conf:nth-child(4) .rond{background:var(--creme)}
+
+/* sections */
+.sec{padding:90px 0}
+.sec-tete{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 40px;margin-bottom:44px}
+.sec-tete p{max-width:470px;font-size:1.05rem}
+.kicker{display:inline-block;font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;background:var(--noir);color:var(--creme);padding:5px 12px;border-radius:999px;margin-bottom:14px;transform:rotate(-2deg)}
+.surligne{background:linear-gradient(transparent 58%,var(--vert) 58%,var(--vert) 92%,transparent 92%);padding:0 4px}
+.surligne.r{background:linear-gradient(transparent 58%,var(--rose) 58%,var(--rose) 92%,transparent 92%)}
+
+/* services */
+.serv-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.carte{background:var(--blanc);border:var(--bord-g);border-radius:var(--r);box-shadow:var(--ombre);padding:24px 22px 26px;transform:rotate(var(--rot,0deg));transition:transform .2s,box-shadow .2s}
+.carte:hover{transform:rotate(0) translate(-4px,-4px);box-shadow:var(--ombre-g)}
+.carte:nth-child(4n+1){--rot:-1.4deg}
+.carte:nth-child(4n+2){--rot:1deg}
+.carte:nth-child(4n+3){--rot:-.6deg}
+.carte:nth-child(4n){--rot:1.5deg}
+.carte .ic{width:72px;height:72px;border:var(--bord);border-radius:16px;display:grid;place-items:center;margin-bottom:18px;box-shadow:3px 3px 0 var(--noir)}
+.carte .ic svg{width:46px;height:46px}
+.carte h3{margin-bottom:10px}
+.carte p{font-size:.95rem;color:#2b2b2b}
+.carte .pill{display:inline-block;margin-top:14px;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;border:2px solid var(--noir);border-radius:999px;padding:2px 10px}
+.c-vert .ic{background:var(--vert)}
+.c-rose .ic{background:var(--rose)}
+.c-violet .ic{background:#a98bff}
+.c-creme .ic{background:var(--creme)}
+
+/* pourquoi */
+.pourquoi{background:var(--violet);color:var(--blanc);border-top:var(--bord-g);border-bottom:var(--bord-g);position:relative;overflow:hidden}
+.pourquoi .kicker{background:var(--creme);color:var(--noir)}
+.pourquoi .sec-tete p{color:#f1ecff}
+.atouts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.atout{background:var(--creme);color:var(--noir);border:var(--bord-g);border-radius:var(--r);box-shadow:var(--ombre);padding:26px 22px;position:relative}
+.atout .num{position:absolute;top:-22px;right:18px;width:50px;height:50px;border:var(--bord);border-radius:50%;background:var(--vert);font-family:var(--titre);display:grid;place-items:center;font-size:1.05rem;box-shadow:3px 3px 0 var(--noir)}
+.atout:nth-child(2) .num{background:var(--rose)}
+.atout:nth-child(3) .num{background:var(--blanc)}
+.atout:nth-child(4) .num{background:#a98bff}
+.atout svg{width:52px;height:52px;margin-bottom:14px}
+.atout h3{margin-bottom:8px;font-size:1rem}
+.atout p{font-size:.95rem}
+.deco-eclair{position:absolute;right:-30px;top:-20px;width:200px;opacity:.18;pointer-events:none}
+
+/* étapes */
+.etapes-liste{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:var(--bord-g);border-radius:var(--r);box-shadow:var(--ombre);background:var(--blanc);overflow:hidden;list-style:none}
+.etape{padding:28px 22px 30px;border-right:var(--bord);position:relative}
+.etape:last-child{border-right:0}
+.etape .n{font-family:var(--titre);font-size:3.2rem;line-height:1;color:var(--creme);-webkit-text-stroke:2.5px var(--noir);paint-order:stroke fill;text-shadow:4px 4px 0 var(--vert);display:block;margin-bottom:14px}
+.etape:nth-child(2) .n{text-shadow:4px 4px 0 var(--rose)}
+.etape:nth-child(3) .n{text-shadow:4px 4px 0 var(--violet)}
+.etape:nth-child(4) .n{text-shadow:4px 4px 0 var(--noir)}
+.etape h3{font-size:.98rem;margin-bottom:8px}
+.etape p{font-size:.94rem}
+.etape:nth-child(odd){background:var(--creme)}
+
+/* à propos */
+.apropos-grille{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.apropos-txt p{font-size:1.08rem;margin-bottom:16px}
+.apropos-txt p:first-of-type{font-size:1.25rem;font-weight:500}
+.apropos-txt .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+.fiche{background:var(--rose);border:var(--bord-g);border-radius:var(--r);box-shadow:var(--ombre-g);padding:26px;transform:rotate(1.5deg);position:relative}
+.fiche h3{margin-bottom:16px}
+.fiche dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;background:var(--blanc);border:var(--bord);border-radius:10px;padding:18px}
+.fiche dt{font-weight:800;text-transform:uppercase;font-size:.78rem;letter-spacing:.06em;padding-top:3px}
+.fiche dd{font-weight:500;word-break:break-word}
+.fiche dd a{font-weight:700}
+.fiche .sticker{right:-26px;bottom:-34px;top:auto;width:104px;height:104px;background:var(--vert)}
+
+/* réalisations */
+.real{background:var(--blanc);border-top:var(--bord-g);border-bottom:var(--bord-g)}
+.real-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-bottom:56px}
+.fig{border:var(--bord-g);border-radius:var(--r);box-shadow:var(--ombre);overflow:hidden;background:var(--creme);transition:transform .2s,box-shadow .2s}
+.fig:hover{transform:translate(-4px,-4px) rotate(-.6deg);box-shadow:var(--ombre-g)}
+.fig .ill{aspect-ratio:4/3.4;display:grid;place-items:center;border-bottom:var(--bord);padding:12px}
+.fig .ill svg{width:100%;height:100%}
+.fig:nth-child(1) .ill{background:var(--rose)}
+.fig:nth-child(2) .ill{background:var(--vert)}
+.fig:nth-child(3) .ill{background:#a98bff}
+.fig:nth-child(4) .ill{background:var(--creme)}
+.fig figcaption{padding:16px 18px 18px}
+.fig figcaption b{display:block;font-family:var(--titre);font-size:.88rem;text-transform:uppercase;line-height:1.2;margin-bottom:6px}
+.fig figcaption span{font-size:.9rem;color:#333}
+.tarifs-tete{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-bottom:20px}
+.tarifs-tete h3{font-size:1.3rem}
+.tarifs-tete p{font-size:.95rem}
+.tableau{border:var(--bord-g);border-radius:var(--r);box-shadow:var(--ombre);overflow:hidden;background:var(--blanc)}
+.tableau table{width:100%;border-collapse:collapse}
+.tableau th,.tableau td{text-align:left;padding:14px 18px;border-bottom:var(--bord);font-size:.96rem;vertical-align:top}
+.tableau tr:last-child td{border-bottom:0}
+.tableau th{background:var(--noir);color:var(--creme);font-weight:800;text-transform:uppercase;font-size:.8rem;letter-spacing:.07em}
+.tableau td:first-child{font-weight:700}
+.tableau tbody tr:nth-child(even){background:var(--creme)}
+.tableau tbody tr:hover{background:#e9fff2}
+.badge-dev{display:inline-block;background:var(--vert);border:2px solid var(--noir);border-radius:999px;padding:2px 12px;font-weight:800;font-size:.8rem;text-transform:uppercase;white-space:nowrap}
+
+/* avis */
+.avis-bloc{display:grid;grid-template-columns:1fr 1fr;gap:0;border:var(--bord-g);border-radius:var(--r);box-shadow:var(--ombre-g);overflow:hidden}
+.avis-g{background:var(--vert);padding:40px 36px;position:relative}
+.avis-g h2{margin-bottom:18px}
+.avis-g p{font-size:1.08rem;max-width:460px}
+.avis-d{background:var(--noir);color:var(--creme);padding:40px 36px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.avis-d p{font-size:1rem}
+.avis-d .btn{align-self:flex-start;border-color:var(--creme);box-shadow:4px 4px 0 var(--creme)}
+.avis-d a.lien{color:var(--vert);font-weight:700;word-break:break-word}
+.bulle{width:120px;margin-top:22px}
+
+/* faq */
+.faq-grille{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start}
+.faq-side{position:sticky;top:100px}
+.faq-side p{margin:16px 0 22px}
+.q{border:var(--bord);border-radius:12px;background:var(--blanc);margin-bottom:14px;box-shadow:var(--ombre-p);transition:box-shadow .2s,transform .2s}
+.q.open{box-shadow:6px 6px 0 var(--violet)}
+.q button{width:100%;text-align:left;background:none;border:0;font:inherit;font-weight:800;font-size:1.02rem;padding:18px 62px 18px 20px;cursor:pointer;position:relative;color:var(--noir)}
+.q button::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:var(--bord);border-radius:50%;background:var(--vert);font-family:var(--titre);font-size:1rem;display:grid;place-items:center;line-height:1;transition:transform .2s,background .2s}
+.q.open button::after{content:"–";background:var(--rose);transform:translateY(-50%) rotate(180deg)}
+.q .rep{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.q.open .rep{grid-template-rows:1fr}
+.q .rep>div{overflow:hidden}
+.q .rep p{padding:0 20px 20px;font-size:.97rem}
+
+/* horaires */
+.infos{background:var(--rose);border-top:var(--bord-g);border-bottom:var(--bord-g)}
+.infos-grille{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.panneau{background:var(--blanc);border:var(--bord-g);border-radius:var(--r);box-shadow:var(--ombre);padding:28px}
+.panneau h3{margin-bottom:16px;font-size:1.15rem}
+.jours{list-style:none;border:var(--bord);border-radius:10px;overflow:hidden}
+.jours li{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-bottom:2px solid var(--noir);font-weight:500}
+.jours li:last-child{border-bottom:0}
+.jours li b{font-weight:800}
+.jours li.auj{background:var(--vert);font-weight:800;position:relative}
+.jours li.auj b::after{content:"Aujourd'hui";margin-left:10px;background:var(--noir);color:var(--creme);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:999px;vertical-align:2px}
+.note{margin-top:14px;font-size:.92rem;font-weight:500}
+.zone-carte{margin:6px 0 18px;border:var(--bord);border-radius:10px;background:var(--creme);overflow:hidden}
+.zone-carte svg{width:100%;height:auto}
+.panneau .ligne{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;font-weight:500}
+.panneau .ligne svg{width:24px;height:24px;flex:none;margin-top:2px}
+.panneau .ligne a{font-weight:700;word-break:break-word}
+.panneau .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+
+/* contact */
+.contact-grille{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+.contact-txt p{font-size:1.08rem;margin:16px 0}
+.gros-tel{display:inline-block;font-family:var(--titre);word-spacing:-.4em;font-size:clamp(1.5rem,3.2vw,2.3rem);text-decoration:none;background:var(--vert);border:var(--bord-g);border-radius:12px;padding:10px 18px;box-shadow:var(--ombre);margin:8px 0 18px;transition:transform .15s,box-shadow .15s}
+.gros-tel:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre-g)}
+.contact-txt .mail{font-weight:700;word-break:break-word}
+form{background:var(--blanc);border:var(--bord-g);border-radius:var(--r);box-shadow:var(--ombre-g);padding:30px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.champ{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.champ label{font-weight:800;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+.champ input,.champ textarea,.champ select{font:inherit;font-size:1rem;border:var(--bord);border-radius:10px;padding:12px 14px;background:var(--creme);color:var(--noir);width:100%}
+.champ input:focus,.champ textarea:focus,.champ select:focus{outline:none;background:var(--blanc);box-shadow:4px 4px 0 var(--violet)}
+.champ textarea{min-height:130px;resize:vertical}
+.form-msg{display:none;margin-top:18px;background:var(--rose);border:var(--bord);border-radius:10px;padding:14px 16px;font-weight:700}
+.form-msg.show{display:block}
+.form-msg a{font-weight:800}
+
+/* footer */
+footer{background:var(--noir);color:var(--creme);border-top:var(--bord-g);padding-top:60px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:34px;padding-bottom:44px}
+.foot .logo{color:var(--creme)}
+.foot .logo-ic{box-shadow:3px 3px 0 var(--vert);border-color:var(--creme)}
+.foot h4{font-family:var(--titre);font-weight:400;text-transform:uppercase;font-size:.9rem;color:var(--vert);margin-bottom:14px}
+.foot ul{list-style:none}
+.foot li{margin-bottom:8px;font-size:.95rem}
+.foot a{text-decoration:none;word-break:break-word}
+.foot a:hover{color:var(--rose);text-decoration:underline}
+.foot p{font-size:.95rem;margin-top:16px;max-width:300px;color:#e9e2d4}
+.foot-bas{border-top:2px solid #3a3a3a;padding:18px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.88rem;color:#cfc8ba}
+.demo{background:var(--creme);color:var(--noir);text-align:center;font-size:.82rem;padding:10px 16px;border-top:3px solid var(--noir)}
+
+/* flottant */
+.flottant{display:none;position:fixed;right:16px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--vert);border:var(--bord-g);box-shadow:var(--ombre-p);place-items:center}
+.flottant svg{width:30px;height:30px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.rv.vu{opacity:1;transform:none}
+.carte.rv.vu{transform:rotate(var(--rot,0deg))}
+.carte.rv.vu:hover{transform:rotate(0) translate(-4px,-4px)}
+
+@media (max-width:1100px){
+  .bento{grid-template-columns:repeat(6,1fr)}
+  .b-titre{grid-column:1/7;grid-row:auto}
+  .b-immeuble{grid-column:1/4;grid-row:span 2}
+  .b-chaud{grid-column:4/7;grid-row:auto}
+  .b-elec{grid-column:4/7;grid-row:auto}
+  .b-btns{grid-column:1/4;grid-row:auto}
+  .b-zone{grid-column:4/7;grid-row:auto}
+  .serv-grille,.atouts,.real-grille{grid-template-columns:repeat(2,1fr)}
+  .conf-grille{grid-template-columns:repeat(2,1fr)}
+  .etapes-liste{grid-template-columns:repeat(2,1fr)}
+  .etape:nth-child(2){border-right:0}
+  .etape:nth-child(-n+2){border-bottom:var(--bord)}
+  .etape:nth-child(3){background:var(--blanc)}
+  .etape:nth-child(4){background:var(--creme)}
+  .foot{grid-template-columns:1fr 1fr}
+  .atouts{row-gap:40px}
+}
+@media (max-width:900px){
+  .menu{position:fixed;top:70px;left:0;right:0;background:var(--creme);border-bottom:var(--bord-g);flex-direction:column;align-items:stretch;padding:16px 20px 22px;gap:8px;transform:translateY(-120%);visibility:hidden;transition:transform .25s,visibility .25s}
+  .menu.open{transform:none;visibility:visible}
+  .menu a{border:var(--bord);background:var(--blanc);font-size:1.05rem;padding:12px 16px}
+  .menu .nav-tel{margin-left:0;text-align:center}
+  .burger{display:block}
+  .apropos-grille,.faq-grille,.infos-grille,.contact-grille,.avis-bloc{grid-template-columns:1fr}
+  .faq-side{position:static}
+  .flottant{display:grid}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .hero{padding-top:88px}
+  .bento{grid-template-columns:repeat(2,1fr);gap:14px}
+  .bloc{padding:18px}
+  .b-titre{grid-column:1/3;padding:22px 20px 26px}
+  .b-titre h1{font-size:clamp(1.9rem,11.2vw,3rem)}
+  .b-titre h1 .l2{-webkit-text-stroke:2px var(--noir);text-shadow:3px 3px 0 var(--noir)}
+  .b-titre .sticker{width:76px;height:76px;right:12px;top:12px;bottom:auto}
+  .b-titre .accroche{max-width:none}
+  .b-titre .tag{max-width:calc(100% - 84px);border-radius:12px;font-size:.78rem}
+  .b-titre .sticker .centre{font-size:1.15rem}
+  .b-immeuble{grid-column:1/2;grid-row:span 2;padding:14px 10px 0}
+  .b-chaud{grid-column:2/3}
+  .b-elec{grid-column:2/3}
+  .b-btns{grid-column:1/3}
+  .b-zone{grid-column:1/3}
+  .bloc .lab{font-size:.78rem}
+  .bloc .mini{font-size:.82rem}
+  .serv-grille,.atouts,.real-grille,.conf-grille{grid-template-columns:1fr}
+  .etapes-liste{grid-template-columns:1fr}
+  .etape{border-right:0;border-bottom:var(--bord)}
+  .etape:last-child{border-bottom:0}
+  .etape:nth-child(n){background:var(--blanc)}
+  .etape:nth-child(odd){background:var(--creme)}
+  .sec{padding:64px 0}
+  .champs{grid-template-columns:1fr}
+  form,.panneau{padding:20px}
+  .avis-g,.avis-d{padding:28px 22px}
+  .foot{grid-template-columns:1fr}
+  .fiche{transform:none}
+  .fiche .sticker{right:-6px;bottom:-30px}
+  .tableau th:nth-child(2),.tableau td:nth-child(2){display:none}
+  .tableau th,.tableau td{padding:12px 12px}
+  .logo{font-size:.86rem}
+  h2{font-size:1.55rem}
+  .fiche dl{grid-template-columns:1fr;gap:2px}
+  .fiche dd{margin-bottom:8px}
+  .jours li.auj b::after{content:"Auj.";margin-left:6px}
+  .logo-ic{width:36px;height:36px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .rad{fill:#ff6fa8}.chaleur{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.5 3.5l3 .4 1.3 4-2 1.6c1 2.3 2.8 4.2 5.2 5.3l1.6-2 4 1.3.4 3c-.2 1.6-1.6 2.6-3.3 2.4C9.8 18.8 5.2 14.2 4.1 7.3 3.9 5.6 4.9 3.7 6.5 3.5z" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-devis" viewBox="0 0 24 24"><path d="M6 2.8h8.5L19 7.3V21H6z" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/><path d="M14.5 2.8v4.5H19M9 12h7M9 16h5" stroke="#111" stroke-width="2.4" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="#111" stroke-width="2.4"/><path d="M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s-7-6.6-7-12a7 7 0 0 1 14 0c0 5.4-7 12-7 12z" fill="none" stroke="#111" stroke-width="2.4"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke="#111" stroke-width="2.4"/></symbol>
+    <symbol id="i-eclair" viewBox="0 0 24 24"><path d="M13.5 2L5 13.5h6L9.5 22 19 10h-6.2z" fill="#ffffff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flamme" viewBox="0 0 24 24"><path d="M12 2.5c1 4 5.5 6 5.5 11.2A5.5 5.5 0 0 1 12 19.5a5.5 5.5 0 0 1-5.5-5.8c0-2.8 1.7-4 2.4-6 1.2 1.3 1.4 2.8 1.3 3.8 1.6-1.6 2.5-5 1.8-9z" fill="#ffffff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><path d="M3 11l18-7.5-7.5 18-2.2-8.3z" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#111" stroke-width="2.4"/><path d="M12 7v5.3l3.5 2" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#accueil" class="logo" aria-label="A'tout'energies, retour en haut">
+      <span class="logo-ic"><svg aria-hidden="true"><use href="#i-eclair"/></svg></span>
+      <span>A<span class="apo">'</span>tout<span class="apo v">'</span>energies</span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#methode">Méthode</a></li>
+      <li><a href="#chantiers">Chantiers</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Devis</a></li>
+      <li><a class="nav-tel" href="tel:+33621598925">06 21 59 89 25</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <div class="wrap">
+    <div class="bento">
+      <div class="bloc b-titre">
+        <span class="tag">Chauffagiste · Saint-Étienne</span>
+        <div class="sticker" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><defs><path id="cercle" d="M60 60m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0"/></defs><text font-family="Rubik" font-weight="800" font-size="12"><textPath href="#cercle" textLength="258" lengthAdjust="spacing">GAZ • FIOUL • ÉLECTRIQUE • DEVIS •</textPath></text></svg>
+          <span class="centre">42</span>
+        </div>
+        <h1>A<span class="apo">'</span>tout<span class="apo v" style="color:var(--creme)">'</span><span class="l2">énergies</span></h1>
+        <p class="accroche">Gaz, fioul ou électrique : on remet de la chaleur <b>à tous les étages</b>, de la chaudière au dernier radiateur de votre appartement stéphanois.</p>
+      </div>
+
+      <div class="bloc b-immeuble">
+        <span class="cap">Coupe d'immeuble stéphanois</span>
+        <p class="gros">Chaud<br><span class="ag">à</span> tous<br>les étages</p>
+        <div class="pastilles" aria-hidden="true"><span><svg><use href="#i-flamme"/></svg></span><span><svg><use href="#i-eclair"/></svg></span><span><svg><use href="#i-flamme"/></svg></span></div>
+        <svg viewBox="0 0 200 330" role="img" aria-label="Immeuble stéphanois en coupe : à chaque étage un radiateur s'allume, alimenté depuis la chaudière en sous-sol">
+          <!-- toit -->
+          <path d="M14 58 L100 18 L186 58 Z" fill="#ff6fa8" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="140" y="14" width="18" height="34" fill="#fff6e5" stroke="#111" stroke-width="4"/>
+          <circle cx="152" cy="6" r="4" fill="#fff" stroke="#111" stroke-width="2" opacity=".7"/>
+          <!-- façade -->
+          <rect x="20" y="58" width="160" height="250" fill="#fff6e5" stroke="#111" stroke-width="4"/>
+          <!-- colonne montante -->
+          <path d="M34 300 V72" stroke="#111" stroke-width="5"/>
+          <path d="M34 300 V72" stroke="#ff6fa8" stroke-width="2" stroke-dasharray="6 6"/>
+          <!-- planchers -->
+          <g stroke="#111" stroke-width="4"><path d="M20 104h160M20 150h160M20 196h160M20 242h160M20 270h160"/></g>
+          <!-- étages -->
+          <g class="etage-5"><rect class="fenetre" x="110" y="66" width="50" height="30" fill="#2a1a6e" stroke="#111" stroke-width="3"/><path d="M135 66v30" stroke="#111" stroke-width="3"/><path d="M34 92h18" stroke="#111" stroke-width="3"/><rect class="rad" x="50" y="80" width="40" height="18" rx="2" stroke="#111" stroke-width="3"/><path d="M58 80v18M66 80v18M74 80v18M82 80v18" stroke="#111" stroke-width="2"/><g class="chaleur" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M58 76c-3-3 3-5 0-8M70 76c-3-3 3-5 0-8M82 76c-3-3 3-5 0-8"/></g></g>
+          <g class="etage-4"><rect class="fenetre" x="110" y="112" width="50" height="30" fill="#2a1a6e" stroke="#111" stroke-width="3"/><path d="M135 112v30" stroke="#111" stroke-width="3"/><path d="M34 138h18" stroke="#111" stroke-width="3"/><rect class="rad" x="50" y="126" width="40" height="18" rx="2" stroke="#111" stroke-width="3"/><path d="M58 126v18M66 126v18M74 126v18M82 126v18" stroke="#111" stroke-width="2"/><g class="chaleur" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M58 122c-3-3 3-5 0-8M70 122c-3-3 3-5 0-8M82 122c-3-3 3-5 0-8"/></g></g>
+          <g class="etage-3"><rect class="fenetre" x="110" y="158" width="50" height="30" fill="#2a1a6e" stroke="#111" stroke-width="3"/><path d="M135 158v30" stroke="#111" stroke-width="3"/><path d="M34 184h18" stroke="#111" stroke-width="3"/><rect class="rad" x="50" y="172" width="40" height="18" rx="2" stroke="#111" stroke-width="3"/><path d="M58 172v18M66 172v18M74 172v18M82 172v18" stroke="#111" stroke-width="2"/><g class="chaleur" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M58 168c-3-3 3-5 0-8M70 168c-3-3 3-5 0-8M82 168c-3-3 3-5 0-8"/></g></g>
+          <g class="etage-2"><rect class="fenetre" x="110" y="204" width="50" height="30" fill="#2a1a6e" stroke="#111" stroke-width="3"/><path d="M135 204v30" stroke="#111" stroke-width="3"/><path d="M34 230h18" stroke="#111" stroke-width="3"/><rect class="rad" x="50" y="218" width="40" height="18" rx="2" stroke="#111" stroke-width="3"/><path d="M58 218v18M66 218v18M74 218v18M82 218v18" stroke="#111" stroke-width="2"/><g class="chaleur" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M58 214c-3-3 3-5 0-8M70 214c-3-3 3-5 0-8M82 214c-3-3 3-5 0-8"/></g></g>
+          <!-- rez : porte -->
+          <g class="etage-1"><rect x="120" y="248" width="30" height="22" fill="#27c46b" stroke="#111" stroke-width="3"/><path d="M34 262h18" stroke="#111" stroke-width="3"/><rect class="rad" x="50" y="250" width="40" height="16" rx="2" stroke="#111" stroke-width="3"/><path d="M58 250v16M66 250v16M74 250v16M82 250v16" stroke="#111" stroke-width="2"/></g>
+          <!-- sous-sol chaudière -->
+          <rect x="20" y="270" width="160" height="38" fill="#111"/>
+          <rect x="44" y="276" width="34" height="28" rx="3" fill="#27c46b" stroke="#fff6e5" stroke-width="2.5"/>
+          <path class="flamme" d="M61 300c-6 0-8-5-5-9 1 2 2 3 3 3 0-4 2-6 4-8 0 3 4 5 4 9 0 3-2 5-6 5z" fill="#ff6fa8" stroke="#fff6e5" stroke-width="1.5"/>
+          <text x="92" y="294" fill="#fff6e5" font-family="Rubik" font-weight="800" font-size="11" letter-spacing="1">CHAUFFERIE</text>
+          <!-- sol -->
+          <path d="M4 308h192" stroke="#111" stroke-width="4"/>
+          <path d="M4 318h192" stroke="#fff" stroke-width="2" stroke-dasharray="10 8" opacity=".55"/>
+        </svg>
+      </div>
+
+      <div class="bloc b-chaud">
+        <span class="lab">Chaudière<br>gaz &amp; fioul</span>
+        <svg viewBox="0 0 160 170" aria-hidden="true">
+          <rect x="30" y="10" width="100" height="130" rx="10" fill="#fff6e5" stroke="#111" stroke-width="4"/>
+          <rect x="44" y="24" width="72" height="24" rx="4" fill="#111"/>
+          <text x="80" y="41" fill="#27c46b" font-family="Rubik" font-weight="800" font-size="13" text-anchor="middle">55°C</text>
+          <circle cx="58" cy="66" r="7" fill="#27c46b" stroke="#111" stroke-width="3"/>
+          <circle cx="80" cy="66" r="7" fill="#6a3cff" stroke="#111" stroke-width="3"/>
+          <circle cx="102" cy="66" r="7" fill="#fff" stroke="#111" stroke-width="3"/>
+          <rect x="50" y="82" width="60" height="46" rx="6" fill="#111"/>
+          <path class="flamme" d="M80 124c-14 0-18-11-11-20 2 4 4 6 6 6 0-9 5-13 9-17 0 7 9 11 9 20 0 7-5 11-13 11z" fill="#ff6fa8" stroke="#fff6e5" stroke-width="2.5" stroke-linejoin="round"/>
+          <path class="flamme" d="M80 124c-5 0-7-4-4-8 1 2 2 2 3 2 0-3 2-5 3-6 0 3 3 4 3 7 0 3-2 5-5 5z" fill="#fff6e5"/>
+          <path d="M55 140v20M80 140v24M105 140v20" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span class="mini">Installation, remplacement, entretien.</span>
+      </div>
+
+      <div class="bloc b-elec">
+        <span class="lab">Radiateur &amp; chaudière électrique</span>
+        <svg viewBox="0 0 190 90" aria-hidden="true">
+          <rect x="8" y="22" width="130" height="56" rx="8" fill="#fff" stroke="#111" stroke-width="4"/>
+          <g stroke="#111" stroke-width="3"><path d="M30 30v40M48 30v40M66 30v40M84 30v40M102 30v40M120 30v40"/></g>
+          <rect x="16" y="78" width="10" height="8" fill="#111"/><rect x="120" y="78" width="10" height="8" fill="#111"/>
+          <path class="eclair" d="M162 4l-22 40h16l-8 42 32-50h-18z" fill="#27c46b" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="bloc b-btns">
+        <a class="btn btn-vert" href="tel:+33621598925"><svg aria-hidden="true"><use href="#i-tel"/></svg>Appeler</a>
+        <a class="btn btn-rose" href="#contact"><svg aria-hidden="true"><use href="#i-devis"/></svg>Demander un devis</a>
+        <small>06 21 59 89 25 · réponse sur rendez-vous</small>
+      </div>
+
+      <div class="bloc b-zone">
+        <div class="inner">
+          <span class="lab">Zone d'intervention</span>
+          <p>Saint-Étienne et agglomération, du centre-ville aux communes de la Métropole.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="piste">
+      <span>Chaudière gaz <i>✦</i></span><span>Chaudière fioul <i>✦</i></span><span>Radiateurs électriques <i>✦</i></span><span>Chaudière électrique <i>✦</i></span><span>Entretien <i>✦</i></span><span>Dépannage <i>✦</i></span><span>Saint-Étienne <i>✦</i></span><span>Devis sur demande <i>✦</i></span>
+      <span>Chaudière gaz <i>✦</i></span><span>Chaudière fioul <i>✦</i></span><span>Radiateurs électriques <i>✦</i></span><span>Chaudière électrique <i>✦</i></span><span>Entretien <i>✦</i></span><span>Dépannage <i>✦</i></span><span>Saint-Étienne <i>✦</i></span><span>Devis sur demande <i>✦</i></span>
+    </div>
+  </div>
+</section>
+
+<section class="confiance" aria-label="En bref">
+  <div class="wrap conf-grille">
+    <div class="conf rv"><span class="rond"><svg aria-hidden="true"><use href="#i-flamme"/></svg></span><div><b>Gaz &amp; fioul</b><span>Chaudières : pose, remplacement, entretien</span></div></div>
+    <div class="conf rv"><span class="rond"><svg aria-hidden="true"><use href="#i-eclair"/></svg></span><div><b>Tout électrique</b><span>Radiateurs et chaudière électrique</span></div></div>
+    <div class="conf rv"><span class="rond"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><div><b>Saint-Étienne</b><span>et son agglomération</span></div></div>
+    <div class="conf rv"><span class="rond"><svg aria-hidden="true"><use href="#i-devis"/></svg></span><div><b>Sur devis</b><span>Chiffrage clair avant travaux</span></div></div>
+  </div>
+</section>
+
+<section class="sec services" id="services">
+  <div class="wrap">
+    <div class="sec-tete">
+      <div><span class="kicker">01 · Services</span><h2>Trois énergies,<br><span class="surligne">un seul</span> numéro</h2></div>
+      <p>Gaz, fioul ou électricité : A'tout'energies intervient sur les trois grandes familles de chauffage qu'on croise dans les logements de Saint-Étienne, de l'immeuble ancien au pavillon des hauteurs.</p>
+    </div>
+    <div class="serv-grille">
+      <article class="carte c-rose rv">
+        <div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="5" width="28" height="34" rx="4" fill="#fff" stroke="#111" stroke-width="3"/><rect x="15" y="10" width="18" height="6" rx="1" fill="#111"/><path d="M24 35c-5 0-6-4-4-7 1 1 2 2 2 2 0-3 2-5 3-6 0 3 3 4 3 7 0 3-1 4-4 4z" fill="#ff6fa8" stroke="#111" stroke-width="2"/><path d="M17 39v5M24 39v5M31 39v5" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <h3>Chaudière <span class="ag">à</span> gaz</h3>
+        <p>Installation ou remplacement de votre chaudière gaz murale ou au sol, raccordement et mise en service.</p>
+        <span class="pill">Service listé</span>
+      </article>
+      <article class="carte c-vert rv">
+        <div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="12" width="22" height="30" rx="3" fill="#fff" stroke="#111" stroke-width="3"/><path d="M12 20h12M12 26h12" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M29 18h6v-8h5" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M38 28c0 4-2.5 6-5 6s-5-2-5-6c0-3 5-8 5-8s5 5 5 8z" fill="#111"/></svg></div>
+        <h3>Chaudière fioul</h3>
+        <p>Remplacement d'une vieille chaudière fioul, réglage du brûleur et remise en route avant l'hiver.</p>
+        <span class="pill">Service listé</span>
+      </article>
+      <article class="carte c-violet rv">
+        <div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="14" width="34" height="22" rx="3" fill="#fff" stroke="#111" stroke-width="3"/><path d="M11 18v14M18 18v14M25 18v14M32 18v14" stroke="#111" stroke-width="2.5"/><path d="M8 36v5M34 36v5" stroke="#111" stroke-width="3"/><path d="M42 4l-6 11h4l-2 10 8-13h-5z" fill="#27c46b" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <h3>Radiateurs électriques</h3>
+        <p>Pose ou remplacement de radiateurs électriques, pièce par pièce ou tout l'appartement d'un coup.</p>
+        <span class="pill">Service listé</span>
+      </article>
+      <article class="carte c-creme rv">
+        <div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="4" width="26" height="36" rx="4" fill="#27c46b" stroke="#111" stroke-width="3"/><circle cx="24" cy="14" r="5" fill="#fff" stroke="#111" stroke-width="2.5"/><path d="M26 22l-5 8h4l-2 6 6-9h-4z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/><path d="M18 40v5M30 40v5" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <h3>Chaudière électrique</h3>
+        <p>Une solution compacte quand le gaz n'arrive pas : on étudie la pose, l'alimentation et le circuit d'eau chaude.</p>
+        <span class="pill">Service listé</span>
+      </article>
+      <article class="carte c-vert rv">
+        <div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6a9 9 0 0 0-8 12L7 33a4 4 0 0 0 6 6l15-15a9 9 0 0 0 12-8l-6 3-4-1-1-4z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><circle cx="10" cy="36" r="1.6" fill="#111"/></svg></div>
+        <h3>Entretien annuel</h3>
+        <p>Nettoyage, contrôle de combustion et vérifications de sécurité pour que la chaudière passe l'hiver sereinement.</p>
+      </article>
+      <article class="carte c-rose rv">
+        <div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="17" fill="#fff" stroke="#111" stroke-width="3"/><path d="M24 14v12l7 5" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M8 8l6 6M40 8l-6 6" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <h3>Dépannage chauffage</h3>
+        <p>Plus de chauffage, chaudière en sécurité, radiateur froid : appelez, on fait le point et on fixe un passage.</p>
+      </article>
+      <article class="carte c-violet rv">
+        <div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="30" height="20" rx="3" fill="#fff" stroke="#111" stroke-width="3"/><path d="M12 14v12M18 14v12M24 14v12M30 14v12" stroke="#111" stroke-width="2.5"/><path d="M36 22h4v14H14v-6" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="38" r="4" fill="#ff6fa8" stroke="#111" stroke-width="2.5"/></svg></div>
+        <h3>Radiateurs <span class="ag">à</span> eau</h3>
+        <p>Ajout, déplacement ou remplacement de radiateurs sur circuit d'eau chaude, purge et équilibrage du réseau.</p>
+      </article>
+      <article class="carte c-creme rv">
+        <div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="6" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="24" cy="22" r="8" fill="#27c46b" stroke="#111" stroke-width="3"/><path d="M24 22l4-4" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M17 35h14" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <h3>Régulation &amp; thermostat</h3>
+        <p>Thermostat d'ambiance ou programmation : chauffer quand vous êtes là, baisser quand vous n'y êtes pas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec pourquoi" id="pourquoi">
+  <svg class="deco-eclair" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2L5 13.5h6L9.5 22 19 10h-6.2z" fill="#27c46b" stroke="#111" stroke-width="1"/></svg>
+  <div class="wrap">
+    <div class="sec-tete">
+      <div><span class="kicker">02 · Pourquoi nous</span><h2>Pourquoi<br>A'tout'energies&#8239;?</h2></div>
+      <p>Le nom dit tout : on ne vous pousse pas vers une énergie plutôt qu'une autre. On regarde votre logement, votre installation et on vous dit franchement ce qui tient la route.</p>
+    </div>
+    <div class="atouts">
+      <div class="atout rv"><span class="num">01</span>
+        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="16" cy="26" r="11" fill="#ff6fa8" stroke="#111" stroke-width="3"/><circle cx="36" cy="16" r="10" fill="#27c46b" stroke="#111" stroke-width="3"/><circle cx="36" cy="38" r="10" fill="#a98bff" stroke="#111" stroke-width="3"/></svg>
+        <h3>Multi-énergies</h3><p>Gaz, fioul, électrique : un seul interlocuteur, quel que soit le mode de chauffage en place chez vous.</p></div>
+      <div class="atout rv"><span class="num">02</span>
+        <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="8" width="40" height="36" rx="4" fill="#fff" stroke="#111" stroke-width="3"/><path d="M14 20h24M14 28h16M14 36h20" stroke="#111" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="38" r="8" fill="#27c46b" stroke="#111" stroke-width="3"/><path d="M36.5 38l2.5 2.5 4.5-5" fill="none" stroke="#111" stroke-width="2.5"/></svg>
+        <h3>Devis avant travaux</h3><p>Le prix est posé noir sur blanc avant de commencer. Pas de surprise sur la facture.</p></div>
+      <div class="atout rv"><span class="num">03</span>
+        <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M8 46V20l18-12 18 12v26z" fill="#fff6e5" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M8 30h36M8 38h36M26 8v38" stroke="#111" stroke-width="2.5"/><rect x="14" y="22" width="8" height="5" fill="#ff6fa8" stroke="#111" stroke-width="2"/><rect x="30" y="32" width="8" height="5" fill="#ff6fa8" stroke="#111" stroke-width="2"/></svg>
+        <h3>Habitué des immeubles</h3><p>Colonnes montantes, conduits partagés, accès étroits : le bâti stéphanois a ses contraintes, on les anticipe.</p></div>
+      <div class="atout rv"><span class="num">04</span>
+        <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M14 8l4 0 3 10-5 4c3 6 7 10 13 13l4-5 10 3 0 4c0 5-4 8-9 7C20 42 10 32 8 18c-1-5 2-9 6-10z" fill="#a98bff" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg>
+        <h3>Un contact direct</h3><p>Vous appelez le 06, vous parlez directement à l'artisan qui viendra chez vous. Simple.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec etapes" id="methode">
+  <div class="wrap">
+    <div class="sec-tete">
+      <div><span class="kicker">03 · Méthode</span><h2>Comment <span class="surligne r">ça se passe</span></h2></div>
+      <p>Quatre étapes, sans jargon. Vous savez toujours où en est votre chantier.</p>
+    </div>
+    <ol class="etapes-liste rv">
+      <li class="etape"><span class="n">1</span><h3>Vous appelez</h3><p>Au 06 21 59 89 25 ou via le formulaire. Vous décrivez votre équipement et ce qui ne va pas.</p></li>
+      <li class="etape"><span class="n">2</span><h3>Visite sur place</h3><p>On regarde la chaudière, les radiateurs, l'arrivée d'énergie et la configuration du logement.</p></li>
+      <li class="etape"><span class="n">3</span><h3>Devis détaillé</h3><p>Vous recevez un devis clair, poste par poste. Vous décidez à tête reposée.</p></li>
+      <li class="etape"><span class="n">4</span><h3>Intervention</h3><p>Pose ou réparation, mise en service, explications sur le réglage. Le chantier est laissé propre.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec apropos" id="apropos">
+  <div class="wrap apropos-grille">
+    <div class="apropos-txt rv">
+      <span class="kicker">04 · À propos</span>
+      <h2 style="margin-bottom:22px">L'énergie, <span class="surligne"><span class="ag">à</span> tout</span> prendre</h2>
+      <p>A'tout'energies est un chauffagiste basé à Saint-Étienne, qui intervient dans la ville et son agglomération.</p>
+      <p>L'entreprise travaille sur les chaudières à gaz ou fioul ainsi que sur les radiateurs et chaudières électriques, les trois systèmes que l'on retrouve le plus souvent dans les logements de la Loire.</p>
+      <p>Quand l'hiver tombe sur les collines stéphanoises, l'objectif reste le même : un chauffage qui démarre, qui chauffe juste et qui ne vous coûte pas plus qu'il ne faut. Un appel suffit pour en parler.</p>
+      <div class="btns">
+        <a class="btn btn-vert" href="tel:+33621598925"><svg aria-hidden="true"><use href="#i-tel"/></svg>06 21 59 89 25</a>
+        <a class="btn btn-creme" href="mailto:strambio.nicolas@hotmail.fr"><svg aria-hidden="true"><use href="#i-mail"/></svg>Écrire</a>
+      </div>
+    </div>
+    <div class="fiche rv">
+      <h3>Fiche express</h3>
+      <dl>
+        <dt>Nom</dt><dd>A'tout'energies</dd>
+        <dt>Métier</dt><dd>Chauffagiste</dd>
+        <dt>Énergies</dt><dd>Gaz, fioul, électrique</dd>
+        <dt>Secteur</dt><dd>Saint-Étienne et agglomération (42)</dd>
+        <dt>Tél.</dt><dd><a href="tel:+33621598925">06 21 59 89 25</a></dd>
+        <dt>Email</dt><dd><a href="mailto:strambio.nicolas@hotmail.fr">strambio.nicolas@hotmail.fr</a></dd>
+      </dl>
+      <div class="sticker" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><defs><path id="cercle2" d="M60 60m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0"/></defs><text font-family="Rubik" font-weight="800" font-size="13"><textPath href="#cercle2" textLength="258" lengthAdjust="spacing">SAINT-ÉTIENNE • LOIRE • 42 •</textPath></text></svg>
+        <span class="centre" style="font-size:1.2rem">✦</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec real" id="chantiers">
+  <div class="wrap">
+    <div class="sec-tete">
+      <div><span class="kicker">05 · Chantiers types</span><h2>Ce qu'on installe<br><span class="surligne r">chez vous</span></h2></div>
+      <p>Illustrations des types de chantiers réalisés couramment. Chaque intervention est adaptée au logement : appartement, maison de ville ou pavillon.</p>
+    </div>
+    <div class="real-grille">
+      <figure class="fig rv">
+        <div class="ill"><svg viewBox="0 0 200 170" aria-hidden="true"><rect x="10" y="150" width="180" height="8" fill="#111"/><rect x="60" y="20" width="80" height="104" rx="8" fill="#fff6e5" stroke="#111" stroke-width="4"/><rect x="72" y="32" width="56" height="18" rx="3" fill="#111"/><text x="100" y="45" fill="#27c46b" font-family="Rubik" font-weight="800" font-size="11" text-anchor="middle">GAZ</text><path class="flamme" d="M100 112c-10 0-13-8-8-15 1 3 3 4 4 4 0-6 4-10 7-12 0 5 6 8 6 14 0 5-3 9-9 9z" fill="#ff6fa8" stroke="#111" stroke-width="3"/><path d="M78 124v26M100 124v26M122 124v26" stroke="#111" stroke-width="5"/><path d="M122 140h50" stroke="#111" stroke-width="5"/><rect x="164" y="128" width="14" height="22" fill="#fff" stroke="#111" stroke-width="3"/></svg></div>
+        <figcaption><b>Chaudière gaz murale</b><span>Remplacement d'une chaudière ancienne en appartement.</span></figcaption>
+      </figure>
+      <figure class="fig rv">
+        <div class="ill"><svg viewBox="0 0 200 170" aria-hidden="true"><rect x="10" y="150" width="180" height="8" fill="#111"/><rect x="30" y="50" width="80" height="100" rx="6" fill="#fff" stroke="#111" stroke-width="4"/><rect x="44" y="64" width="52" height="14" rx="2" fill="#111"/><circle cx="70" cy="110" r="18" fill="#ff6fa8" stroke="#111" stroke-width="4"/><path d="M70 98v24M58 110h24" stroke="#111" stroke-width="3"/><rect x="128" y="70" width="56" height="80" rx="20" fill="#6a3cff" stroke="#111" stroke-width="4"/><text x="156" y="116" fill="#fff" font-family="Rubik" font-weight="800" font-size="12" text-anchor="middle">FIOUL</text><path d="M110 70h18M70 50V22h40" fill="none" stroke="#111" stroke-width="5"/></svg></div>
+        <figcaption><b>Chaudière fioul au sol</b><span>Chaufferie de maison avec cuve et brûleur.</span></figcaption>
+      </figure>
+      <figure class="fig rv">
+        <div class="ill"><svg viewBox="0 0 200 170" aria-hidden="true"><rect x="10" y="150" width="180" height="8" fill="#111"/><rect x="22" y="70" width="156" height="60" rx="8" fill="#fff6e5" stroke="#111" stroke-width="4"/><g stroke="#111" stroke-width="3"><path d="M44 78v44M64 78v44M84 78v44M104 78v44M124 78v44M144 78v44"/></g><path d="M34 130v20M166 130v20" stroke="#111" stroke-width="5"/><rect x="150" y="56" width="22" height="14" rx="3" fill="#27c46b" stroke="#111" stroke-width="3"/><path class="eclair" d="M100 12l-16 30h12l-6 24 22-34h-13z" fill="#27c46b" stroke="#111" stroke-width="4" stroke-linejoin="round"/></svg></div>
+        <figcaption><b>Radiateurs électriques</b><span>Rééquipement complet d'un logement tout électrique.</span></figcaption>
+      </figure>
+      <figure class="fig rv">
+        <div class="ill"><svg viewBox="0 0 200 170" aria-hidden="true"><rect x="10" y="150" width="180" height="8" fill="#111"/><rect x="70" y="16" width="60" height="96" rx="8" fill="#27c46b" stroke="#111" stroke-width="4"/><circle cx="100" cy="44" r="14" fill="#fff" stroke="#111" stroke-width="4"/><path d="M100 44l7-7" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M104 68l-10 16h8l-4 14 12-18h-8z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M86 112v38M114 112v14h56v24" fill="none" stroke="#111" stroke-width="5"/><path d="M86 130H30v20" fill="none" stroke="#ff6fa8" stroke-width="5"/><rect x="18" y="120" width="24" height="30" fill="#fff" stroke="#111" stroke-width="3"/></svg></div>
+        <figcaption><b>Chaudière électrique</b><span>Alternative au gaz, raccordée aux radiateurs à eau.</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="tarifs-tete">
+      <h3>Prestations</h3>
+      <p>Chaque logement est différent : tous les travaux sont chiffrés <b>sur devis</b>, après échange ou visite.</p>
+    </div>
+    <div class="tableau rv">
+      <table>
+        <thead><tr><th>Prestation</th><th>Ce qui est compris</th><th>Tarif</th></tr></thead>
+        <tbody>
+          <tr><td>Remplacement chaudière gaz</td><td>Dépose de l'ancienne, pose, raccordements, mise en service</td><td><span class="badge-dev">Sur devis</span></td></tr>
+          <tr><td>Remplacement chaudière fioul</td><td>Dépose, pose, réglage du brûleur, mise en service</td><td><span class="badge-dev">Sur devis</span></td></tr>
+          <tr><td>Chaudière électrique</td><td>Étude de l'alimentation, pose, raccordement au circuit</td><td><span class="badge-dev">Sur devis</span></td></tr>
+          <tr><td>Radiateurs électriques</td><td>Choix des modèles, pose, mise en fonctionnement</td><td><span class="badge-dev">Sur devis</span></td></tr>
+          <tr><td>Entretien de chaudière</td><td>Nettoyage, contrôles, attestation d'entretien</td><td><span class="badge-dev">Sur devis</span></td></tr>
+          <tr><td>Dépannage</td><td>Diagnostic de la panne et réparation si possible</td><td><span class="badge-dev">Sur devis</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec avis-sec" id="avis">
+  <div class="wrap">
+    <div class="avis-bloc rv">
+      <div class="avis-g">
+        <span class="kicker">06 · Avis</span>
+        <h2>Votre avis compte</h2>
+        <p>Pas encore d'avis publiés ici : ce site est tout neuf. Vous avez fait appel à A'tout'energies&nbsp;? Racontez en deux lignes comment s'est passée l'intervention, ça aide vos voisins à choisir.</p>
+        <svg class="bulle" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 8h104v58H48L26 84V66H8z" fill="#fff6e5" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M26 30h68M26 46h44" stroke="#111" stroke-width="4" stroke-linecap="round"/></svg>
+      </div>
+      <div class="avis-d">
+        <p>Envoyez votre retour par email, il pourra être publié sur le futur site avec votre accord.</p>
+        <a class="btn btn-vert" href="mailto:strambio.nicolas@hotmail.fr?subject=Mon%20avis%20sur%20A'tout'energies"><svg aria-hidden="true"><use href="#i-mail"/></svg>Laisser un avis</a>
+        <p>Fiche de l'entreprise dans l'annuaire : <a class="lien" href="https://www.hellowatt.fr/chauffage/chauffagistes/loire/saint-etienne" target="_blank" rel="noopener">HelloWatt · chauffagistes à Saint-Étienne</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec faq" id="faq">
+  <div class="wrap faq-grille">
+    <div class="faq-side rv">
+      <span class="kicker">07 · FAQ</span>
+      <h2>Questions<br>qu'on nous pose</h2>
+      <p>Une question qui n'est pas dans la liste&nbsp;? Le plus simple reste de passer un coup de fil.</p>
+      <a class="btn btn-rose" href="tel:+33621598925"><svg aria-hidden="true"><use href="#i-tel"/></svg>Poser ma question</a>
+    </div>
+    <div class="faq-liste">
+      <div class="q rv"><button aria-expanded="false">Gaz, fioul ou électrique : quoi choisir pour remplacer ma chaudière&nbsp;?</button><div class="rep"><div><p>Tout dépend de ce qui arrive déjà chez vous (réseau gaz, cuve, puissance électrique), de la taille du logement et de son isolation. On en discute lors de la visite pour vous proposer une solution réaliste, sans parti pris.</p></div></div></div>
+      <div class="q rv"><button aria-expanded="false">L'entretien de chaudière est-il obligatoire&nbsp;?</button><div class="rep"><div><p>Pour les chaudières gaz et fioul, un entretien annuel est imposé par la réglementation. Il permet aussi de vérifier la sécurité de l'appareil et de garder un bon rendement. Une attestation vous est remise après le passage.</p></div></div></div>
+      <div class="q rv"><button aria-expanded="false">Ma chaudière s'est mise en sécurité, que faire&nbsp;?</button><div class="rep"><div><p>Vérifiez d'abord la pression d'eau et l'alimentation (gaz, fioul ou électricité). Si le défaut revient après un réarmement, n'insistez pas : appelez pour un diagnostic. En cas d'odeur de gaz, quittez le logement et contactez le numéro d'urgence gaz.</p></div></div></div>
+      <div class="q rv"><button aria-expanded="false">Intervenez-vous en appartement, en immeuble ancien&nbsp;?</button><div class="rep"><div><p>Oui. Les immeubles du centre de Saint-Étienne ont souvent des conduits et des accès particuliers : on en tient compte dès la visite pour proposer un équipement adapté.</p></div></div></div>
+      <div class="q rv"><button aria-expanded="false">Existe-t-il des aides pour changer de chauffage&nbsp;?</button><div class="rep"><div><p>Certains travaux peuvent ouvrir droit à des aides publiques, selon vos revenus, le logement et l'équipement choisi. Les conditions changent régulièrement : renseignez-vous auprès de France Rénov' avant de vous engager.</p></div></div></div>
+      <div class="q rv"><button aria-expanded="false">Le devis est-il payant&nbsp;?</button><div class="rep"><div><p>Les conditions du devis vous sont précisées au téléphone avant tout déplacement. Vous savez à quoi vous attendre avant même la visite.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec infos" id="infos">
+  <div class="wrap">
+    <div class="sec-tete">
+      <div><span class="kicker">08 · Horaires &amp; zone</span><h2>Quand &amp; o<span class="ag">ù</span></h2></div>
+    </div>
+    <div class="infos-grille">
+      <div class="panneau rv">
+        <h3>Horaires</h3>
+        <ul class="jours" id="jours">
+          <li data-j="1"><b>Lundi</b><span>Sur rendez-vous</span></li>
+          <li data-j="2"><b>Mardi</b><span>Sur rendez-vous</span></li>
+          <li data-j="3"><b>Mercredi</b><span>Sur rendez-vous</span></li>
+          <li data-j="4"><b>Jeudi</b><span>Sur rendez-vous</span></li>
+          <li data-j="5"><b>Vendredi</b><span>Sur rendez-vous</span></li>
+          <li data-j="6"><b>Samedi</b><span>Sur demande</span></li>
+          <li data-j="0"><b>Dimanche</b><span>Sur demande</span></li>
+        </ul>
+        <p class="note">Horaires communiqués sur demande, au 06 21 59 89 25.</p>
+      </div>
+      <div class="panneau rv">
+        <h3>Zone d'intervention</h3>
+        <div class="zone-carte">
+          <svg viewBox="0 0 400 170" role="img" aria-label="Schéma : Saint-Étienne au centre de sa zone d'intervention">
+            <rect width="400" height="170" fill="#fff6e5"/>
+            <circle cx="200" cy="86" r="74" fill="#27c46b" stroke="#111" stroke-width="3" stroke-dasharray="8 6"/>
+            <circle cx="200" cy="86" r="44" fill="#ff6fa8" stroke="#111" stroke-width="3"/>
+            <path d="M200 64c-10 0-17 7-17 16 0 13 17 28 17 28s17-15 17-28c0-9-7-16-17-16z" fill="#fff" stroke="#111" stroke-width="3"/>
+            <circle cx="200" cy="80" r="5" fill="#111"/>
+            <rect x="140" y="134" width="120" height="24" rx="12" fill="#fff" stroke="#111" stroke-width="3"/><text x="200" y="151" font-family="Rubik" font-weight="800" font-size="12" text-anchor="middle" fill="#111">SAINT-ÉTIENNE</text>
+            <text x="20" y="30" font-family="Rubik" font-weight="700" font-size="11" fill="#111">LOIRE · 42</text>
+            <text x="380" y="158" font-family="Rubik" font-weight="700" font-size="11" fill="#111" text-anchor="end">+ AGGLOMÉRATION</text>
+          </svg>
+        </div>
+        <div class="ligne"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Saint-Étienne et agglomération, Loire (42)</span></div>
+        <div class="ligne"><svg aria-hidden="true"><use href="#i-tel"/></svg><a href="tel:+33621598925">06 21 59 89 25</a></div>
+        <div class="ligne"><svg aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:strambio.nicolas@hotmail.fr">strambio.nicolas@hotmail.fr</a></div>
+        <div class="btns">
+          <a class="btn btn-violet" href="https://www.google.com/maps/search/?api=1&amp;query=Saint-%C3%89tienne%2042000" target="_blank" rel="noopener"><svg aria-hidden="true" style="filter:invert(1)"><use href="#i-route"/></svg>Itinéraire</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap contact-grille">
+    <div class="contact-txt rv">
+      <span class="kicker">09 · Devis</span>
+      <h2>On rallume<br><span class="surligne">quoi&#8239;?</span></h2>
+      <p>Décrivez votre chauffage actuel et votre projet : remplacement, panne, nouveaux radiateurs. On revient vers vous pour fixer un échange.</p>
+      <a class="gros-tel" href="tel:+33621598925">06 21 59 89 25</a>
+      <p>ou par email : <a class="mail" href="mailto:strambio.nicolas@hotmail.fr">strambio.nicolas@hotmail.fr</a></p>
+    </div>
+    <form id="form" class="rv" novalidate>
+      <div class="champs">
+        <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" placeholder="Votre nom"></div>
+        <div class="champ"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="06 …"></div>
+      </div>
+      <div class="champ"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr"></div>
+      <div class="champ"><label for="energie">Votre chauffage</label><select id="energie" name="energie"><option>Chaudière gaz</option><option>Chaudière fioul</option><option>Radiateurs électriques</option><option>Chaudière électrique</option><option>Je ne sais pas</option></select></div>
+      <div class="champ"><label for="msg">Message</label><textarea id="msg" name="msg" placeholder="Logement, étage, équipement, besoin…"></textarea></div>
+      <button class="btn btn-vert" type="submit"><svg aria-hidden="true"><use href="#i-devis"/></svg>Envoyer ma demande</button>
+      <div class="form-msg" id="form-msg" role="status" aria-live="polite">Maquette de démonstration – ce formulaire sera actif sur le site final. En attendant : <a href="mailto:strambio.nicolas@hotmail.fr">strambio.nicolas@hotmail.fr</a></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#accueil" class="logo"><span class="logo-ic"><svg aria-hidden="true"><use href="#i-eclair"/></svg></span><span>A<span class="apo">'</span>tout<span class="apo v">'</span>energies</span></a>
+        <p>Chauffagiste à Saint-Étienne : chaudière à gaz ou fioul, radiateurs et chaudière électrique.</p>
+      </div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+33621598925">06 21 59 89 25</a></li><li><a href="mailto:strambio.nicolas@hotmail.fr">strambio.nicolas@hotmail.fr</a></li><li>Saint-Étienne et agglomération</li></ul></div>
+      <div><h4>Horaires</h4><ul><li>Lun – ven : sur rendez-vous</li><li>Week-end : sur demande</li><li>Horaires communiqués sur demande</li></ul></div>
+      <div><h4>Liens</h4><ul><li><a href="#services">Services</a></li><li><a href="#chantiers">Chantiers types</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Demander un devis</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Saint-%C3%89tienne%2042000" target="_blank" rel="noopener">Itinéraire</a></li><li><a href="https://www.hellowatt.fr/chauffage/chauffagistes/loire/saint-etienne" target="_blank" rel="noopener">Fiche HelloWatt</a></li></ul></div>
+    </div>
+    <div class="foot-bas"><span>© 2026 A'tout'energies · Saint-Étienne (42)</span><span>Travaux sur devis</span></div>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="flottant" href="tel:+33621598925" aria-label="Appeler A'tout'energies au 06 21 59 89 25"><svg aria-hidden="true"><use href="#i-tel"/></svg></a>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  function fermer(){menu.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Ouvrir le menu')}
+  burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o?'true':'false');burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',fermer)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fermer()});
+  document.querySelectorAll('.q button').forEach(function(b){b.addEventListener('click',function(){var q=b.closest('.q'),o=q.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')})});
+  var li=document.querySelector('#jours li[data-j="'+new Date().getDay()+'"]');if(li)li.classList.add('auj');
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('form-msg').classList.add('show')});
+  var els=document.querySelectorAll('.rv');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('vu')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>

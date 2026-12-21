@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCES Énergies et Services – chauffagiste à Sorbiers</title>
+<meta name="description" content="SCES Énergies et Services, chauffagiste à Sorbiers (Loire) qualifié QualiPAC Chauffage et QualiPAC CET : pompe à chaleur, climatisation, chauffe-eau thermodynamique, chaudière gaz ou fioul. 23 rue des Genêts, 42290 Sorbiers.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sapin:#24452f;
+  --sapin-2:#1a3423;
+  --sauge:#a9c3a0;
+  --sauge-cl:#dfe9d8;
+  --mousse:#6f8f4e;
+  --mousse-txt:#4c6634;
+  --sable:#f3eee2;
+  --sable-2:#ebe4d2;
+  --ciel:#d6e8ec;
+  --encre:#1d261f;
+  --encre-2:#3f4c42;
+  --soleil:#e9a23b;
+  --titre:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --texte:"Manrope", "Segoe UI", Arial, sans-serif;
+  --max:1200px;
+  --nav-h:76px;
+  --r:30px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 10px)}
+body{margin:0;background:var(--sable);color:var(--encre);font-family:var(--texte);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0 0 1em}
+h1,h2,h3,h4{font-family:var(--titre);font-weight:700;margin:0;line-height:1.04;letter-spacing:-.02em;font-variation-settings:"opsz" 96}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px;position:relative}
+.skip{position:absolute;left:-999px;top:8px;background:var(--soleil);color:var(--encre);padding:8px 14px;z-index:300;border-radius:99px}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid var(--soleil);outline-offset:3px;border-radius:6px}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ---------- navigation ---------- */
+.nav{position:fixed;inset:12px 12px auto 12px;height:calc(var(--nav-h) - 18px);z-index:100;display:flex;justify-content:center;pointer-events:none}
+.nav-in{pointer-events:auto;width:100%;max-width:1180px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 10px 0 18px;background:rgba(243,238,226,.88);backdrop-filter:blur(10px);border-radius:999px;box-shadow:0 8px 30px -16px rgba(29,38,31,.45);border:1px solid rgba(36,69,47,.12)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:34px;height:34px}
+.logo b{font-family:var(--titre);font-weight:800;font-size:1.25rem;letter-spacing:-.03em;color:var(--sapin)}
+.logo span{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--encre-2);font-weight:700;line-height:1}
+.menu{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.menu a{display:block;text-decoration:none;font-weight:600;font-size:.92rem;padding:8px 14px;border-radius:99px;transition:background .25s,color .25s}
+.menu a:hover{background:var(--sauge-cl);color:var(--sapin)}
+.menu .tel{background:var(--sapin);color:var(--sable);margin-left:6px}
+.menu .tel:hover{background:var(--sapin-2);color:#fff}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--sapin);cursor:pointer;position:relative}
+.burger span{position:absolute;left:14px;right:14px;height:2px;border-radius:2px;background:var(--sable);transition:transform .3s,opacity .3s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------- héros panoramique ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:linear-gradient(180deg,var(--ciel) 0%,#e6efe9 45%,var(--sable) 80%);display:flex;flex-direction:column}
+.paysage{position:absolute;inset:0;width:100%;height:100%}
+.hero-txt{position:relative;z-index:2;text-align:center;padding:calc(var(--nav-h) + 7vh) 24px 0;max-width:920px;margin:0 auto}
+.lieu{display:inline-flex;align-items:center;gap:8px;background:rgba(243,238,226,.75);border-radius:99px;padding:6px 16px 6px 8px;font-size:.82rem;font-weight:700;color:var(--sapin);letter-spacing:.02em;margin-bottom:22px}
+.lieu i{width:22px;height:22px;border-radius:50%;background:var(--soleil);display:grid;place-items:center}
+.lieu i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--sable)}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.6rem);color:var(--sapin);font-weight:800;letter-spacing:-.04em}
+.hero h1 span{display:block;font-weight:500;font-size:.5em;letter-spacing:-.02em;color:var(--encre);margin-top:6px}
+.hero .accroche{font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:640px;margin:20px auto 30px;color:var(--encre-2);font-weight:500}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent;transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .25s,box-shadow .25s,color .25s;cursor:pointer;font-family:var(--texte);white-space:nowrap}
+.btn svg{width:19px;height:19px}
+.btn-soleil{background:var(--soleil);color:var(--encre);box-shadow:0 10px 24px -12px rgba(233,162,59,.9)}
+.btn-soleil:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 30px -12px rgba(233,162,59,.9)}
+.btn-sapin{background:var(--sapin);color:var(--sable)}
+.btn-sapin:hover{transform:translateY(-3px);background:var(--sapin-2)}
+.btn-ligne{border-color:var(--sapin);color:var(--sapin);background:rgba(243,238,226,.6)}
+.btn-ligne:hover{background:var(--sapin);color:var(--sable);transform:translateY(-3px)}
+.badge-colline{position:absolute;z-index:3;left:12%;bottom:24%;width:150px;height:150px;border-radius:50%;background:var(--sable);border:3px solid var(--sapin);display:grid;place-items:center;text-align:center;box-shadow:0 16px 30px -14px rgba(29,38,31,.6);animation:flotte 6s ease-in-out infinite}
+.badge-colline::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px dashed var(--mousse)}
+.badge-colline small{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--mousse-txt)}
+.badge-colline b{display:block;font-family:var(--titre);font-size:1.45rem;font-weight:800;color:var(--sapin);letter-spacing:-.03em;line-height:1.05;margin:2px 0}
+.badge-colline span{display:block;font-size:.72rem;font-weight:700;color:var(--encre);line-height:1.3}
+.badge-colline .pied{position:absolute;left:50%;bottom:-26px;width:3px;height:26px;background:var(--sapin);transform:translateX(-50%)}
+@keyframes flotte{50%{transform:translateY(-6px) rotate(-2deg)}}
+.helice{transform-origin:center;transform-box:fill-box;animation:tourne 2.4s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.nuage{animation:derive 40s linear infinite alternate}
+@keyframes derive{to{transform:translateX(60px)}}
+.fumee{animation:monte 5s ease-in-out infinite}
+@keyframes monte{50%{transform:translateY(-6px);opacity:.5}}
+
+/* ---------- séparateurs ondulés ---------- */
+.vague{display:block;width:100%;height:70px}
+.vague.inv{transform:scaleY(-1)}
+
+/* ---------- confiance ---------- */
+.confiance{background:var(--sapin);color:var(--sable);padding:28px 0 34px;position:relative}
+.confiance ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.confiance li{display:flex;align-items:center;gap:12px;background:rgba(243,238,226,.08);border:1px solid rgba(169,195,160,.35);padding:10px 20px 10px 10px;border-radius:999px;font-weight:600;font-size:.95rem}
+.confiance li i{width:36px;height:36px;border-radius:50%;background:var(--sauge);display:grid;place-items:center;flex:none}
+.confiance li i svg{width:20px;height:20px}
+.confiance li b{color:var(--soleil)}
+
+/* ---------- sections ---------- */
+.sec{padding:96px 0;position:relative}
+.tete{max-width:720px;margin:0 auto 56px;text-align:center}
+.tete.gauche{margin-left:0;text-align:left}
+.surtitre{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mousse-txt);margin-bottom:14px}
+.surtitre::before,.surtitre::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--mousse)}
+.surtitre::after{width:5px;height:5px;background:var(--soleil)}
+.tete h2{font-size:clamp(2.1rem,4.4vw,3.5rem);color:var(--sapin);isolation:isolate}
+.tete h2 em{font-style:normal;color:var(--mousse-txt);position:relative;white-space:nowrap}
+.tete h2 em::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:.22em;background:var(--soleil);opacity:.45;border-radius:99px;z-index:-1}
+.tete p{margin:18px 0 0;color:var(--encre-2);font-size:1.06rem}
+.graines{position:absolute;pointer-events:none}
+.graines circle{fill:var(--sauge)}
+
+/* ---------- services ---------- */
+.services{background:var(--sable)}
+.feuillage{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.grid-serv{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative}
+.carte{background:#fbf8f1;border-radius:var(--r);padding:32px 30px 30px;position:relative;overflow:hidden;border:1px solid rgba(36,69,47,.08);transition:transform .4s cubic-bezier(.3,1.4,.5,1),box-shadow .4s}
+.carte::after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:var(--sauge-cl);transition:transform .5s}
+.carte:hover{transform:translateY(-6px);box-shadow:0 22px 40px -24px rgba(36,69,47,.55)}
+.carte:hover::after{transform:scale(1.4)}
+.carte .ico{width:70px;height:70px;border-radius:24px;background:var(--sauge-cl);display:grid;place-items:center;margin-bottom:22px;position:relative;z-index:1}
+.carte .ico svg{width:44px;height:44px}
+.carte h3{font-size:1.35rem;color:var(--sapin);margin-bottom:10px;position:relative;z-index:1}
+.carte p{margin:0;color:var(--encre-2);font-size:.97rem;position:relative;z-index:1}
+.carte .label{display:inline-block;margin-top:14px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--sapin);color:var(--sable);padding:5px 12px;border-radius:99px;position:relative;z-index:1}
+.carte.vedette{background:var(--sapin);color:var(--sable)}
+.carte.vedette::after{background:rgba(169,195,160,.18)}
+.carte.vedette h3{color:var(--sable)}
+.carte.vedette p{color:#dbe6d6}
+.carte.vedette .ico{background:var(--sauge)}
+.carte.vedette .label{background:var(--soleil);color:var(--encre)}
+
+/* ---------- pourquoi ---------- */
+.pourquoi{background:var(--sauge-cl)}
+.pq{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:center}
+.pq-illu{background:var(--sapin);border-radius:48% 52% 44% 56% / 55% 45% 55% 45%;aspect-ratio:1;display:grid;place-items:center;padding:12%;position:relative}
+.pq-illu svg{width:100%;height:auto}
+.atouts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.atout{background:var(--sable);border-radius:26px 26px 26px 6px;padding:26px 24px;transition:transform .35s,background .35s}
+.atout:nth-child(2n){border-radius:26px 26px 6px 26px}
+.atout:hover{transform:translateY(-4px) rotate(-.6deg);background:#fbf8f1}
+.atout .f{width:42px;height:42px;margin-bottom:12px}
+.atout h3{font-size:1.18rem;color:var(--sapin);margin-bottom:6px}
+.atout p{margin:0;font-size:.95rem;color:var(--encre-2)}
+
+/* ---------- étapes ---------- */
+.etapes{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.chemin{position:absolute;left:6%;right:6%;top:30px;height:60px;width:88%;z-index:0}
+.etape{position:relative;z-index:1;text-align:center;padding:0 8px}
+.etape .n{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--sapin);color:var(--sable);display:grid;place-items:center;font-family:var(--titre);font-size:1.6rem;font-weight:800;box-shadow:0 0 0 8px var(--sable),0 0 0 10px var(--sauge);transition:background .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.etape:hover .n{background:var(--soleil);color:var(--encre);transform:scale(1.08)}
+.etape h3{font-size:1.2rem;color:var(--sapin);margin-bottom:8px}
+.etape p{font-size:.95rem;color:var(--encre-2);margin:0}
+
+/* ---------- à propos ---------- */
+.apropos{background:var(--sapin);color:var(--sable);overflow:hidden}
+.ap{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center}
+.apropos .surtitre{color:var(--sauge)}
+.apropos h2{font-size:clamp(2.1rem,4.2vw,3.3rem);margin-bottom:24px}
+.apropos h2 em{font-style:normal;color:var(--soleil)}
+.apropos p{color:#dbe6d6;font-size:1.05rem}
+.fiche{background:rgba(243,238,226,.07);border:1px solid rgba(169,195,160,.35);border-radius:36px;padding:34px}
+.fiche h3{font-size:1.4rem;margin-bottom:18px;color:var(--sauge)}
+.fiche ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.fiche li{display:flex;gap:14px;align-items:flex-start}
+.fiche li i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--soleil);margin-top:8px;box-shadow:0 0 0 4px rgba(233,162,59,.2)}
+.fiche li b{display:block;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sauge)}
+.fiche li span{font-weight:600}
+
+/* ---------- réalisations ---------- */
+.galerie{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.vignette{margin:0;background:#fbf8f1;border-radius:var(--r);overflow:hidden;border:1px solid rgba(36,69,47,.08);transition:transform .4s cubic-bezier(.3,1.4,.5,1),box-shadow .4s}
+.vignette:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 22px 40px -24px rgba(36,69,47,.55)}
+.vignette svg{width:100%;height:auto;aspect-ratio:1}
+.vignette figcaption{padding:18px 22px 22px}
+.vignette figcaption b{display:block;font-family:var(--titre);font-size:1.15rem;color:var(--sapin);margin-bottom:4px}
+.vignette figcaption span{font-size:.9rem;color:var(--encre-2)}
+.devis-bloc{margin-top:60px;background:#fbf8f1;border-radius:40px;padding:40px;display:grid;grid-template-columns:280px 1fr;gap:40px;border:1px solid rgba(36,69,47,.08)}
+.devis-bloc h3{font-size:1.8rem;color:var(--sapin)}
+.devis-bloc h3 + p{color:var(--encre-2);margin-top:12px;font-size:.96rem}
+.lignes{list-style:none;margin:0;padding:0}
+.lignes li{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:15px 0;border-bottom:2px dotted var(--sauge)}
+.lignes li:last-child{border:0}
+.lignes li span{font-weight:600}
+.lignes li small{display:block;font-weight:500;color:var(--encre-2);font-size:.86rem}
+.lignes li em{font-style:normal;font-weight:800;font-size:.8rem;color:var(--sapin);background:var(--sauge-cl);padding:6px 14px;border-radius:99px;white-space:nowrap}
+
+/* ---------- avis ---------- */
+.avis-carte{background:var(--ciel);border-radius:48px;padding:56px;display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;position:relative;overflow:hidden}
+.avis-carte > svg.deco{width:200px}
+.avis-carte h2{font-size:clamp(2rem,4vw,3rem);color:var(--sapin);margin-bottom:14px}
+.avis-carte p{color:var(--encre-2);max-width:620px}
+.avis-carte .btns{justify-content:flex-start;margin-top:22px}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:860px;margin:0 auto;display:grid;gap:14px}
+.faq-item{background:#fbf8f1;border-radius:26px;border:1px solid rgba(36,69,47,.1);overflow:hidden;transition:box-shadow .3s}
+.faq-item:hover{box-shadow:0 12px 26px -20px rgba(36,69,47,.6)}
+.faq-q{width:100%;background:none;border:0;text-align:left;padding:22px 70px 22px 28px;font-family:var(--titre);font-size:1.15rem;font-weight:700;color:var(--sapin);cursor:pointer;position:relative;line-height:1.3}
+.faq-q::after{content:"";position:absolute;right:22px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:
+  linear-gradient(var(--sable),var(--sable)) center/12px 2px no-repeat,
+  linear-gradient(var(--sable),var(--sable)) center/2px 12px no-repeat,var(--sapin);transition:transform .35s,background-color .3s}
+.faq-q[aria-expanded="true"]::after{transform:rotate(135deg)}
+.faq-r{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.faq-r > div{overflow:hidden}
+.faq-r p{margin:0;padding:0 28px 24px;color:var(--encre-2)}
+.faq-q[aria-expanded="true"] + .faq-r{grid-template-rows:1fr}
+
+/* ---------- horaires ---------- */
+.horaires{background:var(--sable-2)}
+.hor{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.hor-carte,.adr-carte{background:#fbf8f1;border-radius:36px;padding:36px}
+.hor-carte h3,.adr-carte h3{font-size:1.6rem;color:var(--sapin);margin-bottom:18px}
+.jours{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.jours li{display:flex;justify-content:space-between;align-items:center;padding:11px 18px;border-radius:99px;background:var(--sable);font-weight:600}
+.jours li span:last-child{font-weight:500;color:var(--encre-2)}
+.jours li.auj{background:var(--sapin);color:var(--sable)}
+.jours li.auj span:last-child{color:var(--sable)}
+.jours li.auj span:first-child::after{content:"aujourd'hui";margin-left:10px;font-size:.66rem;text-transform:uppercase;letter-spacing:.1em;background:var(--soleil);color:var(--encre);padding:3px 9px;border-radius:99px;vertical-align:middle;font-weight:800}
+.note{margin:18px 0 0;font-size:.92rem;color:var(--encre-2);display:flex;gap:10px;align-items:center}
+.note::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--soleil);flex:none}
+.adr-carte address{font-style:normal;font-size:1.15rem;font-weight:600;margin-bottom:14px;line-height:1.5}
+.adr-carte p{color:var(--encre-2);font-size:.96rem}
+.adr-carte .btns{justify-content:flex-start;margin-top:22px}
+.mini-carte{margin-top:26px;border-radius:26px;overflow:hidden;background:var(--sauge-cl)}
+
+/* ---------- contact ---------- */
+.contact{background:var(--sable)}
+.ct{display:grid;grid-template-columns:1fr 1.3fr;gap:50px;align-items:start}
+.coord{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.coord li a,.coord li > div{display:flex;align-items:center;gap:16px;background:#fbf8f1;border-radius:24px;padding:16px 20px;text-decoration:none;transition:transform .3s,background .3s;border:1px solid rgba(36,69,47,.08)}
+.coord li a:hover{transform:translateX(6px);background:var(--sauge-cl)}
+.coord i{width:44px;height:44px;border-radius:50%;background:var(--sapin);display:grid;place-items:center;flex:none}
+.coord i svg{width:20px;height:20px}
+.coord small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mousse-txt)}
+.coord strong{font-weight:700;word-break:break-word}
+form{background:var(--sapin);color:var(--sable);border-radius:40px;padding:40px;position:relative;overflow:hidden}
+form h3{font-size:1.8rem;margin-bottom:22px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.champ{display:flex;flex-direction:column;gap:6px}
+.champ.plein{grid-column:1/-1}
+label{font-size:.82rem;font-weight:700;color:var(--sauge)}
+input,textarea,select{font:inherit;font-size:1rem;color:var(--encre);background:var(--sable);border:2px solid transparent;border-radius:18px;padding:13px 16px;transition:border-color .25s,box-shadow .25s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--soleil);box-shadow:0 0 0 4px rgba(233,162,59,.25)}
+textarea{min-height:120px;resize:vertical}
+.envoi{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px}
+.envoi small{color:#cfdcca;font-size:.86rem}
+.msg-demo{display:none;margin-top:20px;background:var(--sable);color:var(--encre);border-radius:20px;padding:16px 20px;font-weight:600}
+.msg-demo.on{display:block}
+.msg-demo a{color:var(--sapin)}
+
+/* ---------- pied ---------- */
+footer.pied{background:var(--sapin-2);color:#d7e2d2;position:relative}
+.pied-haut{padding:40px 0 50px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.pied h4{font-family:var(--titre);font-size:1.05rem;color:var(--sable);margin-bottom:14px}
+.pied p,.pied li{font-size:.93rem}
+.pied ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pied a{text-decoration:none;transition:color .25s}
+.pied a:hover{color:var(--soleil)}
+.pied .marque{font-family:var(--titre);font-size:1.8rem;font-weight:800;color:var(--sable);letter-spacing:-.03em;margin-bottom:10px}
+.pied .marque span{color:var(--soleil)}
+.pied-bas{border-top:1px solid rgba(169,195,160,.25);padding:18px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.85rem;color:#b9c8b4}
+.demo{background:#132619;color:#b9c8b4;text-align:center;font-size:.8rem;padding:12px 16px}
+
+.appel-flottant{display:none;position:fixed;right:16px;bottom:16px;z-index:90;width:62px;height:62px;border-radius:50%;background:var(--soleil);color:var(--encre);align-items:center;justify-content:center;box-shadow:0 12px 26px -10px rgba(29,38,31,.6);text-decoration:none}
+.appel-flottant svg{width:26px;height:26px}
+
+.reveal{opacity:0;transform:translateY(26px) scale(.98);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.3,1)}
+.reveal.vu{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media (max-width:1080px){
+  .grid-serv{grid-template-columns:repeat(2,1fr)}
+  .galerie{grid-template-columns:repeat(2,1fr)}
+  .pied-haut{grid-template-columns:1fr 1fr}
+  .badge-colline{left:5%;bottom:20%}
+}
+@media (max-width:920px){
+  .menu{position:fixed;top:calc(var(--nav-h) + 4px);left:12px;right:12px;flex-direction:column;align-items:stretch;gap:2px;background:var(--sable);border-radius:30px;padding:14px;box-shadow:0 20px 40px -20px rgba(29,38,31,.5);transform:translateY(-10px) scale(.98);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s}
+  .menu.ouvert{opacity:1;transform:none;visibility:visible}
+  .menu a{padding:13px 18px;font-size:1.05rem}
+  .menu .tel{margin:8px 0 0;text-align:center}
+  .burger{display:block}
+  .pq,.ap,.ct,.hor{grid-template-columns:1fr;gap:36px}
+  .pq-illu{max-width:380px;margin:0 auto;width:100%}
+  .etapes{grid-template-columns:1fr 1fr;row-gap:44px}
+  .chemin{display:none}
+  .devis-bloc{grid-template-columns:1fr;gap:20px}
+  .avis-carte{grid-template-columns:1fr;padding:40px 30px}
+  .avis-carte > svg.deco{width:140px}
+  .appel-flottant{display:flex}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .sec{padding:70px 0}
+  .nav{inset:10px 10px auto 10px}
+  .logo span{display:none}
+  .hero-txt{padding-top:calc(var(--nav-h) + 30px)}
+  .hero .btns{flex-wrap:nowrap;gap:8px}
+  .hero .btns .btn{padding:14px 15px;font-size:.93rem;gap:7px}
+  .hero{background:var(--ciel)}
+  .paysage{top:auto;height:56%}
+  .badge-colline{width:108px;height:108px;left:auto;right:12px;bottom:15%}
+  .hero h1{font-size:3.2rem}
+  .badge-colline b{font-size:1.1rem}
+  .badge-colline span{font-size:.6rem}
+  .badge-colline small{font-size:.52rem}
+  .grid-serv,.galerie,.atouts{grid-template-columns:1fr}
+  .etapes{grid-template-columns:1fr}
+  .carte{padding:26px 24px}
+  .devis-bloc{padding:28px 22px;border-radius:30px}
+  .lignes li{flex-wrap:wrap}
+  .avis-carte{padding:32px 22px;border-radius:32px}
+  .hor-carte,.adr-carte{padding:26px 20px;border-radius:28px}
+  .jours li{padding:10px 14px;font-size:.95rem}
+  .jours li.auj span:first-child::after{display:none}
+  form{padding:28px 20px;border-radius:30px}
+  .champs{grid-template-columns:1fr}
+  .pied-haut{grid-template-columns:1fr}
+  .demo{padding-bottom:90px}
+  .vague{height:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .helice,.nuage,.fumee,.badge-colline{animation:none}
+  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sapin" viewBox="0 0 40 80"><path d="M20 0L34 26H27L38 46H29L40 68H0L11 46H2L13 26H6Z"/><rect x="17" y="68" width="6" height="12"/></symbol>
+    <symbol id="feuille" viewBox="0 0 40 40"><path d="M4 36C4 16 16 4 36 4C36 24 24 36 4 36Z"/><path d="M4 36L30 10" fill="none" stroke="#f3eee2" stroke-width="1.4"/></symbol>
+    <pattern id="motif-feuilles" width="160" height="160" patternUnits="userSpaceOnUse">
+      <use href="#feuille" x="10" y="14" width="26" height="26" fill="#a9c3a0" opacity=".55"/>
+      <use href="#feuille" x="96" y="70" width="20" height="20" fill="#6f8f4e" opacity=".35" transform="rotate(40 106 80)"/>
+      <use href="#feuille" x="40" y="110" width="22" height="22" fill="#a9c3a0" opacity=".45" transform="rotate(-70 51 121)"/>
+      <circle cx="130" cy="24" r="3" fill="#e9a23b" opacity=".5"/>
+      <circle cx="74" cy="60" r="2" fill="#6f8f4e" opacity=".5"/>
+    </pattern>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#accueil" aria-label="SCES Énergies et Services, retour en haut">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#24452f"/><path d="M5 24c4-6 8-8 12-5s8 1 12-5v12H5z" fill="#a9c3a0"/><circle cx="23" cy="11" r="3.5" fill="#e9a23b"/></svg>
+      <div><b>SCES</b><span>Énergies et Services</span></div>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pourquoi">Atouts</a></li>
+      <li><a href="#realisations">Chantiers</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#horaires">Horaires</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="tel" href="tel:+33698284242">06 98 28 42 42</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- ============ HÉROS PANORAMIQUE ============ -->
+<section class="hero" id="accueil">
+  <svg class="paysage" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6e8ec"/><stop offset=".6" stop-color="#e8f0ea"/><stop offset="1" stop-color="#f3eee2"/></linearGradient>
+      <radialGradient id="halo"><stop offset="0" stop-color="#e9a23b" stop-opacity=".45"/><stop offset="1" stop-color="#e9a23b" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1440" height="900" fill="url(#ciel)"/>
+    <circle cx="1150" cy="300" r="170" fill="url(#halo)"/>
+    <circle cx="1150" cy="300" r="62" fill="#e9a23b"/>
+    <g class="nuage" fill="#f3eee2" opacity=".85">
+      <path d="M160 210a30 30 0 0 1 56-14 26 26 0 0 1 44 18h-100z"/>
+      <path d="M1240 160a24 24 0 0 1 44-10 20 20 0 0 1 34 14h-78z"/>
+    </g>
+    <!-- crêtes lointaines du Pilat -->
+    <path d="M0 560C120 520 200 470 320 488S520 430 640 452 820 520 940 480 1140 400 1260 436 1400 470 1440 460V900H0Z" fill="#c4d6c0"/>
+    <!-- collines médianes -->
+    <path d="M0 610C140 580 260 540 400 560S640 610 780 580 1020 520 1160 548 1360 600 1440 580V900H0Z" fill="#a9c3a0"/>
+    <g fill="#6f8f4e" opacity=".8">
+      <use href="#sapin" x="250" y="526" width="18" height="36"/><use href="#sapin" x="272" y="532" width="14" height="28"/><use href="#sapin" x="292" y="528" width="16" height="32"/>
+      <use href="#sapin" x="1100" y="516" width="18" height="36"/><use href="#sapin" x="1122" y="524" width="14" height="28"/><use href="#sapin" x="1210" y="530" width="16" height="32"/>
+    </g>
+    <!-- colline mousse -->
+    <path d="M0 690C160 650 300 640 440 660S700 720 860 700 1120 620 1300 650 1420 690 1440 690V900H0Z" fill="#6f8f4e"/>
+    <g fill="#24452f">
+      <use href="#sapin" x="70" y="590" width="34" height="68"/><use href="#sapin" x="108" y="604" width="26" height="52"/><use href="#sapin" x="140" y="596" width="30" height="60"/>
+      <use href="#sapin" x="1060" y="582" width="30" height="60"/><use href="#sapin" x="1094" y="596" width="24" height="48"/><use href="#sapin" x="1340" y="590" width="34" height="68"/><use href="#sapin" x="1380" y="604" width="26" height="52"/>
+    </g>
+    <!-- prairie de la maison -->
+    <path d="M0 900V800C200 776 440 736 700 734S1100 760 1440 744V900Z" fill="#8fab74"/>
+    <path d="M0 900V800C200 776 440 736 700 734S1100 760 1440 744V900Z" fill="#a9c3a0" opacity=".35"/>
+    <!-- maison -->
+    <g>
+      <rect x="600" y="636" width="150" height="104" fill="#f3eee2"/>
+      <rect x="600" y="636" width="150" height="10" fill="#24452f" opacity=".15"/>
+      <path d="M586 644L675 576L764 644Z" fill="#24452f"/>
+      <rect x="718" y="584" width="16" height="40" fill="#1a3423"/>
+      <g class="fumee" fill="#f3eee2" opacity=".8"><circle cx="726" cy="572" r="6"/><circle cx="734" cy="560" r="5"/><circle cx="740" cy="548" r="4"/></g>
+      <rect x="620" y="660" width="34" height="30" rx="4" fill="#d6e8ec" stroke="#24452f" stroke-width="3"/>
+      <path d="M637 660v30M620 675h34" stroke="#24452f" stroke-width="2"/>
+      <rect x="696" y="660" width="34" height="30" rx="4" fill="#d6e8ec" stroke="#24452f" stroke-width="3"/>
+      <path d="M713 660v30M696 675h34" stroke="#24452f" stroke-width="2"/>
+      <rect x="660" y="696" width="28" height="44" rx="14" fill="#e9a23b"/>
+      <circle cx="682" cy="720" r="2" fill="#1d261f"/>
+    </g>
+    <!-- pompe à chaleur -->
+    <g>
+      <rect x="770" y="694" width="66" height="46" rx="8" fill="#fbf8f1" stroke="#24452f" stroke-width="3"/>
+      <circle cx="794" cy="717" r="15" fill="#dfe9d8" stroke="#24452f" stroke-width="2.5"/>
+      <g class="helice"><path d="M794 717l0-12a4 4 0 0 1 4 4zM794 717l12 0a4 4 0 0 1-4 4zM794 717l0 12a4 4 0 0 1-4-4zM794 717l-12 0a4 4 0 0 1 4-4z" fill="#24452f"/></g>
+      <path d="M816 704h12M816 712h12M816 720h12M816 728h12" stroke="#24452f" stroke-width="2" stroke-linecap="round"/>
+      <path d="M776 740v6M830 740v6" stroke="#24452f" stroke-width="4"/>
+      <path d="M770 706H750" stroke="#24452f" stroke-width="3"/>
+      <g fill="none" stroke="#e9a23b" stroke-width="2.5" stroke-linecap="round" opacity=".9"><path d="M848 704q8 6 0 12M858 698q12 12 0 24"/></g>
+    </g>
+    <!-- jardin -->
+    <g fill="#24452f">
+      <circle cx="580" cy="732" r="16"/><circle cx="560" cy="738" r="11"/>
+      <circle cx="860" cy="740" r="12"/><circle cx="878" cy="744" r="8"/>
+    </g>
+    <g stroke="#f3eee2" stroke-width="3" stroke-linecap="round"><path d="M900 748v-18M916 750v-18M932 752v-18M948 754v-18M894 738h60"/></g>
+    <use href="#sapin" x="512" y="666" width="38" height="76" fill="#24452f"/>
+    <!-- premiers plans sapin -->
+    <path d="M0 900V760C80 744 180 760 260 800S360 880 420 900Z" fill="#24452f"/>
+    <path d="M1440 900V770C1360 750 1260 760 1180 800S1060 880 1000 900Z" fill="#24452f"/>
+    <g fill="#1a3423">
+      <use href="#sapin" x="30" y="680" width="44" height="88"/><use href="#sapin" x="78" y="700" width="36" height="72"/>
+      <use href="#sapin" x="1360" y="690" width="44" height="88"/><use href="#sapin" x="1320" y="708" width="34" height="68"/>
+    </g>
+    <g fill="#a9c3a0"><circle cx="460" cy="850" r="5"/><circle cx="480" cy="862" r="3"/><circle cx="960" cy="858" r="4"/><circle cx="440" cy="870" r="2.5"/></g>
+    <path d="M0 900C240 860 480 890 720 872S1200 860 1440 884V900Z" fill="#24452f"/>
+  </svg>
+
+  <div class="hero-txt">
+    <span class="lieu"><i></i>Sorbiers · entre Pilat et Jarez</span>
+    <h1>SCES <span>Énergies et Services</span></h1>
+    <p class="accroche">La chaleur de votre maison, puisée dans l'air du Pilat : pompes à chaleur, chauffe-eau thermodynamiques et chaudières gaz ou fioul, posés avec soin autour de Sorbiers.</p>
+    <div class="btns">
+      <a class="btn btn-soleil" href="tel:+33698284242"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Appeler</a>
+      <a class="btn btn-ligne" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20c2-8 8-14 16-16-1 8-7 15-16 16zM4 20l9-9"/></svg>Demander un devis</a>
+    </div>
+  </div>
+
+  <div class="badge-colline" aria-label="Qualifications QualiPAC Chauffage et QualiPAC CET, Qualit'EnR">
+    <div><small>Qualit'EnR</small><b>QualiPAC</b><span>Chauffage<br>&amp; CET</span></div>
+    <i class="pied" aria-hidden="true"></i>
+  </div>
+</section>
+
+<!-- ============ CONFIANCE ============ -->
+<section class="confiance" aria-label="Nos repères">
+  <div class="wrap">
+    <ul>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="#24452f" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><span>Qualifié <b>QualiPAC Chauffage</b></span></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="#24452f" stroke-width="2" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 8v6"/></svg></i><span>Qualifié <b>QualiPAC CET</b></span></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="#24452f" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></i><span>Basé à <b>Sorbiers</b> (Loire)</span></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="#24452f" stroke-width="2" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 2-6 5-10z"/></svg></i><span>PAC · gaz · fioul · <b>thermodynamique</b></span></li>
+    </ul>
+  </div>
+</section>
+<svg class="vague" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:var(--sable)"><path d="M0 0H1440V20C1200 70 960 70 720 40S240 0 0 40Z" fill="#24452f"/></svg>
+
+<!-- ============ SERVICES ============ -->
+<section class="sec services" id="services" style="padding-top:60px">
+  <svg class="feuillage" aria-hidden="true"><rect width="100%" height="100%" fill="url(#motif-feuilles)"/></svg>
+  <div class="wrap">
+    <div class="tete reveal">
+      <span class="surtitre">Nos services</span>
+      <h2>Du chaud, de l'eau chaude <em>et du frais</em></h2>
+      <p>Trois familles d'équipements, un même souci : une installation bien dimensionnée pour les hivers des monts du Lyonnais et du Pilat comme pour les étés de la vallée du Gier.</p>
+    </div>
+    <div class="grid-serv">
+      <article class="carte vedette reveal">
+        <div class="ico"><svg viewBox="0 0 44 44" fill="none" stroke="#24452f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="12" width="36" height="24" rx="5"/><circle cx="17" cy="24" r="7"/><path d="M17 17v14M10 24h14"/><path d="M30 18h6M30 23h6M30 28h6"/><path d="M8 36v4M36 36v4"/></svg></div>
+        <h3>Pompe à chaleur</h3>
+        <p>Étude, pose et mise en service de pompes à chaleur pour chauffer la maison en puisant les calories de l'air extérieur.</p>
+        <span class="label">QualiPAC Chauffage</span>
+      </article>
+      <article class="carte reveal d1">
+        <div class="ico"><svg viewBox="0 0 44 44" fill="none" stroke="#24452f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="13" y="3" width="18" height="38" rx="9"/><path d="M22 3v-0"/><rect x="16" y="8" width="12" height="6" rx="3" fill="#a9c3a0"/><path d="M19 26q3-4 6 0t0 6"/><path d="M8 18q-3 4 0 8M36 18q3 4 0 8" stroke="#e9a23b"/></svg></div>
+        <h3>Chauffe-eau thermodynamique</h3>
+        <p>Remplacement de votre ballon électrique par un chauffe-eau qui récupère la chaleur de l'air pour produire l'eau chaude.</p>
+        <span class="label">QualiPAC CET</span>
+      </article>
+      <article class="carte reveal d2">
+        <div class="ico"><svg viewBox="0 0 44 44" fill="none" stroke="#24452f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="10" y="4" width="24" height="30" rx="4"/><rect x="15" y="20" width="14" height="7" rx="2"/><path d="M20 26c-2-2-1-4 1-5 0 2 2 2 2 3" stroke="#e9a23b"/><path d="M15 34v6M22 34v6M29 34v6"/><path d="M15 10h10"/></svg></div>
+        <h3>Chaudière gaz ou fioul</h3>
+        <p>Installation et remplacement de chaudières gaz ou fioul, raccordement au réseau de radiateurs existant.</p>
+      </article>
+      <article class="carte reveal">
+        <div class="ico"><svg viewBox="0 0 44 44" fill="none" stroke="#24452f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="8" width="36" height="14" rx="5"/><path d="M8 18h28"/><path d="M12 28l-2 6M22 28v8M32 28l2 6" stroke="#6f8f4e"/><circle cx="34" cy="13" r="1.5" fill="#24452f"/></svg></div>
+        <h3>Climatisation</h3>
+        <p>Climatisation et pompe à chaleur air-air pour garder les pièces de vie supportables quand la chaleur s'installe sur le Jarez.</p>
+      </article>
+      <article class="carte reveal d1">
+        <div class="ico"><svg viewBox="0 0 44 44" fill="none" stroke="#24452f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="22" cy="22" r="16"/><path d="M22 12v10l7 4"/><path d="M8 8l4 4M36 8l-4 4" stroke="#e9a23b"/></svg></div>
+        <h3>Entretien &amp; suivi</h3>
+        <p>Contrôles et entretien de vos équipements de chauffage et d'eau chaude pour qu'ils fonctionnent dans la durée.</p>
+      </article>
+      <article class="carte reveal d2">
+        <div class="ico"><svg viewBox="0 0 44 44" fill="none" stroke="#24452f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 22L22 8l16 14"/><path d="M10 19v19h24V19"/><path d="M17 38V27h10v11"/><path d="M30 6c2 3 4 4 4 7a4 4 0 0 1-8 0c0-3 2-4 4-7z" fill="#a9c3a0"/></svg></div>
+        <h3>Conseil &amp; dimensionnement</h3>
+        <p>Visite du logement, choix entre PAC, chaudière ou solution mixte, et puissance adaptée à votre maison.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POURQUOI ============ -->
+<svg class="vague" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:var(--sable)"><path d="M0 70V40C240 0 480 0 720 30S1200 70 1440 30V70Z" fill="#dfe9d8"/></svg>
+<section class="sec pourquoi" id="pourquoi" style="padding-top:50px">
+  <div class="wrap pq">
+    <div class="pq-illu reveal">
+      <svg viewBox="0 0 300 300" aria-hidden="true">
+        <circle cx="150" cy="150" r="120" fill="#2e5639"/>
+        <path d="M30 190c40-30 80-40 120-30s80 10 120-20v80a120 120 0 0 1-240 0z" fill="#6f8f4e"/>
+        <path d="M44 220c40-16 80-20 120-12s70 0 96-10a120 120 0 0 1-216 22z" fill="#a9c3a0"/>
+        <g fill="#1a3423"><use href="#sapin" x="60" y="140" width="30" height="60"/><use href="#sapin" x="90" y="156" width="22" height="44"/><use href="#sapin" x="214" y="128" width="30" height="60"/></g>
+        <rect x="128" y="120" width="70" height="60" rx="10" fill="#f3eee2"/>
+        <circle cx="152" cy="150" r="18" fill="#dfe9d8" stroke="#24452f" stroke-width="3"/>
+        <g class="helice"><path d="M152 150v-14a5 5 0 0 1 5 5zM152 150h14a5 5 0 0 1-5 5zM152 150v14a5 5 0 0 1-5-5zM152 150h-14a5 5 0 0 1 5-5z" fill="#24452f"/></g>
+        <path d="M178 134h12M178 144h12M178 154h12M178 164h12" stroke="#24452f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="210" cy="80" r="22" fill="#e9a23b"/>
+        <g fill="none" stroke="#a9c3a0" stroke-width="3" stroke-linecap="round"><path d="M70 90q14-10 28 0t28 0"/><path d="M80 110q14-10 28 0"/></g>
+      </svg>
+    </div>
+    <div>
+      <div class="tete gauche reveal" style="margin-bottom:34px">
+        <span class="surtitre">Pourquoi nous choisir</span>
+        <h2>Une énergie <em>bien posée</em>, tout simplement</h2>
+      </div>
+      <div class="atouts">
+        <div class="atout reveal"><svg class="f" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="21" fill="#24452f"/><path d="M21 9l9 4v7c0 5-4 9-9 11-5-2-9-6-9-11v-7z" fill="#a9c3a0"/><path d="M17 20l3 3 5-5" fill="none" stroke="#24452f" stroke-width="2.4"/></svg><h3>Deux qualifications QualiPAC</h3><p>Chauffage et chauffe-eau thermodynamique (CET) : des qualifications Qualit'EnR propres aux pompes à chaleur.</p></div>
+        <div class="atout reveal d1"><svg class="f" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="21" fill="#e9a23b"/><path d="M10 26c4-6 8-8 11-5s7 1 11-5" fill="none" stroke="#1d261f" stroke-width="2.4" stroke-linecap="round"/></svg><h3>Toutes les énergies</h3><p>Pompe à chaleur, gaz ou fioul : le conseil part de votre maison, pas d'un équipement unique à placer.</p></div>
+        <div class="atout reveal d2"><svg class="f" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="21" fill="#a9c3a0"/><path d="M21 31s-8-6-8-13a8 8 0 0 1 16 0c0 7-8 13-8 13z" fill="#24452f"/><circle cx="21" cy="18" r="3" fill="#a9c3a0"/></svg><h3>Un artisan d'ici</h3><p>Installé rue des Genêts à Sorbiers, à deux pas de Saint-Étienne, de Saint-Chamond et de La Talaudière.</p></div>
+        <div class="atout reveal d3"><svg class="f" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="21" fill="#6f8f4e"/><path d="M13 13h16v18H13z" fill="#f3eee2"/><path d="M16 18h10M16 22h10M16 26h6" stroke="#24452f" stroke-width="2"/></svg><h3>Un devis clair</h3><p>Matériel, pose et mise en service détaillés : vous savez ce que vous signez avant le début du chantier.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<svg class="vague" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:var(--sable)"><path d="M0 0H1440V30C1200 70 960 60 720 30S240 0 0 40Z" fill="#dfe9d8"/></svg>
+
+<!-- ============ ÉTAPES ============ -->
+<section class="sec" id="etapes" style="padding-top:60px">
+  <div class="wrap">
+    <div class="tete reveal">
+      <span class="surtitre">Comment ça se passe</span>
+      <h2>Quatre étapes, <em>sans détour</em></h2>
+      <p>Du premier appel à la mise en route de votre pompe à chaleur ou de votre chaudière.</p>
+    </div>
+    <div class="etapes">
+      <svg class="chemin" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C120 0 200 60 333 30S540 0 666 30 880 60 1000 30" fill="none" stroke="#a9c3a0" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/></svg>
+      <div class="etape reveal"><div class="n">1</div><h3>On fait connaissance</h3><p>Un appel au 06 98 28 42 42 ou un message : vous décrivez votre logement et votre projet.</p></div>
+      <div class="etape reveal d1"><div class="n">2</div><h3>Visite chez vous</h3><p>Relevé des pièces, de l'isolation, de l'installation existante et de l'emplacement possible de l'unité extérieure.</p></div>
+      <div class="etape reveal d2"><div class="n">3</div><h3>Proposition détaillée</h3><p>Un devis précis, avec l'équipement conseillé et les explications pour bien comparer.</p></div>
+      <div class="etape reveal d3"><div class="n">4</div><h3>Pose et mise en route</h3><p>Installation, réglages, mise en service et prise en main de votre nouvel équipement.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ À PROPOS ============ -->
+<svg class="vague" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:var(--sable)"><path d="M0 70V30C200 70 420 0 720 20S1200 60 1440 20V70Z" fill="#24452f"/></svg>
+<section class="sec apropos" id="apropos" style="padding-top:60px">
+  <svg class="graines" style="right:4%;top:30px;width:120px" viewBox="0 0 120 80" aria-hidden="true"><circle cx="10" cy="10" r="6" style="fill:#6f8f4e"/><circle cx="40" cy="30" r="4" style="fill:#e9a23b"/><circle cx="80" cy="12" r="8" style="fill:#6f8f4e"/><circle cx="104" cy="50" r="5" style="fill:#a9c3a0"/></svg>
+  <div class="wrap ap">
+    <div class="reveal">
+      <span class="surtitre">À propos</span>
+      <h2>SCES, <em>énergies et services</em> au pied du Pilat</h2>
+      <p>SCES Énergies et Services est installé au 23 rue des Genêts, à Sorbiers, entre la vallée du Furan et le Jarez. L'entreprise installe des chaudières gaz ou fioul, des pompes à chaleur, des climatisations et des chauffe-eau thermodynamiques.</p>
+      <p>Elle est qualifiée QualiPAC Chauffage et QualiPAC CET par Qualit'EnR, les qualifications dédiées à l'installation de pompes à chaleur et de chauffe-eau thermodynamiques. Une adresse à retenir pour passer à une énergie plus renouvelable sans renoncer au confort.</p>
+    </div>
+    <aside class="fiche reveal d1">
+      <h3>En quelques mots</h3>
+      <ul>
+        <li><i></i><div><b>Adresse</b><span>23 rue des Genêts, 42290 Sorbiers</span></div></li>
+        <li><i></i><div><b>Métiers</b><span>Chaudière gaz ou fioul, pompe à chaleur, climatisation, chauffe-eau thermodynamique</span></div></li>
+        <li><i></i><div><b>Qualifications</b><span>QualiPAC Chauffage · QualiPAC CET (Qualit'EnR)</span></div></li>
+        <li><i></i><div><b>Contact</b><span>06 98 28 42 42</span></div></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+<svg class="vague" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:var(--sable)"><path d="M0 0H1440V40C1180 0 980 70 720 40S260 10 0 50Z" fill="#24452f"/></svg>
+
+<!-- ============ RÉALISATIONS ============ -->
+<section class="sec" id="realisations" style="padding-top:60px">
+  <div class="wrap">
+    <div class="tete reveal">
+      <span class="surtitre">Types de chantiers</span>
+      <h2>Ce que nous installons, <em>en images</em></h2>
+      <p>Des illustrations des chantiers types de l'entreprise : des exemples de prestations, pas des photos de clients.</p>
+    </div>
+    <div class="galerie">
+      <figure class="vignette reveal">
+        <svg viewBox="0 0 240 240" aria-hidden="true">
+          <rect width="240" height="240" fill="#d6e8ec"/>
+          <circle cx="190" cy="56" r="22" fill="#e9a23b"/>
+          <path d="M0 150c40-20 80-24 120-14s80 6 120-10v114H0z" fill="#a9c3a0"/>
+          <path d="M0 190c60-16 120-14 240-4v54H0z" fill="#6f8f4e"/>
+          <rect x="40" y="96" width="80" height="80" fill="#f3eee2"/><path d="M30 100l50-40 50 40z" fill="#24452f"/>
+          <rect x="62" y="130" width="22" height="46" rx="11" fill="#e9a23b"/>
+          <rect x="138" y="146" width="60" height="40" rx="8" fill="#fbf8f1" stroke="#24452f" stroke-width="3"/>
+          <circle cx="160" cy="166" r="12" fill="#dfe9d8" stroke="#24452f" stroke-width="2.5"/>
+          <g class="helice"><path d="M160 166v-10a3 3 0 0 1 3 3zM160 166h10a3 3 0 0 1-3 3zM160 166v10a3 3 0 0 1-3-3zM160 166h-10a3 3 0 0 1 3-3z" fill="#24452f"/></g>
+          <path d="M180 156h10M180 164h10M180 172h10" stroke="#24452f" stroke-width="2" stroke-linecap="round"/>
+          <use href="#sapin" x="206" y="120" width="26" height="52" fill="#24452f"/>
+        </svg>
+        <figcaption><b>PAC air-eau au jardin</b><span>Unité extérieure posée au calme, raccordée aux radiateurs.</span></figcaption>
+      </figure>
+      <figure class="vignette reveal d1">
+        <svg viewBox="0 0 240 240" aria-hidden="true">
+          <rect width="240" height="240" fill="#f3eee2"/>
+          <rect x="0" y="190" width="240" height="50" fill="#ebe4d2"/>
+          <rect x="70" y="36" width="100" height="130" rx="14" fill="#fbf8f1" stroke="#24452f" stroke-width="3"/>
+          <rect x="90" y="110" width="60" height="22" rx="6" fill="#dfe9d8" stroke="#24452f" stroke-width="2"/>
+          <path d="M104 128c-4-4-1-8 2-10 0 3 3 3 3 6 1-1 2-3 1-4 4 3 3 7 0 9z" fill="#e9a23b"/>
+          <path d="M116 118h24M116 124h16" stroke="#24452f" stroke-width="2" stroke-linecap="round"/>
+          <path d="M88 166v24M106 166v18q0 6 6 6h128M134 166v12q0 6 6 6h100M152 166v8" stroke="#24452f" stroke-width="3" fill="none"/>
+          <g fill="#6f8f4e"><circle cx="40" cy="60" r="10"/><circle cx="200" cy="80" r="7"/><circle cx="30" cy="150" r="5"/></g>
+        </svg>
+        <figcaption><b>Chaudière gaz murale</b><span>Remplacement d'une ancienne chaudière, raccordements repris.</span></figcaption>
+      </figure>
+      <figure class="vignette reveal d2">
+        <svg viewBox="0 0 240 240" aria-hidden="true">
+          <rect width="240" height="240" fill="#dfe9d8"/>
+          <rect x="0" y="196" width="240" height="44" fill="#a9c3a0"/>
+          <rect x="88" y="30" width="64" height="166" rx="32" fill="#fbf8f1" stroke="#24452f" stroke-width="3"/>
+          <rect x="98" y="40" width="44" height="34" rx="17" fill="#24452f"/>
+          <circle cx="120" cy="57" r="10" fill="#a9c3a0"/>
+          <rect x="106" y="96" width="28" height="10" rx="5" fill="#e9a23b"/>
+          <path d="M108 196v-8M132 196v-8" stroke="#24452f" stroke-width="4"/>
+          <g fill="none" stroke="#6f8f4e" stroke-width="3" stroke-linecap="round"><path d="M60 80q-10 12 0 24t0 24"/><path d="M180 70q10 12 0 24t0 24"/></g>
+          <path d="M120 130q8 8 0 18t0 18" fill="none" stroke="#24452f" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <figcaption><b>Chauffe-eau thermodynamique</b><span>Ballon installé au garage ou à la buanderie, en lieu et place d'un cumulus.</span></figcaption>
+      </figure>
+      <figure class="vignette reveal d3">
+        <svg viewBox="0 0 240 240" aria-hidden="true">
+          <rect width="240" height="240" fill="#fbf8f1"/>
+          <rect x="0" y="180" width="240" height="60" fill="#ebe4d2"/>
+          <rect x="40" y="40" width="160" height="40" rx="14" fill="#f3eee2" stroke="#24452f" stroke-width="3"/>
+          <path d="M52 70h136" stroke="#24452f" stroke-width="2"/>
+          <circle cx="184" cy="54" r="3" fill="#e9a23b"/>
+          <g fill="none" stroke="#a9c3a0" stroke-width="3" stroke-linecap="round"><path d="M70 92q6 14 0 28"/><path d="M120 92q6 14 0 28"/><path d="M170 92q6 14 0 28"/></g>
+          <rect x="60" y="130" width="120" height="50" rx="16" fill="#6f8f4e"/>
+          <rect x="70" y="120" width="40" height="22" rx="10" fill="#a9c3a0"/>
+          <rect x="130" y="120" width="40" height="22" rx="10" fill="#a9c3a0"/>
+          <use href="#feuille" x="196" y="120" width="30" height="30" fill="#24452f"/>
+        </svg>
+        <figcaption><b>Climatisation murale</b><span>Unité intérieure discrète pour le séjour ou les chambres.</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="devis-bloc reveal">
+      <div>
+        <h3>Tarifs sur devis</h3>
+        <p>Chaque maison est unique : isolation, surface, émetteurs, emplacement. Le prix est établi après visite.</p>
+      </div>
+      <ul class="lignes">
+        <li><span>Pompe à chaleur air-eau<small>Étude, pose, raccordement, mise en service</small></span><em>sur devis</em></li>
+        <li><span>Chauffe-eau thermodynamique<small>Dépose de l'ancien ballon, installation</small></span><em>sur devis</em></li>
+        <li><span>Chaudière gaz ou fioul<small>Remplacement et raccordement</small></span><em>sur devis</em></li>
+        <li><span>Climatisation / PAC air-air<small>Unités intérieure et extérieure</small></span><em>sur devis</em></li>
+        <li><span>Entretien d'équipement<small>Selon l'appareil</small></span><em>sur devis</em></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AVIS ============ -->
+<section class="sec" id="avis" style="padding-top:0">
+  <div class="wrap">
+    <div class="avis-carte reveal">
+      <svg class="deco" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="96" fill="#f3eee2"/>
+        <path d="M50 70h100a12 12 0 0 1 12 12v46a12 12 0 0 1-12 12H92l-24 20v-20H50a12 12 0 0 1-12-12V82a12 12 0 0 1 12-12z" fill="#24452f"/>
+        <use href="#feuille" x="70" y="86" width="26" height="26" fill="#a9c3a0"/>
+        <use href="#feuille" x="104" y="86" width="26" height="26" fill="#e9a23b" transform="rotate(90 117 99)"/>
+        <circle cx="160" cy="44" r="8" fill="#6f8f4e"/><circle cx="40" cy="160" r="6" fill="#e9a23b"/>
+      </svg>
+      <div>
+        <span class="surtitre">Votre avis compte</span>
+        <h2>Vos retours font pousser l'entreprise</h2>
+        <p>Votre pompe à chaleur tourne depuis quelques mois, votre nouvelle chaudière a passé l'hiver ? Dites-nous ce que vous en pensez : vos remarques nous aident à progresser et éclairent les prochains clients de Sorbiers et des environs.</p>
+        <p>Aucun avis n'est inventé ici : seuls les vôtres y auront leur place.</p>
+        <div class="btns">
+          <a class="btn btn-sapin" href="mailto:sces.energies.services@gmail.com?subject=Mon%20avis%20sur%20SCES%20%C3%89nergies%20et%20Services">Donner mon avis</a>
+          <a class="btn btn-ligne" href="https://www.hellowatt.fr/chauffage/chauffagistes/loire/sorbiers" target="_blank" rel="noopener">Voir la fiche annuaire</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<svg class="vague" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:var(--sable)"><path d="M0 70V30C240 70 520 10 760 30S1220 60 1440 20V70Z" fill="#ebe4d2"/></svg>
+<section class="sec horaires" id="faq" style="padding-top:50px;padding-bottom:40px">
+  <div class="wrap">
+    <div class="tete reveal">
+      <span class="surtitre">Questions fréquentes</span>
+      <h2>On vous répond <em>simplement</em></h2>
+    </div>
+    <div class="faq reveal">
+      <div class="faq-item"><button class="faq-q" aria-expanded="false" aria-controls="r1" id="q1">Que signifient QualiPAC Chauffage et QualiPAC CET&nbsp;?</button><div class="faq-r" id="r1" role="region" aria-labelledby="q1"><div><p>Ce sont des qualifications délivrées par l'organisme Qualit'EnR aux entreprises qui installent des pompes à chaleur (QualiPAC Chauffage) et des chauffe-eau thermodynamiques (QualiPAC CET). Elles portent sur les compétences de l'entreprise pour ces équipements.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false" aria-controls="r2" id="q2">Une pompe à chaleur est-elle adaptée à ma maison&nbsp;?</button><div class="faq-r" id="r2" role="region" aria-labelledby="q2"><div><p>Cela dépend de l'isolation, du type de radiateurs ou de plancher chauffant, de l'altitude et de la place disponible pour l'unité extérieure. La visite permet de vérifier ces points et, si besoin, de proposer une autre solution comme une chaudière.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false" aria-controls="r3" id="q3">Comment fonctionne un chauffe-eau thermodynamique&nbsp;?</button><div class="faq-r" id="r3" role="region" aria-labelledby="q3"><div><p>Il intègre une petite pompe à chaleur qui prélève les calories de l'air ambiant (ou de l'air extérieur) pour chauffer l'eau du ballon. Il s'installe souvent dans un garage, une buanderie ou un cellier ; l'emplacement se valide lors de la visite.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false" aria-controls="r4" id="q4">Puis-je garder ma chaudière gaz ou fioul&nbsp;?</button><div class="faq-r" id="r4" role="region" aria-labelledby="q4"><div><p>Oui, l'entreprise installe et remplace aussi des chaudières gaz ou fioul. Selon votre maison, il peut être pertinent de remplacer la chaudière, de passer à une pompe à chaleur ou d'associer les deux : on en parle ensemble lors de la visite.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false" aria-controls="r5" id="q5">Existe-t-il des aides pour installer une pompe à chaleur&nbsp;?</button><div class="faq-r" id="r5" role="region" aria-labelledby="q5"><div><p>Des dispositifs publics existent, mais leurs montants et conditions changent régulièrement et dépendent de votre situation. Renseignez-vous auprès de France Rénov' avant de signer ; nous vous transmettons les documents utiles à votre dossier, sans promesse de montant.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false" aria-controls="r6" id="q6">Où intervenez-vous&nbsp;?</button><div class="faq-r" id="r6" role="region" aria-labelledby="q6"><div><p>L'entreprise est basée à Sorbiers, dans la Loire. Pour savoir si votre commune est desservie (Saint-Étienne, Saint-Jean-Bonnefonds, La Talaudière, Saint-Chamond…), le plus simple est d'appeler.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HORAIRES ============ -->
+<section class="sec horaires" id="horaires" style="padding-top:60px">
+  <div class="wrap">
+    <div class="tete reveal">
+      <span class="surtitre">Horaires &amp; adresse</span>
+      <h2>Passer, appeler, <em>prendre rendez-vous</em></h2>
+    </div>
+    <div class="hor">
+      <div class="hor-carte reveal">
+        <h3>Horaires</h3>
+        <ul class="jours">
+          <li data-jour="1"><span>Lundi</span><span>Sur rendez-vous</span></li>
+          <li data-jour="2"><span>Mardi</span><span>Sur rendez-vous</span></li>
+          <li data-jour="3"><span>Mercredi</span><span>Sur rendez-vous</span></li>
+          <li data-jour="4"><span>Jeudi</span><span>Sur rendez-vous</span></li>
+          <li data-jour="5"><span>Vendredi</span><span>Sur rendez-vous</span></li>
+          <li data-jour="6"><span>Samedi</span><span>Sur demande</span></li>
+          <li data-jour="0"><span>Dimanche</span><span>Sur demande</span></li>
+        </ul>
+        <p class="note">Horaires communiqués sur demande.</p>
+      </div>
+      <div class="adr-carte reveal d1">
+        <h3>Adresse</h3>
+        <address>SCES Énergies et Services<br>23 rue des Genêts<br>42290 Sorbiers</address>
+        <p>Sorbiers, entre Saint-Étienne et Saint-Chamond, aux portes du Jarez. Merci d'appeler avant de passer : l'équipe est souvent en chantier.</p>
+        <div class="btns">
+          <a class="btn btn-sapin" href="https://www.google.com/maps/search/?api=1&amp;query=23%20rue%20des%20Gen%C3%AAts%2042290%20Sorbiers" target="_blank" rel="noopener">Itinéraire</a>
+          <a class="btn btn-ligne" href="tel:+33698284242">06 98 28 42 42</a>
+        </div>
+        <div class="mini-carte">
+          <svg viewBox="0 0 400 120" aria-hidden="true">
+            <path d="M0 80C80 60 140 100 220 74S340 40 400 56V120H0z" fill="#a9c3a0"/>
+            <path d="M0 100C100 86 200 120 400 92V120H0z" fill="#6f8f4e"/>
+            <path d="M20 40C120 60 200 20 380 46" fill="none" stroke="#fbf8f1" stroke-width="4" stroke-linecap="round"/>
+            <path d="M200 120V20" stroke="#fbf8f1" stroke-width="3"/>
+            <path d="M206 64a14 14 0 1 0-28 0c0 10 14 22 14 22s14-12 14-22z" fill="#24452f"/>
+            <circle cx="192" cy="63" r="5" fill="#e9a23b"/>
+            <text x="216" y="40" font-family="Manrope, sans-serif" font-weight="800" font-size="13" fill="#24452f">Sorbiers</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<svg class="vague" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:var(--sable)"><path d="M0 0H1440V30C1200 70 900 20 640 40S200 60 0 30Z" fill="#ebe4d2"/></svg>
+<section class="sec contact" id="contact" style="padding-top:60px">
+  <div class="wrap ct">
+    <div class="reveal">
+      <div class="tete gauche" style="margin-bottom:0">
+        <span class="surtitre">Contact &amp; devis</span>
+        <h2>Parlons de <em>votre projet</em></h2>
+        <p>Une pompe à chaleur à étudier, une chaudière fatiguée, un ballon à remplacer ? Laissez quelques mots, on vous rappelle.</p>
+      </div>
+      <ul class="coord">
+        <li><a href="tel:+33698284242"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f3eee2" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></i><div><small>Téléphone</small><strong>06 98 28 42 42</strong></div></a></li>
+        <li><a href="mailto:sces.energies.services@gmail.com"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f3eee2" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg></i><div><small>E-mail</small><strong>sces.energies.services<wbr>@gmail.com</strong></div></a></li>
+        <li><div><i><svg viewBox="0 0 24 24" fill="none" stroke="#f3eee2" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></i><div><small>Adresse</small><strong>23 rue des Genêts, 42290 Sorbiers</strong></div></div></li>
+      </ul>
+    </div>
+    <form id="form" class="reveal d1" novalidate>
+      <h3>Demande de devis</h3>
+      <div class="champs">
+        <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" type="text" autocomplete="name"></div>
+        <div class="champ"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+        <div class="champ plein"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email"></div>
+        <div class="champ plein"><label for="projet">Projet</label>
+          <select id="projet" name="projet"><option>Pompe à chaleur</option><option>Chauffe-eau thermodynamique</option><option>Chaudière gaz ou fioul</option><option>Climatisation</option><option>Entretien / autre</option></select></div>
+        <div class="champ plein"><label for="message">Message</label><textarea id="message" name="message" placeholder="Commune, surface, chauffage actuel…"></textarea></div>
+      </div>
+      <div class="envoi">
+        <small>Vos informations restent entre vous et l'entreprise.</small>
+        <button class="btn btn-soleil" type="submit">Envoyer</button>
+      </div>
+      <div class="msg-demo" id="msg" role="status" aria-live="polite">Maquette de démonstration – ce formulaire sera actif sur le site final. En attendant : <a href="mailto:sces.energies.services@gmail.com">sces.energies.services@gmail.com</a></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied">
+  <svg class="vague" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:var(--sable)"><path d="M0 70V40C160 10 300 10 460 30S780 70 960 40 1300 0 1440 30V70Z" fill="#1a3423"/></svg>
+  <div class="wrap">
+    <div class="pied-haut">
+      <div>
+        <div class="marque">SCES<span>.</span></div>
+        <p>Énergies et Services · pompes à chaleur, climatisation, chauffe-eau thermodynamiques et chaudières gaz ou fioul à Sorbiers (Loire). Qualifié QualiPAC Chauffage et QualiPAC CET.</p>
+      </div>
+      <div>
+        <h4>Coordonnées</h4>
+        <ul>
+          <li>23 rue des Genêts<br>42290 Sorbiers</li>
+          <li><a href="tel:+33698284242">06 98 28 42 42</a></li>
+          <li><a href="mailto:sces.energies.services@gmail.com">sces.energies.services@gmail.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Horaires</h4>
+        <ul><li>Du lundi au vendredi : sur rendez-vous</li><li>Horaires communiqués sur demande</li></ul>
+      </div>
+      <div>
+        <h4>Liens</h4>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#realisations">Types de chantiers</a></li>
+          <li><a href="#faq">Questions fréquentes</a></li>
+          <li><a href="#contact">Demande de devis</a></li>
+          <li><a href="https://www.hellowatt.fr/chauffage/chauffagistes/loire/sorbiers" target="_blank" rel="noopener">Fiche annuaire</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied-bas"><span>© <span id="annee">2026</span> SCES Énergies et Services · Sorbiers</span><span>Entre Pilat et Jarez</span></div>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="appel-flottant" href="tel:+33698284242" aria-label="Appeler SCES Énergies et Services au 06 98 28 42 42"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></a>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  function fermer(){menu.classList.remove('ouvert');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Ouvrir le menu')}
+  burger.addEventListener('click',function(){
+    if(burger.getAttribute('aria-expanded')==='true'){fermer()}
+    else{menu.classList.add('ouvert');burger.setAttribute('aria-expanded','true');burger.setAttribute('aria-label','Fermer le menu')}
+  });
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',fermer)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fermer()});
+
+  var els=document.querySelectorAll('.reveal');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('vu')})}
+  else{
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el)});
+  }
+
+  document.querySelectorAll('.faq-q').forEach(function(b){
+    b.addEventListener('click',function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true')});
+  });
+
+  var d=new Date(),li=document.querySelector('.jours li[data-jour="'+d.getDay()+'"]');
+  if(li)li.classList.add('auj');
+  document.getElementById('annee').textContent=d.getFullYear();
+
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('msg').classList.add('on')});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synergie Plomberie Chauffage – chauffagiste à Roche-la-Molière</title>
+<meta name="description" content="Synergie Plomberie Chauffage, à Roche-la-Molière (Loire) : pompe à chaleur, climatisation, chauffage et plomberie pour Saint-Étienne, la vallée de l'Ondaine et les environs. Devis au 06 17 75 58 26.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#1b1440;
+  --indigo-2:#231a52;
+  --prune:#4a1d5e;
+  --corail:#ff7a59;
+  --peche:#ffc29a;
+  --blanc:#fbf8ff;
+  --verre:rgba(255,255,255,.12);
+  --verre-2:rgba(255,255,255,.07);
+  --bord:rgba(255,255,255,.22);
+  --texte-doux:#d9d1ea;
+  --froid:#9fd8ff;
+  --titre:"Sora", system-ui, sans-serif;
+  --texte:"Plus Jakarta Sans", system-ui, sans-serif;
+  --r:28px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;font-family:var(--texte);color:var(--blanc);font-size:17px;line-height:1.65;background:var(--indigo);overflow-x:hidden;min-height:100vh}
+@supports (overflow:clip){body{overflow-x:clip}}
+a{color:var(--peche)}
+svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--peche);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* ----- ciel d'aurore fixe + orbes ----- */
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+  radial-gradient(120% 80% at 50% 120%,rgba(255,122,89,.55),transparent 60%),
+  linear-gradient(170deg,#1b1440 0%,#2a1650 38%,#4a1d5e 70%,#7a2f5e 100%)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;will-change:transform}
+.o1{width:520px;height:520px;background:#ff7a59;left:-140px;top:55%;animation:float1 26s ease-in-out infinite alternate}
+.o2{width:460px;height:460px;background:#7b3fd1;right:-120px;top:-80px;animation:float2 32s ease-in-out infinite alternate}
+.o3{width:340px;height:340px;background:#ffc29a;right:12%;bottom:-120px;opacity:.45;animation:float3 28s ease-in-out infinite alternate}
+.o4{width:300px;height:300px;background:#5a7bff;left:30%;top:10%;opacity:.35;animation:float2 36s ease-in-out infinite alternate-reverse}
+@keyframes float1{to{transform:translate(160px,-120px) scale(1.15)}}
+@keyframes float2{to{transform:translate(-140px,140px) scale(.9)}}
+@keyframes float3{to{transform:translate(-120px,-90px) scale(1.2)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E")}
+
+/* ----- verre ----- */
+.glass{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.06));border:1px solid var(--bord);border-radius:var(--r);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 20px 50px rgba(10,5,30,.35),inset 0 1px 0 rgba(255,255,255,.35);overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 28%,rgba(255,255,255,0) 70%,rgba(255,255,255,.08) 100%)}
+.glass>*{position:relative}
+.lift{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s}
+.lift:hover{transform:translateY(-6px);border-color:rgba(255,194,154,.6);box-shadow:0 30px 60px rgba(10,5,30,.45),0 0 0 1px rgba(255,194,154,.25),inset 0 1px 0 rgba(255,255,255,.4)}
+
+/* ----- nav pilule verre ----- */
+.nav{position:fixed;top:14px;left:0;right:0;z-index:50;padding:0 16px}
+.nav-in{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 18px;border-radius:999px;background:rgba(27,20,64,.45);border:1px solid var(--bord);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:background .3s}
+.nav.scrolled .nav-in{background:rgba(27,20,64,.78)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--blanc);font-family:var(--titre);font-weight:700;font-size:18px;letter-spacing:-.01em}
+.logo svg{width:36px;height:36px}
+.logo small{display:block;font-family:var(--texte);font-size:11px;font-weight:500;color:var(--peche);letter-spacing:.08em;margin-top:-2px}
+.menu{display:flex;list-style:none;margin:0;padding:0;gap:4px;align-items:center}
+.menu a{display:block;text-decoration:none;color:var(--blanc);font-size:14.5px;font-weight:500;padding:9px 14px;border-radius:999px;transition:background .25s}
+.menu a:hover{background:rgba(255,255,255,.12)}
+.menu .mcta{background:var(--corail);color:#1b1440;font-weight:700}
+.menu .mcta:hover{background:var(--peche)}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--bord);background:rgba(255,255,255,.1);cursor:pointer;position:relative}
+.burger span{position:absolute;left:14px;right:14px;height:2px;border-radius:2px;background:var(--blanc);transition:.3s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ----- hero bento ----- */
+.hero{padding:120px 0 60px;min-height:100vh;min-height:100svh;display:flex;align-items:center}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto auto;gap:20px;width:100%}
+.b-main{grid-column:1/8;grid-row:1/3;padding:48px 46px;display:flex;flex-direction:column;justify-content:center}
+.b-pac{grid-column:8/13;grid-row:1;padding:22px 24px 20px}
+.b-duo{grid-column:8/11;grid-row:2;padding:22px}
+.b-zone{grid-column:11/13;grid-row:2;padding:22px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid var(--bord);color:var(--blanc);width:max-content;max-width:100%}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--corail);box-shadow:0 0 12px var(--corail);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.b-main h1{font-family:var(--titre);font-weight:800;font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:-.035em;margin:22px 0 0}
+.b-main h1 .grad{background:linear-gradient(90deg,var(--peche),var(--corail) 55%,#ff9ec4);-webkit-background-clip:text;background-clip:text;color:transparent;display:block}
+.b-main h1 small{display:block;font-size:.36em;font-weight:400;letter-spacing:.01em;color:var(--texte-doux);margin-top:14px}
+.b-main .lead{font-size:18.5px;color:var(--texte-doux);margin:22px 0 0;max-width:560px}
+.b-main .lead b{color:var(--blanc)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .3s,box-shadow .3s,background .3s;border:0;cursor:pointer;font-family:inherit}
+.btn svg{width:20px;height:20px}
+.btn-hot{background:linear-gradient(135deg,var(--peche),var(--corail));color:#1b1440;box-shadow:0 12px 30px rgba(255,122,89,.4)}
+.btn-hot:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(255,122,89,.55)}
+.btn-glass{background:rgba(255,255,255,.12);color:var(--blanc);border:1px solid var(--bord);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn-glass:hover{background:rgba(255,255,255,.22);transform:translateY(-3px)}
+.card-lab{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--peche);margin:0 0 6px}
+.b-pac h2,.b-duo h2,.b-zone h2{font-family:var(--titre);font-weight:600;font-size:19px;margin:0;line-height:1.25}
+.pac-svg{width:100%;height:auto;margin-top:8px}
+.fan{transform-origin:96px 80px;animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.air path{stroke-dasharray:6 10;animation:flow 1.6s linear infinite}
+.air path:nth-child(2){animation-delay:-.5s}.air path:nth-child(3){animation-delay:-1s}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.duo-svg{width:100%;max-width:200px;margin:10px auto 6px}
+.duo-svg .flame{transform-origin:70px 110px;animation:flick 2.2s ease-in-out infinite}
+.duo-svg .flake{transform-origin:130px 70px;animation:spin 14s linear infinite}
+@keyframes flick{50%{transform:scale(1.06,.94)}}
+.b-duo p{margin:0;font-size:14px;color:var(--texte-doux);text-align:center}
+.b-zone .pin{width:46px;height:46px}
+.b-zone p{margin:8px 0 0;font-size:14px;color:var(--texte-doux);line-height:1.45}
+.b-zone a.tel{display:block;margin-top:12px;font-family:var(--titre);font-weight:700;font-size:17px;color:var(--blanc);text-decoration:none}
+.b-zone a.tel:hover{color:var(--peche)}
+.floaty{animation:bob 7s ease-in-out infinite}
+.floaty.f2{animation-delay:-2s}.floaty.f3{animation-delay:-4s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+/* ----- bandeau confiance ----- */
+.trust{padding:10px 0 30px}
+.trust-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.trust-row .t{display:flex;align-items:center;gap:12px;padding:14px 22px;border-radius:999px}
+.trust-row svg{width:26px;height:26px;flex:none}
+.trust-row b{font-family:var(--titre);font-weight:600;font-size:15px}
+.trust-row span{color:var(--texte-doux);font-size:14px}
+
+/* ----- sections ----- */
+.sec{padding:100px 0}
+.sh{max-width:720px;margin:0 0 52px}
+.sh.c{text-align:center;margin-left:auto;margin-right:auto}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--peche);margin-bottom:14px}
+.kicker::before{content:"";width:28px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--froid),var(--corail))}
+.sh h2{font-family:var(--titre);font-weight:700;font-size:clamp(32px,4.2vw,52px);letter-spacing:-.03em;line-height:1.08;margin:0}
+.sh h2 em{font-style:normal;background:linear-gradient(90deg,var(--peche),var(--corail));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sh p{color:var(--texte-doux);margin:16px 0 0}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{padding:30px 28px}
+.svc.wide{grid-column:span 2;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.svc .ic{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid var(--bord);margin-bottom:20px}
+.svc.full{grid-column:1/-1}
+.svc.wide .ic{width:96px;height:96px;border-radius:26px;margin:0}
+.svc .ic svg{width:36px;height:36px}
+.svc.wide .ic svg{width:58px;height:58px}
+.svc h3{font-family:var(--titre);font-weight:600;font-size:21px;margin:0 0 8px;letter-spacing:-.01em}
+.svc p{margin:0;color:var(--texte-doux);font-size:15.5px}
+.svc .badge{display:inline-block;margin-top:14px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(255,122,89,.2);color:var(--peche);border:1px solid rgba(255,122,89,.4)}
+
+/* pourquoi */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why .glass{padding:28px 24px}
+.why .ring{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin-bottom:18px;background:conic-gradient(from 200deg,var(--froid),var(--corail),var(--peche),var(--froid));padding:2px}
+.why .ring span{width:100%;height:100%;border-radius:50%;background:#2a1a55;display:grid;place-items:center}
+.why .ring svg{width:26px;height:26px}
+.why h3{font-family:var(--titre);font-weight:600;font-size:19px;margin:0 0 8px}
+.why p{margin:0;color:var(--texte-doux);font-size:15px}
+
+/* étapes */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+.step{padding:30px 24px 26px}
+.step .n{font-family:var(--titre);font-weight:800;font-size:54px;line-height:1;letter-spacing:-.04em;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.15));-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:14px}
+.step h3{font-family:var(--titre);font-weight:600;font-size:19px;margin:0 0 8px}
+.step p{margin:0;color:var(--texte-doux);font-size:15px}
+.step .bar{height:4px;border-radius:4px;margin-top:20px;background:rgba(255,255,255,.12);overflow:hidden}
+.step .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--froid),var(--corail))}
+
+/* à propos */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:stretch}
+.about .txt{padding:46px 44px}
+.about .txt p{color:var(--texte-doux);margin:0 0 16px}
+.about .txt p:last-child{margin:0}
+.about .txt b{color:var(--blanc)}
+.about .visu{padding:30px;display:flex;align-items:center;justify-content:center;min-height:360px}
+.about .visu svg{width:100%;max-width:380px}
+.sym-ring{transform-origin:200px 200px;animation:spin 40s linear infinite}
+
+/* réalisations */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gal figure{margin:0;padding:12px}
+.gal .pic{border-radius:20px;aspect-ratio:4/3;overflow:hidden;background:radial-gradient(circle at 30% 20%,rgba(255,194,154,.25),transparent 55%),linear-gradient(160deg,rgba(91,123,255,.25),rgba(74,29,94,.5))}
+.gal .pic svg{width:100%;height:100%}
+.gal figcaption{padding:16px 8px 6px}
+.gal figcaption b{font-family:var(--titre);font-weight:600;font-size:18px;display:block}
+.gal figcaption span{color:var(--texte-doux);font-size:14.5px}
+.gal .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--froid);margin-bottom:4px}
+.gal .tag.hot{color:var(--peche)}
+
+.devis-tab{margin-top:40px;padding:10px}
+.devis-tab table{width:100%;border-collapse:collapse}
+.devis-tab caption{text-align:left;padding:22px 20px 8px;font-family:var(--titre);font-weight:600;font-size:22px}
+.devis-tab caption span{display:block;font-family:var(--texte);font-weight:400;font-size:14.5px;color:var(--texte-doux);margin-top:4px}
+.devis-tab th,.devis-tab td{padding:15px 20px;text-align:left;font-size:15.5px;border-top:1px solid rgba(255,255,255,.12)}
+.devis-tab th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--peche);font-weight:700}
+.devis-tab td:last-child{text-align:right;white-space:nowrap}
+.devis-tab td:last-child span{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid var(--bord);font-size:13.5px;font-weight:600}
+.devis-tab tbody tr{transition:background .25s}
+.devis-tab tbody tr:hover{background:rgba(255,255,255,.06)}
+
+/* avis */
+.avis{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.avis .a1{padding:46px 44px;background:linear-gradient(145deg,rgba(255,122,89,.32),rgba(255,255,255,.06))}
+.avis .a1 h3{font-family:var(--titre);font-weight:700;font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:0 0 12px;line-height:1.15}
+.avis .a1 p{color:var(--blanc);opacity:.9;margin:0 0 26px}
+.avis .a2{padding:40px 36px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.avis .a2 p{margin:0;color:var(--texte-doux);font-size:15.5px}
+.avis .a2 a{color:var(--peche);font-weight:600;word-break:break-word}
+.bubble{width:70px;height:70px;margin-bottom:16px}
+
+/* FAQ */
+.faq{max-width:860px;margin:0 auto;display:grid;gap:12px}
+.faq .q{border-radius:20px}
+.faq button{all:unset;box-sizing:border-box;display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;cursor:pointer;font-family:var(--titre);font-weight:600;font-size:17.5px}
+.faq button:focus-visible{outline:2px solid var(--peche);outline-offset:-4px;border-radius:20px}
+.faq button .pm{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid var(--bord);position:relative;transition:transform .35s,background .35s}
+.faq button .pm::before,.faq button .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:var(--blanc);border-radius:2px}
+.faq button .pm::after{transform:rotate(90deg);transition:transform .35s}
+.faq button[aria-expanded="true"] .pm{background:var(--corail);transform:rotate(180deg)}
+.faq button[aria-expanded="true"] .pm::after{transform:rotate(0)}
+.faq .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.faq .ans>div{overflow:hidden}
+.faq .ans p{margin:0;padding:0 24px 22px;color:var(--texte-doux)}
+.faq .q.open .ans{grid-template-rows:1fr}
+
+/* horaires */
+.hrs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.hrs .glass{padding:34px 32px}
+.hrs h3{font-family:var(--titre);font-weight:600;font-size:22px;margin:0 0 16px}
+.days{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.days li{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-radius:14px;background:rgba(255,255,255,.05);font-size:15.5px}
+.days li span:last-child{color:var(--texte-doux)}
+.days li.today{background:linear-gradient(90deg,var(--peche),var(--corail));color:#1b1440;font-weight:700}
+.days li.today span:last-child{color:#1b1440}
+.days li.today span:first-child::after{content:" · aujourd'hui";font-weight:500;font-size:13px}
+.hrs .note{margin:14px 0 0;font-size:14.5px;color:var(--texte-doux)}
+.zone-map{width:100%;border-radius:18px;margin-bottom:20px;background:rgba(27,20,64,.5)}
+.hrs .addr{font-size:17px;margin:0 0 6px;font-weight:600}
+.hrs .addr-sub{color:var(--texte-doux);font-size:15px;margin:0 0 22px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px}
+.contact .info{padding:38px 34px;display:flex;flex-direction:column;gap:18px}
+.contact .info h3{font-family:var(--titre);font-weight:700;font-size:26px;margin:0;letter-spacing:-.02em}
+.contact .line{display:flex;gap:14px;align-items:center}
+.contact .line .ic{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid var(--bord)}
+.contact .line svg{width:22px;height:22px}
+.contact .line small{display:block;font-size:12px;color:var(--peche);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.contact .line a,.contact .line span.v{color:var(--blanc);text-decoration:none;font-weight:600;word-break:break-word}
+.contact .line a:hover{color:var(--peche)}
+form.glass{padding:38px 34px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fd{margin-bottom:16px}
+.fd label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+.fd input,.fd textarea{width:100%;font:inherit;font-size:16px;color:var(--blanc);background:rgba(255,255,255,.08);border:1px solid var(--bord);border-radius:16px;padding:13px 16px;transition:border-color .25s,background .25s,box-shadow .25s}
+.fd input::placeholder,.fd textarea::placeholder{color:#b9aed0}
+.fd input:focus,.fd textarea:focus{outline:none;border-color:var(--peche);background:rgba(255,255,255,.14);box-shadow:0 0 0 4px rgba(255,122,89,.2)}
+.fd textarea{min-height:130px;resize:vertical}
+.fmsg{display:none;margin-top:18px;padding:16px 18px;border-radius:16px;background:rgba(159,216,255,.14);border:1px solid rgba(159,216,255,.45)}
+.fmsg.show{display:block}
+
+/* footer */
+footer{margin-top:40px;padding:0 0 0}
+.foot{padding:46px 40px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.foot h4{font-family:var(--titre);font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--peche);margin:0 0 14px}
+.foot p,.foot li{margin:0 0 8px;color:var(--texte-doux);font-size:15px}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot a{color:var(--blanc);text-decoration:none}
+.foot a:hover{color:var(--peche)}
+.foot .fl{font-family:var(--titre);font-weight:800;font-size:26px;letter-spacing:-.02em;margin-bottom:10px;color:var(--blanc)}
+.copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:22px 6px;color:var(--texte-doux);font-size:13.5px}
+.demo{text-align:center;font-size:13px;padding:12px 16px;background:rgba(15,10,35,.7);color:#cfc6e2}
+
+.fab{display:none;position:fixed;right:16px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--peche),var(--corail));color:#1b1440;box-shadow:0 12px 30px rgba(255,122,89,.55)}
+.fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,194,154,.6);animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.3);opacity:0}}
+.fab svg{width:26px;height:26px}
+
+.reveal{opacity:0;transform:translateY(30px) scale(.98);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important}
+  .reveal{opacity:1;transform:none;transition:none}
+  .lift,.btn{transition:none}
+}
+
+@media (max-width:1080px){
+  .b-main{grid-column:1/13;grid-row:auto}
+  .b-pac{grid-column:1/7;grid-row:auto}
+  .b-duo{grid-column:7/13;grid-row:auto}
+  .b-zone{grid-column:1/13;grid-row:auto;flex-direction:row;align-items:center;gap:20px}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .why,.steps{grid-template-columns:repeat(2,1fr)}
+  .about,.contact{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:880px){
+  .burger{display:block}
+  .menu{position:absolute;top:calc(100% + 10px);left:16px;right:16px;flex-direction:column;align-items:stretch;gap:4px;padding:12px;border-radius:24px;background:rgba(27,20,64,.94);border:1px solid var(--bord);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .3s,transform .3s,visibility .3s}
+  .menu.open{opacity:1;visibility:visible;transform:none}
+  .menu a{padding:14px 18px;font-size:16px}
+  .menu .mcta{text-align:center;margin-top:6px}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .avis,.hrs{grid-template-columns:1fr}
+  .fab{display:flex}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .nav{padding:0 10px;top:10px}
+  .hero{padding-top:96px}
+  .bento{gap:14px}
+  .b-main{padding:34px 22px}
+  .b-pac,.b-duo{grid-column:1/13}
+  .b-zone{flex-direction:column;align-items:flex-start}
+  .b-main .lead{font-size:16.5px}
+  .btn{width:100%}
+  .sec{padding:72px 0}
+  .svc-grid,.why,.steps,.gal{grid-template-columns:1fr}
+  .svc.wide{grid-column:auto;grid-template-columns:1fr;gap:18px}
+  .svc.wide .ic{width:62px;height:62px;border-radius:18px}
+  .svc.wide .ic svg{width:36px;height:36px}
+  .about .txt,.avis .a1,.avis .a2,.contact .info,form.glass,.hrs .glass{padding:30px 22px}
+  .fr{grid-template-columns:1fr;gap:0}
+  .devis-tab th:nth-child(2),.devis-tab td:nth-child(2){display:none}
+  .devis-tab th,.devis-tab td{padding:13px 12px}
+  .foot{grid-template-columns:1fr;padding:34px 24px}
+  .trust-row .t{width:100%;border-radius:20px}
+  .faq button{font-size:16.5px;padding:18px 18px}
+  .faq .ans p{padding:0 18px 20px}
+  .demo{padding-bottom:92px}
+}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#accueil" aria-label="Synergie Plomberie Chauffage, accueil">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd8ff"/><stop offset=".5" stop-color="#ffc29a"/><stop offset="1" stop-color="#ff7a59"/></linearGradient></defs><circle cx="18" cy="18" r="16.5" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M18 6c-5 6-7 9-7 13a7 7 0 0 0 7 7" fill="none" stroke="#ff7a59" stroke-width="2" stroke-linecap="round"/><path d="M18 26a7 7 0 0 0 7-7M25 13l-4 3M25 19h-5M23 25l-3-3" fill="none" stroke="#9fd8ff" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Synergie<small>Plomberie · Chauffage</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#methode">Méthode</a></li>
+      <li><a href="#realisations">Chantiers</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#horaires">Zone</a></li>
+      <li><a href="#contact" class="mcta">Devis</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- ===== HERO BENTO ===== -->
+<section class="hero" id="accueil">
+  <div class="wrap">
+    <div class="bento">
+      <div class="glass b-main reveal">
+        <span class="chip"><i></i>Roche-la-Molière · Loire (42)</span>
+        <h1>Synergie<span class="grad">Plomberie Chauffage</span><small>Le chaud l'hiver, le frais l'été, l'eau toute l'année.</small></h1>
+        <p class="lead">Au-dessus de la vallée de l'Ondaine, Synergie fait travailler ensemble <b>pompe à chaleur</b>, <b>climatisation</b>, chauffage et plomberie pour que votre maison stéphanoise reste agréable en toute saison.</p>
+        <div class="btns">
+          <a class="btn btn-hot" href="tel:+33617755826"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Appeler le 06 17 75 58 26</a>
+          <a class="btn btn-glass" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>Demander un devis</a>
+        </div>
+      </div>
+
+      <div class="glass b-pac lift reveal d1 floaty">
+        <p class="card-lab">Pompe à chaleur</p>
+        <h2>L'air extérieur devient chaleur</h2>
+        <svg class="pac-svg" viewBox="0 0 320 150" aria-hidden="true">
+          <defs>
+            <linearGradient id="pacg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
+            <radialGradient id="glowH"><stop offset="0" stop-color="#ff7a59" stop-opacity=".9"/><stop offset="1" stop-color="#ff7a59" stop-opacity="0"/></radialGradient>
+            <filter id="neon" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <g class="air" fill="none" stroke="#9fd8ff" stroke-width="2.4" stroke-linecap="round" filter="url(#neon)">
+            <path d="M4 50c14-6 22 6 36 0"/><path d="M4 80c14-6 22 6 36 0"/><path d="M4 110c14-6 22 6 36 0"/>
+          </g>
+          <rect x="40" y="26" width="160" height="108" rx="14" fill="url(#pacg)" stroke="#fbf8ff" stroke-opacity=".7" stroke-width="1.5"/>
+          <circle cx="96" cy="80" r="40" fill="none" stroke="#fbf8ff" stroke-opacity=".7" stroke-width="1.5"/>
+          <g stroke="#fbf8ff" stroke-opacity=".25"><path d="M60 80h72M96 44v72M71 55l50 50M121 55l-50 50"/></g>
+          <g class="fan" filter="url(#neon)">
+            <path d="M96 80c-4-16 2-30 14-32 4 10-2 24-14 32z" fill="#9fd8ff"/>
+            <path d="M96 80c16-4 30 2 32 14-10 4-24-2-32-14z" fill="#ffc29a"/>
+            <path d="M96 80c4 16-2 30-14 32-4-10 2-24 14-32z" fill="#9fd8ff"/>
+            <path d="M96 80c-16 4-30-2-32-14 10-4 24 2 32 14z" fill="#ffc29a"/>
+            <circle cx="96" cy="80" r="6" fill="#fbf8ff"/>
+          </g>
+          <g stroke="#fbf8ff" stroke-opacity=".6" stroke-width="1.5"><path d="M150 46h36M150 56h36M150 66h36M150 76h36M150 86h36"/></g>
+          <path d="M58 134v8M182 134v8" stroke="#fbf8ff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+          <path d="M200 100h34c10 0 14-6 14-14V70" fill="none" stroke="#ff7a59" stroke-width="3" filter="url(#neon)" stroke-linecap="round"/>
+          <path d="M200 112h46c14 0 20-8 20-20V70" fill="none" stroke="#9fd8ff" stroke-width="3" filter="url(#neon)" stroke-linecap="round"/>
+          <circle cx="282" cy="60" r="36" fill="url(#glowH)"/>
+          <path d="M282 38c-10 12-14 18-14 26a14 14 0 0 0 28 0c0-8-4-14-14-26z" fill="none" stroke="#ffc29a" stroke-width="2.4" filter="url(#neon)"/>
+          <path d="M282 54c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z" fill="#ff7a59"/>
+        </svg>
+      </div>
+
+      <div class="glass b-duo lift reveal d2 floaty f2">
+        <p class="card-lab">Chaud + froid</p>
+        <h2>Une seule synergie</h2>
+        <svg class="duo-svg" viewBox="0 0 200 150" aria-hidden="true">
+          <defs>
+            <radialGradient id="gw"><stop offset="0" stop-color="#ff7a59" stop-opacity=".7"/><stop offset="1" stop-color="#ff7a59" stop-opacity="0"/></radialGradient>
+            <radialGradient id="gc"><stop offset="0" stop-color="#9fd8ff" stop-opacity=".7"/><stop offset="1" stop-color="#9fd8ff" stop-opacity="0"/></radialGradient>
+            <linearGradient id="link" x1="0" x2="1"><stop offset="0" stop-color="#ff7a59"/><stop offset="1" stop-color="#9fd8ff"/></linearGradient>
+          </defs>
+          <circle cx="70" cy="86" r="56" fill="url(#gw)"/>
+          <circle cx="130" cy="70" r="56" fill="url(#gc)"/>
+          <path d="M40 120C70 150 140 140 160 100" fill="none" stroke="url(#link)" stroke-width="2" stroke-dasharray="4 6"/>
+          <g class="flame">
+            <path d="M70 40c-18 22-26 34-26 48a26 26 0 0 0 52 0c0-14-8-26-26-48z" fill="#ff7a59" fill-opacity=".85"/>
+            <path d="M70 70c-8 10-12 16-12 22a12 12 0 0 0 24 0c0-6-4-12-12-22z" fill="#ffc29a"/>
+          </g>
+          <g class="flake" stroke="#e8f6ff" stroke-width="3" stroke-linecap="round" fill="none">
+            <path d="M130 42v56M106 56l48 28M106 84l48-28"/>
+            <path d="M124 48l6 6 6-6M124 92l6-6 6 6M110 64l8-1-3-7M150 64l-8-1 3-7M110 76l8 1-3 7M150 76l-8 1 3 7"/>
+          </g>
+        </svg>
+        <p>Chauffer l'hiver, rafraîchir l'été</p>
+      </div>
+
+      <div class="glass b-zone lift reveal d3 floaty f3">
+        <svg class="pin" viewBox="0 0 46 46" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc29a"/><stop offset="1" stop-color="#ff7a59"/></linearGradient></defs><path d="M23 43s-14-13-14-24a14 14 0 0 1 28 0c0 11-14 24-14 24z" fill="url(#pg)"/><circle cx="23" cy="19" r="5" fill="#1b1440"/></svg>
+        <div>
+          <p class="card-lab" style="margin:0">Zone</p>
+          <h2>Roche-la-Molière</h2>
+          <p>Saint-Étienne et environs</p>
+          <a class="tel" href="tel:+33617755826">06 17 75 58 26</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONFIANCE ===== -->
+<section class="trust" aria-label="Points de confiance">
+  <div class="wrap trust-row">
+    <div class="glass t reveal"><svg viewBox="0 0 26 26" fill="none" stroke="#ffc29a" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M13 24s-8-7.5-8-13a8 8 0 0 1 16 0c0 5.5-8 13-8 13z"/><circle cx="13" cy="11" r="3"/></svg><div><b>Roche-la-Molière</b> <span>· Loire 42230</span></div></div>
+    <div class="glass t reveal d1"><svg viewBox="0 0 26 26" fill="none" stroke="#9fd8ff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="20" height="14" rx="3"/><circle cx="10" cy="13" r="4"/><path d="M17 10h3M17 13h3M17 16h3"/></svg><div><b>Pompe à chaleur</b> <span>· climatisation</span></div></div>
+    <div class="glass t reveal d2"><svg viewBox="0 0 26 26" fill="none" stroke="#ffc29a" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M13 3c-5 6-7 9-7 13a7 7 0 0 0 14 0c0-4-2-7-7-13z"/></svg><div><b>Plomberie &amp; chauffage</b> <span>· sur devis</span></div></div>
+    <div class="glass t reveal d3"><svg viewBox="0 0 26 26" fill="none" stroke="#9fd8ff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 20l7-9 5 6 4-5 6 8z"/></svg><div><b>Ondaine, Forez</b> <span>· Saint-Étienne et environs</span></div></div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sh reveal">
+      <span class="kicker">Services</span>
+      <h2>Chaleur, fraîcheur et eau : <em>tout circule</em></h2>
+      <p>Une équipe, un numéro, et des installations pensées pour fonctionner ensemble plutôt que côte à côte.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="glass svc wide lift reveal">
+        <div class="ic"><svg viewBox="0 0 58 58" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="12" width="40" height="32" rx="6" stroke="#fbf8ff" stroke-width="2"/><circle cx="20" cy="28" r="10" stroke="#9fd8ff" stroke-width="2"/><path d="M20 18v20M10 28h20" stroke="#9fd8ff" stroke-width="1.5"/><path d="M34 20h6M34 26h6M34 32h6" stroke="#fbf8ff" stroke-width="2"/><path d="M45 34h6v-8" stroke="#ff7a59" stroke-width="2"/><path d="M51 18c-2 3-3 4-3 6a3 3 0 0 0 6 0c0-2-1-3-3-6z" stroke="#ff7a59" stroke-width="2"/></svg></div>
+        <div>
+          <h3>Pompe à chaleur air-eau</h3>
+          <p>Étude, installation et mise en service d'une PAC qui puise les calories de l'air pour alimenter radiateurs ou plancher chauffant. Une solution adaptée aux maisons de l'Ondaine comme aux pavillons du plateau.</p>
+          <span class="badge">Service référencé</span>
+        </div>
+      </article>
+      <article class="glass svc lift reveal d1">
+        <div class="ic"><svg viewBox="0 0 36 36" fill="none" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="30" height="12" rx="4" stroke="#fbf8ff" stroke-width="1.8"/><path d="M7 15h22" stroke="#fbf8ff" stroke-width="1.4"/><path d="M9 24c2 2 2 4 0 6M18 24c2 2 2 4 0 6M27 24c2 2 2 4 0 6" stroke="#9fd8ff" stroke-width="1.8"/></svg></div>
+        <h3>Climatisation</h3>
+        <p>Split mural ou multi-split, réversible si besoin : de la fraîcheur pour les étés qui chauffent de plus en plus la Loire.</p>
+        <span class="badge">Service référencé</span>
+      </article>
+      <article class="glass svc lift reveal">
+        <div class="ic"><svg viewBox="0 0 36 36" fill="none" stroke-linecap="round" aria-hidden="true"><rect x="5" y="8" width="26" height="20" rx="3" stroke="#fbf8ff" stroke-width="1.8"/><path d="M11 8v20M17 8v20M23 8v20" stroke="#ffc29a" stroke-width="1.6"/><path d="M8 31v2M28 31v2" stroke="#fbf8ff" stroke-width="1.8"/></svg></div>
+        <h3>Chauffage central</h3>
+        <p>Radiateurs, circuits, régulation et équilibrage pour une chaleur homogène, pièce après pièce.</p>
+      </article>
+      <article class="glass svc lift reveal d1">
+        <div class="ic"><svg viewBox="0 0 36 36" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 12h12v6H4z" stroke="#fbf8ff" stroke-width="1.8"/><path d="M16 15h8a6 6 0 0 1 6 6v3" stroke="#fbf8ff" stroke-width="1.8"/><path d="M30 27c-2 3-3 4-3 5.5a3 3 0 0 0 6 0c0-1.5-1-2.5-3-5.5z" stroke="#9fd8ff" stroke-width="1.8"/><path d="M10 12V7M7 7h6" stroke="#ffc29a" stroke-width="1.8"/></svg></div>
+        <h3>Plomberie</h3>
+        <p>Robinetterie, canalisations, évacuations et recherche de fuite : les travaux d'eau du quotidien.</p>
+      </article>
+      <article class="glass svc lift reveal d2">
+        <div class="ic"><svg viewBox="0 0 36 36" fill="none" stroke-linecap="round" aria-hidden="true"><rect x="10" y="3" width="16" height="28" rx="8" stroke="#fbf8ff" stroke-width="1.8"/><path d="M10 12h16" stroke="#fbf8ff" stroke-width="1.4"/><path d="M18 17c-2 3-3 4-3 5.5a3 3 0 0 0 6 0c0-1.5-1-2.5-3-5.5z" stroke="#ff7a59" stroke-width="1.8"/><path d="M14 31v2M22 31v2" stroke="#fbf8ff" stroke-width="1.8"/></svg></div>
+        <h3>Eau chaude sanitaire</h3>
+        <p>Remplacement de chauffe-eau, ballon thermodynamique ou raccordement à la PAC selon votre installation.</p>
+      </article>
+      <article class="glass svc wide full lift reveal">
+        <div class="ic"><svg viewBox="0 0 36 36" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="18" r="13" stroke="#fbf8ff" stroke-width="1.8"/><path d="M18 18l6-6" stroke="#ff7a59" stroke-width="2"/><path d="M18 7v3M29 18h-3M7 18h3" stroke="#9fd8ff" stroke-width="1.8"/><circle cx="18" cy="18" r="2" fill="#fbf8ff"/></svg></div>
+        <div><h3>Entretien &amp; dépannage</h3>
+        <p>Visite d'entretien de PAC et de clim, contrôle des circuits et intervention en cas de panne. Un appel au 06 17 75 58 26 permet de décrire le problème et de convenir d'un passage.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== POURQUOI ===== -->
+<section class="sec" id="pourquoi" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh c reveal"><span class="kicker">Pourquoi Synergie</span><h2>Penser la maison <em>comme un tout</em></h2></div>
+    <div class="why">
+      <div class="glass lift reveal"><div class="ring"><span><svg viewBox="0 0 26 26" fill="none" stroke="#fbf8ff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="13" r="5"/><circle cx="17" cy="13" r="5"/></svg></span></div><h3>Chaud et froid réunis</h3><p>Chauffage, PAC et climatisation par le même artisan : des équipements qui se parlent et un seul interlocuteur.</p></div>
+      <div class="glass lift reveal d1"><div class="ring"><span><svg viewBox="0 0 26 26" fill="none" stroke="#fbf8ff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M13 3a10 10 0 1 0 10 10"/><path d="M13 7v6l4 2"/></svg></span></div><h3>Un dimensionnement juste</h3><p>La puissance se calcule selon le logement, l'isolation et l'altitude, pas au hasard d'un catalogue.</p></div>
+      <div class="glass lift reveal d2"><div class="ring"><span><svg viewBox="0 0 26 26" fill="none" stroke="#fbf8ff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M13 23s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/></svg></span></div><h3>Basé à Roche-la-Molière</h3><p>Proche de Saint-Étienne, Firminy, Saint-Genest-Lerpt et Le Chambon-Feugerolles.</p></div>
+      <div class="glass lift reveal d3"><div class="ring"><span><svg viewBox="0 0 26 26" fill="none" stroke="#fbf8ff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 4h16v18H5z"/><path d="M9 9h8M9 13h8M9 17h5"/></svg></span></div><h3>Un devis lisible</h3><p>Chaque poste expliqué clairement, pour comparer et décider sans pression.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ÉTAPES ===== -->
+<section class="sec" id="methode" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh reveal"><span class="kicker">Comment ça se passe</span><h2>Quatre étapes, <em>zéro flou</em></h2><p>De votre premier appel à la mise en service, vous savez toujours où en est votre projet.</p></div>
+    <div class="steps">
+      <div class="glass step lift reveal"><span class="n">01</span><h3>Premier contact</h3><p>Par téléphone ou via le formulaire : vous décrivez votre logement et votre besoin.</p><div class="bar"><i style="width:25%"></i></div></div>
+      <div class="glass step lift reveal d1"><span class="n">02</span><h3>Visite technique</h3><p>Relevés sur place : surfaces, émetteurs existants, emplacement des unités, évacuations.</p><div class="bar"><i style="width:50%"></i></div></div>
+      <div class="glass step lift reveal d2"><span class="n">03</span><h3>Devis détaillé</h3><p>Une proposition écrite et chiffrée, avec le matériel et les travaux poste par poste.</p><div class="bar"><i style="width:75%"></i></div></div>
+      <div class="glass step lift reveal d3"><span class="n">04</span><h3>Pose &amp; mise en service</h3><p>Installation, réglages, essais et prise en main expliquée avant de partir.</p><div class="bar"><i style="width:100%"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== À PROPOS ===== -->
+<section class="sec" id="apropos" style="padding-top:20px">
+  <div class="wrap about">
+    <div class="glass txt reveal">
+      <span class="kicker">À propos</span>
+      <h2 class="sh" style="margin:0 0 22px"><span style="font-family:var(--titre);font-weight:700;font-size:clamp(28px,3.4vw,42px);letter-spacing:-.03em;line-height:1.1;display:block">Synergie, <em style="font-style:normal;background:linear-gradient(90deg,var(--peche),var(--corail));-webkit-background-clip:text;background-clip:text;color:transparent">le nom dit tout</em></span></h2>
+      <p><b>Synergie Plomberie Chauffage</b> est une entreprise de Roche-la-Molière, sur les hauteurs à l'ouest de Saint-Étienne, entre la vallée de l'Ondaine et les gorges de la Loire.</p>
+      <p>Son activité est référencée en <b>pompe à chaleur et climatisation</b>, deux métiers qui prolongent naturellement la plomberie et le chauffage indiqués dans son nom.</p>
+      <p>L'idée est simple : faire travailler ensemble la production de chaleur, le rafraîchissement et les réseaux d'eau, pour un confort cohérent toute l'année.</p>
+      <p>Pour un projet ou une question : <a href="tel:+33617755826">06 17 75 58 26</a> ou <a href="mailto:synergie-plb-chauff@outlook.fr">synergie-plb-chauff@outlook.fr</a>.</p>
+    </div>
+    <div class="glass visu reveal d1" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs>
+          <linearGradient id="ringg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd8ff"/><stop offset=".5" stop-color="#ffc29a"/><stop offset="1" stop-color="#ff7a59"/></linearGradient>
+          <radialGradient id="core"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          <filter id="glow2"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <circle cx="200" cy="200" r="150" fill="url(#core)"/>
+        <g class="sym-ring"><circle cx="200" cy="200" r="160" fill="none" stroke="url(#ringg)" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/></g>
+        <circle cx="200" cy="200" r="130" fill="none" stroke="url(#ringg)" stroke-width="3" filter="url(#glow2)"/>
+        <!-- yin-yang chaud / froid -->
+        <path d="M200 90a110 110 0 0 1 0 220a55 55 0 0 1 0-110a55 55 0 0 0 0-110z" fill="#ff7a59" fill-opacity=".55"/>
+        <path d="M200 90a110 110 0 0 0 0 220a55 55 0 0 0 0-110a55 55 0 0 1 0-110z" fill="#9fd8ff" fill-opacity=".35"/>
+        <g transform="translate(200 145)" filter="url(#glow2)"><path d="M0-26c-14 17-20 26-20 36a20 20 0 0 0 40 0c0-10-6-19-20-36z" fill="#ffc29a"/></g>
+        <g transform="translate(200 255)" stroke="#fbf8ff" stroke-width="4" stroke-linecap="round" fill="none" filter="url(#glow2)"><path d="M0-24v48M-21-12l42 24M-21 12l42-24"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RÉALISATIONS ===== -->
+<section class="sec" id="realisations" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh c reveal"><span class="kicker">Types de chantiers</span><h2>Ce que nous <em>installons</em></h2><p>Illustrations des chantiers typiques : chaque projet est étudié et chiffré sur mesure.</p></div>
+    <div class="gal">
+      <figure class="glass lift reveal">
+        <div class="pic"><svg viewBox="0 0 320 240" aria-hidden="true">
+          <path d="M40 200h240" stroke="#fbf8ff" stroke-opacity=".4"/>
+          <path d="M150 200V110l70-50 70 50v90" fill="none" stroke="#fbf8ff" stroke-opacity=".6" stroke-width="2"/>
+          <rect x="40" y="130" width="90" height="62" rx="10" fill="rgba(255,255,255,.15)" stroke="#fbf8ff" stroke-width="2"/>
+          <circle cx="72" cy="161" r="22" fill="none" stroke="#9fd8ff" stroke-width="2"/>
+          <g class="fan" style="transform-origin:72px 161px"><path d="M72 161l0-18M72 161l16 9M72 161l-16 9" stroke="#9fd8ff" stroke-width="4" stroke-linecap="round"/></g>
+          <path d="M130 170h40" stroke="#ff7a59" stroke-width="3"/><path d="M130 180h40" stroke="#9fd8ff" stroke-width="3"/>
+          <rect x="190" y="140" width="60" height="40" rx="6" fill="none" stroke="#ffc29a" stroke-width="2"/>
+          <path d="M200 140v40M212 140v40M224 140v40M236 140v40" stroke="#ffc29a" stroke-opacity=".7"/>
+        </svg></div>
+        <figcaption><span class="tag">Pompe à chaleur</span><b>PAC air-eau en maison</b><span>Unité extérieure raccordée aux radiateurs existants.</span></figcaption>
+      </figure>
+      <figure class="glass lift reveal d1">
+        <div class="pic"><svg viewBox="0 0 320 240" aria-hidden="true">
+          <rect x="70" y="50" width="180" height="46" rx="14" fill="rgba(255,255,255,.18)" stroke="#fbf8ff" stroke-width="2"/>
+          <path d="M84 84h152" stroke="#fbf8ff" stroke-opacity=".6" stroke-width="2"/>
+          <circle cx="226" cy="66" r="3" fill="#9fd8ff"/>
+          <g class="air" fill="none" stroke="#9fd8ff" stroke-width="3" stroke-linecap="round">
+            <path d="M100 110c10 16 0 30 10 48"/><path d="M160 110c10 16 0 30 10 48"/><path d="M220 110c10 16 0 30 10 48"/>
+          </g>
+          <path d="M40 210h240" stroke="#fbf8ff" stroke-opacity=".3"/>
+        </svg></div>
+        <figcaption><span class="tag">Climatisation</span><b>Split mural en chambre</b><span>Fraîcheur silencieuse pour les nuits d'été.</span></figcaption>
+      </figure>
+      <figure class="glass lift reveal d2">
+        <div class="pic"><svg viewBox="0 0 320 240" aria-hidden="true">
+          <path d="M40 180h240v20H40z" fill="rgba(255,255,255,.12)" stroke="#fbf8ff" stroke-opacity=".5"/>
+          <path d="M60 170h200c10 0 10-14 0-14H70c-10 0-10-14 0-14h180c10 0 10-14 0-14H70c-10 0-10-14 0-14h190" fill="none" stroke="#ff7a59" stroke-width="3" stroke-linecap="round"/>
+          <g fill="none" stroke="#ffc29a" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M110 90c-6-8 6-14 0-22"/><path d="M160 90c-6-8 6-14 0-22"/><path d="M210 90c-6-8 6-14 0-22"/></g>
+        </svg></div>
+        <figcaption><span class="tag hot">Chauffage</span><b>Plancher chauffant</b><span>Émetteur basse température, idéal derrière une PAC.</span></figcaption>
+      </figure>
+      <figure class="glass lift reveal">
+        <div class="pic"><svg viewBox="0 0 320 240" aria-hidden="true">
+          <rect x="70" y="70" width="180" height="110" rx="10" fill="rgba(255,255,255,.12)" stroke="#fbf8ff" stroke-width="2"/>
+          <path d="M100 70v110M130 70v110M160 70v110M190 70v110M220 70v110" stroke="#ffc29a" stroke-width="2" stroke-opacity=".8"/>
+          <path d="M90 190v10M230 190v10" stroke="#fbf8ff" stroke-width="3"/>
+          <circle cx="260" cy="90" r="8" fill="none" stroke="#9fd8ff" stroke-width="2"/>
+        </svg></div>
+        <figcaption><span class="tag hot">Chauffage</span><b>Radiateurs &amp; circuit</b><span>Remplacement, purge, équilibrage et régulation.</span></figcaption>
+      </figure>
+      <figure class="glass lift reveal d1">
+        <div class="pic"><svg viewBox="0 0 320 240" aria-hidden="true">
+          <path d="M90 60v80a30 30 0 0 0 60 0" fill="none" stroke="#fbf8ff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M70 60h40" stroke="#fbf8ff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M150 140h80" stroke="#fbf8ff" stroke-width="3"/>
+          <path d="M230 128v24h20v-24z" fill="#ffc29a"/>
+          <path d="M240 160c-6 8-8 12-8 15a8 8 0 0 0 16 0c0-3-2-7-8-15z" fill="#9fd8ff"/>
+          <path d="M60 210h200" stroke="#fbf8ff" stroke-opacity=".3"/>
+        </svg></div>
+        <figcaption><span class="tag">Plomberie</span><b>Réseaux d'eau</b><span>Alimentation, évacuation, robinetterie remise à neuf.</span></figcaption>
+      </figure>
+      <figure class="glass lift reveal d2">
+        <div class="pic"><svg viewBox="0 0 320 240" aria-hidden="true">
+          <rect x="125" y="40" width="70" height="160" rx="35" fill="rgba(255,255,255,.14)" stroke="#fbf8ff" stroke-width="2"/>
+          <rect x="135" y="56" width="50" height="22" rx="8" fill="none" stroke="#9fd8ff" stroke-width="2"/>
+          <path d="M160 110c-10 12-14 18-14 24a14 14 0 0 0 28 0c0-6-4-12-14-24z" fill="#ff7a59" fill-opacity=".8"/>
+          <path d="M145 200v14M175 200v14" stroke="#fbf8ff" stroke-width="3"/>
+        </svg></div>
+        <figcaption><span class="tag hot">Eau chaude</span><b>Ballon d'eau chaude</b><span>Chauffe-eau ou ballon thermodynamique.</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="glass devis-tab reveal">
+      <table>
+        <caption>Prestations sur devis<span>Pas de prix affiché : chaque logement est différent, le chiffrage suit la visite technique.</span></caption>
+        <thead><tr><th scope="col">Prestation</th><th scope="col">Comprend</th><th scope="col">Tarif</th></tr></thead>
+        <tbody>
+          <tr><td>Pompe à chaleur air-eau</td><td>Étude, fourniture, pose, raccordement, mise en service</td><td><span>Sur devis</span></td></tr>
+          <tr><td>Climatisation mono ou multi-split</td><td>Unités intérieures et extérieure, liaisons, mise en service</td><td><span>Sur devis</span></td></tr>
+          <tr><td>Entretien PAC / clim</td><td>Nettoyage, contrôles, vérification des performances</td><td><span>Sur devis</span></td></tr>
+          <tr><td>Chauffage et radiateurs</td><td>Remplacement, ajout, équilibrage, régulation</td><td><span>Sur devis</span></td></tr>
+          <tr><td>Plomberie</td><td>Robinetterie, canalisations, chauffe-eau, fuites</td><td><span>Sur devis</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AVIS ===== -->
+<section class="sec" id="avis" style="padding-top:20px">
+  <div class="wrap avis">
+    <div class="glass a1 reveal">
+      <svg class="bubble" viewBox="0 0 70 70" aria-hidden="true"><path d="M10 14h50a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6H30l-14 12V52h-6a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="rgba(255,255,255,.2)" stroke="#fbf8ff" stroke-width="2"/><path d="M20 30h30M20 38h20" stroke="#ffc29a" stroke-width="3" stroke-linecap="round"/></svg>
+      <h3>Votre avis compte</h3>
+      <p>Synergie Plomberie Chauffage a installé votre PAC ou réparé votre plomberie&nbsp;? Racontez-nous comment ça s'est passé. Les avis réels de clients trouveront leur place ici, sans retouche.</p>
+      <a class="btn btn-hot" href="mailto:synergie-plb-chauff@outlook.fr?subject=Mon%20avis%20sur%20Synergie%20Plomberie%20Chauffage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>Donner mon avis</a>
+    </div>
+    <div class="glass a2 reveal d1">
+      <p class="card-lab">Fiche annuaire</p>
+      <p>L'entreprise figure dans l'annuaire des chauffagistes de Roche-la-Molière publié par HelloWatt.</p>
+      <p><a href="https://www.hellowatt.fr/chauffage/chauffagistes/loire/roche-la-moliere" target="_blank" rel="noopener">Consulter la fiche HelloWatt →</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec" id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh c reveal"><span class="kicker">FAQ</span><h2>Vos questions, <em>nos réponses</em></h2></div>
+    <div class="faq reveal">
+      <div class="glass q"><button aria-expanded="false" aria-controls="a1" id="q1">Une pompe à chaleur est-elle adaptée à ma maison&nbsp;?<span class="pm" aria-hidden="true"></span></button><div class="ans" id="a1" role="region" aria-labelledby="q1"><div><p>Souvent, mais pas toujours. Isolation, type d'émetteurs (radiateurs, plancher chauffant) et altitude comptent beaucoup. Une visite technique permet de vérifier si une PAC est pertinente et de la dimensionner correctement.</p></div></div></div>
+      <div class="glass q"><button aria-expanded="false" aria-controls="a2" id="q2">Puis-je garder mes radiateurs avec une PAC&nbsp;?<span class="pm" aria-hidden="true"></span></button><div class="ans" id="a2" role="region" aria-labelledby="q2"><div><p>Dans de nombreux cas, oui, avec une PAC air-eau. Selon leur taille et la température de fonctionnement nécessaire, certains radiateurs peuvent être conservés, d'autres remplacés. C'est l'un des points étudiés avant le devis.</p></div></div></div>
+      <div class="glass q"><button aria-expanded="false" aria-controls="a3" id="q3">Une climatisation peut-elle aussi chauffer&nbsp;?<span class="pm" aria-hidden="true"></span></button><div class="ans" id="a3" role="region" aria-labelledby="q3"><div><p>Les climatiseurs réversibles (PAC air-air) peuvent produire du chaud comme du froid. Ils conviennent bien en appoint ou pour certaines pièces ; le choix dépend de votre logement et de votre chauffage actuel.</p></div></div></div>
+      <div class="glass q"><button aria-expanded="false" aria-controls="a4" id="q4">Faut-il entretenir une PAC ou une clim&nbsp;?<span class="pm" aria-hidden="true"></span></button><div class="ans" id="a4" role="region" aria-labelledby="q4"><div><p>Oui. Un entretien régulier préserve les performances et la durée de vie. Pour certains équipements contenant des fluides frigorigènes, des contrôles périodiques sont obligatoires selon la charge de fluide.</p></div></div></div>
+      <div class="glass q"><button aria-expanded="false" aria-controls="a5" id="q5">Existe-t-il des aides pour installer une pompe à chaleur&nbsp;?<span class="pm" aria-hidden="true"></span></button><div class="ans" id="a5" role="region" aria-labelledby="q5"><div><p>Des dispositifs publics existent, mais leurs conditions (équipement, revenus, qualification de l'installateur) évoluent régulièrement. Renseignez-vous sur les sites officiels comme France Rénov' avant de signer un devis.</p></div></div></div>
+      <div class="glass q"><button aria-expanded="false" aria-controls="a6" id="q6">Quelle est votre zone d'intervention&nbsp;?<span class="pm" aria-hidden="true"></span></button><div class="ans" id="a6" role="region" aria-labelledby="q6"><div><p>Synergie est basée à Roche-la-Molière et intervient à Saint-Étienne et dans les environs. Pour savoir si votre commune est desservie, le plus simple est d'appeler le 06 17 75 58 26.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HORAIRES & ZONE ===== -->
+<section class="sec" id="horaires" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh reveal"><span class="kicker">Horaires &amp; zone</span><h2>Où et quand <em>nous joindre</em></h2></div>
+    <div class="hrs">
+      <div class="glass reveal">
+        <h3>Horaires</h3>
+        <ul class="days" id="days">
+          <li data-d="1"><span>Lundi</span><span>Sur rendez-vous</span></li>
+          <li data-d="2"><span>Mardi</span><span>Sur rendez-vous</span></li>
+          <li data-d="3"><span>Mercredi</span><span>Sur rendez-vous</span></li>
+          <li data-d="4"><span>Jeudi</span><span>Sur rendez-vous</span></li>
+          <li data-d="5"><span>Vendredi</span><span>Sur rendez-vous</span></li>
+          <li data-d="6"><span>Samedi</span><span>Sur demande</span></li>
+          <li data-d="0"><span>Dimanche</span><span>Sur demande</span></li>
+        </ul>
+        <p class="note">Horaires communiqués sur demande.</p>
+      </div>
+      <div class="glass reveal d1">
+        <h3>Zone d'intervention</h3>
+        <svg class="zone-map" viewBox="0 0 400 180" aria-hidden="true">
+          <defs><radialGradient id="zg"><stop offset="0" stop-color="#ff7a59" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a59" stop-opacity="0"/></radialGradient></defs>
+          <path d="M0 150c60-20 90 10 150-10s100-50 160-40 70 20 90 10" fill="none" stroke="#9fd8ff" stroke-opacity=".5" stroke-width="2"/>
+          <circle cx="150" cy="86" r="80" fill="url(#zg)"/>
+          <circle cx="150" cy="86" r="56" fill="none" stroke="#ffc29a" stroke-opacity=".5" stroke-dasharray="3 6"/>
+          <circle cx="150" cy="86" r="7" fill="#ff7a59"/>
+          <text x="164" y="80" font-family="Sora,sans-serif" font-size="12" font-weight="600" fill="#fbf8ff">Roche-la-Molière</text>
+          <circle cx="250" cy="96" r="5" fill="#fbf8ff"/>
+          <text x="262" y="100" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#d9d1ea">Saint-Étienne</text>
+          <circle cx="96" cy="130" r="4" fill="#fbf8ff" fill-opacity=".8"/>
+          <text x="40" y="160" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#d9d1ea">Vallée de l'Ondaine</text>
+          <text x="30" y="34" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#d9d1ea">Forez ↑</text>
+        </svg>
+        <p class="addr">Roche-la-Molière (42230)</p>
+        <p class="addr-sub">Roche-la-Molière, Saint-Étienne et environs : Saint-Genest-Lerpt, Firminy, Le Chambon-Feugerolles, Saint-Victor-sur-Loire…</p>
+        <a class="btn btn-glass" href="https://www.google.com/maps/search/?api=1&amp;query=Roche-la-Moli%C3%A8re%2042230" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>Itinéraire</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="sec" id="contact" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh c reveal"><span class="kicker">Devis</span><h2>Parlons de <em>votre projet</em></h2><p>PAC, clim, chauffage ou plomberie : quelques lignes suffisent pour démarrer.</p></div>
+    <div class="contact">
+      <div class="glass info reveal">
+        <h3>Synergie Plomberie Chauffage</h3>
+        <div class="line"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ffc29a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span><div><small>Téléphone</small><a href="tel:+33617755826">06 17 75 58 26</a></div></div>
+        <div class="line"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9fd8ff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg></span><div><small>Email</small><a href="mailto:synergie-plb-chauff@outlook.fr">synergie-plb-chauff@outlook.fr</a></div></div>
+        <div class="line"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ffc29a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 22s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small>Zone</small><span class="v">Roche-la-Molière, Saint-Étienne et environs</span></div></div>
+        <div class="line"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9fd8ff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Horaires</small><span class="v">Sur rendez-vous, communiqués sur demande</span></div></div>
+      </div>
+      <form class="glass reveal d1" id="form" novalidate>
+        <div class="fr">
+          <div class="fd"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" placeholder="Votre nom"></div>
+          <div class="fd"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="06 …"></div>
+        </div>
+        <div class="fd"><label for="mail">Email</label><input id="mail" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr"></div>
+        <div class="fd"><label for="msg">Message</label><textarea id="msg" name="message" placeholder="Ex. : projet de PAC air-eau pour une maison à Roche-la-Molière…"></textarea></div>
+        <button class="btn btn-hot" type="submit">Envoyer ma demande</button>
+        <div class="fmsg" id="fmsg" role="status" aria-live="polite">Maquette de démonstration – ce formulaire sera actif sur le site final.<br>En attendant : <a href="mailto:synergie-plb-chauff@outlook.fr">synergie-plb-chauff@outlook.fr</a></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="glass foot">
+      <div>
+        <p class="fl">Synergie</p>
+        <p>Plomberie et chauffage à Roche-la-Molière : pompe à chaleur, climatisation, chauffage central, plomberie et eau chaude.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p><a href="tel:+33617755826">06 17 75 58 26</a></p>
+        <p><a href="mailto:synergie-plb-chauff@outlook.fr" style="word-break:break-all">synergie-plb-chauff@outlook.fr</a></p>
+        <p>Roche-la-Molière (42230)<br>Saint-Étienne et environs</p>
+      </div>
+      <div>
+        <h4>Horaires</h4>
+        <p>Lundi – vendredi : sur rendez-vous</p>
+        <p>Horaires communiqués sur demande</p>
+      </div>
+      <div>
+        <h4>Liens</h4>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#realisations">Chantiers</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Demander un devis</a></li>
+          <li><a href="https://www.hellowatt.fr/chauffage/chauffagistes/loire/roche-la-moliere" target="_blank" rel="noopener">Fiche HelloWatt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy"><span>© Synergie Plomberie Chauffage · Roche-la-Molière</span><span>Mentions légales disponibles sur le site final</span></div>
+  </div>
+  <div class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</div>
+</footer>
+
+<a class="fab" href="tel:+33617755826" aria-label="Appeler Synergie Plomberie Chauffage au 06 17 75 58 26"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  function sc(){nav.classList.toggle('scrolled',scrollY>30)}addEventListener('scroll',sc,{passive:true});sc();
+  function setMenu(o){menu.classList.toggle('open',o);burger.setAttribute('aria-expanded',String(o));burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')}
+  burger.addEventListener('click',function(){setMenu(burger.getAttribute('aria-expanded')!=='true')});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+
+  document.querySelectorAll('.faq button').forEach(function(b){
+    b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));b.parentNode.classList.toggle('open',!o)});
+  });
+
+  var els=document.querySelectorAll('.reveal');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}
+  else{var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -30px 0px'});els.forEach(function(e){io.observe(e)})}
+
+  var t=document.querySelector('#days li[data-d="'+new Date().getDay()+'"]');if(t)t.classList.add('today');
+
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('fmsg').classList.add('show')});
+})();
+</script>
+</body>
+</html>
