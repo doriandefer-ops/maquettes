@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C.S.P.E. – Chauffage, sanitaire, plomberie, électricité à La Rochette (16)</title>
+<meta name="description" content="C.S.P.E. réunit chauffage, sanitaire, plomberie et électricité à La Rochette, Champniers et Saint-Yrieix-sur-Charente. Pompes à chaleur (RGE QualiPAC), chaudières, chauffe-eau, salles de bains. Devis sur demande.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--co:#1F3BFF;--or:#FF7A1A;--li:#C6F432;--la:#D7B8FF;--no:#0E0E0E;--bl:#FFFDF5;--b:4px solid var(--no);--nav:68px;--t:"Bowlby One",Impact,sans-serif}
+*{box-sizing:border-box;margin:0}
+html:focus-within{scroll-behavior:smooth}
+html{scroll-padding-top:calc(var(--nav) + 12px)}
+body{font:500 17px/1.55 "Space Grotesk",system-ui,sans-serif;color:var(--no);background:var(--bl);overflow-x:hidden}
+svg{display:block}
+a{color:inherit}
+ul,ol{list-style:none;padding:0}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--t);font-weight:400;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(34px,5.4vw,78px)}
+:focus-visible{outline:4px solid var(--no);outline-offset:3px;box-shadow:0 0 0 3px var(--bl)}
+.w{width:min(1320px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--li);padding:14px;z-index:99}
+.skip:focus{left:8px}
+.C{background:var(--or)}.S{background:var(--la)}.P{background:var(--co);color:#fff}.E{background:var(--li)}
+
+/* boutons */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 22px;border:var(--b);background:var(--li);color:var(--no);font-weight:700;text-decoration:none;box-shadow:6px 6px 0 var(--sh,var(--no));transition:transform .15s,box-shadow .15s}
+.bt:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--sh,var(--no))}
+.bt:active{transform:translate(6px,6px);box-shadow:none}
+.bt.o{background:var(--or)}.bt.b{background:var(--bl)}
+.bt svg{width:22px;height:22px;flex:none}
+
+/* navigation */
+.nav{position:fixed;inset:0 0 auto;height:var(--nav);background:var(--bl);border-bottom:var(--b);z-index:50;display:flex;align-items:stretch}
+.logo{display:flex;text-decoration:none;font:400 27px/1 var(--t)}
+.logo i{font-style:normal;width:52px;display:grid;place-items:center;border-right:var(--b);transition:padding .2s}
+.logo:hover i{padding-bottom:8px}
+.menu{margin-left:auto;display:flex}
+.menu a{display:flex;align-items:center;padding:0 19px;text-decoration:none;font-weight:700;font-size:16px;border-left:var(--b)}
+.menu a:hover{background:var(--la)}
+.menu a.tel{background:var(--no);color:var(--bl)}
+.menu a.tel:hover{background:var(--co)}
+.bg{display:none;margin-left:auto;width:68px;border:0;border-left:var(--b);background:var(--li);position:relative}
+.bg i{position:absolute;left:18px;right:18px;height:4px;background:var(--no);transition:.25s}
+.bg i:nth-child(1){top:21px}.bg i:nth-child(2){top:30px}.bg i:nth-child(3){top:39px}
+.bg[aria-expanded=true] i:nth-child(1){top:30px;transform:rotate(45deg)}
+.bg[aria-expanded=true] i:nth-child(2){opacity:0}
+.bg[aria-expanded=true] i:nth-child(3){top:30px;transform:rotate(-45deg)}
+
+/* en-tete : quatre colonnes */
+.hero{padding-top:var(--nav);min-height:100svh;display:flex;flex-direction:column}
+.cols{flex:1 1 0;display:flex;min-height:470px}
+.col{flex:1 1 0;min-width:0;container-type:inline-size;display:flex;flex-direction:column;border-right:var(--b);transition:flex-grow .5s cubic-bezier(.7,0,.2,1);overflow:hidden}
+.col:last-child{border-right:0}
+.col.on{flex-grow:1.5}
+.col-b{flex:1;min-height:0;display:flex;flex-direction:column;border:0;background:none;padding:26px 18px 14px;text-align:left;position:relative}
+.col-b:focus-visible{outline-offset:-10px;box-shadow:none}
+.col-b svg{flex:1 1 0;height:0;min-height:0;width:100%;overflow:visible}
+.mot{font:400 clamp(19px,10.2cqw,60px)/1.1 var(--t);margin-top:18px;display:block}
+.col-d{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.7,0,.2,1)}
+.col.on .col-d{grid-template-rows:1fr}
+.col-d>div{overflow:hidden;padding:0 18px;visibility:hidden;transition:visibility .5s}
+.col.on .col-d>div{visibility:visible}
+.col-d p{max-width:44ch}
+.col-d a{display:inline-flex;align-items:center;min-height:44px;margin:4px 0 14px;font-weight:700;text-underline-offset:5px;text-decoration-thickness:3px}
+.o1{fill:none;stroke:#0E0E0E;stroke-linecap:square;stroke-linejoin:round}
+.o2{fill:none;stroke:#FFFDF5;stroke-linecap:square;stroke-linejoin:round}
+.k{fill:none;stroke:#0E0E0E;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.flow{fill:none;stroke-width:9;stroke-linecap:round;stroke-dasharray:22 20}
+.fl{transform-origin:117px 195px}
+@media (prefers-reduced-motion:no-preference){
+.col.on .flow{animation:fl 1.1s linear infinite}
+.col.on .fl{animation:fla .9s ease-in-out infinite alternate}
+.col.on .bo{animation:bo 1.4s steps(1) infinite}
+.col.on .va{animation:ro 5s linear infinite}
+}
+.va{transform-origin:126px 126px}
+@keyframes fl{to{stroke-dashoffset:-42}}
+@keyframes fla{to{transform:scale(1.05,1.12) skewX(3deg)}}
+@keyframes bo{0%,72%{fill:#1F3BFF}76%{fill:#FFFDF5}82%{fill:#1F3BFF}88%{fill:#FF7A1A}}
+@keyframes ro{to{transform:rotate(360deg)}}
+@media (min-width:1600px){.col.on{flex-grow:1.2}}
+.strip{border-top:var(--b);background:var(--no);color:var(--bl);padding:26px max(20px,calc((100% - 1320px)/2));display:grid;grid-template-columns:1.35fr 1fr auto;gap:36px;align-items:center}
+h1{font-size:clamp(29px,3.2vw,48px)}
+h1 span{color:var(--li);display:block}
+.act{display:flex;flex-direction:column;gap:14px;--sh:var(--co)}
+
+/* faits */
+.faits{display:grid;grid-template-columns:1.5fr .8fr 1.1fr 1.6fr;border-bottom:var(--b);border-top:var(--b)}
+.faits li{padding:22px 24px;border-right:var(--b);display:flex;flex-direction:column;justify-content:center}
+.faits li:last-child{border:0}
+.faits b{font:400 clamp(24px,2.4vw,36px)/1.05 var(--t)}
+
+section{padding:clamp(72px,9vw,132px) 0}
+
+/* prestations */
+.tete{display:grid;grid-template-columns:1.5fr 1fr;gap:30px;align-items:end;margin-bottom:38px}
+.filtre{display:flex;flex-wrap:wrap;gap:0;margin-bottom:26px;border:var(--b);width:fit-content}
+.filtre button{min-height:56px;min-width:60px;padding:0 18px;border:0;border-right:var(--b);background:var(--bl);font:400 22px/1 var(--t)}
+.filtre button:last-child{border:0}
+.filtre button[aria-pressed=true]{background:var(--no);color:var(--li)}
+.filtre button:hover:not([aria-pressed=true]){background:var(--la)}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.pr{border:var(--b);padding:22px;display:flex;flex-direction:column;gap:10px;transition:opacity .25s,transform .2s,box-shadow .2s;position:relative;grid-column:span 3}
+.pr:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--no)}
+.pr svg{width:92px;height:92px;margin-bottom:auto}
+.pr h3{font-size:24px;padding-top:26px;overflow-wrap:break-word}
+.pr .lt{position:absolute;top:20px;right:20px;font:400 20px/1 var(--t);background:var(--no);color:var(--bl);padding:8px 9px 9px;letter-spacing:.12em;text-indent:.06em}
+.pr.g{grid-column:span 6}.pr.m{grid-column:span 4}
+.pr.g h3{font-size:clamp(28px,3vw,42px)}
+.pr.g svg{width:140px;height:140px}
+.pr.w0{background:#fff}
+.pr.non{opacity:.18;pointer-events:none}
+
+/* piece interactive */
+.piece{background:var(--la);border-block:var(--b)}
+.pg{display:grid;grid-template-columns:340px 1fr;gap:44px;align-items:center}
+.pg h2{font-size:clamp(34px,4vw,56px);margin-bottom:16px}
+.tog{margin-top:24px;display:grid;gap:10px}
+.tog button{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:0;border:var(--b);background:var(--bl);font-weight:700;text-align:left}
+.tog i{font:400 26px/50px var(--t);font-style:normal;width:54px;text-align:center;border-right:var(--b);align-self:stretch}
+.tog em{font-style:normal;margin-left:auto;margin-right:14px;width:46px;height:24px;border:3px solid var(--no);position:relative;background:var(--no)}
+.tog em::after{content:"";position:absolute;top:2px;bottom:2px;width:18px;right:2px;background:var(--li);transition:right .2s}
+.tog [aria-pressed=false] em{background:#fff}
+.tog [aria-pressed=false] em::after{right:20px;background:var(--no)}
+.tog button:hover{transform:translateX(5px)}
+.scene{border:var(--b);background:var(--bl);box-shadow:12px 12px 0 var(--no)}
+.scene svg{width:100%;height:auto}
+.ly *{transition:fill .25s,stroke .25s}
+.ly.off *{fill:#FFFDF5!important;stroke:#8d8b84!important;stroke-dasharray:5 7}
+.ly.off .nf{fill:none!important}.ly.off .hid{opacity:0}
+.nf{fill:none}
+
+/* additions */
+.add{padding-bottom:0}
+.add .w{margin-bottom:40px}
+.eq{border-top:var(--b);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 380px;align-items:stretch}
+.eq:last-child{border-bottom:var(--b)}
+.eq>*{padding:26px 28px}
+.eq .f{display:flex;align-items:center;gap:12px;font:400 clamp(26px,3vw,44px)/1 var(--t);padding-left:max(20px,calc((100vw - 1320px)/2));flex-wrap:wrap}
+.eq .f i{font-style:normal;width:1.75em;height:1.75em;display:grid;place-items:center;border:var(--b);transition:transform .25s}
+.eq:hover .f i:nth-of-type(odd){transform:rotate(-7deg)}
+.eq:hover .f i:nth-of-type(even){transform:rotate(7deg)}
+.eq .x{align-self:center}
+.eq .x h3{font-size:clamp(23px,2.1vw,30px);margin-bottom:8px}
+.eq .v{border-left:var(--b);padding:0;min-height:210px}
+.eq .v svg{width:100%;height:100%}
+
+/* atouts */
+.at{display:grid;grid-template-columns:.9fr 1.3fr;gap:clamp(30px,6vw,90px)}
+.at h2{position:sticky;top:110px;align-self:start}
+.at li{border-top:var(--b);padding:24px 0;display:grid;grid-template-columns:64px 1fr;gap:20px}
+.at li:last-child{border-bottom:var(--b)}
+.at li svg{width:56px;height:56px}
+.at h3{font-size:clamp(22px,2.2vw,31px);margin-bottom:6px}
+
+/* etapes */
+.et{background:var(--li);border-block:var(--b);overflow:hidden}
+.et ol{padding-left:4px;display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px}
+.et li{border:var(--b);background:var(--bl);padding:22px;margin-left:-4px;min-height:250px}
+.et li:nth-child(1){margin-top:132px}.et li:nth-child(2){margin-top:88px;margin-bottom:44px}.et li:nth-child(3){margin-top:44px;margin-bottom:88px}.et li:nth-child(4){margin-bottom:132px;background:var(--or)}
+.et b{font:400 64px/1 var(--t);display:block;margin-bottom:22px}
+.et h3{font-size:23px;margin-bottom:8px}
+
+/* a propos */
+.ap{background:var(--co);color:#fff}
+.ap .w{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.ap p{font-size:clamp(18px,1.6vw,22px);margin-top:18px;max-width:60ch}
+.ap svg{width:100%;height:auto}
+
+/* avis */
+.av .w{display:grid;grid-template-columns:auto 1fr;border:var(--b);padding:0}
+.no{background:var(--or);border-right:var(--b);padding:30px 44px;display:grid;place-items:center;text-align:center}
+.no b{font:400 clamp(80px,12vw,170px)/1 var(--t)}
+.no small{font:400 .42em/1 var(--t)}
+.av .r{padding:36px clamp(22px,4vw,60px);align-self:center}
+.av h2{font-size:clamp(28px,3.4vw,48px);margin-bottom:14px}
+.et5{display:flex;gap:6px}
+.et5 svg{width:30px;height:30px}
+.av .bt{margin-top:22px}
+
+/* FAQ */
+.fq{padding-top:0}
+.fq .w{max-width:1000px}
+.fq h2{margin-bottom:34px}
+.q{border:var(--b);margin-top:-4px;background:#fff}
+.q h3{font:inherit}
+.q button{width:100%;min-height:68px;padding:14px 20px;border:0;background:none;display:flex;justify-content:space-between;align-items:center;gap:18px;text-align:left;font-weight:700;font-size:19px;line-height:1.3}
+.q button:hover{background:var(--la)}
+.q button[aria-expanded=true]{background:var(--li);border-bottom:var(--b)}
+.q button i{flex:none;width:26px;height:26px;position:relative}
+.q button i::before,.q button i::after{content:"";position:absolute;background:var(--no);left:0;right:0;top:10px;height:6px;transition:transform .25s}
+.q button i::after{transform:rotate(90deg)}
+.q button[aria-expanded=true] i::after{transform:none}
+.q .rep{padding:18px 20px 22px;max-width:70ch}
+.q .rep[hidden]{display:block}.js .q .rep[hidden]{display:none}
+
+/* pratique */
+.pt{padding:0;border-block:var(--b);display:grid;grid-template-columns:1fr 1fr}
+.pt>div{padding:clamp(44px,6vw,84px) max(20px,calc((100vw - 1320px)/2))}
+.zo{background:var(--or);border-right:var(--b)}
+.pt>.zo{padding-right:40px}.pt>.ho{padding-left:40px}
+.pt h2{font-size:clamp(32px,3.6vw,52px);margin-bottom:24px}
+.zo ul{margin-bottom:28px}
+.zo li{background:var(--bl);border:var(--b);padding:12px 18px;width:fit-content;font:400 clamp(17px,1.9vw,27px)/1.2 var(--t);margin-top:-4px}
+.zo li:nth-child(2){margin-left:22px}.zo li:nth-child(3){margin-left:44px}.zo li:nth-child(4){background:var(--no);color:var(--bl);margin-left:66px}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:11px 14px;border-bottom:3px solid var(--no);font-weight:500}
+td{text-align:right}
+tr.auj{background:var(--no);color:var(--li)}
+tr.auj th::after{content:" (aujourd’hui)";font-size:.86em}
+tr.auj *{font-weight:700}
+.nt{margin-top:16px;font-size:16px}
+
+/* contact */
+.ct .w{display:grid;grid-template-columns:.9fr 1.2fr;gap:clamp(30px,5vw,80px)}
+.ct dl{margin-top:26px;border-top:var(--b)}
+.ct dl div{border-bottom:var(--b);padding:14px 0}
+.ct dt{font-size:15px}
+.ct dd{margin:0;font-weight:700;font-size:clamp(20px,2vw,27px)}
+.ct dd a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px;text-decoration-thickness:3px}
+form{background:var(--la);border:var(--b);box-shadow:12px 12px 0 var(--no);padding:clamp(20px,3vw,38px);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form .l{grid-column:1/-1}
+label,legend{font-weight:700;display:block;margin-bottom:6px;padding:0}
+input,select,textarea{width:100%;min-height:52px;padding:12px 14px;border:var(--b);border-radius:0;background:#fff;font:inherit;color:inherit}
+input:focus,select:focus,textarea:focus{outline:4px solid var(--co);outline-offset:0;box-shadow:none}
+fieldset{border:0;padding:0;margin:0}
+.ch{display:grid;grid-template-columns:repeat(4,1fr);border:var(--b)}
+.ch label{margin:0;position:relative;border-right:var(--b);background:#fff;min-height:64px;display:grid;place-items:center;cursor:pointer;font:400 28px/1 var(--t)}
+.ch label:last-child{border:0}
+.ch input{position:absolute;inset:0;opacity:0;min-height:0;height:100%;cursor:pointer}
+.ch label:has(:checked){background:var(--no);color:var(--li)}
+.ch label:has(:focus-visible){outline:4px solid var(--co)}
+.ok{grid-column:1/-1;background:var(--li);border:var(--b);padding:16px;font-weight:700}
+.ok[hidden]{display:none}
+
+/* pied */
+footer{background:var(--no);color:var(--bl)}
+.fo{display:flex}
+.fo a{flex:1;text-align:center;font:400 clamp(70px,17vw,250px)/1 var(--t);padding:.12em 0 .16em;color:var(--no);text-decoration:none;border-block:var(--b);border-right:var(--b);transition:flex-grow .35s}
+.fo a.P{color:#fff}
+.fo a:last-child{border-right:0}
+.fo a:hover{flex-grow:1.35}
+.fi{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;padding:48px 0}
+.fi b{display:block;margin-bottom:8px;color:var(--li)}
+.fi a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+
+.demo{border-top:2px solid #444;padding:16px 20px;text-align:center;font-size:15px;color:#d8d6cf}
+.fab{display:none}
+
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .55s,transform .55s}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:1180px){
+.menu a{padding:0 13px;font-size:15px}
+.strip{grid-template-columns:1fr auto}.strip p{grid-row:2;grid-column:1}.act{grid-row:1/3;grid-column:2}
+.pr{grid-column:span 6}.pr.m{grid-column:span 6}.pr.g{grid-column:span 12}
+.eq{grid-template-columns:1fr 1fr}.eq .f{grid-column:1/-1;padding-bottom:0}
+.pg{grid-template-columns:1fr}
+}
+@media (max-width:980px){
+.bg{display:block}
+.menu{position:fixed;inset:var(--nav) 0 auto;flex-direction:column;background:var(--bl);border-bottom:var(--b);visibility:hidden;transform:translateY(-120%);transition:transform .35s,visibility .35s;z-index:-1}
+.menu.op{visibility:visible;transform:none}
+.menu a{min-height:58px;padding:0 20px;font-size:21px;border:0;border-top:3px solid var(--no)}
+.tete,.at,.ap .w,.ct .w,.pt{grid-template-columns:1fr}
+.at h2{position:static}
+.et ol{grid-template-columns:1fr 1fr}
+.et li:nth-child(n){margin:0 0 -4px -4px;min-height:0}
+.pt>.zo,.pt>.ho{padding-inline:20px}
+.zo{border-right:0;border-bottom:var(--b)}
+.faits{grid-template-columns:1fr 1fr}
+.faits li:nth-child(2){border-right:0}.faits li:nth-child(-n+2){border-bottom:var(--b)}
+}
+@media (max-width:640px){
+body{font-size:16.5px}
+.hero{min-height:0}
+.cols{flex-direction:column;min-height:0;display:block;flex:none}
+.col{border-right:0;border-bottom:var(--b)}.col:last-child{border-bottom:0}
+.col-b{flex-direction:row;align-items:center;gap:16px;padding:8px 20px;width:100%;min-height:96px}
+.col-b svg{flex:none;width:70px;height:82px}
+.mot{font-size:27px;margin:0}
+.col-b::after{content:"+";font:400 32px/1 var(--t);margin-left:auto}
+.col.on .col-b::after{content:"–"}
+.col-d>div{padding:0 20px}
+.strip{grid-template-columns:1fr;gap:18px;padding-block:26px 32px}
+.strip p,.act{grid-area:auto}
+h1{font-size:33px}
+.act .bt{width:100%}
+.bento{gap:12px}
+.pr,.pr.m,.pr.g{grid-column:1/-1;padding:18px}
+.pr h3,.pr.g h3{font-size:25px;padding-top:6px}
+.pr svg,.pr.g svg{width:84px;height:84px}
+.filtre{width:100%}.filtre button{flex:1;padding:0 4px;min-width:0;font-size:19px}
+.eq{grid-template-columns:1fr}.eq>*{padding:22px 20px}.eq .f{padding-left:20px}.eq .x{padding-top:18px}
+.eq .v{border-left:0;border-top:var(--b);min-height:0}
+.scene{box-shadow:6px 6px 0 var(--no)}
+.et ol{grid-template-columns:1fr}
+.et li{display:grid;grid-template-columns:62px 1fr;column-gap:12px;padding:18px}
+.et b{font-size:46px;grid-row:1/3;margin:0}
+.av .w{grid-template-columns:1fr}.no{border-right:0;border-bottom:var(--b)}
+form{grid-template-columns:1fr;box-shadow:6px 6px 0 var(--no)}
+.zo li:nth-child(2){margin-left:10px}.zo li:nth-child(3){margin-left:20px}.zo li:nth-child(4){margin-left:30px}
+.fi{grid-template-columns:1fr;gap:24px}
+.demo{padding-bottom:88px}
+.fab{display:grid;place-items:center;position:fixed;right:16px;bottom:16px;width:60px;height:60px;background:var(--li);border:var(--b);box-shadow:4px 4px 0 var(--no);z-index:40}
+.fab svg{width:28px;height:28px}
+.js .fab{transition:transform .25s,visibility .25s;transform:translateY(100px);visibility:hidden}.js .fab.vu{transform:none;visibility:visible}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html:focus-within{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="tel" viewBox="0 0 24 24"><path d="M5 2h4l2 6-3 2c1 3 3 5 6 6l2-3 6 2v4c0 2-1 3-3 3C10 22 2 14 2 5c0-2 1-3 3-3z" fill="currentColor"/></symbol>
+<symbol id="et" viewBox="0 0 24 24"><path d="M12 1.5l3.2 6.9 7.5.9-5.5 5.2 1.4 7.5L12 18.3 5.4 22l1.4-7.5L1.3 9.300l7.500-.9z" fill="#0E0E0E"/></symbol>
+</svg>
+
+<header>
+<nav class="nav" aria-label="Navigation principale">
+<a class="logo" href="#haut" aria-label="C.S.P.E., retour en haut"><i class="C">C</i><i class="S">S</i><i class="P">P</i><i class="E">E</i></a>
+<button class="bg" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+<div class="menu" id="menu">
+<a href="#prestations">Prestations</a><a href="#piece">Une pièce, 4 métiers</a><a href="#etapes">Déroulement</a><a href="#apropos">À propos</a><a href="#contact">Contact</a><a class="tel" href="tel:+33545698454">05 45 69 84 54</a>
+</div>
+</nav>
+</header>
+
+<main id="contenu">
+<div class="hero" id="haut">
+<div class="cols">
+ <div class="col C on">
+  <button class="col-b" aria-expanded="true" aria-controls="dC">
+  <svg viewBox="2 0 226 304" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path class="o1" stroke-width="76" d="M182 70.500A75 75 0 0 0 42 108V192A75 75 0 0 0 182 229.500"/><path class="o2" stroke-width="60" d="M182 70.500A75 75 0 0 0 42 108V192A75 75 0 0 0 182 229.500"/><g class="fl"><path d="M118 92c6 26 34 38 34 70 0 22-15 36-33 36s-33-14-33-35c0-15 8-22 12-34 6 5 9 9 11 15 8-12 12-30 9-52z" fill="#1F3BFF" stroke="#0E0E0E" stroke-width="6" stroke-linejoin="round"/><path d="M120 146c3 11 13 16 13 29 0 9-6 15-14 15s-14-6-14-14c0-12 12-16 15-30z" fill="#C6F432"/></g></svg>
+  <span class="mot">Chauffage</span></button>
+  <div class="col-d" id="dC"><div><p>Pompe à chaleur, climatisation, chaudière gaz ou fioul&nbsp;: on installe, on remplace, on conseille.</p><a href="#prestations" data-go="C">Voir les prestations chauffage</a></div></div>
+ </div>
+ <div class="col S">
+  <button class="col-b" aria-expanded="false" aria-controls="dS">
+  <svg viewBox="10 -4 220 326" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path class="o1" stroke-width="72" d="M182 62H96a44 44 0 0 0 0 88h48a44 44 0 0 1 0 88H52"/><path class="o2" stroke-width="56" d="M182 62H96a44 44 0 0 0 0 88h48a44 44 0 0 1 0 88H52"/><path class="flow" stroke="#1F3BFF" d="M184 62H96a44 44 0 0 0 0 88h48a44 44 0 0 1 0 88H52"/><path d="M116 26V4M88 4h56" class="k" style="stroke-width:13"/><path d="M44 284c7 10 11 16 11 22a11 11 0 0 1-22 0c0-6 4-12 11-22z" fill="#1F3BFF" stroke="#0E0E0E" stroke-width="5"/></svg>
+  <span class="mot">Sanitaire</span></button>
+  <div class="col-d" id="dS"><div><p>Salle de bains à refaire, douche, vasque, robinetterie&nbsp;: on équipe les pièces d’eau.</p><a href="#prestations" data-go="S">Voir les prestations sanitaires</a></div></div>
+ </div>
+ <div class="col P">
+  <button class="col-b" aria-expanded="false" aria-controls="dP">
+  <svg viewBox="8 8 224 292" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path class="o1" stroke-width="72" d="M58 246V58h66a68 68 0 0 1 0 136H58"/><path class="o2" stroke-width="56" d="M58 246V58h66a68 68 0 0 1 0 136H58"/><path class="flow" stroke="#FF7A1A" d="M58 248V58h66a68 68 0 0 1 0 136H66"/><rect x="14" y="270" width="88" height="24" fill="#D7B8FF" stroke="#0E0E0E" stroke-width="8"/><g class="va"><circle cx="126" cy="126" r="22" fill="#C6F432" stroke="#0E0E0E" stroke-width="6"/><path class="k" style="stroke-width:5" d="M126 106v40M106 126h40"/></g></svg>
+  <span class="mot">Plomberie</span></button>
+  <div class="col-d" id="dP"><div><p>Arrivées d’eau, évacuations, raccordements, chauffe-eau&nbsp;: tout ce qui circule derrière le mur.</p><a href="#prestations" data-go="P">Voir les prestations plomberie</a></div></div>
+ </div>
+ <div class="col E">
+  <button class="col-b" aria-expanded="false" aria-controls="dE">
+  <svg viewBox="20 10 222 284" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path d="M196 46h40v12h-40zM196 242h40v12h-40z" fill="#FF7A1A" stroke="#0E0E0E" stroke-width="7"/><path class="o1" stroke-width="72" d="M174 54H62v192h112M62 150h92"/><path class="o2" stroke-width="56" d="M174 54H62v192h112M62 150h92"/><path class="bo" d="M78 78L34 160h30l-12 62 50-86H70z" fill="#1F3BFF" stroke="#0E0E0E" stroke-width="6" stroke-linejoin="round"/></svg>
+  <span class="mot">Électricité</span></button>
+  <div class="col-d" id="dE"><div><p>Alimentation des équipements, éclairage, prises&nbsp;: le courant suit le reste du projet.</p><a href="#prestations" data-go="E">Voir les prestations électricité</a></div></div>
+ </div>
+</div>
+<div class="strip">
+<h1><span>C.S.P.E.</span> Quatre lettres,<br>quatre métiers.</h1>
+<p>À La Rochette et autour, une seule entreprise pour la chaleur, l’eau et le courant de votre maison.</p>
+<div class="act"><a class="bt" href="tel:+33545698454"><svg aria-hidden="true"><use href="#tel"/></svg>Appeler</a><a class="bt o" href="#contact">Demander un devis</a></div>
+</div>
+</div>
+
+<ul class="faits">
+<li class="S"><b>RGE QualiPAC</b>Qualification pompe à chaleur</li>
+<li><b>2013</b>Année de création</li>
+<li class="C"><b>5/5</b>1 avis PagesJaunes</li>
+<li><b>Tout près de vous</b>La Rochette, Champniers, Saint-Yrieix-sur-Charente</li>
+</ul>
+
+<section id="prestations">
+<div class="w">
+<div class="tete rv"><h2>Choisissez une lettre, on s’occupe du reste.</h2><p>Certains travaux tiennent en une lettre, d’autres en demandent deux. Filtrez par métier pour voir ce qui vous concerne. Tout est chiffré sur devis.</p></div>
+<div class="filtre" role="group" aria-label="Filtrer les prestations par métier"><button aria-pressed="true" data-f="*">Tout</button><button aria-pressed="false" data-f="C" aria-label="Chauffage">C</button><button aria-pressed="false" data-f="S" aria-label="Sanitaire">S</button><button aria-pressed="false" data-f="P" aria-label="Plomberie">P</button><button aria-pressed="false" data-f="E" aria-label="Électricité">E</button></div>
+<div class="bento">
+<article class="pr g C" data-l="CE"><span class="lt">CE</span><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="5" y="20" width="86" height="58" fill="#FFFDF5" stroke="#0E0E0E" stroke-width="4"/><circle cx="36" cy="49" r="21" fill="#C6F432" stroke="#0E0E0E" stroke-width="4"/><path class="k" style="stroke-width:4" d="M36 49c-2-9 4-14 10-14-1 8-4 12-10 14zm0 0c9-2 14 4 14 10-8-1-12-4-14-10zm0 0c2 9-4 14-10 14 1-8 4-12 10-14zm0 0c-9 2-14-4-14-10 8 1 12 4 14 10zM68 34h14M68 44h14M68 54h14M16 78v8M80 78v8"/></svg><h3>Pompes à chaleur</h3><p>Installation ou remplacement par une entreprise qualifiée RGE QualiPAC. On étudie d’abord votre maison et vos émetteurs, ensuite seulement la machine.</p></article>
+<article class="pr w0" data-l="CE"><span class="lt">CE</span><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="5" y="18" width="86" height="34" fill="#D7B8FF" stroke="#0E0E0E" stroke-width="4"/><path class="k" style="stroke-width:4" d="M14 42h68M74 28h6M22 62c0 8-6 8-6 16M48 62c0 8-6 8-6 16M74 62c0 8-6 8-6 16"/></svg><h3>Climati&shy;sation</h3><p>Pour rafraîchir une pièce ou plusieurs, avec un emplacement choisi avec vous.</p></article>
+<article class="pr w0" data-l="C"><span class="lt">C</span><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="20" y="6" width="56" height="72" fill="#FF7A1A" stroke="#0E0E0E" stroke-width="4"/><rect x="30" y="16" width="36" height="12" fill="#FFFDF5" stroke="#0E0E0E" stroke-width="4"/><path d="M48 38c2 9 11 12 11 22a11 11 0 0 1-22 0c0-8 9-12 11-22z" fill="#C6F432" stroke="#0E0E0E" stroke-width="4" stroke-linejoin="round"/><path class="k" style="stroke-width:4" d="M32 78v12M48 78v12M64 78v12"/></svg><h3>Chaudières gaz ou fioul</h3><p>Remplacement d’un appareil ancien et mise en place d’un modèle adapté.</p></article>
+<article class="pr m E" data-l="CP"><span class="lt">CP</span><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="26" y="30" width="44" height="56" rx="6" fill="#FFFDF5" stroke="#0E0E0E" stroke-width="4"/><rect x="26" y="8" width="44" height="22" fill="#1F3BFF" stroke="#0E0E0E" stroke-width="4"/><path class="k" style="stroke:#FFFDF5;stroke-width:4" d="M36 19h24"/><path class="k" style="stroke-width:4" d="M10 42h16M10 74h16M34 86v6M62 86v6"/><path d="M48 44c5 8 9 12 9 18a9 9 0 0 1-18 0c0-6 4-10 9-18z" fill="#FF7A1A" stroke="#0E0E0E" stroke-width="4"/></svg><h3>Chauffe-eau thermo&shy;dynamique</h3><p>Il puise une partie de sa chaleur dans l’air pour préparer l’eau chaude. Pose et raccordement.</p></article>
+<article class="pr m S" data-l="SP"><span class="lt">SP</span><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M8 50h80v12a20 20 0 0 1-20 20H28A20 20 0 0 1 8 62z" fill="#FFFDF5" stroke="#0E0E0E" stroke-width="4"/><path class="k" style="stroke-width:4" d="M24 82v8M72 82v8M20 50V20a10 10 0 0 1 20 0M32 22h16"/><circle cx="62" cy="38" r="6" fill="#C6F432" stroke="#0E0E0E" stroke-width="3"/><circle cx="76" cy="28" r="9" fill="#FF7A1A" stroke="#0E0E0E" stroke-width="3"/></svg><h3>Salles de bains</h3><p>Création ou rénovation&nbsp;: douche, baignoire, meuble vasque, réseaux compris.</p></article>
+<article class="pr m w0" data-l="S"><span class="lt">S</span><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M14 44h34V30h14v14a24 24 0 0 1 24 24H70a8 8 0 0 0-8-8H14z" fill="#D7B8FF" stroke="#0E0E0E" stroke-width="4" stroke-linejoin="round"/><path class="k" style="stroke-width:4" d="M55 30V18M40 16h30M12 36v32"/><path d="M78 76c4 6 6 8 6 12a6 6 0 0 1-12 0c0-4 2-6 6-12z" fill="#1F3BFF" stroke="#0E0E0E" stroke-width="3"/></svg><h3>Équipement sanitaire</h3><p>WC, lavabo, évier, robinetterie&nbsp;: pose et remplacement d’appareils.</p></article>
+<article class="pr g P" data-l="P"><span class="lt">P</span><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M6 24h40a14 14 0 0 1 14 14v20h30v18H56a14 14 0 0 1-14-14V42H6z" fill="#FF7A1A" stroke="#0E0E0E" stroke-width="4" stroke-linejoin="round"/><rect x="4" y="18" width="14" height="30" fill="#C6F432" stroke="#0E0E0E" stroke-width="4"/><rect x="78" y="52" width="14" height="30" fill="#C6F432" stroke="#0E0E0E" stroke-width="4"/></svg><h3>Plomberie</h3><p>Alimentation, évacuation, raccordement d’appareils. Une canalisation à reprendre ou un réseau à créer, on en parle sur place.</p></article>
+<article class="pr g w0" data-l="E"><span class="lt">E</span><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="8" y="14" width="80" height="68" fill="#C6F432" stroke="#0E0E0E" stroke-width="4"/><circle cx="48" cy="48" r="24" fill="#FFFDF5" stroke="#0E0E0E" stroke-width="4"/><circle cx="39" cy="50" r="4"/><circle cx="57" cy="50" r="4"/><path class="k" style="stroke-width:5" d="M48 32v6"/></svg><h3>Électricité</h3><p>Alimentation d’une pompe à chaleur, éclairage d’une salle de bains, prises et circuits&nbsp;: le lot électrique avance avec le reste.</p></article>
+</div>
+</div>
+</section>
+
+<section class="piece" id="piece">
+<div class="w pg">
+<div class="rv"><h2>Une pièce, quatre métiers.</h2><p>Une salle de bains paraît simple. Éteignez une lettre pour voir ce qui manque.</p>
+<div class="tog" role="group" aria-label="Afficher ou masquer un métier">
+<button aria-pressed="true" data-y="C"><i class="C">C</i>Le sèche-serviettes<em></em></button>
+<button aria-pressed="true" data-y="S"><i class="S">S</i>La douche, la vasque<em></em></button>
+<button aria-pressed="true" data-y="P"><i class="P">P</i>Les réseaux d’eau<em></em></button>
+<button aria-pressed="true" data-y="E"><i class="E">E</i>La lumière, la prise<em></em></button>
+</div></div>
+<div class="scene"><svg viewBox="0 0 800 540" role="img" aria-label="Coupe d’une salle de bains montrant douche, vasque, sèche-serviettes, canalisations et éclairage">
+<path d="M0 0h800v432H0z" fill="#FFFDF5"/><g stroke="#e4e0d2" stroke-width="2"><path d="M0 252h244M0 192h244M0 132h244M0 72h244M0 312h244M0 372h244M60 12v396M120 12v396M180 12v396"/></g>
+<path d="M0 432h800v108H0z" fill="#0E0E0E"/><path d="M0 446h800v94H0z" fill="#e9e5d8"/><path d="M0 540l40-94M80 540l40-94M160 540l40-94M240 540l40-94M320 540l40-94M400 540l40-94M480 540l40-94M560 540l40-94M640 540l40-94M720 540l40-94" stroke="#cfcab9" stroke-width="3"/>
+<g class="ly" data-k="P"><path class="nf" d="M16 476h690V356M80 476V250M425 476V380" stroke="#0E0E0E" stroke-width="16"/><path class="nf" d="M16 476h690V356M80 476V250M425 476V380" stroke="#1F3BFF" stroke-width="8"/><path class="nf" d="M16 508h600V356M104 508V262H80" stroke="#0E0E0E" stroke-width="16"/><path class="nf" d="M16 508h600V356M104 508V262H86" stroke="#FF7A1A" stroke-width="8"/></g>
+<g class="ly" data-k="S" stroke="#0E0E0E" stroke-width="5"><path d="M30 404h216v28H30z" fill="#D7B8FF"/><path d="M236 84h10v320h-10z" fill="#cfe0ff"/><path class="nf" d="M80 240V112a16 16 0 0 1 16-16h48v16" stroke-width="9"/><path d="M106 112h76v14h-76z" fill="#D7B8FF"/><path d="M58 238h68v26H58z" fill="#D7B8FF"/><path class="nf hid" d="M136 138v252M154 138v244M172 138v252" stroke="#1F3BFF" stroke-dasharray="26 16"/><path d="M328 306h194v92H328z" fill="#D7B8FF"/><path class="nf" d="M425 306v92M410 340v18M440 340v18"/><path d="M314 280h222v28H314z" fill="#fff"/><path class="nf" d="M425 280v-34h-30v12" stroke-width="9"/></g>
+<g class="ly" data-k="C" stroke="#0E0E0E" stroke-width="5"><path d="M604 128h18v232h-18zM700 128h18v232h-18z" fill="#FF7A1A"/><path d="M622 142h78v14h-78zM622 168h78v14h-78zM622 224h78v14h-78zM622 250h78v14h-78zM622 306h78v14h-78zM622 332h78v14h-78z" fill="#FF7A1A"/><path d="M634 216h54v76h-54z" fill="#FFFDF5"/><path class="nf" d="M634 276h54"/></g>
+<g class="ly" data-k="E" stroke="#0E0E0E" stroke-width="5"><path class="nf" d="M425 76V34h302M555 330V34" stroke-width="4"/><path d="M727 14h56v62h-56z" fill="#C6F432"/><path class="nf" d="M740 32v24M755 32v24M770 32v24"/><path d="M350 112h150v114H350z" fill="#dff27f"/><path class="nf hid" d="M368 150l26-26M368 180l56-56"/><path d="M366 76h118v18H366z" fill="#C6F432"/><path class="nf hid" d="M340 84h-22M510 84h22M352 62l-14-12M498 62l14-12"/><path d="M540 322h30v30h-30z" fill="#C6F432"/><path class="nf" d="M550 334v6M560 334v6"/></g>
+</svg></div>
+</div>
+</section>
+
+<section class="add" id="exemples">
+<div class="w rv"><h2>L’addition des métiers.</h2><p style="max-width:58ch;margin-top:16px">Quatre exemples de projets, dessinés pour illustrer ce qu’un seul interlocuteur peut regrouper.</p></div>
+<div class="eq"><div class="f"><i class="C">C</i>+<i class="E">E</i></div><div class="x"><h3>Une pompe à chaleur</h3><p>Le chauffage choisit la machine, l’électricité l’alimente.</p></div><div class="v C"><svg viewBox="0 0 380 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-60 178h500v60H-60z" fill="#0E0E0E"/><path d="M30 178V88l80-58 80 58v90z" fill="#FFFDF5" stroke="#0E0E0E" stroke-width="5" stroke-linejoin="round"/><path d="M88 178v-54h44v54z" fill="#1F3BFF" stroke="#0E0E0E" stroke-width="5"/><path d="M230 104h116v68H230z" fill="#C6F432" stroke="#0E0E0E" stroke-width="5"/><circle cx="270" cy="138" r="25" fill="#FFFDF5" stroke="#0E0E0E" stroke-width="5"/><path class="k" style="stroke-width:5" d="M270 122v32M254 138h32M310 122h22M310 136h22M310 150h22M190 152h40"/></svg></div></div>
+<div class="eq"><div class="f"><i class="C">C</i>+<i class="P">P</i></div><div class="x"><h3>L’eau chaude renouvelée</h3><p>Un chauffe-eau thermodynamique à la place de l’ancien ballon.</p></div><div class="v E"><svg viewBox="0 0 380 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-60 186h500v40H-60z" fill="#0E0E0E"/><path class="k" style="stroke-width:16" d="M-60 84H130M-60 150H130"/><path class="k" style="stroke:#1F3BFF;stroke-width:7" d="M-60 150H130"/><path class="k" style="stroke:#FF7A1A;stroke-width:7" d="M-60 84H130"/><path d="M130 58h92v128h-92z" fill="#FFFDF5" stroke="#0E0E0E" stroke-width="5"/><path d="M130 18h92v40h-92z" fill="#D7B8FF" stroke="#0E0E0E" stroke-width="5"/><path class="k" style="stroke-width:5" d="M146 32h60M146 44h60"/><path d="M176 88c12 18 20 26 20 40a20 20 0 0 1-40 0c0-14 8-22 20-40z" fill="#FF7A1A" stroke="#0E0E0E" stroke-width="5"/><path class="k" style="stroke-width:5" d="M252 38c14-12 28 12 42 0s28 12 42 0M252 62c14-12 28 12 42 0s28 12 42 0"/></svg></div></div>
+<div class="eq"><div class="f"><i class="S">S</i>+<i class="P">P</i>+<i class="E">E</i></div><div class="x"><h3>Une salle de bains refaite</h3><p>Appareils, canalisations et éclairage pensés ensemble.</p></div><div class="v S"><svg viewBox="0 0 380 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-60 180h500v50H-60z" fill="#0E0E0E"/><path d="M36 112h180v24a34 34 0 0 1-34 34H70a34 34 0 0 1-34-34z" fill="#FFFDF5" stroke="#0E0E0E" stroke-width="5"/><path class="k" style="stroke-width:6" d="M64 170v10M188 170v10M58 112V56a14 14 0 0 1 28 0"/><circle cx="130" cy="96" r="13" fill="#C6F432" stroke="#0E0E0E" stroke-width="4"/><circle cx="158" cy="82" r="18" fill="#FF7A1A" stroke="#0E0E0E" stroke-width="4"/><path d="M258 116h88v64h-88z" fill="#1F3BFF" stroke="#0E0E0E" stroke-width="5"/><path d="M250 100h104v16H250z" fill="#FFFDF5" stroke="#0E0E0E" stroke-width="5"/><circle cx="302" cy="54" r="32" fill="#C6F432" stroke="#0E0E0E" stroke-width="5"/><path class="k" style="stroke-width:4" d="M286 58l18-18"/></svg></div></div>
+<div class="eq"><div class="f"><i class="C">C</i>+<i class="S">S</i>+<i class="P">P</i>+<i class="E">E</i></div><div class="x"><h3>Une maison à rénover</h3><p>Chaleur, eau et courant coordonnés dans le même projet.</p></div><div class="v P"><svg viewBox="0 0 380 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-60 186h500v40H-60z" fill="#0E0E0E"/><path d="M60 84L190 14l130 70z" fill="#FFFDF5" stroke="#0E0E0E" stroke-width="5" stroke-linejoin="round"/><g stroke="#0E0E0E" stroke-width="5"><path d="M80 84h110v51H80z" fill="#FF7A1A"/><path d="M190 84h110v51H190z" fill="#D7B8FF"/><path d="M80 135h110v51H80z" fill="#FFFDF5"/><path d="M190 135h110v51H190z" fill="#C6F432"/></g><path class="k" style="stroke-width:5" d="M112 98v24M126 98v24M140 98v24M154 98v24M106 98h54M106 122h54M224 122v-18a8 8 0 0 1 16 0M218 122h54M98 160h40v26M250 142l-14 20h18l-10 18"/></svg></div></div>
+</section>
+
+<section id="atouts"><div class="w at">
+<h2 class="rv">Pourquoi quatre lettres valent mieux qu’une.</h2>
+<ul>
+<li class="rv"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M4 6h48v32H28L14 50V38H4z" fill="#FF7A1A" stroke="#0E0E0E" stroke-width="4" stroke-linejoin="round"/></svg><div><h3>Un seul interlocuteur</h3><p>Vous expliquez votre projet une fois, pas une fois par corps de métier.</p></div></li>
+<li class="rv"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 3l22 8v16c0 14-10 22-22 26C16 49 6 41 6 27V11z" fill="#C6F432" stroke="#0E0E0E" stroke-width="4"/><path class="k" style="stroke-width:5" d="M18 27l8 8 13-15"/></svg><div><h3>Qualification RGE QualiPAC</h3><p>Une qualification reconnue pour l’installation de pompes à chaleur.</p></div></li>
+<li class="rv"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 53C16 38 10 30 10 21a18 18 0 0 1 36 0c0 9-6 17-18 32z" fill="#1F3BFF" stroke="#0E0E0E" stroke-width="4"/><circle cx="28" cy="21" r="7" fill="#FFFDF5" stroke="#0E0E0E" stroke-width="4"/></svg><div><h3>Une entreprise du coin</h3><p>Installée à La Rochette, elle travaille dans les communes voisines.</p></div></li>
+<li class="rv"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M10 4h28l10 10v38H10z" fill="#D7B8FF" stroke="#0E0E0E" stroke-width="4" stroke-linejoin="round"/><path class="k" style="stroke-width:4" d="M19 24h20M19 33h20M19 42h12"/></svg><div><h3>Un devis pour décider</h3><p>Les travaux sont décrits et chiffrés avant que vous vous engagiez.</p></div></li>
+</ul></div></section>
+
+<section class="et" id="etapes"><div class="w">
+<h2 class="rv">On monte ça ensemble.</h2>
+<ol>
+<li class="rv"><b>1</b><h3>Vous appelez</h3><p>Ou vous écrivez. Quelques mots suffisent sur le logement et le besoin.</p></li>
+<li class="rv"><b>2</b><h3>On regarde</h3><p>L’installation existante, les accès, les contraintes de la maison.</p></li>
+<li class="rv"><b>3</b><h3>On chiffre</h3><p>Un devis détaille les travaux. Vous posez vos questions, vous décidez.</p></li>
+<li class="rv"><b>4</b><h3>On installe</h3><p>Puis on vous explique comment utiliser et régler votre équipement.</p></li>
+</ol></div></section>
+
+<section class="ap" id="apropos"><div class="w">
+<div class="rv"><h2>Un nom qui dit exactement ce qu’on fait.</h2>
+<p>Chauffage, Sanitaire, Plomberie, Électricité&nbsp;: C.S.P.E. a été créée en 2013 et porte ses quatre métiers dans son nom.</p>
+<p>Depuis La Rochette, l’entreprise intervient à Champniers, à Saint-Yrieix-sur-Charente et dans les environs, pour des pompes à chaleur, des chaudières, des chauffe-eau ou des salles de bains.</p>
+<p>Elle est qualifiée RGE QualiPAC pour les pompes à chaleur. Le reste se discute simplement, chez vous, devant l’installation.</p></div>
+<svg class="rv" viewBox="0 0 440 440" aria-hidden="true"><g stroke="#0E0E0E" stroke-width="7" stroke-linejoin="round"><path d="M40 210h150v190H40z" fill="#C6F432"/><path d="M190 270h210v130H190z" fill="#FFFDF5"/><path d="M28 210l87-80 87 80z" fill="#FF7A1A"/><path d="M190 270v-36h210v36z" fill="#D7B8FF"/><path d="M84 320h62v80H84z" fill="#1F3BFF"/><path d="M92 238h46v44H92z" fill="#FFFDF5"/><path d="M222 300h50v44h-50zM310 300h50v44h-50z" fill="#FF7A1A"/><circle cx="330" cy="92" r="46" fill="#FF7A1A"/></g><path d="M330 22v-14M330 176v-14M400 92h14M246 92h14M380 42l10-10M270 152l10-10M380 142l10 10M270 32l10 10" stroke="#FFFDF5" stroke-width="7" stroke-linecap="square"/><path d="M10 400h420" stroke="#0E0E0E" stroke-width="9"/></svg>
+</div></section>
+
+<section class="av" id="avis"><div class="w rv">
+<div class="no"><b>5<small>/5</small></b></div>
+<div class="r"><h2>Un avis, la note maximale.</h2><div class="et5" role="img" aria-label="5 étoiles sur 5"><svg><use href="#et"/></svg><svg><use href="#et"/></svg><svg><use href="#et"/></svg><svg><use href="#et"/></svg><svg><use href="#et"/></svg></div>
+<p style="margin-top:12px">1 avis sur PagesJaunes, déposé en 2017. Vous avez fait appel à C.S.P.E.&nbsp;? Votre retour aidera les prochains.</p><a class="bt S" href="https://www.pagesjaunes.fr/pros/51391117" target="_blank" rel="noopener">Voir sur PagesJaunes</a></div>
+</div></section>
+
+<section class="fq" id="faq"><div class="w">
+<h2 class="rv">Vos questions, sans jargon.</h2>
+<div class="q"><h3><button aria-expanded="true" aria-controls="r1">Peut-on vous confier plusieurs lots en même temps&nbsp;?<i></i></button></h3><div class="rep" id="r1">Oui, c’est tout l’intérêt des quatre lettres. Une salle de bains ou une pompe à chaleur fait souvent appel à plusieurs métiers&nbsp;: décrivez l’ensemble dès le premier échange.</div></div>
+<div class="q"><h3><button aria-expanded="false" aria-controls="r2">Ma maison est-elle adaptée à une pompe à chaleur&nbsp;?<i></i></button></h3><div class="rep" id="r2" hidden>Cela dépend de l’isolation, de la surface, des radiateurs ou planchers existants et de la place disponible à l’extérieur. Une visite permet d’en juger avant de vous proposer une solution.</div></div>
+<div class="q"><h3><button aria-expanded="false" aria-controls="r3">Existe-t-il des aides financières&nbsp;?<i></i></button></h3><div class="rep" id="r3" hidden>Des dispositifs peuvent exister selon votre situation, votre logement et l’équipement choisi. Leurs conditions évoluent&nbsp;: vérifiez votre cas auprès des organismes officiels avant de signer.</div></div>
+<div class="q"><h3><button aria-expanded="false" aria-controls="r4">Combien coûtent les travaux&nbsp;?<i></i></button></h3><div class="rep" id="r4" hidden>Chaque logement est différent, le prix est donc établi sur devis, après avoir pris connaissance de l’installation et de vos attentes.</div></div>
+<div class="q"><h3><button aria-expanded="false" aria-controls="r5">Remplacez-vous une chaudière au gaz ou au fioul&nbsp;?<i></i></button></h3><div class="rep" id="r5" hidden>Oui. Selon l’installation et la réglementation en vigueur, on étudie avec vous un nouvel appareil ou un passage à la pompe à chaleur.</div></div>
+<div class="q"><h3><button aria-expanded="false" aria-controls="r6">Dans quelles communes intervenez-vous&nbsp;?<i></i></button></h3><div class="rep" id="r6" hidden>À La Rochette, Champniers, Saint-Yrieix-sur-Charente et dans les environs. Si vous êtes un peu plus loin, appelez pour en parler.</div></div>
+</div></section>
+
+<section class="pt" id="zone">
+<div class="zo"><h2>On vient jusqu’à vous</h2><ul><li>La Rochette (16110)</li><li>Champniers</li><li>Saint-Yrieix-sur-Charente</li><li>et les environs</li></ul><a class="bt b" href="https://www.google.com/maps/dir/?api=1&amp;destination=La%20Rochette%2016110" target="_blank" rel="noopener">Itinéraire</a></div>
+<div class="ho"><h2>Horaires</h2><table><tbody id="hor"><tr><th scope="row">Lundi</th><td>Sur rendez-vous</td></tr><tr><th scope="row">Mardi</th><td>Sur rendez-vous</td></tr><tr><th scope="row">Mercredi</th><td>Sur rendez-vous</td></tr><tr><th scope="row">Jeudi</th><td>Sur rendez-vous</td></tr><tr><th scope="row">Vendredi</th><td>Sur rendez-vous</td></tr><tr><th scope="row">Samedi</th><td>Sur rendez-vous</td></tr><tr><th scope="row">Dimanche</th><td>Sur rendez-vous</td></tr></tbody></table><p class="nt">Horaires à confirmer avec l’entreprise.</p></div>
+</section>
+
+<section class="ct" id="contact"><div class="w">
+<div class="rv"><h2>Dites-nous ce qu’il vous faut.</h2><dl><div><dt>Téléphone</dt><dd><a href="tel:+33545698454">05 45 69 84 54</a></dd></div><div><dt>E-mail</dt><dd><a href="mailto:cspe.da16@gmail.com">cspe.da16@gmail.com</a></dd></div><div><dt>Tarifs</dt><dd>Sur devis</dd></div></dl></div>
+<form class="rv">
+<fieldset class="l"><legend>Votre besoin, en une ou plusieurs lettres</legend><div class="ch"><label><input type="checkbox" name="m" value="C" aria-label="Chauffage">C</label><label><input type="checkbox" name="m" value="S" aria-label="Sanitaire">S</label><label><input type="checkbox" name="m" value="P" aria-label="Plomberie">P</label><label><input type="checkbox" name="m" value="E" aria-label="Électricité">E</label></div></fieldset>
+<div><label for="n">Nom</label><input id="n" name="nom" autocomplete="name" required></div>
+<div><label for="t">Téléphone</label><input id="t" name="tel" type="tel" autocomplete="tel" required></div>
+<div class="l"><label for="v">Commune</label><input id="v" name="ville" autocomplete="address-level2"></div>
+<div class="l"><label for="g">Votre projet</label><textarea id="g" name="msg" rows="5" required></textarea></div>
+<button class="bt o l" type="submit">Envoyer la demande</button>
+<p class="ok" role="status" hidden>Maquette de démonstration&nbsp;: votre message n’a pas été envoyé. Pour joindre C.S.P.E., appelez le 05 45 69 84 54.</p>
+</form>
+</div></section>
+</main>
+
+<footer>
+<div class="fo"><a class="C" href="#prestations" data-go="C" aria-label="Chauffage">C</a><a class="S" href="#prestations" data-go="S" aria-label="Sanitaire">S</a><a class="P" href="#prestations" data-go="P" aria-label="Plomberie">P</a><a class="E" href="#prestations" data-go="E" aria-label="Électricité">E</a></div>
+<div class="w fi"><div><b>C.S.P.E.</b>Chauffage, Sanitaire, Plomberie, Électricité<br>La Rochette, Champniers, Saint-Yrieix-sur-Charente et environs<br>RGE QualiPAC</div><div><b>Contact</b><a href="tel:+33545698454">05 45 69 84 54</a><br><a href="mailto:cspe.da16@gmail.com">cspe.da16@gmail.com</a></div><div><b>Le site</b><ul><li><a href="#prestations">Prestations</a></li><li><a href="#exemples">Exemples de projets</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#contact">Demander un devis</a></li></ul></div></div>
+<p class="demo">Maquette de démonstration réalisée par Dorian – ce site n'est pas encore en ligne officiellement</p>
+</footer>
+<a class="fab" href="tel:+33545698454" aria-label="Appeler le 05 45 69 84 54"><svg aria-hidden="true"><use href="#tel"/></svg></a>
+
+<script>
+(function(){
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+/* menu */
+var bg=$('.bg'),mn=$('#menu');
+function menu(o){mn.classList.toggle('op',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')}
+bg.onclick=function(){menu(!mn.classList.contains('op'))};
+$$('a',mn).forEach(function(a){a.addEventListener('click',function(){menu(false)})});
+document.addEventListener('keydown',function(e){if(e.key=='Escape'&&mn.classList.contains('op')){menu(false);bg.focus()}});
+/* colonnes */
+var cols=$$('.col'),small=matchMedia('(max-width:640px)');
+function open(c){cols.forEach(function(x){var o=x===c;x.classList.toggle('on',o);$('.col-b',x).setAttribute('aria-expanded',o)})}
+cols.forEach(function(c){
+ $('.col-b',c).addEventListener('click',function(){open(small.matches&&c.classList.contains('on')?null:c)});
+ c.addEventListener('pointerenter',function(e){if(e.pointerType=='mouse'&&!small.matches)open(c)});
+});
+/* filtre */
+var fb=$$('.filtre button');
+function filtre(l){fb.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f==l)});$$('.pr').forEach(function(p){p.classList.toggle('non',l!='*'&&p.dataset.l.indexOf(l)<0)})}
+fb.forEach(function(b){b.onclick=function(){filtre(b.dataset.f)}});
+$$('[data-go]').forEach(function(a){a.addEventListener('click',function(){filtre(a.dataset.go)})});
+/* piece */
+$$('.tog button').forEach(function(b){b.onclick=function(){var o=b.getAttribute('aria-pressed')!='true';b.setAttribute('aria-pressed',o);$('.ly[data-k="'+b.dataset.y+'"]').classList.toggle('off',!o)}});
+/* faq */
+$$('.q button').forEach(function(b){b.onclick=function(){var o=b.getAttribute('aria-expanded')!='true';b.setAttribute('aria-expanded',o);document.getElementById(b.getAttribute('aria-controls')).hidden=!o}});
+/* jour courant */
+$('#hor').rows[(new Date().getDay()+6)%7].classList.add('auj');
+/* formulaire */
+$('form').addEventListener('submit',function(e){e.preventDefault();$('.ok').hidden=false});
+/* bouton flottant */
+var fab=$('.fab');function vf(){fab.classList.toggle('vu',scrollY>560)}addEventListener('scroll',vf,{passive:true});vf();
+/* apparitions */
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});$$('.rv').forEach(function(x){io.observe(x)})}else $$('.rv').forEach(function(x){x.classList.add('in')});
+})();
+</script>
+</body>
+</html>
